@@ -33,7 +33,7 @@
   const occasion = (c, kind, t0) => STAGE.tag(c, 1640, 150, kind.toUpperCase(), { t0, anim: 'slide', size: 56, fill: kind === 'funeral' ? '#6E4C8C' : kind === 'naming' ? '#7BAFE1' : '#F4BF54', color: kind === 'funeral' ? '#FFFFFF' : '#1c1c1c' });
   const riceAt = c => c.anchor('partyHall', 'rice', [1300, 700]), riceSide = c => c.anchor('partyHall', 'riceSide', [1080, 985]);
   // the hero with a clipboard (and a headset) running the event
-  function boss(c, o) { const h = c.fig('hero', Object.assign({ x: 960, y: 985, s: 1.02, face: 1, pose: 'hold_clipboard', expr: 'neutral' }, o)); const hd = ART.head('hero', h); const g = c.g; g.save(); g.lineWidth = hd.r * 0.12; g.strokeStyle = '#3D3F48'; g.beginPath(); g.arc(hd.x, hd.y, hd.r * 1.05, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.beginPath(); g.arc(hd.x + (o.face || 1) * hd.r * 0.95, hd.y + hd.r * 0.15, hd.r * 0.16, 0, Math.PI * 2); GFX.inked(g, '#3D3F48', 3); g.beginPath(); g.moveTo(hd.x + (o.face || 1) * hd.r * 0.95, hd.y + hd.r * 0.3); g.quadraticCurveTo(hd.x + (o.face || 1) * hd.r * 0.8, hd.y + hd.r * 0.7, hd.x + (o.face || 1) * hd.r * 0.35, hd.y + hd.r * 0.62); g.lineWidth = 4; g.stroke(); g.restore(); return h; }
+  function boss(c, o) { const kitHS = !!(POV && POV.HOLD && POV.HOLD.headset); const h = c.fig('hero', Object.assign({ x: 960, y: 985, s: 1.02, face: 1, pose: 'hold_clipboard', expr: 'neutral', headset: kitHS || undefined }, o)); if (kitHS) return h; const hd = ART.head('hero', h); const g = c.g; g.save(); g.lineWidth = hd.r * 0.12; g.strokeStyle = '#3D3F48'; g.beginPath(); g.arc(hd.x, hd.y, hd.r * 1.05, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.beginPath(); g.arc(hd.x + (o.face || 1) * hd.r * 0.95, hd.y + hd.r * 0.15, hd.r * 0.16, 0, Math.PI * 2); GFX.inked(g, '#3D3F48', 3); g.beginPath(); g.moveTo(hd.x + (o.face || 1) * hd.r * 0.95, hd.y + hd.r * 0.3); g.quadraticCurveTo(hd.x + (o.face || 1) * hd.r * 0.8, hd.y + hd.r * 0.7, hd.x + (o.face || 1) * hd.r * 0.35, hd.y + hd.r * 0.62); g.lineWidth = 4; g.stroke(); g.restore(); return h; }
 
   FILM.seq({
     id: 'Q06', title: 'Management at 30', chapter: 'Management at 30', from: T.start,
@@ -114,15 +114,17 @@
       { at: T.question, name: 'the aunties close in around him: "the question that has followed you since you were 25"', in: 'cut', push: { from: 1, to: 1.12, x: 960, y: 480 },
         draw(c) {
           const t = c.t; hall(c, 'wedding'); const k = ease.inOutSine(seg(t, T.question, T.when));
+          c.fig('auntie', { x: lerp(1560, 1330, k), y: 975, s: 0.95, face: -1, pose: 'stand', expr: 'happy', turn: 0.5, look: [1, 0.1] });
           c.fig('auntie2', { x: lerp(260, 560, k), y: 985, s: 1, face: 1, pose: 'stand', expr: 'happy', turn: 0.5, look: [1, 0] });
-          c.fig('auntie3', { x: lerp(1660, 1360, k), y: 985, s: 1, face: -1, pose: 'stand', expr: 'happy', turn: 0.5, look: [1, 0] });
+          c.fig('auntie3', { x: lerp(1800, 1590, k), y: 1000, s: 1, face: -1, pose: 'stand', expr: 'happy', turn: 0.5, look: [1, 0] });
           c.fig('hero', { x: 960, y: 985, s: 1.02, face: 1, pose: 'hands_clasped', expr: 'worried', turn: 0, look: [Math.sin(t * 2) * 0.8, 0] });
         } },
       { at: T.when, name: '"So, when are we eating your rice?": an auntie asks; a rice pot with a heart', in: 'cut', push: { from: 1.08, to: 1.14, x: 960, y: 470 },
         draw(c) {
           const t = c.t; hall(c, 'wedding', { heart: t > T.whenLine[1] - 0.35 });
-          c.fig('auntie2', { x: 560, y: 985, s: 1, face: 1, pose: 'point', expr: 'happy', talk: T.whenLine, turn: 0.6, look: [1, 0] });
-          c.fig('auntie3', { x: 1360, y: 985, s: 1, face: -1, pose: 'hand_mouth', expr: 'happy', turn: 0.6, look: [1, 0] });
+          c.fig('auntie', { x: 1330, y: 975, s: 0.95, face: -1, pose: 'point', expr: 'happy', talk: T.whenLine, turn: 0.6, look: [1, 0.1] });
+          c.fig('auntie2', { x: 560, y: 985, s: 1, face: 1, pose: 'hand_mouth', expr: 'happy', turn: 0.6, look: [1, 0] });
+          c.fig('auntie3', { x: 1590, y: 1000, s: 1, face: -1, pose: 'akimbo', expr: 'happy', turn: 0.6, look: [1, 0] });
           const h = c.fig('hero', { x: 960, y: 985, s: 1.02, face: 1, pose: 'hands_clasped', expr: 'worried', turn: 0, look: [-0.6, 0] }), hd = ART.head('hero', h);
           GFX.at(c.g, hd.x, hd.y - hd.r * 2.4, pop(t, T.whenLine[1] - 0.35, 0.4), q => GFX.ricePot(q, 0, 0, 0.42, { t, heart: 1, steam: 0 }));
         } },
@@ -130,8 +132,9 @@
         draw(c) {
           const t = c.t; c.camera({ x: 960, y: 420, zoom: punch(t, [T.notIf, T.whenW], 0.25, 0.3) + 0.15, free: true }); hall(c, 'wedding');
           const k = seg(t, T.notIf, T.whenW + 0.3);
-          c.fig('auntie2', { x: lerp(620, 700, k), y: 985, s: 1, face: 1, pose: 'point', expr: 'firm', turn: 0.6, look: [1, 0], rot: 0.08 * k, talk: [[T.notIf, Wend('not if')], [T.whenW, Wend('when', { after: FILM.W('not if') })]] });
-          c.fig('auntie3', { x: lerp(1300, 1220, k), y: 985, s: 1, face: -1, pose: 'point', expr: 'firm', turn: 0.6, look: [1, 0], rot: -0.08 * k });
+          c.fig('auntie', { x: lerp(1300, 1200, k), y: 965, s: 0.93, face: -1, pose: 'akimbo', expr: 'firm', turn: 0.6, look: [1, 0.1], rot: -0.05 * k, talk: [[T.notIf, Wend('not if')], [T.whenW, Wend('when', { after: FILM.W('not if') })]] });
+          c.fig('auntie2', { x: lerp(600, 690, k), y: 985, s: 1, face: 1, pose: 'point', expr: 'stern', turn: 0.6, look: [1, 0], rot: 0.08 * k });
+          c.fig('auntie3', { x: lerp(1480, 1360, k), y: 1000, s: 1, face: -1, pose: 'point', expr: 'stern', turn: 0.6, look: [1, 0], rot: -0.08 * k });
           const h = c.fig('hero', { x: 960, y: 985, s: 1.02, face: 1, pose: 'hands_clasped', expr: 'scared', turn: 0, look: [0, 0], tremble: 2 }); const hd = ART.head('hero', h); GFX.sweat(c.g, hd.x + hd.r, hd.y - hd.r * 0.3, 1.2);
         } },
     ],

@@ -433,8 +433,12 @@ def main():
 
     # effect beds: a sound-map bed with a file (the party murmur), looped under its cue-sheet span, left and right from
     # two offsets of the recording (uncorrelated: wide, and a mono fold loses nothing to cancellation)
-    fxbeds = []
-    for b in sorted(cs['beds'], key=lambda b: b['t0']):
+    fxbeds = []; sheet_beds = list(cs['beds'])
+    named = {M.get('bed_aliases', {}).get(b['name'], b['name']) for b in sheet_beds}
+    for k, m in M['beds'].items():                         # an effect bed the map anchors itself when the sheet lacks it
+        if isinstance(m, dict) and 'file' in m and m.get('always') and k not in named and m.get('from') and m.get('until'):
+            sheet_beds.append({'name': k, 'seq': '', 't0': anchor_t(m['from'], T), 't1': anchor_t(m['until'], T), 'p': {}})
+    for b in sorted(sheet_beds, key=lambda b: b['t0']):
         m = bed_entry(M, b['name'])
         if not (isinstance(m, dict) and 'file' in m): continue
         r = snd(m['file'])

@@ -154,7 +154,16 @@
    "rel_db": -30.0,
    "fi": 1.5,
    "fo": 1.2,
-   "why": "the party hall (Q06, from \"At every wedding\" to \"Not if\"): a soft murmur with no words, low-passed so no word is clear, about 30 dB under the voice: felt more than heard"
+   "why": "the party hall (Q06, from \"At every wedding\" to \"Not if\"): a soft murmur with no words, low-passed so no word is clear, about 30 dB under the voice: felt more than heard; with always, it plays between its own two phrases when the cue sheet has no party_murmur bed (a cue-sheet bed of that name, or an alias, sets the span instead, still clipped to the phrases)",
+   "from": {
+    "at": "At every wedding",
+    "near": 263.3
+   },
+   "until": {
+    "at": "Not if",
+    "near": 292.1
+   },
+   "always": true
   },
   "office_room": null,
   "living_room": null,
@@ -196,7 +205,7 @@
   },
   "notify": {
    "file": "notify",
-   "rel_db": -21.2,
+   "rel_db": -22,
    "align": "start",
    "class": "pop",
    "variants": [
@@ -211,9 +220,9 @@
   },
   "door": {
    "file": "door",
-   "rel_db": -15,
+   "rel_db": -16.5,
    "align": "peak",
-   "class": "story"
+   "class": "pop"
   },
   "footsteps": {
    "steps": [
@@ -305,7 +314,7 @@
   },
   "bulb": {
    "file": "bulb",
-   "rel_db": -20.5,
+   "rel_db": -21,
    "align": "start",
    "class": "pop"
   },
@@ -317,13 +326,13 @@
   },
   "run": {
    "file": "run",
-   "rel_db": -14.5,
+   "rel_db": -12.5,
    "align": "start",
    "class": "story"
   },
   "wrong": {
    "file": "wrong",
-   "rel_db": -18,
+   "rel_db": -21.5,
    "align": "start",
    "class": "pop"
   },
@@ -359,7 +368,7 @@
   },
   "battery_low": {
    "file": "battery_low",
-   "rel_db": -17,
+   "rel_db": -20,
    "align": "start",
    "class": "pop"
   },
@@ -402,7 +411,7 @@
   },
   "scared": {
    "file": "wrong",
-   "rel_db": -19,
+   "rel_db": -21.5,
    "align": "start",
    "class": "pop"
   },
@@ -496,7 +505,7 @@
   },
   "gavel": {
    "file": "gavel",
-   "rel_db": -10,
+   "rel_db": -11,
    "align": "start",
    "after_speech": 0.5,
    "class": "story",
@@ -533,7 +542,7 @@
   },
   "sting_2": {
    "file": "sting_2",
-   "rel_db": -13,
+   "rel_db": -14,
    "align": "start",
    "after_speech": 0.6,
    "class": "story"
@@ -570,15 +579,9 @@
    "align": "start",
    "class": "pop"
   },
-  "marker": {
-   "file": "marker",
-   "rel_db": -21,
-   "align": "start",
-   "class": "pop"
-  },
   "siren": {
    "file": "siren",
-   "rel_db": -17,
+   "rel_db": -15,
    "align": "start",
    "class": "story"
   },
@@ -588,25 +591,20 @@
    "align": "start",
    "class": "pop"
   },
-  "snore": {
-   "file": "snore",
-   "rel_db": -21,
-   "align": "start",
-   "class": "pop"
-  },
+  "snore": null,
   "slow_clap": {
    "steps": [
     "clap"
    ],
    "n": 3,
    "gap": 0.45,
-   "rel_db": -17,
+   "rel_db": -15,
    "align": "start",
    "class": "story"
   },
   "applause": {
    "file": "applause",
-   "rel_db": -22,
+   "rel_db": -23,
    "align": "start",
    "class": "pop"
   },
@@ -636,7 +634,7 @@
   },
   "clock_tick": {
    "file": "clock_tick",
-   "rel_db": -16,
+   "rel_db": -13,
    "align": "start",
    "class": "story"
   },
@@ -701,7 +699,7 @@
   },
   "debit": {
    "file": "receive",
-   "rel_db": -19,
+   "rel_db": -20,
    "align": "start",
    "class": "pop"
   },
@@ -714,7 +712,7 @@
     {
      "if_word": "^when$",
      "file": "sting_2",
-     "rel_db": -13,
+     "rel_db": -14,
      "align": "start",
      "after_speech": 0.6,
      "class": "story"
@@ -729,8 +727,8 @@
    "variants": [
     {
      "if_word": "^fight",
-     "file": "marker",
-     "rel_db": -20,
+     "file": "pop_3",
+     "rel_db": -23,
      "align": "start",
      "class": "pop"
     }
@@ -749,7 +747,19 @@
   "lid_creak": null,
   "chairs": null,
   "lab_beep": null,
-  "moth": null
+  "moth": null,
+  "clock_fast": {
+   "file": "clock_tick",
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop"
+  },
+  "thud_big": {
+   "file": "stamp",
+   "rel_db": -13,
+   "align": "peak",
+   "class": "story"
+  }
  },
  "cues_why": {
   "shrug": "silent: the shrug is a picture gag, the narration lands it",
@@ -765,9 +775,9 @@
   "meter": "\"First name. Middle name. Surname.\": one low pizzicato note per name, climbing E-flat, G, B-flat",
   "stings": "sting_1 (deadpan, falling) on \"the fourth one is also doctor\"; sting_2 (cheeky, rising) after \"Not if. When.\"",
   "crunch": "silent: mouth sounds under the narrator read badly",
-  "engine_names": "The Engine's cue sheet names about 100 kinds of cue; aliases map each to one of the sounds here, so one sound serves a family of picture events (door_slide, card_flip, whoosh_small: the small whoosh; chalk, scribble, marker: the felt-tip stroke; paper_slap, sign_clack, frame_clack, sticky: the card slap).",
-  "mouth_sounds": "Silent on purpose: baby_breath, baby_hmm, gulp, huff, sniff, sigh, strain, argue, whisper, laugh (mouth sounds and voices under the narrator read badly), crunch (the same), water_slosh, lid_creak, chairs, lab_beep, moth (picture gags the narration carries; fewer effects).",
-  "variants": "A stamp on 'born', 'promoted' or 'management' is the YES stamp (a badge); the stamp right after the gavel on 'passed' is muted (the gavel is the sound); a notify on 'First salary alert' or 'And he does' is the credit alert; the punch-in on 'When.' is the cheeky sting; the cross-out on 'fight' (Q08) is the felt-tip stroke, not the NO stamp; the baby_coo over the young parents in Q07 is muted (a cry would undercut the sincere part).",
+  "engine_names": "The Engine's cue sheet names about 100 kinds of cue; aliases map each to one of the sounds here, so one sound serves a family of picture events (door_slide, card_flip, whoosh_small: the small whoosh; chalk, scribble, marker: a pop (a synthesised felt-tip stroke read as a zipper); paper_slap, sign_clack, frame_clack, sticky: the card slap).",
+  "mouth_sounds": "Silent on purpose: baby_breath, baby_hmm, gulp, huff, sniff, sigh, strain, argue, whisper, laugh (mouth sounds and voices under the narrator read badly), crunch (the same), snore (earshot's snore read as a dog growling), water_slosh, lid_creak, chairs, lab_beep, moth (picture gags the narration carries; fewer effects).",
+  "variants": "A stamp on 'born', 'promoted' or 'management' is the YES stamp (a badge); the stamp right after the gavel on 'passed' is muted (the gavel is the sound); a notify on 'First salary alert' or 'And he does' is the credit alert; the punch-in on 'When.' is the cheeky sting; the cross-out on 'fight' (Q08) is a soft pop, not the NO stamp; the baby_coo over the young parents in Q07 is muted (a cry would undercut the sincere part).",
   "clock_tick": "The room goes silent: the music stops and a clock ticks (One Too Many CC0 tick and tock) until Mum swoons."
  },
  "aliases": {
@@ -836,7 +846,6 @@
   "promote": "stamp_yes",
   "promotion": "stamp_yes",
   "ladder": "grow",
-  "thud": "deflate",
   "bag": "deflate",
   "munch": "crunch",
   "biscuit": "crunch",
@@ -851,8 +860,8 @@
   "cup_clink": "clink",
   "computer_boot": "notify",
   "bug_crawl": "pop",
-  "chalk": "marker",
-  "scribble": "marker",
+  "chalk": "pop",
+  "scribble": "pop",
   "alarm_short": "battery_low",
   "alarm_step": "meter",
   "frame_clack": "card_land",
@@ -866,9 +875,7 @@
   "cheer_crowd": "applause",
   "cha_ching": "ka_ching",
   "counter_tick": "button_click",
-  "clock_fast": "clock_tick",
   "paper_slap": "card_land",
-  "thud_big": "stamp",
   "unroll": "whoosh",
   "sign_clack": "card_land",
   "choir_ahh": "bulb",
@@ -877,6 +884,7 @@
   "sticky": "card_land",
   "cheer_small": "grow",
   "soften": "grow",
-  "fanfare_small": "grow"
+  "fanfare_small": "grow",
+  "marker": "pop"
  }
 }

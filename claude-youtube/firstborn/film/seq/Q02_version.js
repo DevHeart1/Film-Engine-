@@ -86,23 +86,23 @@
           const b = cot(c, { expr: post ? 'sneeze' : pre > 0.2 && t < sn ? 'sneeze_pre' : em ? 'surprised' : 'neutral', dy: post ? -10 : 0 });
           if (t > sn && t < sn + 0.9) { const hd = ART.head('hero', b), k = seg(t, sn, sn + 0.6); c.g.save(); c.g.globalAlpha = 1 - k; c.g.fillStyle = '#BFE3F2'; for (let i = 0; i < 9; i++) { const ang = -0.6 + i * 0.15; c.g.beginPath(); c.g.arc(hd.x + Math.cos(ang) * (hd.r + 80 * k + i * 6), hd.y + Math.sin(ang) * 60 * k + 10, 7, 0, Math.PI * 2); c.g.fill(); } c.g.restore(); }
           if (em) { GFX.siren(c.g, a.x + 330, a.y - 260, 0.9, Math.floor(t * 6) % 2); const k = ease.outBack(seg(t, T.emergency, T.emergency + 0.4));
-            c.fig('mum', { x: a.x - 520 + 180 * k, y: a.y + 330, s: 1, face: 1, expr: 'scared', pose: 'hand_mouth', turn: 0.5, look: [1, 0.4] });
-            c.fig('dad', { x: a.x + 560 - 180 * k, y: a.y + 330, s: 1, face: -1, expr: 'scared', pose: 'shrug', turn: 0.5, look: [1, 0.4] }); }
+            c.fig('mum', { young: true, x: a.x - 520 + 180 * k, y: a.y + 330, s: 1, face: 1, expr: 'scared', pose: 'hand_mouth', turn: 0.5, look: [1, 0.4] });
+            c.fig('dad', { young: true, x: a.x + 560 - 180 * k, y: a.y + 330, s: 1, face: -1, expr: 'scared', pose: 'shrug', turn: 0.5, look: [1, 0.4] }); }
         } },
       { at: T.carry, name: 'the parents run for the hospital: Dad with a bag "like they are relocating", Mum with the baby', in: { type: 'wipe', dir: 'right' }, push: { from: 1, to: 1.04 },
         draw(c) {
           const t = c.t; c.set('home', { tod: 'day', doorOpen: true });
           const wkM = walk(t, T.carry, T.relocating + 0.9, 420, 1700, { s: 1, acc: 0.05 }), wkD = walk(t, T.carry + 0.25, T.relocating + 1.2, 60, 1500, { s: 1, acc: 0.05 });
           const kitHold = !!(POV && POV.HOLD && POV.HOLD.holdall);
-          const d = c.fig('dad', { x: wkD.x, y: 990, s: 1.02, face: 1, pose: 'run', phase: (t - T.carry) * 1.8, expr: 'scared', hold: kitHold ? 'holdall' : undefined });
+          const d = c.fig('dad', { young: true, x: wkD.x, y: 990, s: 1.02, face: 1, pose: 'run', phase: (t - T.carry) * 1.8, expr: 'scared', hold: kitHold ? 'holdall' : undefined });
           const hd = ART.head('dad', d); GFX.bigBag(c.g, hd.x - 150, hd.y + hd.r * 2.6, 0.75 + 0.25 * seg(t, T.bag - 0.1, T.bag + 0.3, 'outBack'));
-          STAGE.holdBaby(c, 'mum', { x: wkM.x, y: 990, s: 1, face: 1, pose: 'run', phase: (t - T.carry) * 1.8 + 0.3, expr: 'scared' }, 'hero', { expr: 'surprised' });
+          STAGE.holdBaby(c, 'mum', { young: true, x: wkM.x, y: 990, s: 1, face: 1, pose: 'run', phase: (t - T.carry) * 1.8 + 0.3, expr: 'scared' }, 'hero', { expr: 'surprised' });
           GFX.speed(c.g, wkD.x - 200, 990, 600, 1, t); GFX.speed(c.g, wkM.x - 60, 990, 560, 1, t + 0.3);
         } },
       { at: T.three, name: 'home, three years later: the toddler brother sneezes the same sneeze; Mum on the sofa, on her phone', in: { type: 'slide', dir: 'left' }, push: { from: 1, to: 1.06, x: 1100, y: 700 },
         draw(c) {
           const t = c.t; c.set('home', { tod: 'evening' }); const a = c.anchor('home', 'sofaL', [820, 738]); const tint = ART.tintFor(c, 'home');
-          c.fig('mum', { x: a.x, y: 990, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', hold: 'phone', expr: 'neutral', look: [0.3, 0.8], tint });
+          c.fig('mum', { young: true, x: a.x, y: 990, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', hold: 'phone', expr: 'neutral', look: [0.3, 0.8], tint });
           c.setFront('home', { tod: 'evening' });
           const sn = T.sneezes + 0.1, ph = seg(t, sn - 0.7, sn + 0.15), k = t > sn && t < sn + 0.6;
           c.fig('brother', { age: 'toddler', x: 1250, y: 1000, s: 1, face: -1, pose: t > sn - 0.7 && t < sn + 0.7 ? 'sneeze' : 'stand', phase: ph, expr: k ? 'sneeze' : 'neutral', dy: k ? -12 : 0, tint });
@@ -114,7 +114,7 @@
           const t = c.t; c.set('home', { tod: 'evening' }); const a = c.anchor('home', 'sofaL', [820, 738]); const tint = ART.tintFor(c, 'home');
           const k = ease.outBack(seg(t, T.water, T.water + 0.4));
           const cupOut = !!(POV && POV.HOLD && POV.HOLD.cup_out) && k > 0.3;
-          const m = c.fig('mum', { x: a.x, y: 990, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', hold: cupOut ? 'cup_out' : 'phone', expr: 'neutral', look: [-0.2, 0.9], turn: 0.1, talk: [T.water, Wend('water')], tint,
+          const m = c.fig('mum', { young: true, x: a.x, y: 990, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', hold: cupOut ? 'cup_out' : 'phone', expr: 'neutral', look: [-0.2, 0.9], turn: 0.1, talk: [T.water, Wend('water')], tint,
             override: cupOut ? { armL: { ik: [40, -150], bend: 1, fl: 0.62, hand: 'hold', flip: -1, hrot: -0.3 } } : null });
           if (cupOut) { const hl = m.A.handL; if (POV.PROPS.phone) POV.PROPS.phone(c.g, hl[0] + 6, hl[1] - 26, { s: 0.85, a: -0.2, screen: 1 }); }
           c.setFront('home', { tod: 'evening' });
@@ -145,7 +145,7 @@
       { at: T.sibling, name: 'midnight: the younger brother munching biscuits in front of the glowing TV; the parents asleep', in: 'fade', push: { from: 1, to: 1.06, x: 900, y: 650 },
         draw(c) {
           const t = c.t; c.set('home', NIGHT(t)); const a = c.anchor('home', 'sofaL', [820, 738]), b2 = c.anchor('home', 'sofaR', [1050, 738]), tint = ART.tintFor(c, 'home', 0.35);
-                    c.fig('dad', { x: b2.x, y: 990, s: b2.s || 1, seatAt: { x: b2.x, y: b2.y }, face: 1, pose: 'sit_sofa', expr: 'tired_closed', blink: 1, nod: 0.5, tint });
+                    c.fig('dad', { young: true, x: b2.x, y: 990, s: b2.s || 1, seatAt: { x: b2.x, y: b2.y }, face: 1, pose: 'sit_sofa', expr: 'tired_closed', blink: 1, nod: 0.5, tint });
           const munch = Math.max(0, Math.sin(t * 9));
           const br = c.fig('brother', { age: 'kid', x: a.x, y: 990, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', expr: 'happy', mouth: munch * 0.6, tint, override: { armR: { ik: [60, -330], bend: 1, ul: 0.6, hand: 'hold', flip: 1, hrot: 0.2 } } });
           const hn = ART.hand('brother', br); c.g.save(); c.g.beginPath(); c.g.arc(hn.x + 10, hn.y - 10, 18, 0, Math.PI * 2); GFX.inked(c.g, '#D9A15E', 4); c.g.restore();
@@ -155,7 +155,7 @@
       { at: T.nobody, name: 'close: crumbs everywhere; nobody says a word; the little hero in the doorway, jaw dropped', push: { from: 1, to: 1.05 },
         draw(c) {
           const t = c.t; c.camera({ x: 960, y: 640, zoom: 1.75 }); c.set('home', NIGHT(t)); const a = c.anchor('home', 'sofaL', [820, 738]), b2 = c.anchor('home', 'sofaR', [1050, 738]), tint = ART.tintFor(c, 'home', 0.35);
-          c.fig('dad', { x: b2.x, y: 990, s: b2.s || 1, seatAt: { x: b2.x, y: b2.y }, face: 1, pose: 'sit_sofa', expr: 'tired_closed', blink: 1, nod: 0.5, tint });
+          c.fig('dad', { young: true, x: b2.x, y: 990, s: b2.s || 1, seatAt: { x: b2.x, y: b2.y }, face: 1, pose: 'sit_sofa', expr: 'tired_closed', blink: 1, nod: 0.5, tint });
           const munch = Math.max(0, Math.sin(t * 9));
           const br = c.fig('brother', { age: 'kid', x: a.x, y: 990, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', expr: 'happy', mouth: munch * 0.6, tint, override: { armR: { ik: [60, -330], bend: 1, ul: 0.6, hand: 'hold', flip: 1, hrot: 0.2 } } });
           const hn = ART.hand('brother', br); c.g.beginPath(); c.g.arc(hn.x + 10, hn.y - 10, 18, 0, Math.PI * 2); GFX.inked(c.g, '#D9A15E', 4);

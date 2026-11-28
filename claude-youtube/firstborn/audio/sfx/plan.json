@@ -317,12 +317,6 @@
   "how": "a cheeky sting: pizzicato E-flat4 G4 B-flat4 rising, landing on E-flat in octaves (earshot's real pizzicato)",
   "dur_s": 2.417
  },
- "marker": {
-  "source": "synth (tools/synth_sfx.py)",
-  "licence": "made for this video (no licence needed)",
-  "how": "a felt-tip stroke: noise band-passed 1.8-5.2 kHz with a 38 Hz squeak and a faint 2.1-2.6 kHz glide, 0.24 s",
-  "dur_s": 0.24
- },
  "siren": {
   "source": "synth (tools/synth_sfx.py)",
   "licence": "made for this video (no licence needed)",
@@ -334,12 +328,6 @@
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
   "how": "earshot page/turn (seed 11, take 1), the first 0.8 s",
   "dur_s": 0.8
- },
- "snore": {
-  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
-  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "earshot snore/person (seed 11, take 1), the first snore, 1.25 s",
-  "dur_s": 1.25
  },
  "clap": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",

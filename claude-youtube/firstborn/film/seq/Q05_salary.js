@@ -51,11 +51,12 @@
     shots: [
       { at: T.start, name: 'the graduation stage: the hero in cap and gown, his diploma; the cap tossed', in: { type: 'wipe', dir: 'right' }, push: { from: 1, to: 1.05, x: 960, y: 520 },
         draw(c) {
-          const t = c.t; STAGE.gradStage(c); const st = c.anchor('school', 'stage', [960, 760]);
-          const h = c.fig('hero', { x: 1000, y: st.y + 10, s: 0.78, face: 1, pose: 'cheer', expr: 'happy', outfit: KITGOWN() ? 'gown' : undefined }); h.who = 'hero';
+          const t = c.t; c.camera({ x: 960, y: 500, zoom: 1.45 }); STAGE.gradStage(c); const st = c.anchor('school', 'stage', [960, 760]);
+          const h = c.fig('hero', { x: st.x, y: st.y, s: (st.s || 0.6) * 1.15, face: 1, pose: 'cheer', expr: 'happy', outfit: KITGOWN() ? 'gown' : undefined }); h.who = 'hero';
           if (!KITGOWN()) { const toss = seg(t, T.grad + 0.2, T.job); gradOutfit(c, h, { lift: Math.sin(toss * Math.PI) * 300, rot: -0.06 + toss * 6 }); }
-          GFX.diploma(c.g, ART.hand('hero', h).x, ART.hand('hero', h).y, 0.7, -0.4);
-          STAGE.chapterCard(c, T.start + 0.15, T.start + 1.95, 'THE FIRST SALARY', { x: 1450, y: 900, scale: 0.55 });
+          GFX.diploma(c.g, ART.hand('hero', h).x, ART.hand('hero', h).y, 0.5, -0.4);
+          STAGE.gradFront(c);
+          STAGE.chapterCard(c, T.start + 0.15, T.start + 1.95, 'THE FIRST SALARY', { x: 1440, y: 930, scale: 0.5 });
         } },
       { at: T.job, name: 'the office: his first job, the lanyard on', in: 'cut', push: { from: 1, to: 1.05 },
         draw(c) { const o = { clock: '9:05' }; c.set('office', o); const sa = STAGE.sitAt(c, 'office', 'chair'); c.fig('hero', Object.assign(sa, { face: -1, pose: 'type', expr: 'happy' })); c.setFront('office', Object.assign({ parts: ['desk'] }, o)); } },
@@ -119,15 +120,15 @@
           const t = c.t; c.set('bankCounter', {}); const tl = c.anchor('bankCounter', 'teller', [960, 900, 0.95]);
           const Q = ['mum', 'dad', 'auntie', 'uncle', 'brother'];
           Q.slice().reverse().forEach((w, j) => { const i = Q.length - 1 - j, q = c.anchor('bankCounter', 'q' + (i + 1), [1060 - 230 * i, 985]); c.fig(w, { x: q.x, y: q.y, s: q.s || 1, face: 1, age: w === 'brother' ? 'teen' : undefined, pose: i === 0 ? 'hold_card' : 'stand', expr: 'happy', turn: 0.3, look: [1, -0.1], dy: -Math.abs(Math.sin(t * 2 + i)) * 5 }); });
-          c.fig('hero', { x: tl.x, y: tl.y, s: tl.s, face: -1, pose: 'hands_clasped', expr: 'happy', turn: 0.4, look: [1, 0] });
+          c.fig('hero', { x: tl.x, y: tl.y + 60, s: tl.s, face: -1, pose: 'hands_clasped', expr: 'happy', turn: 0.4, look: [1, 0] });
           c.setFront('bankCounter', {}); if (!ART.hasSet('bankCounter')) { GFX.rr(c.g, 300, 640, 1320, 50, 8); GFX.inked(c.g, '#C98E5A', 6); GFX.rr(c.g, 320, 690, 1280, 295, 0); GFX.inked(c.g, '#A8723F', 5); }
           if (ART.hasSet('bankCounter')) STAGE.tag(c, 1300, 150, 'FAMILY BANK', { t0: T.bank, size: 60, fill: '#3A8594', color: '#FFFFFF', anim: 'slide' });
         } },
       { at: T.interest, name: 'three signs on the counter: 0% INTEREST, NO COLLATERAL, CUSTOMER CARE: CLOSED', in: 'cut', push: { from: 1, to: 1.05, x: 960, y: 560 },
         draw(c) {
-          const t = c.t; c.camera({ x: 1340, y: 560, zoom: 1.3 }); c.set('bankCounter', {}); const tl = c.anchor('bankCounter', 'teller', [960, 900, 0.95]);
-          c.fig('hero', { x: tl.x, y: tl.y, s: tl.s, face: -1, pose: 'shrug', expr: 'neutral', turn: 0, look: [0, 0] });
-          const SIGNS = [[T.interest, '0% INTEREST'], [T.collateral, 'NO COLLATERAL'], [T.care, 'CUSTOMER CARE: CLOSED']];
+          const t = c.t; c.camera({ x: 1340, y: 500, zoom: 1.22 }); c.set('bankCounter', {}); const tl = c.anchor('bankCounter', 'teller', [960, 900, 0.95]);
+          c.fig('hero', { x: tl.x, y: tl.y + 60, s: tl.s, face: -1, pose: 'shrug', expr: 'neutral', turn: 0, look: [0, 0], headset: true });
+          const SIGNS = [[T.interest, '0% INTEREST'], [T.collateral, 'NO COLLATERAL'], [T.care, 'NO HELPLINE']];
           if (ART.hasSet('bankCounter')) c.setFront('bankCounter', { signs: SIGNS.map(([t0, text]) => ({ text, k: seg(t, t0, t0 + 0.35) })) });
           else { GFX.rr(c.g, 300, 640, 1320, 50, 8); GFX.inked(c.g, '#C98E5A', 6); GFX.rr(c.g, 320, 690, 1280, 295, 0); GFX.inked(c.g, '#A8723F', 5);
             SIGNS.forEach(([t0, label], i) => GFX.at(c.g, [520, 960, 1400][i], i === 1 ? 830 : 770, pop(t, t0, 0.3), () => STAGE.pill(c, 0, 0, label, { size: i === 2 ? 44 : 50, fill: ['#3E8A5A', '#4E8FC4', '#E5534B'][i], color: '#FFFFFF' }))); }
@@ -167,21 +168,28 @@
         } },
       { at: T.sister, name: 'the sister crosses the graduation stage; the hero claps in the front row', in: { type: 'wipe', dir: 'right' }, push: { from: 1, to: 1.05, x: 960, y: 560 },
         draw(c) {
-          const t = c.t; STAGE.gradStage(c); const st = c.anchor('school', 'stage', [960, 760]);
-          const wk = walk(t, T.walks, T.paid + 0.6, 420, 1000, { s: 0.72 });
-          const sis = c.fig('sister', { age: 'grown', x: wk.x, y: st.y + 10, s: 0.72, face: 1, pose: wk.moving ? 'walk' : 'wave', walk: wk.walk, phase: wk.moving ? undefined : t * 1.4, expr: 'happy', outfit: KITGOWN() ? 'gown' : undefined }); sis.who = 'sister';
+          const t = c.t; STAGE.gradStage(c); const L = c.anchor('school', 'stage', [960, 704]), R = c.anchor('school', 'stageR', [1240, 704]), A = c.anchor('school', 'audience1', [690, 1072]);
+          const wk = walk(t, T.walks, T.paid + 0.6, L.x - 40, R.x, { s: L.s || 0.6 });
+          const sis = c.fig('sister', { age: 'grown', x: wk.x, y: L.y, s: L.s || 0.6, face: 1, pose: wk.moving ? 'walk' : 'wave', walk: wk.walk, phase: wk.moving ? undefined : t * 1.4, expr: 'happy', outfit: KITGOWN() ? 'gown' : undefined }); sis.who = 'sister';
           if (!KITGOWN()) gradOutfit(c, sis, { gown: '#3E3A6E' });
-          c.fig('hero', { x: 1560, y: 1300, s: 1.15, face: -1, pose: 'clap', expr: 'happy', turn: 0.6, look: [0.8, -1] });
+          c.fig('hero', { x: A.x, y: A.y, s: (A.s || 0.8) * 1.05, face: 1, pose: 'clap', expr: 'happy', turn: 0.6, look: [0.7, -1] });
+          STAGE.gradFront(c);
         } },
-      { at: T.cry, name: 'he cries harder than she does, still clapping', in: 'cut', push: { from: 1.1, to: 1.18, x: 1300, y: 420 },
-        draw(c) { const t = c.t; STAGE.gradStage(c); const h = c.fig('hero', { x: 1380, y: 1080, s: 1.25, face: -1, pose: 'clap', expr: KE('happy_cry') ? 'happy_cry' : 'sad', turn: 0.3, look: [0.5, -0.8] }); GFX.tears(c.g, ART.head('hero', h), t, KE('happy_cry') ? 0.6 : 1); } },
-      { at: T.dust, name: '"dust in your eye": he wipes it and points at it, deadpan', in: 'cut', push: { from: 1.1, to: 1.16, x: 960, y: 420 },
+      { at: T.cry, name: 'he cries harder than she does, still clapping', in: 'cut', push: { from: 1, to: 1.06, x: 760, y: 560 },
         draw(c) {
-          const t = c.t; STAGE.gradStage(c);
+          const t = c.t; c.camera({ x: 820, y: 520, zoom: 1.75 }); STAGE.gradStage(c); const R = c.anchor('school', 'stageR', [1240, 704]), A = c.anchor('school', 'audience1', [690, 1072]);
+          c.fig('sister', { age: 'grown', x: R.x, y: R.y, s: R.s || 0.6, face: -1, pose: 'wave', phase: t * 1.4, expr: 'happy', outfit: KITGOWN() ? 'gown' : undefined });
+          const h = c.fig('hero', { x: A.x, y: A.y, s: (A.s || 0.8) * 1.05, face: 1, pose: 'clap', expr: KE('happy_cry') ? 'happy_cry' : 'sad', turn: 0.5, look: [0.7, -0.9] });
+          GFX.tears(c.g, ART.head('hero', h), t, KE('happy_cry') ? 0.6 : 1); STAGE.gradFront(c);
+        } },
+      { at: T.dust, name: '"dust in your eye": he wipes it and points at it, deadpan', in: 'cut', push: { from: 1.02, to: 1.08, x: 760, y: 520 },
+        draw(c) {
+          const t = c.t; c.camera({ x: 760, y: 560, zoom: 2.0 }); STAGE.gradStage(c); const A = c.anchor('school', 'audience1', [690, 1072]);
           const wipe = t < T.dustW + 0.1 && KP('wipe_eye');
-          const h = c.fig('hero', { x: 1380, y: 1080, s: 1.25, face: -1, pose: wipe ? 'wipe_eye' : 'point', expr: t > T.dustW ? 'firm' : (KE('happy_cry') ? 'happy_cry' : 'sad'), turn: 0, look: [0, 0], override: wipe ? null : { armR: { ik: [40, -390], bend: 1, ul: 0.6, hand: 'point', flip: 1, hrot: 2.4 } } });
+          const h = c.fig('hero', { x: A.x, y: A.y, s: (A.s || 0.8) * 1.05, face: 1, pose: wipe ? 'wipe_eye' : 'point', expr: t > T.dustW ? 'firm' : (KE('happy_cry') ? 'happy_cry' : 'sad'), turn: 0, look: [0, 0], override: wipe ? null : { armR: { ik: [40, -390], bend: 1, ul: 0.6, hand: 'point', flip: 1, hrot: 2.4 } } });
           const hd = ART.head('hero', h); if (t < T.dustW + 0.6) GFX.tears(c.g, hd, t, 1 - seg(t, T.dustW, T.dustW + 0.6));
-          if (t > T.dustW) { c.g.fillStyle = 'rgba(200,170,120,.8)'; for (let i = 0; i < 9; i++) { const ph = ((t - T.dustW) * 0.4 + i * 0.11) % 1; c.g.beginPath(); c.g.arc(hd.x - hd.r * 1.4 + Math.sin(i * 3 + t) * 60, hd.y - hd.r + ph * 200, 4, 0, Math.PI * 2); c.g.fill(); } }
+          if (t > T.dustW) { c.g.fillStyle = 'rgba(200,170,120,.8)'; for (let i = 0; i < 9; i++) { const ph = ((t - T.dustW) * 0.4 + i * 0.11) % 1; c.g.beginPath(); c.g.arc(hd.x + hd.r * 1.4 + Math.sin(i * 3 + t) * 30, hd.y - hd.r + ph * 120, 3, 0, Math.PI * 2); c.g.fill(); } }
+          STAGE.gradFront(c);
         } },
     ],
   });

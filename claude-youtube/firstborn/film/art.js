@@ -150,7 +150,7 @@
 
   // ---------------------------------------------------------------- characters
   const SEED = { hero: 1, boss: 2, friend: 3, mum: 4, coworker: 5, stranger: 6, dad: 7, sister: 8, brother: 10, auntie: 11, auntie2: 12, auntie3: 13, uncle: 14, uncle2: 15, cousin: 16, cousin2: 17, neighbour: 18,
-    fb_mum: 4, fb_dad: 7, fb_sister: 8, fb_brother: 10, fb_auntie: 11, fb_uncle1: 14, fb_uncle2: 15, fb_cousin1: 16, fb_cousin2: 17, fb_okafor_son: 18 };
+    fb_mum: 4, fb_dad: 7, fb_sister: 8, fb_brother: 10, fb_auntie: 11, fb_auntie2: 12, fb_auntie3: 13, fb_uncle1: 14, fb_uncle2: 15, fb_cousin1: 16, fb_cousin2: 17, fb_okafor_son: 18 };
   // a seed for any other id (dot-suffixed ids share their base's)
   const seedOf = who => SEED[who] || SEED[String(who).split('.')[0]] || (9 + (FILM.hashStr(String(who)) % 40));
   const EXPR_ALIAS = { beaming: 'happy', calm: 'neutral', honest: 'happy' };
@@ -166,10 +166,8 @@
     neighbour: ['fb_okafor_son', 'okafor_son', 'neighbour'],
   };
   // roles the kit has no figure for yet, drawn as a recoloured variant of one it has (a second and third auntie for the wedding)
-  ART.VARIANTS = {
-    auntie2: { base: 'fb_auntie', top: ['#3F7FBF', '#356CA3'], bottom: ['#3F7FBF', '#356CA3'], hair: ['#3F7FBF', '#356CA3', '#5B98D4'], skin: 'fbSkinMum' },
-    auntie3: { base: 'fb_auntie', top: ['#4E9A5B', '#40814B'], bottom: ['#4E9A5B', '#40814B'], hair: ['#4E9A5B', '#40814B', '#6BB476'], skin: 'fbSkinU2' },
-  };
+  ART.VARIANTS = {};   // e.g. { auntie2: { base: 'fb_auntie', top: [c, sh], bottom: [c, sh], hair: [c, sh, hi], skin: 'fbSkinMum' } }
+
   const castHas = id => { const P = pov(); return !!(P && P.CAST && P.CAST[String(id).split('.')[0]]); };
   ART.resolve = function (role) {
     const P = pov(); if (!P) return null;
@@ -252,7 +250,7 @@
   const sofa = (P, o) => P.POSES.sit_sofa ? P.POSES.sit_sofa(o) : P.POSES.sit(Object.assign({}, o, { view: 'front' }));
   // the options the engine itself reads; everything else goes to POV.figure as it is
   const OWN = new Set(['x', 'y', 's', 'face', 'pose', 'expr', 'walk', 'phase', 'talk', 'blinks', 'blink', 'mouth', 'nod', 'look', 'turn', 'hold', 'mode', 'seat', 'view', 'tint', 'shadow', 'alpha', 'dx', 'dy',
-    'tremble', 'rot', 'marks', 'override', 'prop', 'drawProp', 'faceOver', 'breath', 'noBlink', 'A', 't', 'stride', 'lw', 'seatAt', 'thigh', 'q', 'tag', 'age', 'holdBaby', 'lie', 'upright', 'babyRot', 'young', 'who']);
+    'tremble', 'rot', 'marks', 'override', 'prop', 'drawProp', 'faceOver', 'breath', 'noBlink', 'A', 't', 'stride', 'lw', 'seatAt', 'thigh', 'q', 'tag', 'age', 'holdBaby', 'lie', 'upright', 'babyRot', 'who']);
   ART.fig = function (c, who, o) {
     const t = c.t, g = c.g; const op = Object.assign({}, o); op.t = t; op.s = op.s || 1; op.face = op.face === -1 ? -1 : 1;
     if (op.x == null) op.x = W / 2; if (op.y == null) op.y = 962;
@@ -292,7 +290,7 @@
     if (op.breath !== false) { const k = 1 + (op.breath || 0.006) * Math.sin((t + (SEED[who] || 0) * 0.83) * Math.PI * 2 * 0.27); g.translate(op.x, op.y); g.scale(1, k); g.translate(-op.x, -op.y); }
     let out = null, spec = null, tagged = false;
     if (P) {
-      spec = id || vr || standIn(who); tagged = !id && !vr && !!spec; if (vr) ART.placeholders.fig[who + ' (variant of ' + ART.VARIANTS[who].base + ')'] = 1;
+      spec = id || vr || standIn(who); tagged = !id && !vr && !!spec; if (vr && !id) ART.placeholders.fig[who + ' (variant of ' + ART.VARIANTS[who].base + ')'] = 1;
       if (!spec && castHas(who)) spec = who;
     }
     if (P && spec) {

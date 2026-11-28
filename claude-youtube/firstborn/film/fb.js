@@ -164,13 +164,26 @@
     const ph = ((t || 0) * 0.5) % 1, mx = 40 * Math.sin((t || 0) * 3), my = -100 - ph * 140; g.save(); g.translate(mx, my); const fl = Math.abs(Math.sin((t || 0) * 16)); for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(sd * 18, 0, 20, 12 + 6 * fl, sd * 0.5, 0, TAU); inked(g, '#CBBBA0', 3); } ell(g, 0, 0, 6, 14); g.fillStyle = INK; g.fill(); g.restore(); g.restore(); };
   // a countdown pill (4:00 -> 0:00): (x, y) its centre, sec = seconds left
   GFX.timer = (g, x, y, s, sec, o) => { o = o || {}; s = s || 1; g.save(); g.translate(x, y); g.scale(s, s); ell(g, 0, 0, 110, 110); inked(g, '#FFFFFF', 7); rr(g, -18, -136, 36, 26, 6); inked(g, '#9AA0A6', 5); const a = (sec / 240) * TAU; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 92, -Math.PI / 2, -Math.PI / 2 + a); g.closePath(); g.fillStyle = o.color || '#F5A454'; g.fill(); ell(g, 0, 0, 70, 70); inked(g, '#FFFFFF', 0); const m = Math.floor(sec / 60), sc2 = Math.floor(sec % 60); text(g, m + ':' + String(sc2).padStart(2, '0'), 0, 4, { size: 54, weight: 900 }); g.restore(); };
-  // a bubble that flips (scaleX) from one message to another at k 0..1; o.fromFill/toFill, o.kind 'rough' for jagged
-  GFX.flipBubble = (g, x, y, w, h, a, b, k, o) => { o = o || {}; const fl = Math.cos(clamp(k, 0, 1) * Math.PI), side = fl >= 0 ? 0 : 1; g.save(); g.translate(x, y); g.scale(Math.max(0.02, Math.abs(fl)), 1);
-    const fill = side ? (o.toFill || '#FFE3E8') : (o.fromFill || '#FFFFFF'), col = side ? (o.toColor || '#C0364A') : (o.fromColor || INK);
-    if (!side && o.rough) GFX.roughBubble(g, 0, 0, w, h, fill, o.tail); else GFX.bubble(g, 0, 0, w, h, { fill, tail: o.tail });
-    const rows = GFX.rows(g, side ? b : a, o.size || 64, 900, w - 80); rows.forEach((r, i) => text(g, r, 0, (i - (rows.length - 1) / 2) * (o.size || 64) * 1.15, { size: o.size || 64, weight: 900, color: col }));
-    if (side && o.hearts) { GFX.heart(g, -w / 2 + 40, -h / 2 + 30, 0.6, '#E5534B'); GFX.heart(g, w / 2 - 40, h / 2 - 30, 0.5, '#E5534B'); }
-    g.restore(); };
+  // a speech bubble that flips (a quick squash on the horizontal axis) from one message to its meaning as k goes 0..1: the squash
+  // lives only inside the flip, so each line reads at full size the rest of the time. o.rough: the first side is a jagged, shouty
+  // bubble; o.tailTo [x, y] (relative to the bubble's centre): a proper tail aimed at the speaker's mouth, never squashed;
+  // o.size the type (rows wrap and fit inside the bubble), o.fromFill/toFill, o.fromColor/toColor, o.hearts on the second side
+  GFX.flipBubble = (g, x, y, w, h, a, b, k, o) => {
+    o = o || {}; k = clamp(k, 0, 1); const side = k < 0.5 ? 0 : 1, sx = Math.max(0.03, Math.abs(Math.cos(k * Math.PI)));
+    const fill = side ? (o.toFill || '#FFE3E8') : (o.fromFill || '#FFFFFF'), col = side ? (o.toColor || '#C0364A') : (o.fromColor || INK), lw = LW() + 1;
+    g.save(); g.translate(x, y);
+    if (o.tailTo) {   // the tail: from the bubble's edge toward the mouth, stopping short of it
+      const [tx, ty] = o.tailTo, ang = Math.atan2(ty / (h / 2), tx / (w / 2)), ex = Math.cos(ang) * w / 2 * 0.8 * sx, ey = Math.sin(ang) * h / 2 * 0.8;
+      const dx = tx - ex, dy = ty - ey, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, tip = [tx - ux * 40, ty - uy * 40], bw = Math.min(70, h * 0.18);
+      g.beginPath(); g.moveTo(ex - uy * bw, ey + ux * bw); g.quadraticCurveTo(ex + dx * 0.45 - uy * bw * 0.3, ey + dy * 0.45 + ux * bw * 0.3, tip[0], tip[1]); g.lineTo(ex + uy * bw * 0.5, ey - ux * bw * 0.5); g.closePath(); inked(g, fill, lw);
+    }
+    g.save(); g.scale(sx, 1);
+    if (!side && o.rough) GFX.roughBubble(g, 0, 0, w, h, fill); else { rr(g, -w / 2, -h / 2, w, h, Math.min(h * 0.45, 70)); inked(g, fill, lw); }
+    const size = o.size || 72, maxW = w * (!side && o.rough ? 0.74 : 0.84), rws = GFX.rows(g, side ? b : a, size, 900, maxW);
+    rws.forEach((r, i) => text(g, r, 0, (i - (rws.length - 1) / 2) * size * 1.12 + size * 0.04, { size, weight: 900, color: col, maxW }));
+    if (side && o.hearts) { GFX.heart(g, -w / 2 + 50, -h / 2 + 40, 0.6, '#E5534B'); GFX.heart(g, w / 2 - 50, h / 2 - 40, 0.5, '#E5534B'); }
+    g.restore(); g.restore();
+  };
   // a jagged, shouty bubble (love said loudly)
   GFX.roughBubble = (g, x, y, w, h, fill, tail) => { g.save(); g.translate(x, y); const n = 22; g.beginPath(); for (let i = 0; i < n; i++) { const a = i / n * TAU, r = i % 2 ? 0.86 : 1.06; const px = Math.cos(a) * w / 2 * r, py = Math.sin(a) * h / 2 * r; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); inked(g, fill || '#FFFFFF', LW() + 1);
     if (tail) { g.beginPath(); g.moveTo(-30, h * 0.4); g.lineTo(tail[0], tail[1]); g.lineTo(20, h * 0.42); g.closePath(); inked(g, fill || '#FFFFFF', LW() + 1); } g.restore(); };
@@ -484,10 +497,14 @@
     const q = GFX.pathAt(u); return { x: q.x, y: q.y, s: q.s * 1.3 };
   };
   // the graduation stage: the kit's school stage view when it has one, else the placeholder stage
+  const kitStage = () => { const f = SK('school'); return !!(f && /['"]stage['"]/.test(Function.prototype.toString.call(f))); };
   STAGE.gradStage = function (c, o) {
-    const f = SK('school'); if (f && /['"]stage['"]/.test(Function.prototype.toString.call(f))) return c.set('school', Object.assign({ view: 'stage' }, o || {}));
-    ART.placeholders.set['school stage view'] = 1; return ART.PH_SETS.school(c, Object.assign({ view: 'stage' }, o || {}));
+    o = Object.assign({ view: 'stage', banner: 'CONGRATULATIONS GRADUANDS' }, o || {});
+    if (kitStage()) return c.set('school', o);
+    ART.placeholders.set['school stage view'] = 1; return ART.PH_SETS.school(c, o);
   };
+  // the stage's front row of chairs and its lectern, over the figures (the kit's schoolFront)
+  STAGE.gradFront = function (c) { if (kitStage()) c.setFront('school', { view: 'stage' }); };
   // the home's dressing the stand-in living room lacks (the TV, the standing fan, the family photos, the wall clock), drawn only
   // while home is a stand-in: when the kit's home lands it has its own
   STAGE.homeProp = function (c, name, o) {

@@ -62,6 +62,18 @@ sting_1         a deadpan comic sting: three pizzicato notes falling (G4 E-flat4
 sting_2         a cheeky comic sting: pizzicato rising E-flat4 G4 B-flat4, landing on E-flat in octaves
 meter_1..3      the meter rising with each name (first name, middle name, surname): low pizzicato E-flat3, G3, B-flat3
 
+For the Engine's cue sheet (its names map here through audio/sound_map.json aliases):
+siren           a toy "nee-naw" for "it is an emergency": B-flat5 and G5 alternating every 0.3 s
+page_flip       a page turned: earshot's page/turn, 0.8 s (the parents' manual, the calendar)
+clap            one hand clap (earshot): the slow clap for Mrs. Okafor's son lays three
+applause        a small audience (earshot): the graduations
+bank_bell       the bank counter's desk bell (earshot bell/desk)
+pot_lid, stir   the giant pot of rice: a lid set down (earshot pot_lid/set), a spoon stirring (earshot spoon/stir)
+thud            something set down on a table (earshot book/place)
+clock_tick      the room goes silent and a clock ticks: One Too Many's tick and tock (CC0)
+heartbeat       two lub-dubs: One Too Many's beat (CC0)
+receipt, clink  a receipt torn off, a cup handed over: One Too Many's tear and clink3 (CC0)
+
 Every pick was ranked with earshot against its description and alternatives (audio/sfx/check.json; the variants that
 lost are listed in audio/README.md). The chosen Stable Audio takes (tools/sfx_gen.py, audio/gen_plan.json) are kept
 raw as FLAC in audio/gen/ (fresh .wav takes are gitignored); TAKES says which take and window each finished sound is. Without the raw take, the
@@ -460,12 +472,6 @@ def firstborn(W, onset_trim):
 
 def engine_cues(W):
     """the sounds the Engine's cue sheet names beyond the plan (out/cuesheet.json): small, quiet, mostly pops"""
-    # marker: a felt-tip stroke for a cross-out, the chalk rules and the plan board: a squeaky band of noise, 0.24 s
-    r = np.random.default_rng(71); n = int(0.24 * SR); t = T(0.24)
-    sq_ = bp(r.standard_normal(n), 1800, 5200) * (0.6 + 0.4 * np.sin(2 * np.pi * 38 * t + 0.5))
-    sq_ += 0.15 * np.sin(2 * np.pi * np.cumsum(2100 + 500 * t / 0.24) / SR)
-    W('marker', fade(sq_ * np.sin(np.pi * t / 0.24) ** 0.6, 0.004, 0.03),
-      'a felt-tip stroke: noise band-passed 1.8-5.2 kHz with a 38 Hz squeak and a faint 2.1-2.6 kHz glide, 0.24 s')
     # siren: a toy "nee-naw" for "it is an emergency": two soft square-ish tones alternating twice a second, 1.2 s
     x = np.zeros(int(1.25 * SR))
     for i, f in enumerate([932.33, 783.99, 932.33, 783.99]):                       # B-flat5, G5: in the key
@@ -474,8 +480,6 @@ def engine_cues(W):
     W('siren', lp(x, 5000) * np.linspace(1, 0.7, len(x)), 'a toy siren: B-flat5 and G5 alternating every 0.3 s (odd harmonics), 1.2 s, low-passed at 5 kHz')
     # page_flip: a page turned (earshot page/turn), the first 0.8 s
     W('page_flip', fade(es('page/turn', 1)[: int(0.8 * SR)], 0.002, 0.1), 'earshot page/turn (seed 11, take 1), the first 0.8 s', ES_SRC, ES_LIC)
-    # snore: one cartoon snore in (earshot snore/person, its first breath, 1.25 s)
-    W('snore', fade(es('snore/person', 1)[: int(1.25 * SR)], 0.01, 0.15), 'earshot snore/person (seed 11, take 1), the first snore, 1.25 s', ES_SRC, ES_LIC)
     # clap: one hand clap (the slow clap lays the cue's n of them at its gap)
     W('clap', fade(es('clap/hands', 1), 0.0005, 0.03), 'earshot clap/hands (seed 11, take 1): one clap', ES_SRC, ES_LIC)
     # applause: a small audience (the graduation; the cap toss's cheer), 2.6 s

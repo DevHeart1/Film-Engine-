@@ -75,8 +75,8 @@
           const t = c.t, o = { tod: 'evening' }; c.set('home', o); const tint = ART.tintFor(c, 'home');
           const h = c.fig('hero', { age: 'toddler', x: 960, y: 1000, s: 1.15, face: 1, pose: 'stand', expr: 'neutral', tint, turn: 0, look: [0, -0.3] });
           const hd = ART.head('hero', h), k = seg(t, T.closestW - 0.3, T.closestW + 0.3);
-          c.fig('mum', { x: 700, y: 990, s: 1, face: 1, pose: 'stand', expr: 'happy', tint, turn: 0.5, look: [1, 0.8], override: { armR: { ik: [lerp(40, 190, k), lerp(-40, -150, k)], bend: 1, ul: 0.95, hand: 'flat', flip: -1, hrot: 1.2 } } });
-          c.fig('dad', { x: 1220, y: 990, s: 1.02, face: -1, pose: 'stand', expr: 'happy', tint, turn: 0.5, look: [1, 0.8], override: { armR: { ik: [lerp(40, 190, k), lerp(-40, -150, k)], bend: 1, ul: 0.95, hand: 'flat', flip: -1, hrot: 1.2 } } });
+          c.fig('mum', { young: true, x: 700, y: 990, s: 1, face: 1, pose: 'stand', expr: 'happy', tint, turn: 0.5, look: [1, 0.8], override: { armR: { ik: [lerp(40, 190, k), lerp(-40, -150, k)], bend: 1, ul: 0.95, hand: 'flat', flip: -1, hrot: 1.2 } } });
+          c.fig('dad', { young: true, x: 1220, y: 990, s: 1.02, face: -1, pose: 'stand', expr: 'happy', tint, turn: 0.5, look: [1, 0.8], override: { armR: { ik: [lerp(40, 190, k), lerp(-40, -150, k)], bend: 1, ul: 0.95, hand: 'flat', flip: -1, hrot: 1.2 } } });
           c.fig('brother', { age: 'baby', x: 640, y: 760, s: 0.8, rot: 0.3, expr: 'happy' });
         } },
       { at: T.worth, name: 'the plain ground, close: "the part worth knowing"', in: 'fade', push: { from: 1, to: 1.08, x: 960, y: 440 },
@@ -93,15 +93,17 @@
         } },
       { at: T.resp, name: '"Be responsible" flips to WE ARE AFRAID; Mum softens', in: 'cut', push: { from: 1, to: 1.06, x: 900, y: 520 },
         draw(c) {
-          const t = c.t; c.set('plain', {}); const k = seg(t, T.means1, T.means1 + 0.5);
-          c.fig('mum', { x: 520, y: 1060, s: 1.12, face: 1, pose: k > 0.5 ? 'hands_clasped' : 'finger_up', expr: k > 0.5 ? 'worried' : 'firm', turn: 0.3, talk: [T.resp, Wend('responsible')] });
-          GFX.at(c.g, 1180, 400, pop(t, T.resp, 0.32), q => GFX.flipBubble(q, 0, 0, 940, 420, 'BE RESPONSIBLE', 'WE ARE AFRAID', k, { rough: true, size: 76, tail: [-430, 260], hearts: true }));
+          const t = c.t; c.set('plain', {}); const k = seg(t, T.means1 - 0.05, T.means1 + 0.22);
+          const m = c.fig('mum', { x: 470, y: 1060, s: 1.12, face: 1, pose: k > 0.5 ? 'hands_clasped' : 'finger_up', expr: k > 0.5 ? 'worried' : 'firm', turn: 0.3, talk: [T.resp, Wend('responsible')] });
+          const bx = 1200, by = 380, mo = m.A.mouth;
+          GFX.at(c.g, bx, by, pop(t, T.resp - 0.05, 0.18), q => GFX.flipBubble(q, 0, 0, 1060, 420, 'BE RESPONSIBLE', 'WE ARE AFRAID', k, { rough: true, size: 92, tailTo: [mo[0] - bx + 70, mo[1] - by], hearts: true }));
         } },
       { at: T.disappoint, name: '"Don\'t disappoint us" flips to WE ARE COUNTING ON YOU; Dad softens', in: 'cut', push: { from: 1, to: 1.06, x: 1020, y: 520 },
         draw(c) {
-          const t = c.t; c.set('plain', {}); const k = seg(t, T.means2, T.means2 + 0.5);
-          c.fig('dad', { x: 1400, y: 1060, s: 1.14, face: -1, pose: k > 0.5 ? 'hands_clasped' : 'point', expr: k > 0.5 ? 'sad' : 'firm', turn: 0.3, talk: [T.disappoint, Wend('us', { after: FILM.W("don't disappoint") })] });
-          GFX.at(c.g, 720, 400, pop(t, T.disappoint, 0.32), q => GFX.flipBubble(q, 0, 0, 1040, 440, "DON'T DISAPPOINT US", 'WE ARE COUNTING ON YOU', k, { rough: true, size: 70, tail: [450, 270], hearts: true }));
+          const t = c.t; c.set('plain', {}); const k = seg(t, T.means2 - 0.05, T.means2 + 0.22);
+          const d = c.fig('dad', { x: 1450, y: 1060, s: 1.14, face: -1, pose: k > 0.5 ? 'hands_clasped' : 'point', expr: k > 0.5 ? 'sad' : 'firm', turn: 0.3, talk: [T.disappoint, Wend('us', { after: FILM.W("don't disappoint") })] });
+          const bx = 700, by = 380, mo = d.A.mouth;
+          GFX.at(c.g, bx, by, pop(t, T.disappoint - 0.05, 0.18), q => GFX.flipBubble(q, 0, 0, 1140, 440, "DON'T DISAPPOINT US", 'WE ARE COUNTING ON YOU', k, { rough: true, size: 84, tailTo: [mo[0] - bx - 70, mo[1] - by], hearts: true }));
         } },
       { at: T.heavy, name: '"this is too heavy": the whole house on his back; he sinks on "heavy"', in: { type: 'wipe', dir: 'right' }, push: { from: 1, to: 1.06, x: 960, y: 560 },
         draw(c) {
