@@ -312,7 +312,7 @@
       // the kit reports device pixels: bring them back to the caller's world space
       const wp = p => { const q = toWorld.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; };
       const o2 = { head: wp(out.head), headTop: wp(out.headTop), mouth: wp(out.mouth), handL: wp(out.handL), handR: wp(out.handR), pelvis: wp(out.pelvis), headR: out.headR };
-      ['seat', 'lap', 'knee', 'feet', 'elbowL', 'elbowR'].forEach(k => { if (out[k]) o2[k] = wp(out[k]); }); if (out.bodyScale != null) o2.bodyScale = out.bodyScale; out = o2;
+      ['seat', 'lap', 'knee', 'feet', 'elbowL', 'elbowR', 'tool'].forEach(k => { if (out[k]) o2[k] = wp(out[k]); }); if (out.bodyScale != null) o2.bodyScale = out.bodyScale; out = o2;
     }
     g.restore();
     // the stand-in's name tag, under the feet (or above the head when the feet are off the frame)

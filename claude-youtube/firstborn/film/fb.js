@@ -141,7 +141,7 @@
   GFX.speed = (g, x, y, h, dir, t) => { g.save(); g.lineCap = 'round'; g.strokeStyle = 'rgba(28,28,28,.5)'; g.lineWidth = 6; for (let i = 0; i < 5; i++) { const yy = y - h * (0.2 + i * 0.15), ph = ((t || 0) * 4 + i * 0.3) % 1, L = 80 + i * 20; g.beginPath(); g.moveTo(x - dir * (60 + ph * 40), yy); g.lineTo(x - dir * (60 + ph * 40 + L), yy); g.stroke(); } g.restore(); };
   // a gold star badge (promoted!)
   GFX.starBadge = (g, x, y, s, label) => { s = s || 1; g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 46 : 100; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); inked(g, C.gold, 6); ell(g, 0, 0, 40, 40); inked(g, '#F7D25A', 4);
-    if (label) { rr(g, -130, 70, 260, 60, 14); inked(g, C.red, 5); text(g, label, 0, 102, { size: 36, weight: 900, color: '#FFFFFF', maxW: 230 }); } g.restore(); };
+    if (label) { rr(g, -190, 70, 380, 90, 18); inked(g, C.red, 6); text(g, label, 0, 117, { size: 64, weight: 900, color: '#FFFFFF', maxW: 350 }); } g.restore(); };
   // the ID badge on a lanyard (FIRSTBORN): (x, y) = the card's centre; o.cord = the cord's length above (0 hides it)
   GFX.badge = (g, x, y, s, label, o) => { o = o || {}; s = s || 1;
     // the Sets kit's badge (portrait, the hero's photo) when it has one: (x, y) here is the card's centre, the kit's is the clip
@@ -156,7 +156,7 @@
   // a framed poster on a wall around a rect (x, y, w, h), its title on a plate under it
   GFX.posterFrame = (g, x, y, w, h, o) => { o = o || {}; g.save(); rr(g, x - 22, y - 22, w + 44, h + 44, 12); g.lineWidth = 26; g.strokeStyle = o.frame || '#C98E5A'; g.stroke(); rr(g, x - 35, y - 35, w + 70, h + 70, 16); g.lineWidth = LW(); g.strokeStyle = INK; g.stroke(); rr(g, x - 9, y - 9, w + 18, h + 18, 6); g.stroke();
     if (o.nail) { g.beginPath(); g.moveTo(x + w / 2 - 80, y - 30); g.lineTo(x + w / 2, y - 110); g.lineTo(x + w / 2 + 80, y - 30); g.lineWidth = 5; g.stroke(); ell(g, x + w / 2, y - 112, 10, 10); inked(g, '#9AA0A6', 4); }
-    if (o.title) { const tw = Math.max(260, o.title.length * 30); rr(g, x + w / 2 - tw / 2, y + h + 44, tw, 66, 12); inked(g, C.gold, 5); text(g, o.title, x + w / 2, y + h + 78, { size: 40, weight: 900 }); } g.restore(); };
+    if (o.title) { const tw = Math.max(320, o.title.length * 40); rr(g, x + w / 2 - tw / 2, y + h + 40, tw, 84, 14); inked(g, C.gold, 5); text(g, o.title, x + w / 2, y + h + 83, { size: 56, weight: 900 }); } g.restore(); };
   // a warning triangle sign on a post
   GFX.warning = (g, x, y, s) => { s = s || 1; g.save(); g.translate(x, y); g.scale(s, s); rr(g, -8, -160, 16, 160, 6); inked(g, '#9AA0A6', 4); g.beginPath(); g.moveTo(0, -330); g.lineTo(100, -160); g.lineTo(-100, -160); g.closePath(); inked(g, C.gold, 7); rr(g, -9, -290, 18, 80, 8); g.fillStyle = INK; g.fill(); ell(g, 0, -190, 11, 11); g.fill(); g.restore(); };
   // an empty wallet, open, a moth flying out (t)

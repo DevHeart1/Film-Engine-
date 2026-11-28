@@ -121,7 +121,7 @@
       { at: T.hold, name: 'somebody has to hold your mother: she swoons into Dad\'s arms', in: 'cut', push: { from: 1.15, to: 1.22, x: 860, y: 560 },
         draw(c) {
           const t = c.t; c.set('home', DAY); const k = seg(t, T.mother - 0.3, T.mother + 0.4, 'outBack');
-          const kk = seg(t, T.mother - 0.4, T.mother + 0.4);
+          const kk = 0.78 * seg(t, T.mother - 0.4, T.mother + 0.4);
           if (POV && POV.swoonPair && ART.resolve('mum') && ART.resolve('dad')) { c.g.save(); try { POV.swoonPair(c.g, { x: 900, y: 990, scale: 1, facing: -1, t: kk, mum: ART.resolve('mum'), dad: ART.resolve('dad'), shadow: 'rgba(140,70,20,0.18)', blink: FILM.blink(t, 4) }); } catch (e) { FILM.warn('swoonPair: ' + e.message); } c.g.restore(); }
           else { c.fig('dad', { x: 700, y: 990, s: 1.02, face: 1, pose: 'carry', expr: 'worried', turn: 0.4, look: [0.8, 0.4] }); c.fig('mum', { x: 900, y: 990, s: 1, face: -1, pose: 'swoon', expr: 'tired_closed', rot: -0.5 * k, dx: -60 * k, dy: -10 * k }); }
           c.fig('hero', TEEN({ x: 1460, y: 1000, face: -1, pose: 'hand_mouth', expr: 'scared', turn: EYE.turn, look: EYE.look }));

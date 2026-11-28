@@ -3134,8 +3134,8 @@
   // savings poster (coins, no text). Anchors: teller (standing behind the counter; legs hidden), window (the opening in the glass),
   // counter (counter top at the window), q1..q5 (queue places, q1 at the window; queuers face right), left, center, right.
   // SETS.bankCounterFront(g, o): the counter front and the glass screen, then the signs: o.signs = [{text, k, color}] (up to 3 plaques
-  // stacked on the glass, right-aligned to x 1810, sized to their text; color fills the plaque, e.g. '#E5534B' for CLOSED; k 0..1 pops
-  // each in) and/or o.sign = 'text' (a desk sign on the counter, o.signK, o.signColor). Sign text is 56 px.
+  // stacked on the counter front, right-aligned to x 1810, sized to their text (up to ~22 characters); color fills the plaque, e.g.
+  // '#E5534B' for CLOSED; k 0..1 pops each in) and/or o.sign = 'text' (a desk sign on the counter, o.signK, o.signColor). Text 60 px.
   const BK = { FY: 820, wall: '#F3E4C8', wallSh: '#E3CDA8', band: '#3A8594', floor: '#E9D9BF', floorAlt: '#E1CFB2', floorLine: '#CDB894', floorSh: '#BBA37E', counter: '#3A8594', counterSh: '#2F7280', top: '#F3EEE6', topSh: '#DCD3C6', glass: 'rgba(200,232,240,0.32)' };
   function bankCounterPiece(g) {
     const P = BK;
@@ -3177,21 +3177,21 @@
   function bankAnchors() {
     return { teller: { x: 1300, y: 905, s: 1 }, window: { x: 1300, y: 470, s: 1 }, counter: { x: 1300, y: 606, s: 1 },
       q1: { x: 1060, y: 985, s: 1 }, q2: { x: 820, y: 985, s: 1 }, q3: { x: 590, y: 985, s: 1 }, q4: { x: 360, y: 985, s: 1 }, q5: { x: 130, y: 985, s: 1 },
-      sign0: { x: 1810, y: 296, s: 1 }, sign1: { x: 1810, y: 404, s: 1 }, sign2: { x: 1810, y: 512, s: 1 }, signDesk: { x: 1560, y: 606, s: 1 },
+      sign0: { x: 1810, y: 688, s: 1 }, sign1: { x: 1810, y: 776, s: 1 }, sign2: { x: 1810, y: 864, s: 1 }, signDesk: { x: 1560, y: 606, s: 1 },
       left: { x: 360, y: 990, s: 1.02 }, center: { x: 900, y: 990, s: 1.02 }, right: { x: 1560, y: 990, s: 1.02 } };
   }
-  // a desk sign on a little stand (standing on y), or a plaque hung on the glass (centred on y). align 'right': x is the right edge.
-  // col = the plaque's fill (default cream); dark fills get white text. Text 56 px; the plaque sizes to it.
-  function signHolder(g, x, y, text, k, hung, col, align) {
+  // a desk sign on a little stand (standing on y), or a plaque fixed to the counter front (centred on y). align 'right': x is the right
+  // edge. col = the plaque's fill (default cream); dark fills get white text. Text 60 px (letters ~42 px tall); the plaque sizes to it.
+  function signHolder(g, x, y, text, k, plaque, col, align) {
     if (!(k > 0)) return;
     const e = easeOutBack(k), fill = col || '#FFFDF6', c = hex(fill), darkFill = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255 < 0.6;
-    g.save(); g.font = font(900, 56); const tw = g.measureText(text).width, w = tw + 56, h = 84, top = hung ? -h / 2 : -h - 14;
+    g.save(); g.font = font(900, 60); const tw = g.measureText(text).width, w = tw + 56, h = 80, top = plaque ? -h / 2 : -h - 14;
     g.translate(align === 'right' ? x - w / 2 : x, y); g.scale(e, e); g.globalAlpha *= clamp(k * 3);
-    if (hung) { line(g, -w * 0.3, top, 0, top - 30, 2.5); line(g, w * 0.3, top, 0, top - 30, 2.5); ellP(g, 0, top - 32, 5, 5); paint(g, '#C9CED3', 1.6); }
-    else shape(g, () => polyP(g, [-30, 0, 30, 0, 18, -16, -18, -16]), '#C9CED3', LW.detail);
+    if (!plaque) shape(g, () => polyP(g, [-30, 0, 30, 0, 18, -16, -18, -16]), '#C9CED3', LW.detail);
     rrP(g, -w / 2 + 6, top + 8, w, h, 12); g.fillStyle = 'rgba(70,32,16,0.2)'; g.fill();
     shape(g, () => rrP(g, -w / 2, top, w, h, 12), fill, LW.small, dark(fill, 0.9), () => rectP(g, -w / 2, top + h - 12, w, 12));
     g.fillStyle = darkFill ? '#FFFFFF' : '#1c1c1c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, top + h / 2 - 2);
+    if (plaque) for (const sx of [-1, 1]) { ellP(g, sx * (w / 2 - 14), top + 14, 4, 4); g.fillStyle = darkFill ? 'rgba(255,255,255,0.7)' : '#9AA3AA'; g.fill(); }
     g.restore();
   }
   SETS.bankCounter = function (g, o) {
@@ -3206,8 +3206,8 @@
     const A = bankAnchors(), at = [A.sign0, A.sign1, A.sign2];
     live(g, xf, (g2) => {
       if (o.sign) signHolder(g2, A.signDesk.x, A.signDesk.y, String(o.sign), o.signK == null ? 1 : o.signK, false, o.signColor);
-      // plaques: stacked, right-aligned to x 1810 (inside title-safe at zoom 1, and inside the frame for any camera that keeps x 1920
-      // in view); each sizes to its text and may carry its own color
+      // plaques: stacked on the counter front under the window (clear of the teller), right-aligned to x 1810 (inside title-safe at zoom 1,
+      // and inside the frame for any camera that keeps x 1920 in view); each sizes to its text and may carry its own color
       (o.signs || []).slice(0, 3).forEach((s, i) => signHolder(g2, s.right || at[i].x, at[i].y, String(s.text || ''), s.k == null ? 1 : s.k, true, s.color, 'right'));
     });
     return result(xf, A, 990, BK.FY);
@@ -3425,16 +3425,17 @@
 
   // ================================================================ CARDS (overlays: draw them over any set)
   // Each takes (g, o) with o.x, o.y (centre), o.scale, o.rot, o.k (0..1 entrance pop; 1..2 exit, as dayCard), o.t, and returns its rect.
-  // Legibility: a card's smallest label is at least o.minText px tall ON SCREEN (default MIN_TEXT = 48 at 1080p, counting o.scale and
-  // whatever transform g already has, e.g. a camera). If the caller's scale would make it smaller, the whole card grows; text is never
-  // shrunk to fit: cards widen to their longest line instead. o.minText: 0 turns the growth off (thumbnails).
-  const MIN_TEXT = 48;
+  // Legibility, ON SCREEN (counting o.scale and whatever transform g already has, e.g. a camera): body lines at least MIN_TEXT = 48 px,
+  // key labels (titles, amounts) at least MIN_KEY = 64 px (letters ~45 px tall at 1080p). If the caller's scale would make them smaller,
+  // the whole card grows; text is never shrunk to fit: cards widen to their longest line instead. o.minText: 0 turns the growth off.
+  const MIN_TEXT = 48, MIN_KEY = 64;
   function devScale(g) { const m = g.getTransform ? g.getTransform() : null; return m ? Math.hypot(m.a, m.b) : 1; }
-  function cardIn(g, o, defX, defY, minFont) {
+  function cardIn(g, o, defX, defY, minFont, keyFont) {
     const k = o.k == null ? 1 : o.k, kin = clamp(k), kout = clamp(k - 1);
     const e = easeOutBack(kin / 0.6), a = clamp(kin / 0.12) * (1 - easeInCubic(kout));
     if (a <= 0.001) return null;
-    const want = o.minText == null ? MIN_TEXT : o.minText, grow = want > 0 && minFont ? Math.max(1, want / (minFont * devScale(g) * (o.scale || 1))) : 1;
+    const want = o.minText == null ? MIN_TEXT : o.minText, ds = devScale(g) * (o.scale || 1);
+    const grow = want > 0 && minFont ? Math.max(1, want / (minFont * ds), keyFont ? want / MIN_TEXT * MIN_KEY / (keyFont * ds) : 1) : 1;
     const x = o.x == null ? defX : o.x, y = o.y == null ? defY : o.y, sc = (o.scale || 1) * grow * (0.4 + 0.6 * e) * (1 + 0.06 * kout);
     g.save(); g.globalAlpha *= a; g.lineJoin = 'round'; g.lineCap = 'round';
     g.translate(x, y + 60 * (1 - e) - 50 * kout); g.rotate((o.rot == null ? -0.02 : o.rot) - 0.1 * (1 - e)); g.scale(sc, sc);
@@ -3453,10 +3454,10 @@
   SETS.badge = function (g, x, y, o) {
     o = o || {}; refresh();
     const k = o.k == null ? 1 : clamp(o.k); if (k <= 0) return null;
-    const want = o.minText == null ? MIN_TEXT : o.minText, minF = o.sub ? 50 : 56;
-    const grow = want > 0 ? Math.max(1, want / (minF * devScale(g) * (o.scale || 1))) : 1;
+    const want = o.minText == null ? MIN_TEXT : o.minText, ds = devScale(g) * (o.scale || 1);
+    const grow = want > 0 ? Math.max(1, want / ((o.sub ? 50 : 64) * ds), want / MIN_TEXT * MIN_KEY / (64 * ds)) : 1;
     const name = o.text == null ? 'FIRSTBORN' : String(o.text);
-    g.save(); g.font = font(1000, 56); const nw = g.measureText(name).width; g.font = font(800, 50); const subw = o.sub ? g.measureText(String(o.sub)).width : 0; g.restore();
+    g.save(); g.font = font(1000, 64); const nw = g.measureText(name).width; g.font = font(800, 50); const subw = o.sub ? g.measureText(String(o.sub)).width : 0; g.restore();
     const e = easeOutBack(k), sc = (o.scale || 1) * grow * (0.5 + 0.5 * e), col = o.color || X.teal, w = Math.max(360, nw + 48, subw + 48), h = o.sub ? 470 : 450, ph = o.photo !== false;
     g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.globalAlpha *= clamp(k * 3);
     g.translate(x, y); g.scale(sc, sc);
@@ -3478,8 +3479,8 @@
       rrP(g, -72, 130, 144, 144, 16); paint(g, null, LW.small);
     }
     g.fillStyle = '#1c1c1c'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = font(1000, 56); g.fillText(name, 0, ph ? 326 : 200);
-    if (o.sub) { g.fillStyle = '#5E6064'; g.font = font(800, 50); g.fillText(String(o.sub), 0, ph ? 388 : 262); }
+    g.font = font(1000, 64); g.fillText(name, 0, ph ? 328 : 200);
+    if (o.sub) { g.fillStyle = '#5E6064'; g.font = font(800, 50); g.fillText(String(o.sub), 0, ph ? 394 : 266); }
     else { g.fillStyle = '#1c1c1c'; for (let i = 0; i < 24; i++) { const bw = (i * 7) % 3 + 2; rectP(g, -106 + i * 9, 376, bw, 40); g.fill(); } }
     g.restore();
     return { x: x - w / 2 * sc, y: y + 22 * sc, w: w * sc, h: h * sc };
@@ -3492,7 +3493,7 @@
     o = o || {}; refresh();
     const lines = (o.lines || []).map(l => typeof l === 'string' ? { text: l } : l), LF = 52;
     g.save(); g.font = font(800, LF); const maxL = lines.reduce((m, l) => Math.max(m, g.measureText(l.text || '').width), 0); g.restore();
-    const st = cardIn(g, o, 900, 540, o.badge === false ? LF : 50); if (!st) return null;
+    const st = cardIn(g, o, 900, 540, o.badge === false ? LF : 50, 76); if (!st) return null;
     const w = Math.max(980, maxL + (o.badge === false ? 180 : 560)), h = Math.max(660, 300 + lines.length * 80), x0 = -w / 2, y0 = -h / 2;
     rrP(g, x0 + 16, y0 + 20, w, h, 30); g.fillStyle = 'rgba(70,32,16,0.25)'; g.fill();
     shape(g, () => rrP(g, x0, y0, w, h, 30), '#FFFAF0', LW.frame, '#F1E6D2', () => polyP(g, [x0, y0 + h - 60, x0 + w, y0 + h - 140, x0 + w, y0 + h, x0, y0 + h]));
@@ -3531,7 +3532,7 @@
     o = o || {}; refresh();
     const rules = (o.rules || []).map(r => typeof r === 'string' ? { text: r } : r), RF = 58;
     g.save(); g.font = font(800, RF); const maxR = rules.reduce((m, r) => Math.max(m, g.measureText(r.text || '').width), 0); g.restore();
-    const st = cardIn(g, o, 960, 520, RF); if (!st) return null;
+    const st = cardIn(g, o, 960, 520, RF, 70); if (!st) return null;
     const w = Math.max(900, maxR + 240), h = 230 + Math.max(1, rules.length) * 100, x0 = -w / 2, y0 = -h / 2;
     line(g, -150, y0 + 10, 0, y0 - 80, 3); line(g, 150, y0 + 10, 0, y0 - 80, 3); ellP(g, 0, y0 - 82, 9, 9); paint(g, '#8A8F96', 2);
     rrP(g, x0 + 14, y0 + 18, w, h, 22); g.fillStyle = 'rgba(70,32,16,0.28)'; g.fill();
@@ -3572,7 +3573,7 @@
     if (kind === 'bill') {
       const title = o.title || '', at = o.amount != null ? fmtMoney(o.amount) : '', sub = o.sub ? String(o.sub) : '';
       w = Math.max(640, mw(title, 1000, 84) + 90, mw(at, 1000, 96) + 90, mw(sub, 800, 64) + 90); h = sub ? 450 : 380;
-      st = cardIn(g, o, 960, 540, sub ? 64 : 84); if (!st) return null;
+      st = cardIn(g, o, 960, 540, sub ? 64 : 84, 84); if (!st) return null;
       const x0 = -w / 2, y0 = -h / 2;
       const path = () => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + w, y0); torn(x0, y0 + h, w); g.closePath(); };
       g.save(); g.translate(12, 16); path(); g.fillStyle = 'rgba(70,32,16,0.25)'; g.fill(); g.restore();
@@ -3587,7 +3588,7 @@
       const lines = o.lines || [], LF = 54, T = o.total == null ? null : typeof o.total === 'object' ? o.total : { label: 'Total', amount: o.total };
       const maxRow = lines.reduce((m, l) => Math.max(m, mw(l.label || '', 700, LF) + mw(fmtMoney(l.amount), 900, LF)), 0), totRow = T ? mw(T.label || 'Total', 1000, 64) + mw(fmtMoney(T.amount), 1000, 64) : 0;
       w = Math.max(900, maxRow + 190, totRow + 160, mw(o.title == null ? 'INVOICE' : o.title, 1000, 80) + 120); h = 270 + lines.length * 84 + (T ? 120 : 0);
-      st = cardIn(g, o, 960, 540, LF); if (!st) return null;
+      st = cardIn(g, o, 960, 540, LF, 80); if (!st) return null;
       const x0 = -w / 2, y0 = -h / 2;
       const path = () => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + w, y0); torn(x0, y0 + h, w); g.closePath(); };
       g.save(); g.translate(14, 18); path(); g.fillStyle = 'rgba(70,32,16,0.25)'; g.fill(); g.restore();

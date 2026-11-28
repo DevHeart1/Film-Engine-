@@ -87,7 +87,7 @@
           const t = c.t; c.set('home', DAY); const pr = T.promoted + 0.15; if (t > pr) c.impact(pr, 0.2, 7);
           const h = c.fig('hero', KID({ x: 960, y: 1000, s: 1.25, face: 1, expr: t > pr + 0.3 ? 'surprised' : 'worried', look: t > pr ? [0.1, 0.8] : [0, 0], turn: 0 }));
           const hd = ART.head('hero', h); const st = FILM.stamp(t, pr, { from: 2.6 });
-          if (st.on) GFX.at(c.g, hd.x + hd.r * 0.15, hd.y + hd.r * 2.5, Object.assign({}, st, { s: st.s * 0.62 }), q => GFX.starBadge(q, 0, 0, 1, 'PROMOTED'));
+          if (st.on) GFX.at(c.g, hd.x + hd.r * 0.15, hd.y + hd.r * 2.6, Object.assign({}, st, { s: st.s * 0.72 }), q => GFX.starBadge(q, 0, 0, 1, 'PROMOTED'));
           if (t > pr) GFX.sparkles(c.g, hd.x, hd.y + hd.r * 2.3, 200, t - pr, 7);
         } },
       { at: T.carry, name: 'three tasks at once: carrying the baby; the toddler brother runs behind; reaching for the fan', in: { type: 'slide', dir: 'left' },
@@ -149,7 +149,7 @@
           const J = JUDGE(c); if (GAVEL()) c.fig('mum', { x: J.x, y: J.y, s: J.s || 1, face: -1, pose: 'gavel', phase: down, expr: 'stern', turn: 0.3, look: [1, 0.3] });
           else { const m = c.fig('mum', { x: 1430, y: 985, s: 1, face: -1, pose: 'stand', expr: 'firm', turn: 0.3, look: [1, 0.3], override: { armR: { ik: [120 - 20 * up + 40 * down, -300 - 140 * up + 200 * down], bend: 1, ul: 0.8, hand: 'hold', flip: 1, hrot: 0.2 } } }); const hn = ART.hand('mum', m); GFX.spoon(c.g, hn.x, hn.y + 30, 0.9, -0.5 - 0.6 * up + 1.2 * down); }
           courtFront(c, 'bench');
-          GFX.at(c.g, 1480, 420, FILM.popInOut(t, T.evidence, T.passed - 0.1, 0.3), q => { GFX.rr(q, -170, -60, 340, 120, 20); GFX.inked(q, '#FFFFFF', 5); GFX.rr(q, -140, -30, 280, 70, 14); GFX.inked(q, '#E3E8EE', 4); GFX.text(q, 'EVIDENCE', 0, -100, { size: 44, weight: 900, color: '#FFFFFF', stroke: 8 }); });
+          GFX.at(c.g, 1480, 420, FILM.popInOut(t, T.evidence, T.passed - 0.1, 0.3), q => { GFX.rr(q, -200, -70, 400, 140, 22); GFX.inked(q, '#FFFFFF', 6); GFX.rr(q, -166, -38, 332, 84, 16); GFX.inked(q, '#E3E8EE', 4); GFX.text(q, 'EVIDENCE', 0, -122, { size: 66, weight: 900, color: '#FFFFFF', stroke: 10 }); });
           STAGE.stamp(c, 520, 300, T.passed + 0.4, 'GUILTY', { size: 120, rot: -0.12 });
         } },
       { at: T.trouble, name: '"really in trouble": the hero tiptoes through the house, listening', in: 'fade', push: { from: 1, to: 1.05, x: 900, y: 600 },
@@ -224,6 +224,15 @@
       { at: T.younger, name: 'the younger brother scribbles crayon on the wall, crayon in hand; "look at your big brother": Mum points at the hero', in: { type: 'wipe', dir: 'left' }, push: { from: 1, to: 1.05, x: 1000, y: 560 },
         draw(c) {
           const t = c.t; c.set('home', DAY); const g = c.g, ts = T.younger + 0.15, te = T.lookBig - 0.1, drawing = t < te + 0.2;
+          const kitScribble = !!(POV && POV.POSES && POV.POSES.scribble && POV.PROPS && POV.PROPS.scribbles);
+          if (kitScribble) {
+            // the kit's scribble: the hand loops with phase, the crayon tip is anchors.tool; the marks grow on the wall at the tip
+            const bo = { age: 'kid', x: 1060, y: 1000, s: 1.05, face: 1 };
+            const ghost = c.fig('brother', Object.assign({}, bo, { pose: 'scribble', phase: 0, alpha: 0 })), tip = ghost.A.tool || ART.hand('brother', ghost);
+            const tp = Array.isArray(tip) ? { x: tip[0], y: tip[1] } : tip;
+            POV.PROPS.scribbles(g, tp.x + 20, tp.y + 4, { w: 230, h: 120, t: seg(t, ts, te), lw: 9 });
+            c.fig('brother', Object.assign({}, bo, drawing ? { pose: 'scribble', phase: (t - ts) * 1.6, expr: 'smug' } : { pose: 'stand', expr: 'guilty', turn: 0.6, look: [-1, 0] }));
+          } else {
           // his hand traces the scribble: the arm's target circles while he draws; the trail is the hand's path so far
           const wiggle = tt => { const u = clamp((tt - ts) / (te - ts), 0, 1); return [u * 150 + 26 * Math.sin(tt * 19), 34 * Math.sin(tt * 13) + 22 * Math.cos(tt * 7)]; };
           const kitCrayon = KH('crayon'), kitScribble = !!(POV && POV.POSES && POV.POSES.scribble);
@@ -237,6 +246,7 @@
           g.restore();
           const b = c.fig('brother', bo(t));
           if (drawing && !kitCrayon) { const hn = ART.hand('brother', b); GFX.crayon(g, hn.x + 6, hn.y - 6, 0.7, 0.55); }
+          }
           c.fig('mum', { x: 420, y: 990, s: 1.02, face: 1, pose: t > T.lookBig ? 'point' : 'stand', expr: t > T.lookBig ? 'firm' : 'surprised', turn: 0.5, look: [1, 0.1] });
           c.fig('hero', KID({ x: 760, y: 1000, face: -1, expr: 'surprised', turn: EYE.turn, look: [1, 0.1] }));
         } },

@@ -113,7 +113,7 @@
       { at: T.budget, name: '"nobody asked if you have a budget": his empty wallet, a moth flies out', in: 'cut', push: { from: 1.05, to: 1.15, x: 960, y: 440 },
         draw(c) {
           const t = c.t; c.set('plain', {}); const kw = !!(POV && POV.HOLD && POV.HOLD.wallet_empty);
-          const h = c.fig('hero', { x: 960, y: 1060, s: 1.25, face: 1, pose: kw ? 'stand' : 'carry', hold: kw ? 'wallet_empty' : undefined, expr: t > T.budgetW - 0.5 ? 'sad' : 'worried', look: [0, 0.8], nod: 0.3 });
+          const h = c.fig('hero', { x: 960, y: 1060, s: 1.25, face: 1, pose: kw ? 'stand' : 'carry', hold: kw ? 'wallet_empty' : undefined, phase: kw ? (t - T.budget) * 0.5 : undefined, expr: t > T.budgetW - 0.5 ? 'sad' : 'worried', look: [0, 0.8], nod: 0.3 });
           if (!kw) { const hl = h.A.handL, hr = h.A.handR, open = FILM.ease.outBack(seg(t, T.budget + 0.1, T.budget + 0.5)); GFX.at(c.g, (hl[0] + hr[0]) / 2, Math.min(hl[1], hr[1]) - 50, { sx: 0.4 + 0.6 * open, sy: 1, a: 1 }, q => GFX.wallet(q, 0, 0, 1.15, t > T.budget + 0.5 ? t - (T.budget + 0.5) : null)); }
         } },
       { at: T.congrats, name: '"the family bank": the hero behind the FAMILY BANK counter, the family queueing', in: { type: 'wipe', dir: 'right' }, push: { from: 1, to: 1.04 },

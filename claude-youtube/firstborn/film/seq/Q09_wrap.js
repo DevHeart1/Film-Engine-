@@ -12,7 +12,7 @@
   const T = {
     start: W('so that is your whole life'), born: W('born'), hired: W('hired'), promoted: W('promoted'), paid: W('never paid'), paidW: W('paid'),
     comments: W('if you are a firstborn'), tell: W('tell me'), what: W('what is the most'), carrying: W('i want to see'), house: W('whole house'),
-    baby: W('and if you are the baby'), laughing: W('laughing'), thinking: W('thinking'), iKnow: W('i know that'), problem: W('problem'),
+    baby: W('and if you are the baby'), laughing: W('laughing'), thinking: W('thinking'), idk: W("i don't know what"), iKnow: W('i know that'), problem: W('problem'),
     call: W('call your elder'), dont: W("don't ask for"), just: W('just say'), how: span('how', 'you', FILM.W('just say')), watch: W('and watch what'),
     might: W('they might not'), say: W('say', { after: FILM.W('they might not') }), see: W('see you in the next'), end: FILM.Wend('next one') + 0.3,
   };
@@ -40,7 +40,7 @@
           card(0, T.born, q => GFX.babyIcon(q, 0, 10, 1.1, { t, expr: 'neutral' }));
           card(1, T.hired, q => GFX.badge(q, 0, 40, 1.05, 'FIRSTBORN', { cord: 120 }));
           card(2, T.promoted, q => GFX.starBadge(q, 0, -20, 1.2, 'PROMOTED'));
-          card(3, T.paidW, q => { GFX.rr(q, -130, -170, 260, 340, 12); GFX.inked(q, '#FFFFFF', 4); GFX.text(q, 'PAYSLIP', 0, -120, { size: 40, weight: 900, color: '#5A6670' }); GFX.text(q, GFX.money(0), 0, 10, { size: 72, weight: 900, color: '#D9443B' }); q.fillStyle = '#C9D3DC'; q.fillRect(-90, 80, 180, 12); q.fillRect(-90, 110, 120, 12); });
+          card(3, T.paidW, q => { GFX.rr(q, -150, -190, 300, 380, 14); GFX.inked(q, '#FFFFFF', 5); GFX.text(q, 'PAYSLIP', 0, -128, { size: 60, weight: 900, color: '#3A4650', maxW: 270 }); GFX.text(q, GFX.money(0), 0, 20, { size: 112, weight: 900, color: '#D9443B' }); q.fillStyle = '#C9D3DC'; q.fillRect(-100, 110, 200, 14); q.fillRect(-100, 142, 130, 14); });
         } },
       { at: T.comments, name: '"tell me in the comments": a comment bubble writes itself in, a heart; a second under it', in: { type: 'slide', dir: 'up' }, push: { from: 1, to: 1.06, x: 960, y: 520 },
         draw(c) {
@@ -59,6 +59,14 @@
           const t = c.t; c.set('home', DAY); const a = c.anchor('home', 'sofaM', [935, 738]);
           c.fig('sister', { age: 'grown', x: a.x, y: 990, seatAt: { x: a.x, y: a.y }, s: a.s || 1, face: 1, pose: 'sit_sofa', hold: 'phone', expr: 'happy', mouth: t > T.laughing ? 0.4 + 0.4 * Math.abs(Math.sin(t * 8)) : 0, dy: t > T.laughing ? -Math.abs(Math.sin(t * 8)) * 6 : 0, look: [0.3, 0.8] });
           c.setFront('home', DAY);
+        } },
+      { at: T.thinking, name: '"thinking, I don\'t know what she is talking about": closer, she laughs at her phone, a puzzled "?" floats up', in: 'cut', push: { from: 1.3, to: 1.42, x: 900, y: 470 },
+        draw(c) {
+          const t = c.t; c.set('home', DAY); const a = c.anchor('home', 'sofaM', [935, 738]);
+          const f = c.fig('sister', { age: 'grown', x: a.x, y: 990, seatAt: { x: a.x, y: a.y }, s: a.s || 1, face: 1, pose: 'sit_sofa', hold: 'phone', expr: t > T.idk ? 'confused' : 'happy', mouth: t < T.idk ? 0.3 + 0.3 * Math.abs(Math.sin(t * 8)) : 0, look: t > T.idk ? [-0.5, -0.4] : [0.3, 0.8], turn: t > T.idk ? -0.2 : 0.35, nod: t > T.idk ? -0.1 : 0.2 });
+          c.setFront('home', DAY);
+          const hd = ART.head('sister', f), k = seg(t, T.idk, T.idk + 0.35);
+          if (k > 0) GFX.at(c.g, hd.x + hd.r * 1.9, hd.y - hd.r * 1.5 - 30 * k, { s: 1, a: k }, q => GFX.text(q, '?', 0, 0, { size: 150, weight: 900, color: '#3A8594', stroke: 12, strokeColor: '#FFFFFF' }));
         } },
       { at: T.iKnow, name: '"I know that is the problem": the laugh fades, sheepish', in: 'cut', push: { from: 1.25, to: 1.35, x: 935, y: 440 },
         draw(c) {
