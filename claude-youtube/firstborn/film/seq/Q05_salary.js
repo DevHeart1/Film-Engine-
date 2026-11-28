@@ -120,14 +120,14 @@
           const t = c.t; c.set('bankCounter', {}); const tl = c.anchor('bankCounter', 'teller', [960, 900, 0.95]);
           const Q = ['mum', 'dad', 'auntie', 'uncle', 'brother'];
           Q.slice().reverse().forEach((w, j) => { const i = Q.length - 1 - j, q = c.anchor('bankCounter', 'q' + (i + 1), [1060 - 230 * i, 985]); c.fig(w, { x: q.x, y: q.y, s: q.s || 1, face: 1, age: w === 'brother' ? 'teen' : undefined, pose: i === 0 ? 'hold_card' : 'stand', expr: 'happy', turn: 0.3, look: [1, -0.1], dy: -Math.abs(Math.sin(t * 2 + i)) * 5 }); });
-          c.fig('hero', { x: tl.x, y: tl.y + 60, s: tl.s, face: -1, pose: 'hands_clasped', expr: 'happy', turn: 0.4, look: [1, 0] });
+          c.fig('hero', { x: tl.x, y: tl.y + 38, s: tl.s, face: -1, pose: 'hands_clasped', expr: 'happy', turn: 0.4, look: [1, 0] });
           c.setFront('bankCounter', {}); if (!ART.hasSet('bankCounter')) { GFX.rr(c.g, 300, 640, 1320, 50, 8); GFX.inked(c.g, '#C98E5A', 6); GFX.rr(c.g, 320, 690, 1280, 295, 0); GFX.inked(c.g, '#A8723F', 5); }
           if (ART.hasSet('bankCounter')) STAGE.tag(c, 1300, 150, 'FAMILY BANK', { t0: T.bank, size: 60, fill: '#3A8594', color: '#FFFFFF', anim: 'slide' });
         } },
-      { at: T.interest, name: 'three signs on the counter: 0% INTEREST, NO COLLATERAL, CUSTOMER CARE: CLOSED', in: 'cut', push: { from: 1, to: 1.05, x: 960, y: 560 },
+      { at: T.interest, name: 'three signs on the glass: 0% INTEREST, NO COLLATERAL, NO HELPLINE; the hero in a headset', in: 'cut', push: { from: 1, to: 1.05, x: 960, y: 560 },
         draw(c) {
           const t = c.t; c.camera({ x: 1340, y: 500, zoom: 1.22 }); c.set('bankCounter', {}); const tl = c.anchor('bankCounter', 'teller', [960, 900, 0.95]);
-          c.fig('hero', { x: tl.x, y: tl.y + 60, s: tl.s, face: -1, pose: 'shrug', expr: 'neutral', turn: 0, look: [0, 0], headset: true });
+          c.fig('hero', { x: tl.x, y: tl.y + 38, s: tl.s, face: -1, pose: 'shrug', expr: 'neutral', turn: 0, look: [0, 0], headset: true });
           const SIGNS = [[T.interest, '0% INTEREST'], [T.collateral, 'NO COLLATERAL'], [T.care, 'NO HELPLINE']];
           if (ART.hasSet('bankCounter')) c.setFront('bankCounter', { signs: SIGNS.map(([t0, text]) => ({ text, k: seg(t, t0, t0 + 0.35) })) });
           else { GFX.rr(c.g, 300, 640, 1320, 50, 8); GFX.inked(c.g, '#C98E5A', 6); GFX.rr(c.g, 320, 690, 1280, 295, 0); GFX.inked(c.g, '#A8723F', 5);
