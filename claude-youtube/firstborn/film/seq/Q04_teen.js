@@ -66,9 +66,11 @@
         draw(c) {
           const t = c.t; c.set('home', { view: 'dining', tod: 'day' });
           const a = c.fig('auntie2', { x: 820, y: 990, s: 1, face: 1, pose: 'hold_phone', mode: 'front', expr: 'surprised', turn: 0.5, look: [0.6, 0.7], nod: 0.2 * Math.sin(t * 6) });
-          c.fig('uncle2', { x: 1080, y: 990, s: 1.02, face: -1, pose: 'hand_mouth', expr: 'happy', turn: 0.6, look: [1, 0.4] });
+          const lean = seg(t, T.friends + 0.4, T.friends + 0.9);
+          c.fig('uncle2', { x: 1080 - 30 * lean, y: 990, s: 1.02, face: -1, pose: 'stand', expr: 'happy', turn: 0.6, look: [1, 0.4], rot: -0.07 * lean, override: { armR: { ik: [-20, -372], bend: 1, ul: 0.6, hand: 'open', flip: 1, hrot: 2.6 } } });
           c.fig('hero', TEEN({ x: 1500, y: 1000, face: -1, expr: 'confused', turn: EYE.turn, look: EYE.look }));
-          GFX.at(c.g, 950, 360, { s: 1, a: seg(t, T.results, T.results + 0.35), on: t >= T.results }, q => { GFX.bubble(q, 0, 0, 300, 160, { tail: [-60, 140] }); GFX.text(q, 'A A A A', 0, 4, { size: 54, weight: 900, color: '#3E8A5A' }); });
+          const mo = a.A.mouth, bx = 1110, by = 140;
+          GFX.at(c.g, bx, by, { s: 1, a: seg(t, T.results, T.results + 0.35), on: t >= T.results }, q => { GFX.bubble(q, 0, 0, 420, 150, { tail: [mo[0] - bx + 40, mo[1] - by - 40] }); GFX.text(q, 'A A A A', 0, 4, { size: 72, weight: 900, color: '#3E8A5A' }); });
         } },
       { at: T.auntie, name: 'the call: an auntie from another state, "I heard you came first"', in: 'cut',
         draw(c) {
@@ -151,7 +153,7 @@
         } },
       { at: T.good, name: '"Good for him": the hero, deadpan, a slow clap', in: 'cut', push: { from: 1, to: 1.06, x: 960, y: 420 },
         draw(c) { c.set('home', { view: 'dining', tod: 'day' }); c.fig('hero', TEEN({ x: 960, y: 1000, s: 1.3, face: 1, pose: 'clap', expr: 'firm', turn: 0, look: [0, 0] })); } },
-      { at: T.nobody, name: 'the plain ground: "the part nobody says out loud"', in: 'fade', push: { from: 1, to: 1.08, x: 960, y: 440 },
+      { at: T.nobody, name: 'the plain ground: "the part nobody says out loud"', in: 'cut', push: { from: 1, to: 1.08, x: 960, y: 440 },
         draw(c) { STAGE.plainHero(c, { age: 'teen', expr: 'neutral' }); } },
       { at: T.watching, name: 'the younger siblings peeking in, watching him', in: 'cut', push: { from: 1, to: 1.06, x: 1100, y: 560 },
         draw(c) {
@@ -184,11 +186,13 @@
           const h = c.fig('hero', TEEN({ x: s2.x, seatAt: { x: s2.x, y: s2.y }, s: s2.s || 0.92, pose: 'sit', view: 'front', expr: 'tired', look: [0, 0.8], nod: 0.3, tint }));
           c.setFront('home', o); const hl = h.A.handL, hr = h.A.handR; GFX.book(c.g, (hl[0] + hr[0]) / 2, Math.min(hl[1], hr[1]) - 30, 0.8, { open: 1, color: '#7B5EA7' });
         } },
-      { at: T.queue, name: '"the whole queue behind you": the siblings and cousins lined up behind him on the path', in: { type: 'wipe', dir: 'right' }, push: { from: 1, to: 1.08, x: 700, y: 760 },
+      { at: T.queue, name: '"the whole queue behind you": the younger ones walk in along the path and line up behind him', in: { type: 'wipe', dir: 'right' }, push: { from: 1, to: 1.08, x: 700, y: 760 },
         draw(c) {
           const t = c.t; STAGE.lifePath(c, { lit: 5 }); const P = u => STAGE.pathAt(c, u);
-          const line = [['cousin2', 0.02, 'kid'], ['cousin', 0.07, 'kid'], ['sister', 0.12, 'kid'], ['brother', 0.17, 'kid']];
-          line.forEach(([w, u, age], i) => { const k = seg(t, T.queueW - 0.4 + i * 0.12, T.queueW + i * 0.12); if (k <= 0) return; const p = P(u); c.fig(w, { age, x: p.x, y: p.y + 10, s: p.s, face: 1, pose: 'stand', expr: 'happy', alpha: k, dy: (1 - k) * 30, turn: 0.4, look: [1, -0.3] }); });
+          // the younger ones walk in along the road behind him (from the near end, off frame), each stopping in line
+          const line = [['neighbour', 0.05, 'kid'], ['sister', 0.115, 'kid'], ['brother', 0.18, 'kid']];
+          line.slice().reverse().forEach(([w, u, age], j) => { const i = line.length - 1 - j, t0 = T.queue + 0.2 + i * 0.25, k = ease.outCubic(seg(t, t0, t0 + 1.1)), uu = lerp(-0.06, u, k), p = P(uu);
+            c.fig(w, { age, x: p.x, y: p.y + 10, s: p.s, face: 1, pose: k < 1 ? 'walk' : 'stand', walk: k < 1 ? (t - t0) * 1.8 : undefined, expr: 'happy', turn: k < 1 ? 0 : 0.4, look: [1, -0.3] }); });
           const p = P(0.24); const h = c.fig('hero', TEEN({ x: p.x, y: p.y + 10, s: p.s, face: 1, pose: 'hold_card', expr: 'worried', look: [0.3, 0.7] }));
           const hl = h.A.handL, hr = h.A.handR; GFX.book(c.g, (hl[0] + hr[0]) / 2, Math.min(hl[1], hr[1]) - 20, 0.45, { open: 1, color: '#7B5EA7' });
         } },

@@ -20,11 +20,13 @@
     id: 'Q10', title: 'End screen', from: T0, bg: '#F6D3A2',
     sound(S) { S.bed('music', T0, FILM.TOTAL, { mood: 'the closing theme resolving; fade out by the end' }); },
     shots: [
-      { at: T0, name: 'end screen: the room softened behind the right two-thirds, the hero at the left, idling', in: 'fade', push: { from: 1, to: 1.03, x: 320, y: 600 },
+      { at: T0, name: 'end screen: a hard cut from the wave; the hero slides to the left third while the room softens behind the right two-thirds; idling', in: 'cut', push: { from: 1.05, to: 1.0, x: 960, y: 480, ease: 'outCubic', d: 1.4 },
         draw(c) {
-          const t = c.t, lt = t - T0; c.g.drawImage(room(c), 0, 0);
-          const wave = lt < 2.2, glance = lt > 4 && lt < 5.6;
-          c.fig('hero', { x: 330 + 8 * Math.sin(lt * 0.7), y: 1000, s: 0.95, face: 1, pose: wave ? 'wave' : 'stand', phase: lt * 1.4, expr: 'happy',
+          const t = c.t, lt = t - T0, k = FILM.ease.inOutCubic(seg(lt, 0.15, 1.25));
+          c.set('home', { tod: 'day', t });
+          if (k > 0) { c.g.save(); c.g.globalAlpha = k; c.g.drawImage(room(c), 0, 0); c.g.restore(); }
+          const wave = lt < 2.4, glance = lt > 4 && lt < 5.6;
+          c.fig('hero', { x: FILM.lerp(960, 330, k) + 8 * Math.sin(lt * 0.7) * k, y: FILM.lerp(990, 1000, k), s: FILM.lerp(1.08, 0.95, k), face: 1, pose: wave ? 'wave' : 'stand', phase: t * 1.4, expr: 'happy',
             turn: glance ? 0.5 : 0.05 * Math.sin(lt * 0.9), look: glance ? [1, 0] : [0, 0], dy: -FILM.breath(t, 1), blinks: [T0 + 1.2, T0 + 3.4, T0 + 5.9, T0 + 6.15], nod: 0.06 * Math.sin(lt * 1.3) });
         } },
     ],

@@ -619,3 +619,18 @@
     g.restore();
   };
 })(window);
+
+// ================================================================ review-3: the softened living room (the end screen's blur) as a ground
+(function (global) {
+  'use strict';
+  const FILM = global.FILM, STAGE = global.STAGE;
+  // the family room blurred under a cream veil, cached once; drawn in the current (pushed) transform. o.veil overrides the veil's alpha.
+  STAGE.blurHome = function (c, o) {
+    o = o || {}; const key = 'blurHome|' + (o.tod || 'day') + '|' + (o.view || 'lounge');
+    const cv = FILM.cache(key, (q) => {
+      const draw = g => { const S = typeof SETS !== 'undefined' && SETS && SETS.home; if (S) { try { SETS.home(g, { tod: o.tod || 'day', view: o.view, t: 0 }); if (SETS.homeFront) SETS.homeFront(g, { tod: o.tod || 'day', view: o.view }); return; } catch (e) { } } g.fillStyle = '#F6D3A2'; g.fillRect(0, 0, 1920, 1080); g.fillStyle = '#E4AB77'; g.fillRect(0, 820, 1920, 260); };
+      q.filter = 'blur(12px)'; draw(q); q.filter = 'none';
+    });
+    c.g.drawImage(cv, 0, 0); c.g.fillStyle = `rgba(255,246,230,${o.veil == null ? 0.42 : o.veil})`; c.g.fillRect(-20, -20, 1960, 1120);
+  };
+})(window);

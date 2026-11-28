@@ -27,7 +27,7 @@
       S.cue('dial', T.call + 0.5, { x: 820 }); S.cue('phone_ring', T.dont + 0.3, { x: 1440 }); S.cue('soft_ding', T.might + 1.6, { x: 1440 }); S.cue('whoosh', T.see - 0.1);
     },
     shots: [
-      { at: T.start, name: 'the life path from end to end, the grown hero at its far end', in: 'fade', push: { from: 1.25, to: 1, x: 1500, y: 450 },
+      { at: T.start, name: 'the life path from end to end, the grown hero at its far end', in: { type: 'wipe', dir: 'right' }, push: { from: 1.25, to: 1, x: 1500, y: 450 },
         draw(c) {
           const t = c.t; STAGE.lifePath(c, { lit: 5 }); const p = STAGE.pathAt(c, 0.96);
           c.fig('hero', { x: p.x, y: p.y + 6, s: p.s, face: -1, pose: 'stand', expr: 'happy', turn: 0.2 });
@@ -35,7 +35,7 @@
         } },
       { at: T.born, name: 'Born, hired, promoted, never paid: four cards from the story, one per word', in: 'cut', push: { from: 1, to: 1.04 },
         draw(c) {
-          const t = c.t; c.set('plain', {}); const g = c.g;
+          const t = c.t; STAGE.blurHome(c); const g = c.g;
           const card = (i, t0, fn) => { const st = pop(t, t0, 0.36); if (!st.on) return; const x = 330 + i * 420; GFX.at(g, x, 540 + Math.sin(t * 1.5 + i) * 6, st, q => GFX.card(q, 0, 0, 360, 460, { fill: '#FFFDF7', r: 30, rot: (i % 2 ? 0.03 : -0.03), draw: q2 => fn(q2) })); };
           card(0, T.born, q => GFX.babyIcon(q, 0, 10, 1.1, { t, expr: 'neutral' }));
           card(1, T.hired, q => GFX.badge(q, 0, 40, 1.05, 'FIRSTBORN', { cord: 120 }));
@@ -44,7 +44,7 @@
         } },
       { at: T.comments, name: '"tell me in the comments": a comment bubble writes itself in, a heart; a second under it', in: { type: 'slide', dir: 'up' }, push: { from: 1, to: 1.06, x: 960, y: 520 },
         draw(c) {
-          const t = c.t; c.set('plain', {});
+          const t = c.t; STAGE.blurHome(c);
           GFX.comment(c.g, 960, 400, 1240, 420, { k: seg(t, T.tell + 0.1, T.what - 0.4), lines: ['Firstborn here.', 'School fees at 19!'], heart: seg(t, T.what - 0.3, T.what + 0.1), t });
           GFX.at(c.g, 1060, 850, pop(t, T.what + 0.6, 0.36), q => GFX.comment(q, 0, 0, 1040, 300, { k: seg(t, T.what + 0.8, T.carrying - 0.3), lines: ['Raised my brothers.'], t }));
         } },
@@ -84,13 +84,13 @@
         draw(c) {
           const t = c.t;
           STAGE.call(c, (cc, r) => { STAGE.fit(cc, r, { x: 935, y: 520, zoom: 1.35 }); cc.set('home', DAY); const a = cc.anchor('home', 'sofaM', [935, 738]); cc.fig('sister', { age: 'grown', age: 'grown', x: a.x, y: 990, seatAt: { x: a.x, y: a.y }, s: a.s || 1, face: 1, pose: 'sit_phone', expr: 'happy', talk: T.how, look: [0.6, 0] }); cc.setFront('home', DAY); },
-            (cc, r) => { STAGE.fit(cc, r, { x: 960, y: 560, zoom: 1.25 }); cc.set('office', {}); cc.fig('hero', { x: 960, y: 962, s: 1, face: -1, pose: 'hold_phone', mode: 'ear', expr: t > T.how[1] ? 'surprised' : 'neutral', turn: 0.3 }); },
+            (cc, r) => { STAGE.fit(cc, r, { x: 780, y: 560, zoom: 1.25 }); cc.set('office', {}); cc.fig('hero', { x: 690, y: 962, s: 1, face: -1, pose: 'hold_phone', mode: 'ear', expr: t > T.how[1] ? 'surprised' : 'neutral', turn: 0.3 }); },
             { k: seg(t, T.just, T.just + 0.5) });
         } },
-      { at: T.watch, name: 'close on him: surprise; speechless; then a warm smile', in: 'cut', push: { from: 1.1, to: 1.3, x: 960, y: 400 },
+      { at: T.watch, name: 'close on him: surprise; speechless; then a warm smile', in: 'cut', push: { from: 1.1, to: 1.3, x: 1300, y: 420 },
         draw(c) {
           const t = c.t; c.set('office', {}); const smile = t > T.say + 0.5;
-          c.fig('hero', { x: 960, y: 962, s: 1.1, face: 1, pose: 'hold_phone', mode: 'ear', expr: smile ? 'happy' : (t > T.might ? 'surprised' : 'neutral'), mouth: !smile && t > T.might ? 0.25 : 0, turn: 0, look: [0, 0], blinks: [T.might + 0.4, T.might + 0.62, T.say + 0.3] });
+          c.fig('hero', { x: 1300, y: 962, s: 1.1, face: -1, pose: 'hold_phone', mode: 'ear', expr: smile ? 'happy' : (t > T.might ? 'surprised' : 'neutral'), mouth: !smile && t > T.might ? 0.25 : 0, turn: 0, look: [0, 0], blinks: [T.might + 0.4, T.might + 0.62, T.say + 0.3] });
         } },
       { at: T.see, name: '"See you in the next one": a wave', in: 'cut', push: { from: 1, to: 1.05, x: 960, y: 480 },
         draw(c) { c.set('home', DAY); c.fig('hero', { x: 960, y: 990, s: 1.08, face: 1, pose: 'wave', expr: 'happy', turn: 0, look: [0, 0] }); } },

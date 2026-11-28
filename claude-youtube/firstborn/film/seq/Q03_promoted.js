@@ -152,7 +152,7 @@
           if (!ART.hasSet('courtroom')) GFX.at(c.g, 1480, 420, FILM.popInOut(t, T.evidence, T.passed - 0.1, 0.3), q => { GFX.rr(q, -200, -70, 400, 140, 22); GFX.inked(q, '#FFFFFF', 6); GFX.rr(q, -166, -38, 332, 84, 16); GFX.inked(q, '#E3E8EE', 4); GFX.text(q, 'EVIDENCE', 0, -122, { size: 66, weight: 900, color: '#FFFFFF', stroke: 10 }); });
           STAGE.stamp(c, 520, 300, T.passed + 0.4, 'GUILTY', { size: 120, rot: -0.12 });
         } },
-      { at: T.trouble, name: '"really in trouble": the hero tiptoes through the house, listening', in: 'fade', push: { from: 1, to: 1.05, x: 900, y: 600 },
+      { at: T.trouble, name: '"really in trouble": the hero tiptoes through the house, listening', in: { type: 'wipe', dir: 'right' }, push: { from: 1, to: 1.05, x: 900, y: 600 },
         draw(c) {
           const t = c.t, ev = { tod: 'evening' }; c.set('home', ev); const tint = ART.tintFor(c, 'home');
           const wk = walk(t, T.trouble + 0.3, T.firstName, 1500, 900, { s: 0.6, stride: 90 });

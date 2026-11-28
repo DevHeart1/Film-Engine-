@@ -64,7 +64,7 @@
           const ring = t > T.call - 0.1; const h = c.fig('hero', { x: p.x, y: p.y + 10, s: p.s, face: 1, pose: ring ? 'hold_phone' : 'stand', mode: 'front', expr: ring ? 'surprised' : 'happy', turn: ring ? 0.2 : 0, look: ring ? [0.4, 0.6] : [0, 0] });
           if (ring) { const hn = ART.hand('hero', h); c.prop('buzz', { x: hn.x, y: hn.y - 10, rx: 40, t }); STAGE.notify(c, hn.x + 60, hn.y - 120, T.call, 'call', { s: 0.8, bg: '#77CC81', anim: 'drop' }); }
         } },
-      { at: T.rightNow, name: 'maternity: the young parents panic over the crying cot; "Zero."', in: 'fade', push: { from: 1.15, to: 1.22, x: 860, y: 600 },
+      { at: T.rightNow, name: 'maternity: the young parents panic over the crying cot; "Zero."', in: { type: 'wipe', dir: 'right' }, push: { from: 1.15, to: 1.22, x: 860, y: 600 },
         draw(c) {
           const t = c.t; c.set('maternity', {}); if (t > T.zero) c.impact(T.zero, 0.25, 7);
           const z = t > T.zero; parents(c, { mum: { expr: 'scared', tremble: 2.5, pose: 'hand_mouth', look: z ? [1, 0] : [0.9, 0.5], turn: z ? 0.6 : 0.4 }, dad: { expr: 'scared', tremble: 2.5, pose: 'shrug', look: z ? [1, 0] : [0.9, 0.5], turn: z ? 0.6 : 0.4 } });
@@ -146,7 +146,7 @@
           STAGE.rulesBoard(c, 1060, 470, 0.95, { rules: [{ icon: 'sweet', text: 'No sweets', k: seg(t, T.sweets, T.sweets + 0.35) }, { icon: 'biscuit', text: 'No biscuits before dinner', k: seg(t, T.biscuits, T.biscuits + 0.35) }, { icon: 'clock', text: 'Bed at 7', k: seg(t, T.bed, T.bed + 0.35) }] });
           c.fig('hero', { age: 'kid', x: 300, y: 1000, s: 1, face: 1, pose: 'stand', expr: t > T.biscuits ? 'sad' : 'worried', turn: 0.5, look: [1, -0.6] });
         } },
-      { at: T.sibling, name: 'midnight: the younger brother munching biscuits in front of the glowing TV; the parents asleep', in: 'fade', push: { from: 1, to: 1.06, x: 900, y: 650 },
+      { at: T.sibling, name: 'midnight: the younger brother munching biscuits in front of the glowing TV; the parents asleep', in: { type: 'wipe', dir: 'right' }, push: { from: 1, to: 1.06, x: 900, y: 650 },
         draw(c) {
           const t = c.t; c.set('home', NIGHT(t)); const a = c.anchor('home', 'sofaL', [820, 738]), b2 = c.anchor('home', 'sofaR', [1050, 738]), tint = ART.tintFor(c, 'home', 0.35);
                     c.fig('dad', { young: true, x: b2.x, y: 990, s: b2.s || 1, seatAt: { x: b2.x, y: b2.y }, face: 1, pose: 'sit_sofa', expr: 'tired_closed', blink: 1, nod: 0.5, tint });

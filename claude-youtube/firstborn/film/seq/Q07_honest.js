@@ -21,7 +21,7 @@
   };
   // the hero seated on a low box on the plain ground
   function seated(c, o) { const t = c.t; c.set('plain', {}); GFX.box(c.g, 960, 1000, 300, 200); return c.fig('hero', Object.assign({ x: 960, y: 1060, s: 1.15, seatAt: { x: 960, y: 800 }, face: 1, pose: 'sit', view: 'front', expr: 'tired', turn: 0, look: [0, 0.2], dy: -FILM.breath(t, 2) }, o)); }
-  const QUEUE = [['sister', 'kid'], ['brother', 'kid'], ['cousin', 'kid'], ['cousin2', 'kid']];
+  const QUEUE = [['sister', 'kid'], ['brother', 'kid']];   // the younger siblings (the cousins are adults: they stay out of the children's queue)
   // the living room, softened (a cream veil) so the bubbles carry the beat
   function softHome(c) { c.set('home', { tod: 'evening' }); c.screen(); c.g.fillStyle = 'rgba(255,244,228,0.38)'; c.g.fillRect(0, 0, 1920, 1080); c.reset(); }
   // Mum and Dad either side of the hero, both turned to him; o.mumStep / dadStep 0..1: they step in, a hand on his shoulder
@@ -43,7 +43,7 @@
       S.cue('strain', T.heavyW - 0.2, { x: 960 });
     },
     shots: [
-      { at: T.start, name: 'the plain ground: the hero sits, tired', in: 'fade', push: { from: 1, to: 1.06, x: 960, y: 520 },
+      { at: T.start, name: 'the plain ground: the hero sits, tired', in: { type: 'wipe', dir: 'right' }, push: { from: 1, to: 1.06, x: 960, y: 520 },
         draw(c) { seated(c, { expr: 'neutral' }); STAGE.chapterCard(c, T.start + 0.2, T.start + 2.0, 'THE HONEST PART', { x: 1420, y: 190, scale: 0.55 }); } },
       { at: T.funny, name: '"All of this is funny": he smiles, sitting', in: 'cut', push: { from: 1.04, to: 1.12, x: 960, y: 480 },
         draw(c) { const t = c.t; seated(c, { expr: 'happy', nod: -0.1, blinks: [T.funny + 1.5] }); } },
@@ -63,7 +63,7 @@
           QUEUE.slice().reverse().forEach(([w, age], j) => { const i = QUEUE.length - 1 - j, p = P(0.25 - i * 0.05); c.fig(w, { age, x: p.x, y: p.y + 6, s: p.s, face: 1, pose: 'stand', expr: 'happy', turn: 0.4, look: [1, -0.2] }); });
           c.fig('hero', { x: hp.x, y: hp.y + 6, s: hp.s, face: 1, pose: 'stand', expr: 'neutral', turn: -0.3, look: [-0.6, 0.1] });
         } },
-      { at: T.parents, name: 'the young parents again in the maternity room, holding the baby', in: 'fade', push: { from: 1.1, to: 1.18, x: 860, y: 560 },
+      { at: T.parents, name: 'the young parents again in the maternity room, holding the baby', in: { type: 'wipe', dir: 'right' }, push: { from: 1.1, to: 1.18, x: 860, y: 560 },
         draw(c) {
           const t = c.t; c.set('maternity', {}); const L = c.anchor('maternity', 'parentL', [545, 975]);
           STAGE.holdBaby(c, 'mum', { x: L.x + 140, y: L.y, s: 1, face: 1, expr: 'worried', young: true, turn: 0.3, look: [0.6, 0.8] }, 'hero', { expr: 'neutral' });
@@ -91,7 +91,7 @@
           c.fig('dad', { young: true, x: 1220, y: 990, s: 1.02, face: -1, pose: 'stand', expr: 'happy', tint, turn: 0.5, look: [1, 0.8], override: { armR: { ik: [lerp(40, 190, k), lerp(-40, -150, k)], bend: 1, ul: 0.95, hand: 'flat', flip: -1, hrot: 1.2 } } });
           c.fig('brother', { age: 'baby', x: 640, y: 760, s: 0.8, rot: 0.3, expr: 'happy' });
         } },
-      { at: T.worth, name: 'the living room, softened: the hero alone, "the part worth knowing"', in: 'fade', push: { from: 1, to: 1.08, x: 960, y: 520 },
+      { at: T.worth, name: 'the living room, softened: the hero alone, "the part worth knowing"', in: 'cut', push: { from: 1, to: 1.08, x: 960, y: 520 },
         draw(c) { const t = c.t; softHome(c); c.fig('hero', { x: 960, y: 1030, s: 0.95, face: 1, pose: 'hands_clasped', expr: 'neutral', turn: 0.05 * Math.sin(t), look: [0, 0] }); } },
       { at: T.love, name: '"love, said in a language that does not know how to say it softly": his parents either side of him, rough bubbles softening into hearts', in: 'cut', push: { from: 1, to: 1.05, x: 960, y: 520 },
         draw(c) {

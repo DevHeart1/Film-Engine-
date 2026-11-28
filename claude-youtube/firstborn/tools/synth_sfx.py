@@ -74,6 +74,21 @@ clock_tick      the room goes silent and a clock ticks: One Too Many's tick and 
 heartbeat       two lub-dubs: One Too Many's beat (CC0)
 receipt, clink  a receipt torn off, a cup handed over: One Too Many's tear and clink3 (CC0)
 
+After the review of preview 3 (every on-screen sound action audible):
+crunch          a crunchy bite (earshot apple/bite): the biscuits at midnight
+snore, _2       earshot's snore in, a cartoon whistle out
+gulp            a cartoon glunk (synthesised)
+water_slosh     the bucket on the poster hero's head (earshot splash/plunge)
+chatter         1.6 s of earshot's cafe voices: the gossiping friends, the arguing cousins
+moth            small wings out of the empty wallet (earshot wings/flap, raised 7 semitones)
+sniff, huff, sigh  breaths (earshot gasp/breath, blow/puff, sigh/person)
+strain, lid_creak  wood creaking under the house's weight, the roof lifted (earshot floor/creak, door/creak)
+chairs          chairs pulled to the table (One Too Many's chair2, CC0)
+laugh           the sister laughing (earshot laugh/person, raised 1.5 semitones)
+baby_hmm        a baby's small "hm" (half a second of earshot's baby/cry, softened)
+lab_beep        two soft beeps
+door_slam, _2   the career doors slamming on their words (earshot door/slam)
+
 Every pick was ranked with earshot against its description and alternatives (audio/sfx/check.json; the variants that
 lost are listed in audio/README.md). The chosen Stable Audio takes (tools/sfx_gen.py, audio/gen_plan.json) are kept
 raw as FLAC in audio/gen/ (fresh .wav takes are gitignored); TAKES says which take and window each finished sound is. Without the raw take, the
@@ -461,6 +476,7 @@ def firstborn(W, onset_trim):
     W('sting_2', played('pizzicato', [(0, 'Eb4', 0.8), (0.12, 'G4', 0.85), (0.24, 'Bb4', 0.9), (0.42, 'Eb4', 1.0), (0.42, 'Eb3', 0.8)], vel=0.65),
       "a cheeky sting: pizzicato E-flat4 G4 B-flat4 rising, landing on E-flat in octaves (earshot's real pizzicato)", ES_SRC, ES_LIC)
     engine_cues(W)
+    review_cues(W)
     # meter_1..3: the meter rising with each name (first name, middle name, surname): a comic "dun, dun, DUN" on low
     # pizzicato climbing the E-flat triad, each note harder. (Alarm beeps read as a success chime and a bell alarm as a
     # phone ringing, which this scene has none of.)
@@ -507,6 +523,58 @@ def engine_cues(W):
     # clink: the cup handed over ("Give him water")
     W('clink', fade(otm('clink3'), 0.0005, 0.05), "One Too Many's clink3 (a glass clink)",
       'otm/clink3: "Glass Clink2.m4a" by RoyalRose, https://freesound.org/people/RoyalRose/sounds/560297/', 'CC0')
+
+
+def review_cues(W):
+    """review of preview 3: every on-screen sound action audible. Picked with earshot (audio/README.md lists the losers)"""
+    # crunch: a crunchy bite (the biscuits at midnight), earshot apple/bite: 99.5 % 'a crunchy bite of a biscuit'
+    W('crunch', fade(es('apple/bite', 2)[: int(0.6 * SR)], 0.001, 0.08), 'earshot apple/bite (seed 11, take 2), the first 0.6 s', ES_SRC, ES_LIC)
+    # snore: earshot's snore in, then a cartoon whistle out (a 1.4 s window alone read as a dog growling): 84-88 %
+    t2 = T(0.8); exh = np.sin(2 * np.pi * np.cumsum(900 + 500 * np.sin(np.pi * t2 / 0.8)) / SR) * np.sin(np.pi * t2 / 0.8) ** 1.5
+    for k, take in (('snore', 3), ('snore_2', 1)):
+        inh = es('snore/person', take)[: int(1.35 * SR)]
+        x = np.zeros(int(2.4 * SR)); place(x, fade(inh, 0.02, 0.15), 0.0); place(x, exh * 0.25 * np.max(np.abs(inh)), 1.4)
+        W(k, x, f'earshot snore/person (seed 11, take {take}), the first 1.35 s, then a whistled exhale (900-1400-900 Hz, 0.8 s, -12 dB)', ES_SRC, ES_LIC)
+    # gulp: a cartoon glunk, a tone falling 520 -> 230 Hz in 0.12 s after a small click (earshot hears a bubble pop)
+    rng = np.random.default_rng(5); t = T(0.3)
+    g = np.sin(2 * np.pi * np.cumsum(520 * (230 / 520) ** np.minimum(1, t / 0.12)) / SR) * np.exp(-14 * t) * np.minimum(1, t / 0.004)
+    g += 0.3 * np.sin(2 * np.pi * 180 * t) * np.exp(-25 * t)
+    x = np.zeros(int(0.4 * SR)); place(x, bp(rng.standard_normal(int(0.01 * SR)), 1500, 5000) * 0.3, 0.0); place(x, g, 0.02)
+    W('gulp', fade(x, 0.001, 0.05), 'a cartoon gulp: a 10 ms click, then a tone falling 520 -> 230 Hz in 0.12 s with a 180 Hz body')
+    # water_slosh: the bucket on the poster hero's head (earshot splash/plunge): 97 % 'water sloshing in a bucket'
+    W('water_slosh', fade(es('splash/plunge', 2)[: int(0.7 * SR)], 0.002, 0.15), 'earshot splash/plunge (seed 11, take 2), 0.7 s', ES_SRC, ES_LIC)
+    # chatter: the parents' friends gossiping, the cousins arguing: 1.6 s of earshot's cafe voices, unfiltered
+    W('chatter', fade(es('cafe/busy', 1)[int(9 * SR):int(10.6 * SR)], 0.1, 0.3), 'earshot cafe/busy (seed 11, take 1), 9.0-10.6 s', ES_SRC, ES_LIC)
+    # moth: small wings out of the empty wallet (earshot wings/flap raised 7 semitones, 0.7 s): 99.5 % 'small wings fluttering'
+    W('moth', fade(varispeed(es('wings/flap', 2)[: int(1.0 * SR)], 7)[: int(0.7 * SR)], 0.01, 0.15),
+      'earshot wings/flap (seed 11, take 2), raised 7 semitones by varispeed, 0.7 s', ES_SRC, ES_LIC)
+    # sniff: a short sharp inhale (earshot gasp/breath, its first 0.35 s): 52 % 'a person sniffing', 30 % 'a gasp'
+    W('sniff', fade(es('gasp/breath', 1)[: int(0.35 * SR)], 0.002, 0.05), 'earshot gasp/breath (seed 11, take 1), the first 0.35 s', ES_SRC, ES_LIC)
+    # huff, sigh: breaths out (earshot blow/puff, sigh/person; earshot hears breath as a whoosh)
+    W('huff', fade(es('blow/puff', 1), 0.002, 0.08), 'earshot blow/puff (seed 11, take 1)', ES_SRC, ES_LIC)
+    W('sigh', fade(es('sigh/person', 1)[int(0.15 * SR):int(2.2 * SR)], 0.15, 0.4), 'earshot sigh/person (seed 11, take 1), 0.15-2.2 s', ES_SRC, ES_LIC)
+    # strain: the house on his back, wood creaking under the weight (earshot floor/creak)
+    W('strain', fade(es('floor/creak', 1), 0.005, 0.1), 'earshot floor/creak (seed 11, take 1)', ES_SRC, ES_LIC)
+    # lid_creak: the house's roof lifted (earshot door/creak, 0.9 s): 99.5 % 'a door creaking'
+    W('lid_creak', fade(es('door/creak', 1)[: int(0.9 * SR)], 0.005, 0.15), 'earshot door/creak (seed 11, take 1), 0.9 s', ES_SRC, ES_LIC)
+    # chairs: the family pulling chairs to the table (One Too Many's chair2, 0.9 s): 99 %
+    W('chairs', fade(otm('chair2')[: int(0.9 * SR)], 0.005, 0.2), "One Too Many's chair2, the first 0.9 s",
+      'otm/chair2: "Chair Scrape mp3" by ME_Studios_Official, https://freesound.org/people/ME_Studios_Official/sounds/656682/', 'CC0')
+    # laugh: the sister laughing (earshot laugh/person raised 1.5 semitones, 2 s): 73 % 'a person laughing'
+    W('laugh', fade(varispeed(es('laugh/person', 2)[: int(2.0 * SR)], 1.5), 0.005, 0.25),
+      'earshot laugh/person (seed 11, take 2), raised 1.5 semitones by varispeed, 1.9 s', ES_SRC, ES_LIC)
+    # baby_hmm: a baby's small "hm" (a soft half-second of earshot's baby/cry, low-passed: read as a baby, 41 % crying, 24 % cooing)
+    b2 = es('baby/cry', 2)
+    W('baby_hmm', fade(lp(b2[int(0.95 * SR):int(1.5 * SR)], 3500, 4), 0.05, 0.2),
+      'earshot baby/cry (seed 11, take 2), 0.95-1.5 s, low-passed at 3.5 kHz, soft 50 ms onset', ES_SRC, ES_LIC)
+    # lab_beep: two soft beeps (B-flat6): 93 % 'an electronic beep'
+    x = np.zeros(int(0.45 * SR))
+    for t0 in (0.0, 0.2):
+        tt = T(0.1); place(x, np.sin(2 * np.pi * 1864.66 * tt) * np.minimum(1, tt / 0.004) * np.minimum(1, (0.1 - tt) / 0.01), t0)
+    W('lab_beep', x, 'two 0.1 s sine beeps on B-flat6, 0.2 s apart')
+    # door_slam: the career doors slamming on Doctor, Lawyer, Engineer (earshot door/slam): 99 % 'a door slamming shut'
+    W('door_slam', fade(es('door/slam', 1), 0.0005, 0.08), 'earshot door/slam (seed 11, take 1)', ES_SRC, ES_LIC)
+    W('door_slam_2', fade(es('door/slam', 2), 0.0005, 0.08), 'earshot door/slam (seed 11, take 2)', ES_SRC, ES_LIC)
 
 
 if __name__ == '__main__':

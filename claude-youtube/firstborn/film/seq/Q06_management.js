@@ -14,7 +14,7 @@
     wedding: W('every wedding'), funeral: W('every funeral'), naming: W('every naming'), charge: W('you are somehow in charge'), something: W('something', { after: FILM.W('in charge') }),
     turns: W('somebody turns'), riceLine: span('who', 'rice', FILM.W('somebody turns')), riceW: W('rice'), why: W('why do i know'), whyLine: span('why', 'rice', FILM.W('why do i know')),
     attend: W('i came here'), attendLine: span('i', 'attend', FILM.W('i came here')), uncles: W('uncles who'), years: W('five years'), through: W('talk through you'),
-    cousins: W('two cousins'), fighting: W('fighting'), un: W('and you are the united'), unW: W('united nations'),
+    cousins: W('two cousins'), fighting: W('fighting'), un: W('united'), unW: W('united nations'),
     question: W('and then there is the question'), q25: W('25'), when: W('so when are we'), whenLine: span('so', 'rice', FILM.W('so when are we')),
     notIf: W('not if'), whenW: W('when', { after: FILM.W('not if') }), end: FILM.W("now let's be honest"),
   };

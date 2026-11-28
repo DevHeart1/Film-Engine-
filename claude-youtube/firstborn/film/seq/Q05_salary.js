@@ -169,7 +169,7 @@
           const h = c.fig('hero', { x: 960, y: 990, s: 1.1, face: 1, pose: 'hold_phone', mode: 'front', expr: t > T.doIt ? 'happy' : 'neutral', look: [0.3, 0.7], tint, nod: t > T.doIt && t < T.doIt + 0.3 ? 0.4 : 0.2 });
           if (t > T.doIt) { const hn = ART.hand('hero', h); STAGE.notify(c, hn.x + 80, hn.y - 150, T.doIt + 0.05, 'chat', { s: 1.4, anim: 'drop' }); }
         } },
-      { at: T.love, name: '"because you love them": a soft smile at the family photo on the wall', in: 'fade', push: { from: 1, to: 1.1, x: 935, y: 360 },
+      { at: T.love, name: '"because you love them": a soft smile at the family photo on the wall', in: 'cut', push: { from: 1, to: 1.1, x: 935, y: 360 },
         draw(c) {
           const t = c.t; c.set('home', { tod: 'evening' }); const tint = ART.tintFor(c, 'home');
           c.fig('hero', { x: 1250, y: 990, s: 1.05, face: -1, pose: 'hands_clasped', expr: 'happy', turn: 0.6, look: [1, -0.8], tint });

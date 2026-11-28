@@ -56,7 +56,7 @@
           babyFig(c, { expr: 'neutral', blinks: [0.5, T.born + 0.3, T.born + 0.55, T.welcome + 0.6], look: [0.2 * Math.sin(t * 0.8), -0.2] });
           welcome(c, T.welcome, 860, 420, 0.8);
         } },
-      { at: T.before, name: 'close on the baby: a proper breath, then wide eyes ("something")', in: 'fade', push: { from: 1, to: 1.06 },
+      { at: T.before, name: 'close on the baby: a proper breath, then wide eyes ("something")', in: 'cut', push: { from: 1, to: 1.06 },
         draw(c) {
           const t = c.t, a = c.anchor('maternity', 'cot', [860, 652]); c.camera({ x: a.x - 20, y: a.y - 60, zoom: 2.4 }); c.set('maternity', {});
           const br = seg(t, T.breath - 0.1, T.breath + 0.45) * (1 - seg(t, T.breath + 0.6, T.breath + 1.0));

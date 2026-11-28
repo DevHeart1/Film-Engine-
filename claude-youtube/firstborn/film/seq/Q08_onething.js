@@ -18,9 +18,9 @@
   const DIN = { view: 'dining', tod: 'day' };
   const ITEMS = () => [[T.bill, 'bill'], [T.phone, 'phone'], [T.decision, 'decision']];
   function item(g, kind, x, y, s, t) {
-    if (kind === 'bill') GFX.bill(g, x, y, 0.55 * s, { title: 'LIGHT BILL', amount: 18000, color: '#F5A454' });
-    else if (kind === 'phone') GFX.phoneIcon(g, x, y, 0.9 * s, Math.sin(t * 20));
-    else GFX.signPost(g, x, y + 110 * s, 1.1 * s);
+    if (kind === 'bill') GFX.bill(g, x, y, 1.12 * s, { title: 'LIGHT BILL', amount: 18000, color: '#F5A454' });
+    else if (kind === 'phone') GFX.phoneIcon(g, x, y, 1.5 * s, Math.sin(t * 20));
+    else GFX.signPost(g, x, y + 160 * s, 1.6 * s);
   }
   // the plan board on its easel: o.k (in), the fight glove crossed (fightK), the plan tick (planK), the bill's name (nameK), the person (personK)
   // the plan board on its easel (760 x 540): the bill (its name lands on "give it a name"), "not a fight" (a glove, crossed out), "a plan"
@@ -63,7 +63,7 @@
         } },
       { at: T.pick, name: '"Pick one thing you carry": he sets the house down; the roof lifts', in: 'cut', push: { from: 1, to: 1.05, x: 1000, y: 560 },
         draw(c) {
-          const t = c.t; c.set('plain', {}); const k = ease.inOutCubic(seg(t, T.pick, T.pick + 0.9)), lid = seg(t, T.carry, T.carry + 0.6, 'outBack');
+          const t = c.t; STAGE.blurHome(c); const k = ease.inOutCubic(seg(t, T.pick, T.pick + 0.9)), lid = seg(t, T.carry, T.carry + 0.6, 'outBack');
           const hx = lerp(960, 660, k), hy = lerp(1020 - 570, 1000, k), hs = lerp(1.05, 0.95, k);
           c.g.save(); c.g.translate(hx + 210 * k, hy); if (POV && POV.PROPS && POV.PROPS.house && k >= 1) POV.PROPS.house(c.g, 0, 0, { s: hs * 1.6 }); else GFX.house(c.g, 0, 0, hs, { rot: -0.04 * (1 - k) }); c.g.restore();
           if (lid > 0) { c.g.save(); c.g.translate(hx + 210 * k, hy - 240 * hs); c.g.rotate(-0.5 * lid); c.g.translate(0, -60 * lid); c.g.beginPath(); c.g.moveTo(-210 * hs, 0); c.g.lineTo(0, -160 * hs); c.g.lineTo(210 * hs, 0); c.g.closePath(); GFX.inked(c.g, '#C9645E', 6); c.g.restore(); }
@@ -71,11 +71,11 @@
         } },
       { at: T.bill, name: 'one bill, one phone call, one decision rise out of the house, then land on him', in: 'cut', push: { from: 1.05, to: 1.1, x: 960, y: 520 },
         draw(c) {
-          const t = c.t; c.set('plain', {}); const hx = 870, hy = 1000; GFX.house(c.g, hx, hy, 0.95, {});
+          const t = c.t; STAGE.blurHome(c); const hx = 870, hy = 1000; if (POV && POV.PROPS && POV.PROPS.house) POV.PROPS.house(c.g, hx, hy, { s: 0.95 * 1.6 }); else GFX.house(c.g, hx, hy, 0.95, {});
           const land = ease.inCubic(seg(t, T.lands - 0.1, T.lands + 0.3));
           const h = c.fig('hero', { x: 560, y: 1020, s: 1.05, face: 1, pose: land > 0.9 ? 'carry' : 'point', expr: land > 0.9 ? 'surprised' : 'neutral', turn: 0.4, look: [1, -0.6], dy: land > 0.95 ? 12 : 0 });
           const hd = ART.head('hero', h);
-          ITEMS().forEach(([t0, kind], i) => { const st = pop(t, t0, 0.36); if (!st.on) return; const x0 = 1000 + i * 260, y0 = 300 + (i % 2) * 60 + Math.sin(t * 2 + i) * 10; const x = lerp(x0, hd.x + (i - 1) * 120, land), y = lerp(y0, hd.y + hd.r * 2.2, land);
+          ITEMS().forEach(([t0, kind], i) => { const st = pop(t, t0, 0.36); if (!st.on) return; const x0 = [1120, 1600, 1480][i], y0 = [300, 290, 650][i] + Math.sin(t * 2 + i) * 10; const x = lerp(x0, hd.x + (i - 1) * 120, land), y = lerp(y0, hd.y + hd.r * 2.2, land);
             GFX.at(c.g, x, y, { sx: st.sx * (1 - 0.4 * land), sy: st.sy * (1 - 0.4 * land), a: st.a }, q => item(q, kind, 0, 0, 1, t)); });
           if (land > 0.95) c.impact(T.lands + 0.3, 0.2, 6);
         } },
@@ -90,16 +90,18 @@
       { at: T.shared, name: '"This is now shared": the plan board; not a fight (crossed out), a plan (a tick)', in: 'cut', push: { from: 1, to: 1.05, x: 1100, y: 520 },
         draw(c) {
           const t = c.t; c.set('home', DIN); const seats = ['seat1', 'seat2', 'seat3'], who = ['mum', 'dad', 'sister'];
-          who.forEach((w, i) => { const a = c.anchor('home', seats[i], [640 + i * 320, 691]); c.fig(w, { age: w === 'sister' ? 'grown' : undefined, x: a.x - 200, seatAt: { x: a.x - 200, y: a.y }, s: a.s || 0.92, face: 1, pose: 'sit', view: 'front', expr: t > T.plan ? 'happy' : 'neutral', look: [0.9, -0.1], turn: 0.4 }); });
+          who.forEach((w, i) => { const a = c.anchor('home', seats[i], [640 + i * 320, 691]), dx = [-330, -320, -310][i]; c.fig(w, { age: w === 'sister' ? 'grown' : undefined, x: a.x + dx, seatAt: { x: a.x + dx, y: a.y }, s: a.s || 0.92, face: 1, pose: 'sit', view: 'front', expr: t > T.plan ? 'happy' : 'neutral', look: [0.9, -0.1], turn: w === 'sister' ? 0.6 : 0.4 }); });
           c.setFront('home', DIN);
-          const k = ease.outBack(seg(t, T.shared, T.shared + 0.45)); c.g.save(); c.g.translate(1420, 600); c.g.scale(k, k); c.g.translate(-1420, -600);
-          planBoard(c, 1420, 600, { fightK: seg(t, T.fight - 0.2, T.fight + 0.5), planK: seg(t, T.plan, T.plan + 0.5) }); c.g.restore();
+          const k = ease.outBack(seg(t, T.shared, T.shared + 0.45)); c.g.save(); c.g.translate(1450, 600); c.g.scale(k, k); c.g.translate(-1450, -600);
+          planBoard(c, 1450, 600, { fightK: seg(t, T.fight - 0.2, T.fight + 0.5), planK: seg(t, T.plan, T.plan + 0.5) }); c.g.restore();
         } },
       { at: T.name, name: '"Give it a name and give it a person": the bill gets its name, a sticky note with the sister\'s face', in: 'cut', push: { from: 1.05, to: 1.15, x: 1300, y: 520 },
         draw(c) {
           const t = c.t; c.set('home', DIN);
+          const nd = 0.35 * FILM.nod(t, [T.person + 0.25, T.person + 0.65]);
+          c.fig('sister', { age: 'grown', x: 330, y: 990, s: 0.98, face: 1, pose: 'hands_clasped', expr: t > T.person ? 'happy' : 'neutral', turn: 0.6, look: [1, -0.2], nod: nd });
           planBoard(c, 1240, 620, { fightK: 1, planK: 1, clearK: seg(t, T.name, T.name + 0.4), nameK: seg(t, T.nameW, T.nameW + 0.2), personK: t > T.person ? 1 : 0, personT: T.person });
-          c.fig('hero', { x: 620, y: 990, s: 1.02, face: 1, pose: 'point', expr: 'happy', turn: 0.5, look: [1, -0.2] });
+          c.fig('hero', { x: 640, y: 990, s: 1.02, face: 1, pose: 'point', expr: 'happy', turn: 0.5, look: [1, -0.2] });
         } },
       { at: T.surprised, name: '"waiting to be asked": siblings and cousins throw their hands up', in: 'cut', push: { from: 1, to: 1.06, x: 960, y: 520 },
         draw(c) {
