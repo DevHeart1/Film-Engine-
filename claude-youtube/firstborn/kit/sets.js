@@ -2384,7 +2384,8 @@
   // ================================================================ SCHOOL (a classroom, or the results noticeboard)
   // SETS.school(g, o): o.view 'class' (default: the blackboard with chalk marks and no legible writing, louvre windows, the teacher's
   // table, two wooden desks in profile facing the board) | 'board' (the corridor noticeboard of results sheets; o.highlight = index of
-  // the sheet to light, 0-7, o.highlightK 0..1) | 'stage' (a graduation stage; o.banner = banner text, blank by default). o.sky, o.clock.
+  // the sheet to light, 0-7, o.highlightK 0..1) | 'stage' (a graduation stage; o.banner = banner text, blank by default; the board widens
+  // to fit it, up to the curtains, before the text shrinks, never under 44 px). o.sky, o.clock.
   // Anchors (stage): stage, stageL, stageR (on the stage, s 0.6), lectern (standing behind it), steps (foot of the centre steps),
   // stepsTop, diplomas, banner, audience1-3 (front-row seats, seen from behind, s 0.8), aisle. schoolFront (stage): the front row of
   // chairs and the lectern.
@@ -2542,11 +2543,21 @@
     g.beginPath(); g.moveTo(150, 56); for (let i = 0; i < 16; i++) g.arc(150 + (i + 0.5) * 101.25, 56, 50.6, Math.PI, 0, true); g.lineWidth = 9 + LW.detail * 2; g.strokeStyle = INK; g.stroke(); g.lineWidth = 9; g.strokeStyle = P.gold; g.stroke();
     // proscenium columns
     for (const px of [130, 1750]) shape(g, () => rectP(g, px, -10, 44, 890), SC.frame, LW.big, SC.frameSh, () => rectP(g, px + 28, -10, 16, 890));
-    // the banner: cream with a gold border and swallowtail ends; text from o.banner
-    for (const sx of [-1, 1]) shape(g, () => { const x0 = 960 + sx * 400; g.beginPath(); g.moveTo(x0, 112); g.lineTo(x0 + sx * 80, 112); g.lineTo(x0 + sx * 56, 150); g.lineTo(x0 + sx * 80, 188); g.lineTo(x0, 188); g.closePath(); }, P.goldSh, LW.small);
-    shape(g, () => rectP(g, 560, 94, 800, 112), P.banner, LW.small, P.bannerSh, () => rectP(g, 560, 182, 800, 24));
-    rectP(g, 574, 106, 772, 88); paint(g, null, 3, P.goldSh);
-    if (banner) { g.fillStyle = P.curtainDeep; g.textAlign = 'center'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = '6px'; fitFont(g, banner, 1000, 76, 760, 60); g.fillText(banner, 960, 152); if ('letterSpacing' in g) g.letterSpacing = '0px'; }
+    // the banner: cream with a gold border and swallowtail ends; text from o.banner. The board grows to fit its text (60 px padding a
+    // side) up to the width between the side drapes (1140 px board, tails over the drapes' edges); only then does the text shrink, to 44 px
+    let fpx = 76, bw = 800;
+    if (banner) {
+      if ('letterSpacing' in g) g.letterSpacing = '6px';
+      g.font = font(1000, fpx); let tw = g.measureText(banner).width;
+      bw = Math.max(800, Math.min(1140, tw + 120));
+      while (tw + 120 > bw && fpx > 44) { fpx -= 2; g.font = font(1000, fpx); tw = g.measureText(banner).width; }
+      if ('letterSpacing' in g) g.letterSpacing = '0px';
+    }
+    const bx0 = 960 - bw / 2, bx1 = 960 + bw / 2;
+    for (const sx of [-1, 1]) shape(g, () => { const x0 = sx < 0 ? bx0 : bx1; g.beginPath(); g.moveTo(x0, 112); g.lineTo(x0 + sx * 70, 112); g.lineTo(x0 + sx * 48, 150); g.lineTo(x0 + sx * 70, 188); g.lineTo(x0, 188); g.closePath(); }, P.goldSh, LW.small);
+    shape(g, () => rectP(g, bx0, 94, bw, 112), P.banner, LW.small, P.bannerSh, () => rectP(g, bx0, 182, bw, 24));
+    rectP(g, bx0 + 14, 106, bw - 28, 88); paint(g, null, 3, P.goldSh);
+    if (banner) { g.fillStyle = P.curtainDeep; g.textAlign = 'center'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = '6px'; g.font = font(1000, fpx); g.fillText(banner, 960 + 3, 152); if ('letterSpacing' in g) g.letterSpacing = '0px'; }
     else for (const sx of [-1, 0, 1]) { const cx = 960 + sx * 120; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 11 : 26; g.lineTo(cx + Math.cos(a) * r, 150 + Math.sin(a) * r); } g.closePath(); paint(g, P.gold, LW.detail); }
     // the stage: deck, front face with a teal skirt and gold scallops
     shape(g, () => polyP(g, [210, 668, 1710, 668, 1750, 740, 170, 740]), P.deck, LW.small, P.deckSh, () => polyP(g, [210, 668, 1710, 668, 1712, 680, 208, 680]));
