@@ -60,6 +60,14 @@ def main():
                      'query': VOICE_Q, 'alts': VOICE_ALTS})
     for name, a, b in STORY:
         jobs.append({'key': f'{name} {a:.1f}-{b:.1f}', 'op': 'match', 'path': mix, 'start': a, 'end': b, 'query': VOICE_Q, 'alts': VOICE_ALTS})
+    # the impacts the review of preview 3 could not hear in the mix: can earshot hear them now, over the voice?
+    for name, a0, b0, q in (('gavel (Judgment already passed)', 103.6, 105.0, 'a wooden gavel tapped on a table'),
+                            ('gavel (United Nations)', 283.4, 284.6, 'a wooden gavel tapped on a table'),
+                            ('door slams (Doctor, lawyer, engineer, four)', 155.8, 158.9, 'doors slamming shut'),
+                            ('NO stamps (No interview ... letter)', 9.2, 14.6, 'rubber stamps thumping'),
+                            ('paper slaps (the bills)', 214.5, 218.3, 'paper slapped down on a table')):
+        jobs.append({'key': f'impact: {name} {a0:.1f}-{b0:.1f}', 'op': 'match', 'path': mix, 'start': a0, 'end': b0,
+                     'query': 'a woman talking, with ' + q, 'alts': ['a woman talking over soft background music', 'a woman talking with no other sound']})
     jobs.append({'key': f'end screen {T - 8:.1f}-{T:.1f}', 'op': 'match', 'path': mix, 'start': T - 8.0, 'end': T,
                  'query': 'warm, playful music ending on a final chord', 'alts': ['a woman talking', 'a pop song with vocals', 'music cut off abruptly', 'silence']})
     jobs.append({'key': 'describe end screen', 'op': 'describe', 'path': mix, 'start': T - 8.0, 'end': T})

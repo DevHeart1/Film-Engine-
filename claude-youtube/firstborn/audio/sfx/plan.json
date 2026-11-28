@@ -389,6 +389,114 @@
   "how": "One Too Many's clink3 (a glass clink)",
   "dur_s": 0.407
  },
+ "crunch": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot apple/bite (seed 11, take 2), the first 0.6 s",
+  "dur_s": 0.573
+ },
+ "snore": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot snore/person (seed 11, take 3), the first 1.35 s, then a whistled exhale (900-1400-900 Hz, 0.8 s, -12 dB)",
+  "dur_s": 2.4
+ },
+ "snore_2": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot snore/person (seed 11, take 1), the first 1.35 s, then a whistled exhale (900-1400-900 Hz, 0.8 s, -12 dB)",
+  "dur_s": 2.4
+ },
+ "gulp": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a cartoon gulp: a 10 ms click, then a tone falling 520 -> 230 Hz in 0.12 s with a 180 Hz body",
+  "dur_s": 0.4
+ },
+ "water_slosh": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot splash/plunge (seed 11, take 2), 0.7 s",
+  "dur_s": 0.668
+ },
+ "chatter": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot cafe/busy (seed 11, take 1), 9.0-10.6 s",
+  "dur_s": 1.6
+ },
+ "moth": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot wings/flap (seed 11, take 2), raised 7 semitones by varispeed, 0.7 s",
+  "dur_s": 0.667
+ },
+ "sniff": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot gasp/breath (seed 11, take 1), the first 0.35 s",
+  "dur_s": 0.35
+ },
+ "huff": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot blow/puff (seed 11, take 1)",
+  "dur_s": 0.73
+ },
+ "sigh": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot sigh/person (seed 11, take 1), 0.15-2.2 s",
+  "dur_s": 2.05
+ },
+ "strain": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot floor/creak (seed 11, take 1)",
+  "dur_s": 0.925
+ },
+ "lid_creak": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot door/creak (seed 11, take 1), 0.9 s",
+  "dur_s": 0.9
+ },
+ "chairs": {
+  "source": "otm/chair2: \"Chair Scrape mp3\" by ME_Studios_Official, https://freesound.org/people/ME_Studios_Official/sounds/656682/",
+  "licence": "CC0",
+  "how": "One Too Many's chair2, the first 0.9 s",
+  "dur_s": 0.9
+ },
+ "laugh": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot laugh/person (seed 11, take 2), raised 1.5 semitones by varispeed, 1.9 s",
+  "dur_s": 1.669
+ },
+ "baby_hmm": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot baby/cry (seed 11, take 2), 0.95-1.5 s, low-passed at 3.5 kHz, soft 50 ms onset",
+  "dur_s": 0.55
+ },
+ "lab_beep": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "two 0.1 s sine beeps on B-flat6, 0.2 s apart",
+  "dur_s": 0.45
+ },
+ "door_slam": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot door/slam (seed 11, take 1)",
+  "dur_s": 0.623
+ },
+ "door_slam_2": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot door/slam (seed 11, take 2)",
+  "dur_s": 0.683
+ },
  "meter_1": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",

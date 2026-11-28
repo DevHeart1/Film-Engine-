@@ -23,7 +23,11 @@
   "air_floor_lufs": -62,
   "pan_max": 0.3,
   "screen_width_px": 1920,
-  "music_side_db": 3.0
+  "music_side_db": 3.0,
+  "impact_nudge_s": [
+   -0.125,
+   0.167
+  ]
  },
  "beds": {
   "music": {
@@ -261,25 +265,25 @@
   },
   "stamp": {
    "file": "stamp",
-   "rel_db": -9,
+   "rel_db": -3,
    "align": "peak",
    "variants": [
     {
      "if_kind": "yes",
      "file": "stamp_yes",
-     "rel_db": -10.5
+     "rel_db": -5
     },
     {
      "if_word": "^(born|promoted|management|yes)",
      "file": "stamp_yes",
-     "rel_db": -10.5
+     "rel_db": -5
     },
     {
      "if_word": "^passed",
-     "mute": true
+     "offset_s": 0.45
     }
    ],
-   "class": "story"
+   "class": "impact"
   },
   "camera_shutter": {
    "file": "camera_shutter",
@@ -338,9 +342,9 @@
   },
   "clang": {
    "file": "clang",
-   "rel_db": -11.5,
+   "rel_db": -8,
    "align": "start",
-   "class": "story"
+   "class": "impact"
   },
   "stomach_drop": {
    "file": "stomach_drop",
@@ -372,7 +376,12 @@
    "align": "start",
    "class": "pop"
   },
-  "sigh": null,
+  "sigh": {
+   "file": "sigh",
+   "rel_db": -17,
+   "align": "start",
+   "class": "story"
+  },
   "swell": {
    "file": "swell",
    "rel_db": -21,
@@ -471,7 +480,8 @@
    "variants": [
     {
      "if_word": "^parents",
-     "mute": true
+     "file": "baby_hmm",
+     "rel_db": -19
     }
    ]
   },
@@ -491,10 +501,10 @@
   },
   "ka_ching": {
    "file": "ka_ching",
-   "rel_db": -12,
+   "rel_db": -8,
    "align": "start",
    "after_speech": 0.4,
-   "class": "story"
+   "class": "impact"
   },
   "credit_alert": {
    "file": "credit_alert",
@@ -505,10 +515,10 @@
   },
   "gavel": {
    "file": "gavel",
-   "rel_db": -11,
+   "rel_db": -6,
    "align": "start",
    "after_speech": 0.5,
-   "class": "story",
+   "class": "impact",
    "variants": [
     {
      "if_kind": "one",
@@ -518,9 +528,9 @@
   },
   "gavel_1": {
    "file": "gavel_1",
-   "rel_db": -10,
+   "rel_db": -6,
    "align": "start",
-   "class": "story"
+   "class": "impact"
   },
   "coins": {
    "file": "coins",
@@ -530,22 +540,22 @@
   },
   "swoon": {
    "file": "swoon",
-   "rel_db": -17,
+   "rel_db": -12,
    "align": "start",
-   "class": "story"
+   "class": "impact"
   },
   "sting_1": {
    "file": "sting_1",
-   "rel_db": -12,
+   "rel_db": -9,
    "align": "start",
-   "class": "story"
+   "class": "impact"
   },
   "sting_2": {
    "file": "sting_2",
-   "rel_db": -14,
+   "rel_db": -11,
    "align": "start",
    "after_speech": 0.6,
-   "class": "story"
+   "class": "impact"
   },
   "meter": {
    "cycle": [
@@ -553,16 +563,16 @@
     "meter_2",
     "meter_3"
    ],
-   "rel_db": -14,
+   "rel_db": -10,
    "align": "start",
    "after_speech": 0.5,
-   "class": "story"
+   "class": "impact"
   },
   "stamp_yes": {
    "file": "stamp_yes",
-   "rel_db": -10.5,
+   "rel_db": -5,
    "align": "peak",
-   "class": "story",
+   "class": "impact",
    "variants": []
   },
   "calculator": {
@@ -572,7 +582,12 @@
    "align": "start",
    "class": "pop"
   },
-  "crunch": null,
+  "crunch": {
+   "file": "crunch",
+   "rel_db": -10,
+   "align": "start",
+   "class": "story"
+  },
   "soft_ding": {
    "file": "ding",
    "rel_db": -21,
@@ -581,7 +596,7 @@
   },
   "siren": {
    "file": "siren",
-   "rel_db": -15,
+   "rel_db": -12,
    "align": "start",
    "class": "story"
   },
@@ -591,7 +606,15 @@
    "align": "start",
    "class": "pop"
   },
-  "snore": null,
+  "snore": {
+   "cycle": [
+    "snore",
+    "snore_2"
+   ],
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
   "slow_clap": {
    "steps": [
     "clap"
@@ -610,15 +633,15 @@
   },
   "bank_bell": {
    "file": "bank_bell",
-   "rel_db": -14,
+   "rel_db": -8,
    "align": "start",
-   "class": "story"
+   "class": "impact"
   },
   "pot_lid": {
    "file": "pot_lid",
-   "rel_db": -12.5,
+   "rel_db": -7,
    "align": "start",
-   "class": "story"
+   "class": "impact"
   },
   "stir": {
    "file": "stir",
@@ -628,9 +651,9 @@
   },
   "thud": {
    "file": "thud",
-   "rel_db": -20,
+   "rel_db": -14,
    "align": "start",
-   "class": "pop"
+   "class": "story"
   },
   "clock_tick": {
    "file": "clock_tick",
@@ -712,18 +735,18 @@
     {
      "if_word": "^when$",
      "file": "sting_2",
-     "rel_db": -14,
+     "rel_db": -11,
      "align": "start",
      "after_speech": 0.6,
-     "class": "story"
+     "class": "impact"
     }
    ]
   },
   "cross": {
    "file": "stamp",
-   "rel_db": -9,
+   "rel_db": -3,
    "align": "peak",
-   "class": "story",
+   "class": "impact",
    "variants": [
     {
      "if_word": "^fight",
@@ -734,20 +757,90 @@
     }
    ]
   },
-  "baby_breath": null,
-  "baby_hmm": null,
-  "gulp": null,
-  "huff": null,
-  "sniff": null,
-  "strain": null,
-  "argue": null,
-  "whisper": null,
-  "laugh": null,
-  "water_slosh": null,
-  "lid_creak": null,
-  "chairs": null,
-  "lab_beep": null,
-  "moth": null,
+  "baby_breath": {
+   "file": "swell",
+   "rel_db": -15,
+   "align": "start",
+   "class": "story"
+  },
+  "baby_hmm": {
+   "file": "baby_hmm",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
+  "gulp": {
+   "file": "gulp",
+   "rel_db": -11,
+   "align": "start",
+   "class": "story"
+  },
+  "huff": {
+   "file": "huff",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
+  "sniff": {
+   "file": "sniff",
+   "rel_db": -15,
+   "align": "start",
+   "class": "story"
+  },
+  "strain": {
+   "file": "strain",
+   "rel_db": -17,
+   "align": "start",
+   "class": "story"
+  },
+  "argue": {
+   "file": "chatter",
+   "rel_db": -15,
+   "align": "start",
+   "class": "story"
+  },
+  "whisper": {
+   "file": "chatter",
+   "rel_db": -17,
+   "align": "start",
+   "class": "story"
+  },
+  "laugh": {
+   "file": "laugh",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story"
+  },
+  "water_slosh": {
+   "file": "water_slosh",
+   "rel_db": -15,
+   "align": "start",
+   "class": "story"
+  },
+  "lid_creak": {
+   "file": "lid_creak",
+   "rel_db": -17,
+   "align": "start",
+   "class": "story"
+  },
+  "chairs": {
+   "file": "chairs",
+   "rel_db": -17,
+   "align": "start",
+   "class": "story"
+  },
+  "lab_beep": {
+   "file": "lab_beep",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story"
+  },
+  "moth": {
+   "file": "moth",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
   "clock_fast": {
    "file": "clock_tick",
    "rel_db": -19,
@@ -756,9 +849,44 @@
   },
   "thud_big": {
    "file": "stamp",
-   "rel_db": -13,
+   "rel_db": -7,
+   "align": "peak",
+   "class": "impact"
+  },
+  "door_slide": {
+   "cycle": [
+    "door_slam",
+    "door_slam_2"
+   ],
+   "rel_db": -7,
+   "align": "peak",
+   "class": "impact"
+  },
+  "paper_slap": {
+   "cycle": [
+    "card_land_1",
+    "card_land_2",
+    "card_land_3"
+   ],
+   "rel_db": -7,
+   "align": "peak",
+   "class": "impact"
+  },
+  "sticky": {
+   "cycle": [
+    "card_land_1",
+    "card_land_2",
+    "card_land_3"
+   ],
+   "rel_db": -12,
    "align": "peak",
    "class": "story"
+  },
+  "record_scratch": {
+   "file": "wrong",
+   "rel_db": -9,
+   "align": "start",
+   "class": "impact"
   }
  },
  "cues_why": {
@@ -776,9 +904,10 @@
   "stings": "sting_1 (deadpan, falling) on \"the fourth one is also doctor\"; sting_2 (cheeky, rising) after \"Not if. When.\"",
   "crunch": "silent: mouth sounds under the narrator read badly",
   "engine_names": "The Engine's cue sheet names about 100 kinds of cue; aliases map each to one of the sounds here, so one sound serves a family of picture events (door_slide, card_flip, whoosh_small: the small whoosh; chalk, scribble, marker: a pop (a synthesised felt-tip stroke read as a zipper); paper_slap, sign_clack, frame_clack, sticky: the card slap).",
-  "mouth_sounds": "Silent on purpose: baby_breath, baby_hmm, gulp, huff, sniff, sigh, strain, argue, whisper, laugh (mouth sounds and voices under the narrator read badly), crunch (the same), snore (earshot's snore read as a dog growling), water_slosh, lid_creak, chairs, lab_beep, moth (picture gags the narration carries; fewer effects).",
-  "variants": "A stamp on 'born', 'promoted' or 'management' is the YES stamp (a badge); the stamp right after the gavel on 'passed' is muted (the gavel is the sound); a notify on 'First salary alert' or 'And he does' is the credit alert; the punch-in on 'When.' is the cheeky sting; the cross-out on 'fight' (Q08) is a soft pop, not the NO stamp; the baby_coo over the young parents in Q07 is muted (a cry would undercut the sincere part).",
-  "clock_tick": "The room goes silent: the music stops and a clock ticks (One Too Many CC0 tick and tock) until Mum swoons."
+  "mouth_sounds": "After the review of preview 3, every cue that is an on-screen sound action plays: the biscuit crunches, the snores (a whistle on the exhale), the gulp, the sniff, the sigh, the huff, the strain (wood creaking under the house), the sister's laugh, the gossip and the argument (a moment of cafe voices), the moth, the water slosh, the chairs, the lid creak, the baby's breath and \"hm\", the lab beep. None is silent: the one silence that is the joke (\"The room goes silent\") is the music's stop-down, and its clock still ticks.",
+  "variants": "A stamp on 'born', 'promoted' or 'management' is the YES stamp (a badge); the stamp after the gavel on 'passed' plays 0.45 s later, after the tok-tok; a notify on 'First salary alert' or 'And he does' is the credit alert; the punch-in on 'When.' is the cheeky sting; the cross-out on 'fight' (Q08) is a soft pop; the baby_coo over the young parents in Q07 is a soft 'hm', not a cry.",
+  "clock_tick": "The room goes silent: the music stops and a clock ticks (One Too Many CC0 tick and tock) until Mum swoons.",
+  "impacts": "Impacts and key gag hits (class impact: the stamps and cross-outs, the gavels, the door slams, the paper slaps, the sign flip sting, the ka-ching, the pot lid, the meter, the bank bell, the record-scratch nope, the swoon, the cheeky sting) sit about 8-10 dB under the voice as heard (review of preview 3). One that would land on a stressed syllable is nudged up to 3 frames earlier or 4 later, to the voice's quietest 10 ms in that window, rather than lowered (mix.impact_nudge_s; report.json lists each nudge). Pops, whooshes, the murmur and the sincere part stay soft."
  },
  "aliases": {
   "buzz": "phone_buzz",
@@ -854,7 +983,6 @@
   "heart": "grow",
   "chime": "soft_ding",
   "whoosh_small": "whoosh_2",
-  "record_scratch": "wrong",
   "baby_sneeze": "sneeze",
   "toddler_cry": "baby_cry",
   "cup_clink": "clink",
@@ -864,27 +992,24 @@
   "scribble": "pop",
   "alarm_short": "battery_low",
   "alarm_step": "meter",
-  "frame_clack": "card_land",
   "school_bell": "soft_ding",
-  "paper": "card_land",
   "envelope": "pop",
-  "door_slide": "whoosh_2",
   "sign_flip": "sting_1",
   "calendar_flip": "page_flip",
   "warning": "wrong",
   "cheer_crowd": "applause",
   "cha_ching": "ka_ching",
   "counter_tick": "button_click",
-  "paper_slap": "card_land",
   "unroll": "whoosh",
-  "sign_clack": "card_land",
   "choir_ahh": "bulb",
   "card_flip": "whoosh_2",
   "set_down": "thud",
-  "sticky": "card_land",
   "cheer_small": "grow",
   "soften": "grow",
   "fanfare_small": "grow",
-  "marker": "pop"
+  "marker": "pop",
+  "sign_clack": "paper_slap",
+  "frame_clack": "paper_slap",
+  "paper": "paper_slap"
  }
 }
