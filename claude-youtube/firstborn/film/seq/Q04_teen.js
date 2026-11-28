@@ -83,9 +83,9 @@
           const up = seg(t, T.told, T.told + 0.4, 'outBack'), h = c.fig('hero', TEEN({ x: 960, y: 1000, s: 1.25, face: 1, pose: up > 0 ? 'hold_card' : 'shrug', expr: 'confused', turn: 0, look: [0, 0] }));
           if (up > 0) { const hl = h.A.handL, hr = h.A.handR; GFX.at(c.g, (hl[0] + hr[0]) / 2, Math.min(hl[1], hr[1]) - 60, { s: up, a: 1 }, q => { GFX.envelope(q, 0, 0, 1.3, false); q.beginPath(); q.arc(0, 0, 24, 0, Math.PI * 2); GFX.inked(q, '#D9443B', 4); }); }
         } },
-      { at: T.careers, name: 'three doors: DOCTOR, LAWYER, ENGINEER, each lighting on its word', in: { type: 'wipe', dir: 'left' }, push: { from: 1, to: 1.05, x: 960, y: 520 },
+      { at: T.careers, name: 'an empty corridor through "three choices"; then DOCTOR, LAWYER, ENGINEER, each door slamming in on its word', in: { type: 'wipe', dir: 'left' }, push: { from: 1, to: 1.05, x: 960, y: 520 },
         draw(c) {
-          const t = c.t; const n = 3 * seg(t, T.careers + 0.2, T.three + 0.4);
+          const t = c.t; const n = seg(t, T.doctor - 0.12, T.doctor + 0.12) + seg(t, T.lawyer - 0.12, T.lawyer + 0.12) + seg(t, T.engineer - 0.12, T.engineer + 0.12);
           const lit = t > T.engineer ? 2 : t > T.lawyer ? 1 : t > T.doctor ? 0 : -1;
           if (STAGE.kit('doorTrio')) c.set('doorTrio', { labels: ['Doctor', 'Lawyer', 'Engineer'], n, glow: lit, t });
           else { c.set('plain', {}); const d = (label, icon, t0) => ({ label, icon, k: seg(t, t0 - 0.25, t0 + 0.25), lit: seg(t, t0, t0 + 0.2) * (1 - 0.6 * seg(t, t0 + 0.6, t0 + 1.0)) });

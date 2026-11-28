@@ -70,7 +70,7 @@
       { at: T.no1, name: 'the job card fills the frame: each perk crossed out on its word', in: { type: 'slide', dir: 'left' }, push: { from: 1, to: 1.05, x: 960, y: 600 },
         draw(c) {
           c.set('plain', {}); const t = c.t;
-          STAGE.jobCard(c, 960, 548, 1.08, { rows: ROWS.map(([label, t0]) => ({ label, k: seg(t, t0 + 0.08, t0 + 0.5) })) });
+          STAGE.jobCard(c, 960, 548, 1.08, { rows: ROWS.map(([label, t0]) => ({ label, k: seg(t, t0 - 0.04, t0 + 0.32) })) });
         } },
       { at: T.because, name: 'the baby eyes the card in the cot, puzzled: this job has no way out', push: { from: 1.02, to: 1.12, x: 900, y: 600 },
         draw(c) {

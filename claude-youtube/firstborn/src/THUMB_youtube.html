@@ -15,7 +15,10 @@
                               family queue reaching in at the window: Mum with her phone, a cousin with the school fees,
                               an uncle with a hospital bill.                            (pairs with title 3, "Why the Firstborn... Always Tired")
    node tools/shoot.js "src/THUMB_youtube.html?v=a" thumbs/thumb_a.png 1280 720 1500, then JPG (quality 92) and delete the PNG.
-   ?guide=1 marks the timestamp corner. Drawn here, not in the kits: the big house, the rice pot, the cot, the bills, the bunting. */
+   ?guide=1 marks the timestamp corner. The other query numbers (hs, hx, th, bs, top...) are the layout knobs used while
+   composing; their defaults are the delivered posters. ?v=a&kid=stand stands the siblings up; ?v=b&bunt=1 adds WELCOME-party bunting.
+   Drawn here, not in the kits: the big house, the rice pot, the cot, the bills, the bunting, the teller's glass and counter.
+   The cast comes live from kit/pov.js: re-render after a change to the characters. Contact sheet: thumbs/SHEET_thumbs.jpg. */
 window.addEventListener('load', async () => {
   const Q = new URLSearchParams(location.search);
   const v = (Q.get('v') || 'a').toLowerCase();
@@ -130,7 +133,7 @@ window.addEventListener('load', async () => {
     vignette('#8A4410', 0.3);
 
     const P = k => Q.get(k) != null ? +Q.get(k) : null;
-    const HS = P('hs') || 1.25, HXh = P('hx') || 700, HYh = P('hy') || 610;   // the hero: scale, where the head goes
+    const HS = P('hs') || 1.36, HXh = P('hx') || 700, HYh = P('hy') || 585;   // the hero: scale, where the head goes
     const noBack = o => { const p = POV.POSES.house(o); delete p.back; return p; };
     const heroOpts = { x: 0, y: 0, scale: HS, facing: -1, pose: noBack, lw: FLW, look: [P('lx') != null ? P('lx') : 0.25, P('ly') != null ? P('ly') : -0.15],
       expr: { brows: { lift: 0.05, tilt: 0.21, arch: 0.06, thick: 1.3 }, eyes: { r: 1.14, pupil: 0.66 }, sweat: 1, mouth: { k: 'grit', w: 0.25, h: 0.13 } }, face: {} };
@@ -139,10 +142,10 @@ window.addEventListener('load', async () => {
     const A0 = POV.figure(dry, 'hero', heroOpts);
     // the back: from the pelvis toward the head; the house rests across it
     const P0 = A0.pelvis, Hd = A0.head, L = Math.hypot(Hd[0] - P0[0], Hd[1] - P0[1]), d = [(Hd[0] - P0[0]) / L, (Hd[1] - P0[1]) / L], n = [-d[1], d[0]];
-    const bt = P('bt') || 0.3, bn = P('bn') || 96;
+    const bt = P('bt') || 0.34, bn = P('bn') || 96;
     const B = [P0[0] + d[0] * L * bt + n[0] * bn * HS, P0[1] + d[1] * L * bt + n[1] * bn * HS];
     const th = P('th') || 0.42; if (P('phx')) PH_X = P('phx'); if (P('phl')) PH_L = P('phl');
-    house(B[0], B[1], th, P('s') || 0.8, P('ks') || 0.86, P('ky') || -488);
+    house(B[0], B[1], th, P('s') || 0.84, P('ks') || 0.88, P('ky') || -488);
     // the hero over it
     POV.figure(g, 'hero', heroOpts);
     // sweat flying off the head, strain marks
@@ -157,7 +160,7 @@ window.addEventListener('load', async () => {
   }
   // the family house (a bungalow with a hip roof), base centre (x, y), rotated th, scale s; the siblings on its ridge,
   // a pot of rice and a ringing phone hanging off its eaves
-  let PH_X = 250, PH_L = 290, KID = 'stand';
+  let PH_X = 196, PH_L = 262;
   function house(x, y, th, s, ks, ky) {
     const M = (px, py) => [x + (px * Math.cos(th) - py * Math.sin(th)) * s, y + (px * Math.sin(th) + py * Math.cos(th)) * s];
     const lw = 8;

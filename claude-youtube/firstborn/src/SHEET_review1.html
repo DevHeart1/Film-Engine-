@@ -30,20 +30,20 @@ window.addEventListener('load', () => {
 
   band(700, 680, '#F4EFE6', "CRAYON · SCRIBBLE · EMPTY WALLET");
   const r2 = 1300, wallX = 900;
-  POV.figure(g, 'fb_brother.kid', { x: 150, y: r2, scale: 0.75, shadow: SH, holding: 'crayon', expr: 'smug' }); label('CRAYON', 150, r2 + 46, 22, "fb_brother.kid  holding 'crayon'");
+  POV.figure(g, 'fb_brother.kid', { x: 150, y: r2, scale: 0.75, shadow: SH, holding: 'crayon', expr: 'smug' }); label('CRAYON', 150, r2 + 46, 22, "holding 'crayon'");
   // a wall at the right of the kid; his crayon tip lands on it
   g.fillStyle = '#F6E2BE'; g.fillRect(wallX - 360, 790, 330, 510); g.strokeStyle = '#1c1c1c'; g.lineWidth = 3.4; g.strokeRect(wallX - 360, 790, 330, 510);
-  const j1 = POV.figure(g, 'fb_brother.kid', { x: 420, y: r2, scale: 0.75, shadow: SH, pose: 'scribble', phase: 0.2, prop: false });
-  if (j1.tool) POV.scribbles(g, j1.tool[0] + 40, j1.tool[1], { w: 150, h: 90, t: 0.8, lw: 6 });
-  POV.figure(g, 'fb_brother.kid', { x: 420, y: r2, scale: 0.75, pose: 'scribble', phase: 0.2 });
-  label('SCRIBBLE', 470, r2 + 46, 22, "pose 'scribble' (phase loops)  ·  anchors.tool + POV.scribbles");
+  POV.scribbles(g, 640, 1060, { w: 160, h: 100, t: 0.85, lw: 6 });   // what he has drawn so far, then him, his crayon tip on the wall
+  const j1 = POV.figure(g, 'fb_brother.kid', { x: 400, y: r2, scale: 0.75, shadow: SH, pose: 'scribble', phase: 0.2 });
+  if (j1.tool) { g.fillStyle = '#E5534B'; g.beginPath(); g.arc(j1.tool[0], j1.tool[1], 4, 0, 7); g.fill(); }
+  label('SCRIBBLE', 470, r2 + 46, 22, "pose 'scribble' · anchors.tool · POV.scribbles");
   POV.figure(g, 'hero', { x: 1120, y: r2, scale: 0.75, shadow: SH, holding: 'wallet_empty', expr: 'sad', phase: 0.35 }); label('EMPTY WALLET', 1120, r2 + 46, 22, "holding 'wallet_empty' (phase flies the moth)");
   POV.figure(g, 'fb_mum', { x: 1430, y: r2, scale: 0.75, shadow: SH, holding: 'wallet_empty', expr: 'worried', phase: 0.7, facing: -1 }); label('FACING -1', 1430, r2 + 46, 22, 'fb_mum');
   POV.wallet(g, 1720, r2 - 260, { s: 1.6, moth: 0.4 }); label('POV.wallet', 1720, r2 - 120, 22, '{ moth: 0..1 }');
   POV.crayon(g, 1650, r2 - 30, { s: 1.4, a: 0.5 }); POV.crayon(g, 1720, r2 - 30, { s: 1.4, a: 0.2, c: POV.C.paintBlue }); POV.crayon(g, 1790, r2 - 30, { s: 1.4, a: -0.2, c: POV.C.paintGreen }); label('POV.crayon', 1720, r2 + 46, 22, '{ c }');
 
   band(1380, 600, '#FFFFFF', 'THE SWOON, AS THE TIMELINE DRAWS IT (facing -1): DAD LEANS CLEAR');
-  [0.35, 0.65, 1].forEach((t, i) => { const x = 400 + i * 580; POV.swoonPair(g, { x, y: 1880, scale: 0.6, facing: -1, t, shadow: SH }); label('t = ' + t, x + 70, 1930, 22); });
+  [0.35, 0.55, 0.75, 1].forEach((t, i) => { const x = 330 + i * 450; POV.swoonPair(g, { x, y: 1900, scale: 0.52, facing: -1, t, shadow: SH }); label('t = ' + t, x + 70, 1930, 22); });
   window.FRAME_READY = true;
 });
 </script>

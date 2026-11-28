@@ -1681,21 +1681,21 @@
       g.save(); g.clip(inn); g.fillStyle = tc(o, C.walletInSh); g.fill(P([[sd * 6, 20], [sd * 80, 14], [sd * 80, 50], [sd * 6, 50]])); g.restore();
       [-24, -6].forEach(yy => polyline(g, [[sd * 12, yy], [sd * 70, yy - 3]], LW.detail * 0.75 / s)); polyline(g, [[sd * 10, 20], [sd * 76, 14]], LW.detail * 0.8 / s); });
     fs(g, P([[-6, -50], [6, -50], [6, 56], [-6, 56]]), tc(o, C.walletSh), lw * 0.7);
-    if (o.moth) { const t = o.moth === true ? 0.5 : o.moth, mx = 26 + 30 * Math.sin(t * 9), my = -70 - t * 90, fl = Math.abs(Math.sin(t * 40));
+    if (o.moth) { const t = o.moth === true ? 0.5 : o.moth, mx = 70 + 70 * t + 14 * Math.sin(t * 9), my = -64 - t * 70, fl = Math.abs(Math.sin(t * 40));
       g.save(); g.translate(mx, my); [-1, 1].forEach(sd => fs(g, ell(sd * 11, 0, 12, 7 + 4 * fl, sd * 0.5), tc(o, C.moth), lw * 0.6)); fs(g, ell(0, 0, 4, 9), tc(o, '#6B5D4C'), 0); g.restore(); }
     g.restore();
   };
   Object.assign(HOLD, {
-    crayon: p => ({ armR: { ik: [60, -120], bend: -1, fl: 0.7, hand: 'fist', flip: -1, hrot: -0.2 }, prop: { k: 'crayon', hand: 'R', along: 14, align: true, a: 0.6, s: 1, tipLen: 50 } }),
+    crayon: p => ({ armR: { ik: [70, -150], bend: -1, fl: 0.66, hand: 'fist', flip: -1, hrot: -0.2 }, prop: { k: 'crayon', hand: 'R', along: 14, align: true, a: 0.5, s: 1.25, tipLen: 50 } }),
     // both hands hold it open at the chest, the empty inside toward us; phase flies the moth
-    wallet_empty: (p, o) => ({ head: Object.assign({}, p.head, { nod: 0.3 }), armL: { ik: [-74, -150], bend: 1, fl: 0.62, hand: 'hold', flip: -1, hrot: -1.1 }, armR: { ik: [74, -150], bend: -1, fl: 0.62, hand: 'hold', flip: 1, hrot: 1.1 },
-      prop: { k: 'wallet', at: [0, -164], s: 1.05, moth: o && o.phase != null ? (o.phase % 1) : true } }),
+    wallet_empty: (p, o) => ({ head: Object.assign({}, p.head, { nod: 0.3 }), armL: { ik: [-96, -136], bend: 1, fl: 0.7, hand: 'hold', flip: -1, hrot: -1.1 }, armR: { ik: [96, -136], bend: -1, fl: 0.7, hand: 'hold', flip: 1, hrot: 1.1 },
+      prop: { k: 'wallet', at: [0, -150], s: 1.22, moth: o && o.phase != null ? (o.phase % 1) : true } }),
   });
   // scribbling on the wall in front of him (the facing side): crayon at shoulder height, the hand looping with phase; anchors.tool = the crayon tip
   POSES.scribble = o => {
     const p = o.phase || 0, lx = 18 * Math.cos(TAU * p * 2), ly = 14 * Math.sin(TAU * p * 3);
     return Object.assign({ stance: 'front', expr: 'smug', head: { turn: 0.55, tilt: 0.04 }, armL: { a: -0.12, e: 0.05, hand: 'relax', hs: 1.1 },
-      armR: { ik: [188 + lx, -212 + ly], bend: 1, ul: 1, fl: 1, hand: 'fist', flip: 1, hrot: 0 }, prop: { k: 'crayon', hand: 'R', along: 12, align: true, a: 0, s: 1, tipLen: 50 } }, STAND_LEGS);
+      armR: { ik: [282 + lx, -206 + ly], bend: 1, ul: 1, fl: 1, hand: 'fist', flip: 1, hrot: 0 }, prop: { k: 'crayon', hand: 'R', along: 12, align: true, a: 0, s: 1.2, tipLen: 50 } }, STAND_LEGS);
   };
 
   // ---- expressions added
@@ -1951,13 +1951,13 @@
     const k = clamp(o.t == null ? 1 : o.t, 0, 1), e = k * k * (3 - 2 * k), f = o.facing === -1 ? -1 : 1, s = o.scale || 1;
     const x = o.x == null ? 960 : o.x, y = o.y == null ? 960 : o.y, mumId = o.mum || 'fb_mum', dadId = o.dad || 'fb_dad';
     const mumH = (CAST[mumId] && CAST[mumId].h) || 1, dadH = (CAST[dadId] && CAST[dadId].h) || 1;
-    const th = -f * 0.4 * e, dadX = x - f * 250 * s, ms = s * mumH, ds = s * dadH;
+    const th = -f * 0.6 * e, dadX = x - f * 300 * s, ms = s * mumH, ds = s * dadH, dLean = -(0.12 * e + 0.16 * Math.sin(PI * e));   // he leans back as she falls, so his face stays clear of her headwrap
     const mumPt = p => { const q = rot([f * p[0] * ms, (p[1] - 330) * ms], th); return [x + q[0], y + q[1]]; };   // Mum's body space -> world
-    const toDad = w => [(w[0] - dadX) * f / ds, (w[1] - y) / ds + 330];
+    const toDad = w => [(w[0] - dadX) * f / ds, (w[1] - y) / ds + 330];   // his pelvis space (his lean only tilts the torso; arm targets stay in pelvis space)
     const rest = { R: [92, 27], L: [-92, 27] };
-    const tR = lerp2(rest.R, toDad(mumPt([-74, -176])), e), tL = lerp2(rest.L, toDad(mumPt([-70, -80])), e);
-    const dadOpts = { x: dadX, y, scale: s, facing: f, pose: 'stand', expr: o.dadExpr || (e > 0.2 ? 'scared' : 'surprised'), look: [0.9, -0.1 + 0.3 * e], tint: o.tint, shadow: o.shadow, blink: o.blink,
-      override: { armR: { ik: tR, bend: -1, ul: 1, fl: 1, hand: 'flat', flip: -1, hrot: 0.3 }, armL: { ik: tL, bend: 1, hand: 'flat', flip: -1, hrot: -0.2 }, head: { tilt: -0.2 * Math.sin(PI * e) - 0.08 * e, sink: -14 * Math.sin(PI * e) } }, turn: 0.35 };
+    const tR = lerp2(rest.R, toDad(mumPt([-70, -190])), e), tL = lerp2(rest.L, toDad(mumPt([-70, -60])), e);
+    const dadOpts = { x: dadX, y, scale: s, facing: f, pose: po => Object.assign(POSES.stand(po), { lean: dLean }), expr: o.dadExpr || (e > 0.2 ? 'scared' : 'surprised'), look: [0.9, -0.1 + 0.3 * e], tint: o.tint, shadow: o.shadow, blink: o.blink,
+      override: { armR: { ik: tR, bend: -1, ul: 1, fl: 1, hand: 'flat', flip: -1, hrot: 0.3 }, armL: { ik: tL, bend: 1, hand: 'flat', flip: -1, hrot: -0.2 }, head: { tilt: 0.1 * e } }, turn: 0.4 };
     const dadOut = figure(g, dadId, dadOpts);
     if (o.shadow) { g.fillStyle = o.shadow; g.fill(ell(x - f * 40 * s * e, y, 100 * s, 15 * s)); }
     g.save(); g.translate(x, y); g.rotate(th);

@@ -78,16 +78,18 @@
           cot(c, { expr: 'neutral', look: [0.6, -0.4] });
           const hd = d.A.handL, hr = d.A.handR; GFX.manual(c.g, (hd[0] + hr[0]) / 2 - 30, Math.min(hd[1], hr[1]) - 40, 0.62, { rot: -0.15 });
         } },
-      { at: T.sneeze, name: 'close on the baby: a sneeze; "emergency": the siren, the parents rush in', push: { from: 1, to: 1.04 },
+      { at: T.sneeze, name: 'home: the baby sneezes in young Mum\'s arms on the sofa; "emergency": the siren, Dad rushes in, the camera pulls back', push: { from: 1, to: 1.03 },
         draw(c) {
-          const t = c.t, a = c.anchor('maternity', 'cot', [860, 652]); const em = t > T.emergency; if (em) c.impact(T.emergency, 0.35, 10);
-          c.camera({ x: a.x, y: a.y - 90, zoom: 2.2 }); c.set('maternity', {});
-          const sn = T.sneezeW + 0.18; const pre = seg(t, T.sneezeW - 0.3, sn), post = t > sn && t < sn + 0.5;
-          const b = cot(c, { expr: post ? 'sneeze' : pre > 0.2 && t < sn ? 'sneeze_pre' : em ? 'surprised' : 'neutral', dy: post ? -10 : 0 });
-          if (t > sn && t < sn + 0.9) { const hd = ART.head('hero', b), k = seg(t, sn, sn + 0.6); c.g.save(); c.g.globalAlpha = 1 - k; c.g.fillStyle = '#BFE3F2'; for (let i = 0; i < 9; i++) { const ang = -0.6 + i * 0.15; c.g.beginPath(); c.g.arc(hd.x + Math.cos(ang) * (hd.r + 80 * k + i * 6), hd.y + Math.sin(ang) * 60 * k + 10, 7, 0, Math.PI * 2); c.g.fill(); } c.g.restore(); }
-          if (em) { GFX.siren(c.g, a.x + 330, a.y - 260, 0.9, Math.floor(t * 6) % 2); const k = ease.outBack(seg(t, T.emergency, T.emergency + 0.4));
-            c.fig('mum', { young: true, x: a.x - 520 + 180 * k, y: a.y + 330, s: 1, face: 1, expr: 'scared', pose: 'hand_mouth', turn: 0.5, look: [1, 0.4] });
-            c.fig('dad', { young: true, x: a.x + 560 - 180 * k, y: a.y + 330, s: 1, face: -1, expr: 'scared', pose: 'shrug', turn: 0.5, look: [1, 0.4] }); }
+          const t = c.t, em = t > T.emergency, D = { tod: 'day' }; if (em) c.impact(T.emergency, 0.35, 10);
+          const zk = ease.inOutCubic(seg(t, T.emergency - 0.1, T.emergency + 0.45)), a = c.anchor('home', 'sofaL', [820, 738]);
+          c.camera({ x: lerp(a.x + 60, 1000, zk), y: lerp(560, 560, zk), zoom: lerp(2.0, 1.15, zk) }); c.set('home', D);
+          const sn = T.sneezeW + 0.18, pre = t > T.sneezeW - 0.35 && t < sn, post = t >= sn && t < sn + 0.55;
+          const m = STAGE.holdBaby(c, 'mum', { young: true, x: a.x, y: 990, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', expr: em ? 'scared' : post ? 'surprised' : 'happy', look: em ? [1, -0.1] : [0.5, 0.9], tremble: em ? 2 : 0 },
+            'hero', { expr: post ? 'sneeze' : pre ? 'sneeze_pre' : em ? 'surprised' : 'neutral' });
+          c.setFront('home', D);
+          if (t > sn && t < sn + 0.9) { const hl = m.A.handL, hr = m.A.handR, bx = (hl[0] + hr[0]) / 2 + 80, by = Math.min(hl[1], hr[1]) - 60, k = seg(t, sn, sn + 0.6); c.g.save(); c.g.globalAlpha = 1 - k; c.g.fillStyle = '#BFE3F2'; for (let i = 0; i < 9; i++) { const ang = -0.6 + i * 0.15; c.g.beginPath(); c.g.arc(bx + Math.cos(ang) * (30 + 90 * k + i * 6), by + Math.sin(ang) * 60 * k, 7, 0, Math.PI * 2); c.g.fill(); } c.g.restore(); }
+          if (em) { GFX.siren(c.g, 1250, 300, 0.9, Math.floor(t * 6) % 2); const wk = walk(t, T.emergency, T.emergency + 0.6, 1750, 1260, { s: 1, acc: 0.1 });
+            c.fig('dad', { young: true, x: wk.x, y: 990, s: 1.02, face: -1, pose: wk.moving ? 'run' : 'shrug', phase: (t - T.emergency) * 1.8, expr: 'scared', turn: 0.5, look: [1, 0.3] }); }
         } },
       { at: T.carry, name: 'the parents run for the hospital: Dad with a bag "like they are relocating", Mum with the baby', in: { type: 'wipe', dir: 'right' }, push: { from: 1, to: 1.04 },
         draw(c) {
@@ -109,16 +111,18 @@
           c.fig('hero', { age: 'toddler', x: 1530, y: 1000, s: 1, face: -1, pose: 'stand', expr: 'neutral', turn: EYE.turn, look: [1, 0.3], tint });
           STAGE.tag(c, 1480, 200, '3 YEARS LATER', { t0: T.three + 0.1, t1: T.three + 2.0, size: 60, fill: '#FFF4E3', anim: 'slide' });
         } },
-      { at: T.water, name: '"Give him water": Mum hands a cup sideways without looking up; the little hero side-eyes us', push: { from: 1.3, to: 1.38, x: 1060, y: 640 },
+      { at: T.water, name: '"Give him water": Mum holds out a cup without looking up from her phone; the toddler brother takes it; the little hero glares', push: { from: 1.28, to: 1.34, x: 1080, y: 640 },
         draw(c) {
           const t = c.t; c.set('home', { tod: 'evening' }); const a = c.anchor('home', 'sofaL', [820, 738]); const tint = ART.tintFor(c, 'home');
-          const k = ease.outBack(seg(t, T.water, T.water + 0.4));
-          const cupOut = !!(POV && POV.HOLD && POV.HOLD.cup_out) && k > 0.3;
-          const m = c.fig('mum', { young: true, x: a.x, y: 990, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', hold: cupOut ? 'cup_out' : 'phone', expr: 'neutral', look: [-0.2, 0.9], turn: 0.1, talk: [T.water, Wend('water')], tint,
-            override: cupOut ? { armL: { ik: [40, -150], bend: 1, fl: 0.62, hand: 'hold', flip: -1, hrot: -0.3 } } : null });
-          if (cupOut) { const hl = m.A.handL; if (POV.PROPS.phone) POV.PROPS.phone(c.g, hl[0] + 6, hl[1] - 26, { s: 0.85, a: -0.2, screen: 1 }); }
+          const out = t > T.water + 0.1, given = t > T.water + 0.95, kitCup = !!(POV && POV.HOLD && POV.HOLD.cup_out);
+          const m = c.fig('mum', { young: true, x: a.x, y: 990, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', hold: out && !given && kitCup ? 'cup_out' : 'phone', expr: 'neutral', look: [-0.2, 0.9], turn: 0.1, talk: [T.water, Wend('water')], tint,
+            override: out && !given && kitCup ? { armL: { ik: [40, -150], bend: 1, fl: 0.62, hand: 'hold', flip: -1, hrot: -0.3 } } : null });
+          if (out && !given && kitCup) { const hl = m.A.handL; if (POV.PROPS.phone) POV.PROPS.phone(c.g, hl[0] + 6, hl[1] - 26, { s: 0.85, a: -0.2, screen: 1 }); }
           c.setFront('home', { tod: 'evening' });
-          c.fig('hero', { age: 'toddler', x: 1330, y: 1000, s: 1, face: -1, pose: 'stand', tint, expr: t > T.water + 0.6 ? 'confused' : 'neutral', turn: t > T.water + 0.6 ? 0 : 0.5, look: t > T.water + 0.6 ? [-0.2, 0] : [1, 0.2] });
+          const reach = seg(t, T.water + 0.35, T.water + 0.8);
+          c.fig('brother', { age: 'toddler', x: 1120, y: 1000, s: 1.05, face: -1, tint, pose: 'stand', hold: given ? 'cup' : undefined, expr: given ? 'happy' : 'neutral', turn: 0.5, look: given ? [0.2, 0.6] : [1, -0.4],
+            override: !given && reach > 0 ? { armR: { ik: [60 + 110 * reach, -150 - 50 * reach], bend: 1, ul: 0.95, hand: 'open', flip: 1, hrot: -0.4 } } : null });
+          c.fig('hero', { age: 'toddler', x: 1420, y: 1000, s: 1.05, face: -1, pose: 'stand', tint, expr: t > T.water + 0.6 ? 'firm' : 'neutral', turn: t > T.water + 0.6 ? 0.1 : 0.5, look: t > T.water + 0.6 ? [-0.3, 0] : [1, 0.2], faceOver: t > T.water + 0.6 ? { browL: { lift: -0.05, tilt: -0.08 } } : null });
         } },
       { at: T.version, name: 'the update window over the baby: FIRSTBORN v1.0; bugs crawl out', in: { type: 'slide', dir: 'left' }, push: { from: 1, to: 1.08, x: 960, y: 520 },
         draw(c) {

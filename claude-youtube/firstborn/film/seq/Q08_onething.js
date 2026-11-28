@@ -45,7 +45,7 @@
       S.cue('sticky', T.person, { x: 1490 }); S.cue('cheer_small', T.waiting, { x: 960 });
     },
     shots: [
-      { at: T.start, name: 'the hero with the house on his back, under the weight', in: 'fade', push: { from: 1, to: 1.05, x: 960, y: 520 },
+      { at: T.start, name: 'the hero with the house on his back, under the weight', in: 'cut', push: { from: 1, to: 1.05, x: 960, y: 520 },
         draw(c) {
           const t = c.t; c.set('plain', {}); const KHo = !!(POV && POV.POSES && POV.POSES.house);
           if (!KHo) GFX.house(c.g, 930, 1020 - 600 + 30, 1.05, { rot: -0.04 });
