@@ -225,33 +225,33 @@ window.addEventListener('load', async () => {
     burst(960, 600, '#8FCBE2', '#A6D8EA', 30, 0.03);
     glow(960, 640, 780, '#F4FCFF', 0.6);
     vignette('#2A6A85', 0.3);
-    if (!Q.get('nobunt')) bunting(230, 1690, P('buy') || 292, P('bsag') || 70, P('bfl') || 92);
+    if (Q.get('bunt')) bunting(230, 1690, P('buy') || 292, P('bsag') || 70, P('bfl') || 92);
 
     // young Mum and Dad behind the cot, beaming
-    const PS = P('ps') || 1.32;
-    POV.figure(g, 'fb_mum.young', { x: P('mx') || 520, y: 1395, scale: PS, pose: 'pray', expr: 'happy', lw: FLW, look: [0.6, 0.4], face: { mouth: { k: 'grin', w: 0.36 } } });
-    POV.figure(g, 'fb_dad.young', { x: P('dx') || 1400, y: 1395, scale: PS, facing: -1, pose: 'thumbs_up', expr: 'happy', lw: FLW, look: [0.6, 0.4] });
+    const PS = P('ps') || 1.25;
+    POV.figure(g, 'fb_mum.young', { x: P('mx') || 410, y: 1395, scale: PS, pose: 'pray', expr: 'happy', lw: FLW, look: [0.6, 0.4], face: { mouth: { k: 'grin', w: 0.36 } } });
+    POV.figure(g, 'fb_dad.young', { x: P('dx') || 1445, y: 1395, scale: PS, facing: -1, pose: 'thumbs_up', expr: 'happy', lw: FLW, look: [0.6, 0.4] });
 
     // the cot (a clear bassinet), the baby sitting up in it
-    const cx = 960, rimY = P('rim') || 872, cw = P('cw') || 820;
+    const cx = 960, rimY = P('rim') || 905, cw = P('cw') || 900;
     cotBack(cx, rimY, cw);
-    const bs = P('bs') || 3.3;
-    const baby = POV.figure(g, 'hero.newborn', { x: cx, y: P('by') || 935, scale: bs, pose: 'held', rot: 0.0, lw: FLW, fists: true, look: [0, 0.05],
+    const bs = P('bs') || 4.0;
+    const baby = POV.figure(g, 'hero.newborn', { x: cx, y: P('by') || 1010, scale: bs, pose: 'held', rot: 0.0, lw: FLW, fists: true, look: [0, 0.05],
       expr: { brows: { lift: 0.14, tilt: 0.2, arch: 0.12, thick: 1.15 }, eyes: { r: 1.2, pupil: 0.56 }, mouth: { k: 'o', w: 0.07, h: 0.09 } } });
     cotFront(cx, rimY, cw);
     // the FIRSTBORN badge on its lanyard round his neck, hanging over the rim
-    const k = baby.scale, bx = cx + 6, by = baby.head[1] + (P('bdy') || 172) * k, bsc = P('bsc') || 0.66;
-    SETS.badge(g, bx, by, { text: 'FIRSTBORN', lanyard: true, strap: (P('st') || 100), swing: -0.05, scale: bsc });
+    const k = baby.scale, bx = cx + 6, by = baby.head[1] + (P('bdy') || 150) * k, bsc = P('bsc') || 0.8;
+    SETS.badge(g, bx, by, { text: 'FIRSTBORN', lanyard: true, strap: (P('st') || 88), swing: -0.05, scale: bsc });
     // sweat drop and surprise ticks on the baby
     const hx = baby.head[0], hy = baby.head[1], R = baby.headR;
-    sweat(hx + R * 0.86, hy - R * 0.5, 24, 0.5);
-    ticks(hx, hy, [[PI * 1.25, R + 22, R + 66], [PI * 1.5, R + 22, R + 72], [PI * 1.75, R + 22, R + 66]], 8);
+    sweat(hx + R * 0.86, hy - R * 0.5, 28, 0.5);
+    ticks(hx, hy, [[PI * 1.24, R + 22, R + 70], [PI * 1.06, R + 26, R + 70], [PI * 0.9, R + 26, R + 62]], 9);
     // the job offer, propped against the cot
-    SETS.jobCard(g, { x: P('jx') || 1560, y: P('jy') || 745, scale: P('js') || 0.47, rot: 0.1, badge: false, sign: true,
+    SETS.jobCard(g, { x: P('jx') || 1630, y: P('jy') || 790, scale: P('js') || 0.42, rot: 0.1, badge: false, sign: true,
       lines: ['No interview', 'No contract', { text: 'No salary', strike: 1 }] });
     // sparkles round the badge
     const bh = 432 * bsc;
-    sparkle(bx - 175, by + bh * 0.55, 26, '#FFFFFF'); sparkle(bx + 160, by + bh * 0.8, 20, '#FFE27A'); sparkle(bx + 150, by + bh * 0.2, 14, '#FFFFFF');
+    sparkle(bx - 190, by + bh * 0.5, 30, '#FFFFFF'); sparkle(bx + 178, by + bh * 0.78, 24, '#FFE27A'); sparkle(bx + 168, by + bh * 0.18, 16, '#FFFFFF');
 
     hookLine([["CAN'T ", '#FFFFFF'], ['RESIGN', '#FFD447']], 960, 205, 190);
   }
@@ -298,10 +298,10 @@ window.addEventListener('load', async () => {
     burst(1330, 470, '#EE6A3C', '#F4874B', 26, 0.08);
     glow(1330, 470, 700, '#FFD9A0', 0.5);
     vignette('#5A1A0C', 0.4);
-    const TOP = 820;                                                   // the counter top
+    const TOP = P('top') || 880;                                       // the counter top
 
     // behind the counter: the hero, smiling through it all (tired eyes, the customer-service grin)
-    const TX = P('tx') || 1330, HS = P('hs') || 1.36, TY = P('ty') || 1436;
+    const TX = P('tx') || 1330, HS = P('hs') || 1.6, TY = P('ty') || 1600;
     const ikH = (wx, wy) => [(wx - TX) / HS, (wy - (TY - 330 * HS)) / HS];
     const hero = POV.figure(g, 'hero', { x: TX, y: TY, scale: HS, pose: 'stand', lw: FLW, look: [-0.3, 0.1],
       override: { armL: { ik: ikH(TX - 175, TOP - 18), bend: 1, ul: 0.95, fl: 0.9, hand: 'flat', flip: 1, hrot: 0.9 }, armR: { ik: ikH(TX + 175, TOP - 18), bend: -1, ul: 0.95, fl: 0.9, hand: 'flat', flip: -1, hrot: -0.9 } },
@@ -309,13 +309,13 @@ window.addEventListener('load', async () => {
     const R = hero.headR, hx = hero.head[0], hy = hero.head[1];
     grin(hx - R * 0.06, hy + R * 0.42, R);
     sweat(hx + R * 0.92, hy - R * 0.4, 24, 0.5);
-    counter(TX, TOP);
+    counter(TX, TOP, P('aw') || 560, P('at') || 290);
 
     // the queue, reaching in at the window, in depth: Mum at the window (farthest), the cousin, then the uncle (nearest);
     // each reaches past the one ahead, and holds the edge of what they bring
     const ikQ = (fx, fy, qs, wx, wy) => [(wx - fx) / qs, (wy - (fy - 330 * qs)) / qs];
-    const M = [P('mx') || 790, P('my') || 1236, P('ms') || 1.04], K = [P('kx') || 500, P('ky') || 1290, P('ks') || 1.12], U = [P('ux') || 190, P('uy') || 1352, P('us') || 1.2];
-    const mB = [P('mbx') || 1080, P('mby') || 624], kB = [P('kbx') || 800, P('kby') || 772], uB = [P('ubx') || 500, P('uby') || 812];
+    const M = [P('mx') || 770, P('my') || 1230, P('ms') || 0.98], K = [P('kx') || 480, P('ky') || 1270, P('ks') || 1.04], U = [P('ux') || 160, P('uy') || 1320, P('us') || 1.1];
+    const mB = [P('mbx') || 1080, P('mby') || 650], kB = [P('kbx') || 790, P('kby') || 790], uB = [P('ubx') || 480, P('uby') || 830];
     POV.figure(g, 'fb_mum', { x: M[0], y: M[1], scale: M[2], pose: 'stand', lw: FLW, expr: 'sweet', look: [1, -0.1], turn: 0.25,
       override: { armR: { ik: ikQ(M[0], M[1], M[2], mB[0] - 62, mB[1] + 70), bend: 1, ul: 1, fl: 1, hand: 'hold', flip: 1, hrot: -0.5 } } });
     SETS.phoneScreen(g, { mode: 'bank', bg: false, x: mB[0], y: mB[1], scale: 0.27, rot: 0.22, app: 'Send money', balanceLabel: 'To', balance: 'My first son',
@@ -338,10 +338,10 @@ window.addEventListener('load', async () => {
     fs(m, null, lw * 0.9);
     [-1, 1].forEach(s => line([[x + s * (mw + 4), y - 20 * k], [x + s * (mw + 10), y - 6 * k]], lw * 0.6));
   }
-  function counter(TX, top) {
+  function counter(TX, top, aw, aTop) {
     const lw = 8, gx0 = 860, gTop = 250;
     // the glass screen with an arched window over the teller
-    const ax = TX, aw = 470, aTop = 330, aBot = top;
+    const ax = TX, aBot = top;
     const glass = new Path2D(); glass.rect(gx0, gTop, W - gx0 + 20, top - gTop);
     const arch = new Path2D(); arch.moveTo(ax - aw / 2, aBot); arch.lineTo(ax - aw / 2, aTop + aw / 2); arch.arc(ax, aTop + aw / 2, aw / 2, PI, 0); arch.lineTo(ax + aw / 2, aBot); arch.closePath();
     g.save(); g.beginPath(); g.rect(gx0, gTop, W - gx0 + 20, top - gTop); g.moveTo(ax - aw / 2, aBot); g.lineTo(ax + aw / 2, aBot); g.lineTo(ax + aw / 2, aTop + aw / 2); g.arc(ax, aTop + aw / 2, aw / 2, 0, PI, true); g.closePath();

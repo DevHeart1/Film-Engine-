@@ -581,3 +581,41 @@
   // a little idle for anyone: breath bob + head drift (pass into c.fig)
   STAGE.idle = (t, seed, k) => ({ dy: -FILM.breath(t, seed) * (k || 1), turn: 0.1 * FILM.wob(t, 0.2, seed * 7 + 3) });
 })(window);
+
+// ================================================================ review-1 additions: the shopkeeper's arm, the crayon, the open empty wallet
+(function (global) {
+  'use strict';
+  const FILM = global.FILM, GFX = global.GFX, INK = '#1c1c1c', TAU = Math.PI * 2;
+  const { rr, inked } = GFX; const clamp = FILM.clamp;
+  // the shopkeeper's arm reaching out of the kiosk across the counter from the right: (x, y) the hand, k 0..1 how far it reaches
+  GFX.sellerArm = function (g, x, y, s, k, o) {
+    o = o || {}; s = s || 1; const sx = x + (1 - k) * 260 * s, from = [sx + 420 * s, y - 60 * s];
+    g.save(); g.lineCap = 'round';
+    g.beginPath(); g.moveTo(from[0], from[1]); g.quadraticCurveTo(sx + 200 * s, y - 70 * s, sx + 40 * s, y); g.lineWidth = 64 * s + 10; g.strokeStyle = INK; g.stroke(); g.lineWidth = 64 * s; g.strokeStyle = o.sleeve || '#E07B39'; g.stroke();
+    g.beginPath(); g.ellipse(sx, y, 34 * s, 30 * s, 0, 0, TAU); inked(g, o.skin || '#A0704B', 5);
+    for (let i = -1; i <= 1; i++) { g.beginPath(); g.ellipse(sx - 26 * s, y + i * 16 * s, 16 * s, 9 * s, 0, 0, TAU); inked(g, o.skin || '#A0704B', 4); }
+    g.restore();
+  };
+  // a wax crayon: (x, y) the grip, rot its angle (tip toward -y at 0)
+  GFX.crayon = function (g, x, y, s, rot, col) {
+    s = s || 1; g.save(); g.translate(x, y); g.rotate(rot || 0); g.scale(s, s);
+    rr(g, -10, -60, 20, 90, 5); inked(g, col || '#E5534B', 4); g.beginPath(); g.moveTo(-10, -60); g.lineTo(0, -84); g.lineTo(10, -60); g.closePath(); inked(g, col || '#E5534B', 4);
+    g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(-10, -36, 20, 14); g.restore();
+  };
+  // an open bifold wallet, empty: the two halves splayed, empty card slots, the note pocket gaping; a moth flutters out (t)
+  GFX.wallet = function (g, x, y, s, t) {
+    s = s || 1; g.save(); g.translate(x, y); g.scale(s, s);
+    for (const sd of [-1, 1]) {
+      g.save(); g.scale(sd, 1); g.rotate(-0.12);
+      g.beginPath(); g.moveTo(0, -80); g.lineTo(170, -96); g.quadraticCurveTo(184, -96, 184, -82); g.lineTo(184, 70); g.quadraticCurveTo(184, 84, 170, 84); g.lineTo(0, 80); g.closePath(); inked(g, '#8A5A3E', 6);
+      g.beginPath(); g.moveTo(12, -70); g.lineTo(166, -84); g.lineTo(166, 70); g.lineTo(12, 70); g.closePath(); inked(g, '#A8723F', 4);
+      for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(24, -40 + i * 38); g.lineTo(156, -50 + i * 38); g.lineWidth = 4; g.strokeStyle = '#6E452E'; g.stroke(); }
+      g.restore();
+    }
+    g.beginPath(); g.moveTo(0, -84); g.lineTo(0, 84); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+    // the moth, and two specks of dust
+    if (t != null) { const ph = (t * 0.45) % 1, mx = 50 * Math.sin(t * 3), my = -110 - ph * 170, fl = Math.abs(Math.sin(t * 16)); g.save(); g.translate(mx, my); g.globalAlpha = clamp(1.4 - ph, 0, 1); for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(sd * 20, 0, 22, 12 + 7 * fl, sd * 0.5, 0, TAU); inked(g, '#CBBBA0', 3.5); } g.beginPath(); g.ellipse(0, 0, 6, 15, 0, 0, TAU); g.fillStyle = INK; g.fill(); g.restore(); }
+    g.fillStyle = 'rgba(160,130,100,.7)'; [[-60, -20], [40, 10], [70, -40]].forEach(([a, b], i) => { g.beginPath(); g.arc(a, b + 6 * Math.sin((t || 0) * 2 + i), 4, 0, TAU); g.fill(); });
+    g.restore();
+  };
+})(window);

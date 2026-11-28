@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><title>Review fixes · Firstborn</title>
+<script src="../kit/pov.js"></script>
+<script>
+/* FIRSTBORN · REVIEW-1 FIXES (reference, labels allowed). 1920 x 1980.
+   Row 1: the siblings grown beside the redesigned cousins, then the cousins arguing.  Row 2: the crayon and the scribble on a wall;
+   the empty wallet.  Row 3: the swoon with Dad's face clear (facing -1, as the timeline draws it).
+   Rendered with: node tools/shoot.js src/SHEET_review1.html frames/SHEET_review1.png 1920 1980 600 */
+window.addEventListener('load', () => {
+  const W = 1920, H = 1980;
+  document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const label = (txt, x, y, size, sub) => { g.fillStyle = '#1c1c1c'; g.font = `800 ${size || 24}px "Inter", "Helvetica Neue", Arial, sans-serif`; g.textAlign = 'center'; g.fillText(txt, x, y);
+    if (sub) { g.fillStyle = '#6B6B6B'; g.font = `600 ${Math.round((size || 24) * 0.7)}px "Inter", Arial, sans-serif`; g.fillText(sub, x, y + (size || 24) * 0.9); } };
+  const band = (y0, h, col, title) => { g.fillStyle = col; g.fillRect(0, y0, W, h); if (title) { g.fillStyle = 'rgba(28,28,28,0.55)'; g.font = '800 22px "Inter", Arial, sans-serif'; g.textAlign = 'left'; g.fillText(title, 28, y0 + 40); } };
+  const SH = '#E6E1D8';
+
+  band(0, 700, '#FFFFFF', 'SIBLINGS (UNCHANGED)  ·  COUSINS (REDESIGNED, SAME IDS)  ·  THE UNITED NATIONS');
+  const r1 = 620;
+  POV.figure(g, 'fb_sister.grown', { x: 150, y: r1, scale: 0.6, shadow: SH }); label('SISTER, GROWN', 150, r1 + 46, 22, 'fb_sister.grown');
+  POV.figure(g, 'fb_brother.grown', { x: 380, y: r1, scale: 0.6, shadow: SH }); label('BROTHER, GROWN', 380, r1 + 46, 22, 'fb_brother.grown');
+  g.fillStyle = '#E3DCCF'; g.fillRect(505, 90, 4, 560);
+  POV.figure(g, 'fb_cousin1', { x: 640, y: r1, scale: 0.6, shadow: SH }); label('COUSIN 1', 640, r1 + 46, 22, 'fb_cousin1');
+  POV.figure(g, 'fb_cousin2', { x: 880, y: r1, scale: 0.6, shadow: SH }); label('COUSIN 2', 880, r1 + 46, 22, 'fb_cousin2');
+  g.fillStyle = '#E3DCCF'; g.fillRect(1010, 90, 4, 560);
+  POV.figure(g, 'fb_cousin1', { x: 1200, y: r1, scale: 0.6, shadow: SH, pose: 'point', expr: 'angry', mouth: 0.6, turn: 0.4 });
+  POV.figure(g, 'hero', { x: 1460, y: r1, scale: 0.6, shadow: SH, pose: 'shrug', expr: 'tired' });
+  POV.figure(g, 'fb_cousin2', { x: 1720, y: r1, scale: 0.6, shadow: SH, pose: 'akimbo', expr: 'angry', mouth: 0.5, facing: -1, turn: 0.4 });
+  label('ARGUING, THE HERO BETWEEN', 1460, r1 + 46, 22, "cousin1 'point' · hero 'shrug' · cousin2 'akimbo', facing -1");
+
+  band(700, 680, '#F4EFE6', "CRAYON · SCRIBBLE · EMPTY WALLET");
+  const r2 = 1300, wallX = 900;
+  POV.figure(g, 'fb_brother.kid', { x: 150, y: r2, scale: 0.75, shadow: SH, holding: 'crayon', expr: 'smug' }); label('CRAYON', 150, r2 + 46, 22, "fb_brother.kid  holding 'crayon'");
+  // a wall at the right of the kid; his crayon tip lands on it
+  g.fillStyle = '#F6E2BE'; g.fillRect(wallX - 360, 790, 330, 510); g.strokeStyle = '#1c1c1c'; g.lineWidth = 3.4; g.strokeRect(wallX - 360, 790, 330, 510);
+  const j1 = POV.figure(g, 'fb_brother.kid', { x: 420, y: r2, scale: 0.75, shadow: SH, pose: 'scribble', phase: 0.2, prop: false });
+  if (j1.tool) POV.scribbles(g, j1.tool[0] + 40, j1.tool[1], { w: 150, h: 90, t: 0.8, lw: 6 });
+  POV.figure(g, 'fb_brother.kid', { x: 420, y: r2, scale: 0.75, pose: 'scribble', phase: 0.2 });
+  label('SCRIBBLE', 470, r2 + 46, 22, "pose 'scribble' (phase loops)  ·  anchors.tool + POV.scribbles");
+  POV.figure(g, 'hero', { x: 1120, y: r2, scale: 0.75, shadow: SH, holding: 'wallet_empty', expr: 'sad', phase: 0.35 }); label('EMPTY WALLET', 1120, r2 + 46, 22, "holding 'wallet_empty' (phase flies the moth)");
+  POV.figure(g, 'fb_mum', { x: 1430, y: r2, scale: 0.75, shadow: SH, holding: 'wallet_empty', expr: 'worried', phase: 0.7, facing: -1 }); label('FACING -1', 1430, r2 + 46, 22, 'fb_mum');
+  POV.wallet(g, 1720, r2 - 260, { s: 1.6, moth: 0.4 }); label('POV.wallet', 1720, r2 - 120, 22, '{ moth: 0..1 }');
+  POV.crayon(g, 1650, r2 - 30, { s: 1.4, a: 0.5 }); POV.crayon(g, 1720, r2 - 30, { s: 1.4, a: 0.2, c: POV.C.paintBlue }); POV.crayon(g, 1790, r2 - 30, { s: 1.4, a: -0.2, c: POV.C.paintGreen }); label('POV.crayon', 1720, r2 + 46, 22, '{ c }');
+
+  band(1380, 600, '#FFFFFF', 'THE SWOON, AS THE TIMELINE DRAWS IT (facing -1): DAD LEANS CLEAR');
+  [0.35, 0.65, 1].forEach((t, i) => { const x = 400 + i * 580; POV.swoonPair(g, { x, y: 1880, scale: 0.6, facing: -1, t, shadow: SH }); label('t = ' + t, x + 70, 1930, 22); });
+  window.FRAME_READY = true;
+});
+</script>

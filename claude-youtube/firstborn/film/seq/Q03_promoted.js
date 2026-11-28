@@ -30,6 +30,7 @@
   };
   const EYE = STAGE.EYE, DAY = { tod: 'day' };
   const JUDGE = c => c.anchor('courtroom', 'judge', [1430, 985]);
+  const clamp = FILM.clamp;
   const GAVEL = () => !!(POV && POV.POSES && POV.POSES.gavel), KH = n => !!(POV && POV.HOLD && POV.HOLD[n]);
   const KID = (o) => Object.assign({ age: 'kid', s: 1.02, face: -1, pose: 'stand', expr: 'neutral' }, o);
   // Mum on the sofa with the new baby in her arms, Dad standing by her
@@ -182,14 +183,21 @@
           else { const m = c.fig('mum', { x: 700, y: 990, s: 1.02, face: 1, pose: 'stand', expr: 'neutral', turn: EYE.turn, look: EYE.look, override: { armR: { ik: [180, -170], bend: 1, ul: 0.95, hand: 'hold', flip: -1, hrot: -0.2 } } }); const hn = ART.hand('mum', m); coins(c, hn.x + 10, hn.y - 10, hn.x + 10, hn.y - 10, -5, 0, 3); }
           c.fig('hero', KID({ x: 1100, y: 1000, face: -1, expr: 'neutral', turn: EYE.turn, look: EYE.look }));
         } },
-      { at: T.youGo, name: 'the kiosk: he goes, takes the salt, comes back', in: { type: 'slide', dir: 'left' }, push: { from: 1, to: 1.04 },
+      { at: T.youGo - 0.3, name: 'the kiosk: he walks up to the counter, pays, takes the salt from the shopkeeper\'s hand, turns and leaves', in: { type: 'slide', dir: 'left' }, push: { from: 1, to: 1.04, x: 900, y: 600 },
         draw(c) {
-          const t = c.t; c.set('shop', {}); const back = t > T.comeBack - 0.15;
-          const wk = back ? walk(t, T.comeBack - 0.15, T.change, 1000, 200, { s: 0.6 }) : walk(t, T.youGo - 0.1, T.comeBack - 0.25, 200, 1000, { s: 0.6 });
-          const h = c.fig('hero', KID({ x: wk.x, y: 1000, face: wk.face, pose: wk.moving ? 'walk' : 'stand', walk: wk.walk, expr: back ? 'happy' : 'neutral' }));
-          if (back) { const hn = ART.hand('hero', h); GFX.salt(c.g, hn.x, hn.y - 30, 0.6); }
-          else if (!ART.hasSet('shop') || true) GFX.salt(c.g, 1150, 600, 0.7);
+          const t = c.t, t0 = T.youGo - 0.3; c.set('shop', {}); const cu = c.anchor('shop', 'customer', [800, 985]), co = c.anchor('shop', 'counter', [980, 636]);
+          const arrive = t0 + 0.75, take = T.comeBack - 0.25, leave = T.comeBack + 0.05, back = t > leave;
+          const reach = seg(t, arrive - 0.1, arrive + 0.3) * (1 - seg(t, take + 0.2, leave));
+          GFX.sellerArm(c.g, co.x + 40, co.y - 30, 0.9, seg(t, arrive, arrive + 0.35) * (1 - seg(t, take + 0.1, leave + 0.2)));
+          if (t < take) GFX.salt(c.g, co.x + 10, co.y - 70, 0.6);
           c.setFront('shop', {});
+          const wk = back ? walk(t, leave, T.change, cu.x, -160, { s: 0.6 }) : walk(t, t0, arrive, -160, cu.x - 20, { s: 0.6 });
+          const pay = !back && t >= arrive;
+          const h = c.fig('hero', KID({ x: wk.x, y: cu.y + 10, face: back ? -1 : 1, pose: wk.moving ? 'walk' : (pay ? 'point' : 'stand'), walk: wk.walk, expr: back ? 'happy' : 'neutral', turn: pay ? 0.4 : 0, look: pay ? [1, -0.8] : [0, 0],
+            override: pay ? { armR: { ik: [130, -250 - 40 * reach], bend: 1, ul: 0.95, hand: 'hold', flip: 1, hrot: -0.3 } } : null }));
+          const hn = ART.hand('hero', h);
+          if (pay && t < take) GFX.coin(c.g, hn.x + 8, hn.y - 12, 0.6);
+          if (t >= take) GFX.salt(c.g, hn.x + (back ? -10 : 10), hn.y - 34, 0.55);
         } },
       { at: T.change, name: '"Where is the change?": Mum, palm out', in: 'cut', push: { from: 1.15, to: 1.22, x: 860, y: 500 },
         draw(c) {
@@ -213,13 +221,24 @@
           else { const d = c.fig('dad', { x: 820, y: 990, s: 1.05, face: 1, pose: 'carry', expr: 'firm', nod: 0.35 + 0.1 * Math.sin(t * 5), look: [0.3, 1] }); const hl = d.A.handL, hr = d.A.handR; GFX.calculator(c.g, hr[0] + 30, hr[1] - 60, 0.9); GFX.receipt(c.g, hl[0] - 60, hl[1] - 40, 0.9, len); }
           c.fig('hero', KID({ x: 1300, y: 1000, face: -1, expr: 'worried', turn: EYE.turn, look: [1, 0.3] }));
         } },
-      { at: T.younger, name: 'the younger brother draws on the wall; "look at your big brother": Mum points at the hero', in: { type: 'wipe', dir: 'left' }, push: { from: 1, to: 1.05, x: 900, y: 560 },
+      { at: T.younger, name: 'the younger brother scribbles crayon on the wall, crayon in hand; "look at your big brother": Mum points at the hero', in: { type: 'wipe', dir: 'left' }, push: { from: 1, to: 1.05, x: 1000, y: 560 },
         draw(c) {
-          const t = c.t; c.set('home', DAY); const g = c.g;
-          g.save(); g.lineCap = 'round'; g.lineWidth = 10; const k = seg(t, T.younger + 0.3, T.lookBig); [['#E5534B', 0], ['#3E8A5A', 0.3], ['#4E8FC4', 0.6]].forEach(([cc, d]) => { const u = FILM.clamp((k - d) / 0.4, 0, 1); if (u <= 0) return; g.strokeStyle = cc; g.beginPath(); for (let i = 0; i <= 30 * u; i++) { const x = 1140 + i * 9, y = 470 + d * 120 + Math.sin(i * 0.9) * 40; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }); g.restore();
-          const b = c.fig('brother', { age: 'kid', x: 1180, y: 1000, s: 1, face: 1, pose: t < T.lookBig ? 'point' : 'stand', expr: t < T.lookBig ? 'happy' : 'guilty', turn: t < T.lookBig ? 0.2 : 0.6 });
-          c.fig('mum', { x: 520, y: 990, s: 1.02, face: 1, pose: t > T.lookBig ? 'point' : 'stand', expr: t > T.lookBig ? 'firm' : 'surprised', turn: 0.5, look: [1, 0.1] });
-          c.fig('hero', KID({ x: 860, y: 1000, face: -1, expr: 'surprised', turn: EYE.turn, look: [1, 0.1] }));
+          const t = c.t; c.set('home', DAY); const g = c.g, ts = T.younger + 0.15, te = T.lookBig - 0.1, drawing = t < te + 0.2;
+          // his hand traces the scribble: the arm's target circles while he draws; the trail is the hand's path so far
+          const wiggle = tt => { const u = clamp((tt - ts) / (te - ts), 0, 1); return [u * 150 + 26 * Math.sin(tt * 19), 34 * Math.sin(tt * 13) + 22 * Math.cos(tt * 7)]; };
+          const kitCrayon = KH('crayon'), kitScribble = !!(POV && POV.POSES && POV.POSES.scribble);
+          const bo = tt => ({ age: 'kid', x: 1080, y: 1000, s: 1.05, face: 1, expr: drawing ? 'happy' : 'guilty', turn: drawing ? 0.35 : 0.6, look: drawing ? [1, -0.6] : [-1, 0],
+            pose: drawing ? (kitScribble ? 'scribble' : 'stand') : 'stand', phase: drawing ? (tt - ts) * 2 : undefined, hold: kitCrayon && drawing ? 'crayon' : undefined,
+            override: drawing && !kitScribble ? { armR: { ik: [150 + wiggle(tt)[0] * 0.55, -300 + wiggle(tt)[1] * 0.55], bend: 1, ul: 0.95, hand: 'fist', flip: 1, hrot: -0.4 } } : null });
+          const ghost = c.fig('brother', Object.assign(bo(ts), { alpha: 0, override: drawing && !kitScribble ? { armR: { ik: [150, -300], bend: 1, ul: 0.95, hand: 'fist', flip: 1, hrot: -0.4 } } : null })), h0 = ART.hand('brother', ghost);
+          g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 11;
+          const tEnd = Math.min(t, te); [['#E5534B', ts, ts + (te - ts) * 0.55], ['#4E8FC4', ts + (te - ts) * 0.55, te]].forEach(([cc, a, b2]) => {
+            if (tEnd <= a) return; g.strokeStyle = cc; g.beginPath(); for (let tt = a; tt <= Math.min(tEnd, b2); tt += 1 / 48) { const w = wiggle(tt), px = h0.x + w[0] * 1.05 * 0.56 + 14, py = h0.y + w[1] * 1.05 * 0.56 - 58; tt === a ? g.moveTo(px, py) : g.lineTo(px, py); } g.stroke(); });
+          g.restore();
+          const b = c.fig('brother', bo(t));
+          if (drawing && !kitCrayon) { const hn = ART.hand('brother', b); GFX.crayon(g, hn.x + 6, hn.y - 6, 0.7, 0.55); }
+          c.fig('mum', { x: 420, y: 990, s: 1.02, face: 1, pose: t > T.lookBig ? 'point' : 'stand', expr: t > T.lookBig ? 'firm' : 'surprised', turn: 0.5, look: [1, 0.1] });
+          c.fig('hero', KID({ x: 760, y: 1000, face: -1, expr: 'surprised', turn: EYE.turn, look: [1, 0.1] }));
         } },
       { at: T.didHe, name: '"Did he do this?": Mum asks the hero, who stands stiff as a post', in: 'cut', push: { from: 1.1, to: 1.2, x: 860, y: 520 },
         draw(c) {
