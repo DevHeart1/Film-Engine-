@@ -1,14 +1,14 @@
-<!doctype html><meta charset="utf-8"><title>SETS · School (classroom, results board)</title>
+<!doctype html><meta charset="utf-8"><title>SETS · School (classroom, results board, graduation stage)</title>
 <script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
 <script>
-/* FIRSTBORN IN AN AFRICAN HOME · Sets kit test page: School (classroom, results board).
+/* FIRSTBORN IN AN AFRICAN HOME · Sets kit test page: School (classroom, results board, graduation stage).
    node tools/shoot.js src/SETS_school.html frames/SET_school.png 1920 1080 300
    Query: ?o={...} set options (JSON) · &fig=1 stand the hero at the anchors (scale check) · &anchors=1 mark the anchors · &bench=1 time 48 frames */
 function draw(g, o, q) {
   const fig = (a, extra) => { if (!a) return; try { POV.figure(g, 'hero', Object.assign({ x: a.x, y: a.y, scale: a.s }, extra || {})); } catch (e) { console.log(e.message); } };
   const sit = (a, extra) => { if (!a) return; try { POV.figure(g, 'hero', Object.assign({ seatAt: { x: a.x, y: a.y }, scale: a.s, pose: 'sit_sofa' }, extra || {})); } catch (e) { console.log(e.message); } };
   const S = SETS.school(g, o), A = S.anchors;
-  if (q.get('fig')) { if (o.view === 'board') { fig(A.center, { scale: 0.85 }); } else { fig(A.teacher); sit(A.desk1, { facing: -1, scale: A.desk1.s * 0.8 }); sit(A.desk2, { facing: -1, scale: A.desk2.s * 0.8 }); } }
+  if (q.get('fig')) { if (o.view === 'board') { fig(A.center, { scale: 0.85 }); } else if (o.view === 'stage') { fig(A.stage); fig(A.lectern, { facing: -1 }); fig(A.steps); sit(A.audience1); sit(A.audience2); } else { fig(A.teacher); sit(A.desk1, { facing: -1, scale: A.desk1.s * 0.8 }); sit(A.desk2, { facing: -1, scale: A.desk2.s * 0.8 }); } }
   SETS.schoolFront(g, o);
   return S;
 }

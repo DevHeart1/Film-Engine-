@@ -35,7 +35,11 @@
    poses: cradle gavel (phase 0 raised..1 struck) praise pray akimbo wipe_eye sneeze (phase <0.5 'ah', >=0.5 'choo') clap (phase) swoon (phase)
      catch house house_small (phase given = trudging). POV.swoonPair(g, {x, y, scale, facing, t, mum, dad, tint, shadow}) draws Mum fainting into Dad.
    expr: happy_cry sneeze_pre sneeze faint serene stern sweet proud. Props: spoon calculator receipt bucket glass reportCard paintbrush palette
-     schoolbag house sneezeBurst book books holdall coins baby. Anchors add bodyScale (a child's body scale). */
+     schoolbag house sneezeBurst book books holdall coins baby. Anchors add bodyScale (a child's body scale).
+   Second pass: fb_auntie2 (tall, slim, long dress, swept-wing headwrap), fb_auntie3 (short, round, wide bow headwrap, cat-eye glasses),
+     fb_brother.grown (also .adult), young parents: opts.young: true or 'fb_mum.young' / 'fb_dad.young', the headset: holding 'headset',
+     opts.headset or the token '.headset' (the token leaves holding free for another prop). Character keys added: lashes, mole, blush,
+     browAdj {lift, arch, thick}, glasses: 'cat', moustacheSmall, young (a variant merged in). */
 (function (global) {
   'use strict';
   const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
@@ -419,17 +423,22 @@
     polyline(g, quadPts([G.ex(-1) + rx(-1), y - 2], [G.fx, y - 10], [G.ex(1) - rx(1), y - 2], 6), lw * 0.8);
   }
   function drawHead(g, ch, F, o) {   // head space, R = 100
-    const E = resolveExpr(o.expr, o.face), G = faceGeo(100, o.turn, o.nod);
+    let E = resolveExpr(o.expr, o.face); const G = faceGeo(100, o.turn, o.nod);
+    if (ch.browAdj || ch.young) E = faceAdjust(E, ch);
     hair(g, ch, F, true);
     fs(g, circ(0, 0, 100), F.skinC, F.lw);
+    if (ch.blush) blush(g, ch, F, G);
     if (ch.beard) beardJaw(g, ch, F, G);
     face(g, 100, o, F, E, G);
-    if (ch.beard || ch.moustache) moustache(g, ch.moustache || ch.beard, F, G, !!ch.beard);
+    if (ch.lashes) lashes(g, F, G, E, o.blink);
+    if (ch.mole) { g.fillStyle = F.c('#4A2E22'); g.fill(circ(G.mouthX + 30, G.eyeY + 37, 3.4)); }
+    if (ch.beard || ch.moustache) moustache(g, ch.moustache || ch.beard, F, G, !!ch.beard || !!ch.moustacheSmall);
     hair(g, ch, F, false);
     if (ch.hat) hat(g, ch, F);
     if (ch.earrings) earrings(g, ch.earrings, F);
     brows(g, 100, o, F, E, G);
-    if (ch.glasses) glasses(g, F, G);
+    if (ch.glasses === 'cat') catGlasses(g, F, G, ch.glassesC); else if (ch.glasses) glasses(g, F, G);
+    if (o.headset) headset(g, F, G);
   }
 
   // ================================================================ hands (wrist at origin, fingers toward +y, thumb toward +x)
@@ -615,8 +624,19 @@
       const band = new Path2D(); band.moveTo(-30, -258); band.quadraticCurveTo(0, -222, 30, -258); band.lineTo(46, -258); band.quadraticCurveTo(0, -200, -46, -258); band.closePath();
       fs(g, band, c(t.trim || t.sh), lw * 0.8);
       if (ch.beads) quadPts([-27, -252], [0, -212], [27, -252], 9).forEach(q => fs(g, circ(q[0], q[1] + 4, 6), c(ch.beads), ld * 0.65));
+      if (t.sash) {   // the ipele: a length of the wrapper's cloth over one shoulder, across to the hip
+        const sp = P([[34, -262], [70, -236], [-t.hw + 4, t.hem - 30], [-t.hw + 4, t.hem - 70]]); g.save(); g.clip(body); fs(g, sp, c(t.sash), lw * 0.8);
+        if (t.sashMotif) { g.save(); g.clip(sp); motif(g, c(t.sashMotif), -t.hw, -270, 2 * t.hw, 300, 'dot', 26); g.restore(); strokeP(g, sp, lw * 0.8); }
+        g.restore();
+      }
       g.save(); g.clip(body); polyline(g, [[-t.hw - 5, t.hem - 16], [t.hw + 5, t.hem - 16]], ld); g.restore();
       [[-48, -130, -56, -44], [52, -120, 60, -36]].forEach(([x0, y0, x1, y1]) => polyline(g, [[x0, y0], [x1, y1]], ld * 0.75));
+    } else if (t.k === 'bubu') {   // the long flowing dress: round neck inside an embroidered yoke
+      if (t.motif) { g.save(); g.clip(body); motif(g, c(t.motif), -t.hw - 10, -170, 2 * t.hw + 20, 200, 'dot', 40); g.restore(); }
+      const yoke = new Path2D(); yoke.moveTo(-50, -262); yoke.quadraticCurveTo(0, -246, 50, -262); yoke.quadraticCurveTo(46, -196, 0, -178); yoke.quadraticCurveTo(-46, -196, -50, -262); yoke.closePath();
+      fs(g, yoke, c(t.trim || t.sh), lw * 0.8); g.save(); g.clip(yoke); polyline(g, quadPts([-40, -236], [0, -196], [40, -236], 8), 3, c(t.c)); g.restore();
+      const u = new Path2D(); u.moveTo(-24, -300); u.lineTo(-24, -254); u.quadraticCurveTo(0, -230, 24, -254); u.lineTo(24, -300); u.closePath(); g.fillStyle = F.skinC; g.fill(u);
+      polyline(g, [[-21, -282], [-21, -254]], lw * 0.8); polyline(g, [[21, -282], [21, -254]], lw * 0.8); polyline(g, quadPts([-26, -256], [0, -230], [26, -256], 8), lw * 0.8);
     } else if (t.k === 'kaftan') {   // round neck, a short placket, embroidery in thread
       const u = new Path2D(); u.moveTo(-22, -300); u.lineTo(-22, -255); u.quadraticCurveTo(0, -238, 22, -255); u.lineTo(22, -300); u.closePath(); g.fillStyle = F.skinC; g.fill(u);
       polyline(g, [[-20, -282], [-20, -254]], lw * 0.8); polyline(g, [[20, -282], [20, -254]], lw * 0.8);
@@ -1110,7 +1130,7 @@
       if (opts.look == null) look = [dxb / dd, dy / dd];
     }
     const lw0 = F.lw, ld0 = F.ld; if (hr !== 1) { F.lw /= hr; F.ld /= hr; }
-    drawHead(g, ch, F, { expr: opts.expr || pose.expr || 'neutral', face: opts.face || pose.face, look, blink: opts.blink, mouth: opts.mouth, turn, nod: opts.nod != null ? opts.nod : (hd.nod || 0), marks: opts.marks });
+    drawHead(g, ch, F, { expr: opts.expr || pose.expr || 'neutral', face: opts.face || pose.face, look, blink: opts.blink, mouth: opts.mouth, turn, nod: opts.nod != null ? opts.nod : (hd.nod || 0), marks: opts.marks, headset: opts.headset || pose.headset || BW.headset });
     F.lw = lw0; F.ld = ld0;
     J.head = g.getTransform();
     g.restore();
@@ -1164,6 +1184,7 @@
     labcoat: { sw: 78, hw: 84, hem: 12, arm: 47, cuff: 14, sleeve: 'long', long: 118 },
     dashiki: { sw: 78, hw: 90, hem: 18, arm: 28, sleeveW: 62, sleeve: 'short' },
     schoolshirt: { sw: 76, hw: 78, hem: 8, arm: 28, sleeveW: 52, sleeve: 'short' },
+    bubu: { sw: 76, hw: 86, hem: 12, arm: 58, cuff: 0, sleeve: 'long', long: 262, bell: 1 },   // the long flowing dress
   });
   // ---- the family (ids prefixed fb_; the last video's 'mum' stays the last video's Mom)
   Object.assign(CAST, {
@@ -1216,17 +1237,18 @@
   function buildWho(who, opts) {
     if (typeof who !== 'string') return { ch: who || CAST.hero, AG: null };
     const parts = who.split('.'), base = CAST[WHO_ALIAS[parts[0]] || parts[0]] || CAST.hero;
-    let age = null, outfit = null, bag = null;
-    parts.slice(1).forEach(tk => { if (AGE_KIND[tk] || (base.ages && base.ages[tk])) age = tk; else if (OUTFITS[tk]) outfit = tk; else if (tk === 'bag' || tk === 'schoolbag') bag = 'school'; });
-    age = opts.age || age || base.age || 'adult'; outfit = opts.outfit || outfit; bag = opts.bag || bag;
+    let age = null, outfit = null, bag = null, young = false, headset = false;
+    parts.slice(1).forEach(tk => { if (AGE_KIND[tk] || (base.ages && base.ages[tk])) age = tk; else if (OUTFITS[tk]) outfit = tk; else if (tk === 'bag' || tk === 'schoolbag') bag = 'school'; else if (tk === 'young') young = true; else if (tk === 'headset') headset = true; });
+    age = opts.age || age || base.age || 'adult'; outfit = opts.outfit || outfit; bag = opts.bag || bag; young = opts.young != null ? !!opts.young : young;
     let entry = base.ages && base.ages[age], kind = entry && entry.kind;
     if (!entry && base.ages) { const syn = AGE_SYN[AGE_KIND[age]] || []; for (const k of syn) if (base.ages[k]) { entry = base.ages[k]; break; } }
     kind = (entry && entry.kind) || AGE_KIND[age] || 'adult';
     let ch = base;
     if (entry && Object.keys(entry).some(k => k !== 'kind')) { ch = Object.assign({}, base, entry); delete ch.kind; }
+    if (young && base.young) ch = Object.assign({}, ch, base.young, { young: true });   // the parents as they were (the flashback)
     if (outfit && OUTFITS[outfit]) ch = OUTFITS[outfit](ch);
     const AG = AGES[kind] || null;
-    return { ch, AG: AG && !AG.newborn ? AG : null, newborn: AG && AG.newborn ? AG : null, age, kind, outfit, bag };
+    return { ch, AG: AG && !AG.newborn ? AG : null, newborn: AG && AG.newborn ? AG : null, age, kind, outfit, bag, young, headset };
   }
   function ageRemap(pose, AG, hr) {   // carry adult-authored targets near the head over to the child's bigger head; grow held props
     const H0 = RIG.headDy, Hk = RIG.neckY - (8 + 100 * hr);
@@ -1354,6 +1376,10 @@
     } else if (t.k === 'kaftan') {
       [-1, 1].forEach(s => polyline(g, [[mid + s * (half - 6), L - 2], [mid + s * (half - 10), L - 58]], F.ld));
       if (t.thread) tube(g, [[mid - half - 10, L - 12], [mid + half + 10, L - 12]], 4, c(t.thread), 0);
+    } else if (t.k === 'bubu') {
+      [[-40, 30, -56], [40, 30, 56]].forEach(([x0, y0, x1]) => polyline(g, quadPts([x0, y0], [x0 + (x1 - x0) * 0.4, L * 0.55], [mid + x1, L - 8], 6), F.ld * 0.85));
+      if (t.trim) tube(g, [[mid - half - 12, L - 14], [mid + half + 12, L - 14]], 9, c(t.trim), 0);
+      if (t.motif) motif(g, c(t.motif), -half - 20 + mid, top + 20, 2 * half + 40, L - top - 40, 'dot', 40);
     } else if (t.k === 'gown') {
       [[-34, 40, -44], [8, 48, 10], [48, 40, 60]].forEach(([x0, y0, x1]) => polyline(g, quadPts([x0, y0], [x0 + (x1 - x0) * 0.4, L * 0.55], [mid + x1, L - 6], 6), F.ld * 0.85));
       [-1, 1].forEach(s => fs(g, P([[s * 16, top], [s * 40, top], [s * 40 + mid * 0.3, L * 0.5], [s * 28 + mid * 0.3, L * 0.5 + 12], [s * 16 + mid * 0.3, L * 0.5]]), c(t.stole), F.ld));
@@ -1426,7 +1452,7 @@
     if (hr.motif) motif(g, F.c(hr.motif), -120, -180, 240, 170, 'dot', 34);
     g.restore(); strokeP(g, p, F.lw);
     [[[-100, -40], [-46, -112], [34, -152]], [[-84, -30], [-6, -90], [88, -120]], [[-34, -56], [40, -82], [104, -76]]].forEach(q => strokeP(g, spl(q, false), F.ld));
-    const kn = [ell(14, -160, 27, 15, -0.55), ell(58, -160, 25, 14, 0.5)];
+    const kn = hr.knot === 'small' ? [ell(22, -162, 19, 11, -0.55), ell(52, -162, 18, 10, 0.5)] : [ell(14, -160, 27, 15, -0.55), ell(58, -160, 25, 14, 0.5)];
     kn.forEach(k => { fs(g, k, F.c(hr.c), F.lw * 0.9); g.save(); g.clip(k); if (hr.motif) motif(g, F.c(hr.motif), -20, -190, 120, 60, 'dot', 26); g.restore(); strokeP(g, k, F.lw * 0.9); });
     fs(g, ell(36, -150, 13, 11), F.c(hr.sh), F.lw * 0.9);
   };
@@ -1489,6 +1515,83 @@
     fs(g, p, F.c(col), F.lw * 0.75);
   }
   function earrings(g, col, F) { [-1, 1].forEach(s => { fs(g, circ(s * 99, 30, 6.5), F.c(col), F.lw * 0.6); fs(g, circ(s * 100, 45, 5.5), F.c(col), F.lw * 0.6); }); }
+
+  // ---- second pass (Engine requests): two more aunties, the grown brother, the young parents, the headset
+  Object.assign(C, {
+    fbSkinAunt2: '#B5845C', fbSkinAunt3: '#C29470',
+    auntie2: '#2E8A66', auntie2Sh: '#257256', auntie2Hi: '#43A57E', auntie3: '#7A52A6', auntie3Sh: '#664390', auntie3Hi: '#9673BF',
+    blush: '#E2876F', catFrame: '#8E3B4A', headset: '#3D3F48', headsetHi: '#5A5D68', headsetCup: '#4E515C',
+  });
+  Object.assign(CAST, {
+    // tall and slim: the long flowing dress, the swept-wing headwrap, lashes and a beauty spot
+    fb_auntie2: { skin: C.fbSkinAunt2, top: { k: 'bubu', c: C.auntie2, sh: C.auntie2Sh, trim: C.gold, motif: C.gold }, bottom: { k: 'trousers', c: C.auntie2, sh: C.auntie2Sh },
+      shoes: { k: 'flat', c: '#7A4E2E' }, hair: { k: 'gele2', c: C.auntie2, sh: C.auntie2Sh, hi: C.auntie2Hi, motif: C.gold }, earrings: C.gold, lashes: 1, mole: 1,
+      browAdj: { lift: 0.04, arch: 0.12, thick: 0.8 }, brow: '#2A1E18', h: 1.03, wk: 0.94 },
+    // short and round: blouse, wrapper and a sash over the shoulder, the wide bow headwrap, cat-eye glasses, round cheeks
+    fb_auntie3: { skin: C.fbSkinAunt3, top: { k: 'buba', c: C.auntie3, sh: C.auntie3Sh, trim: C.gold, hw: 100, sash: C.auntie3Hi, sashMotif: C.gold }, bottom: { k: 'skirt', c: C.auntie3, sh: C.auntie3Sh, len: 262, flare: 90, wrap: 1, motif: C.gold },
+      shoes: { k: 'flat', c: C.goldSh }, hair: { k: 'gele3', c: C.auntie3, sh: C.auntie3Sh, hi: C.auntie3Hi, motif: C.gold }, earrings: C.gold, glasses: 'cat', glassesC: C.catFrame, blush: C.blush,
+      browAdj: { lift: -0.01, arch: -0.04, thick: 1.3 }, brow: '#2A1E18', h: 0.9, wk: 1.24 },
+  });
+  CAST.fb_brother.ages.grown = { kind: 'adult', h: 0.99, wk: 1.02, top: { k: 'buttonshirt', c: C.broTee, sh: C.broTeeSh }, bottom: { k: 'trousers', c: '#3C4F7A', sh: '#33436A' },
+    shoes: { k: 'trainer', c: '#E5534B', sole: '#FFFFFF', toe: '#FFFFFF', laces: '#FFFFFF' }, hair: { k: 'short', c: C.fbBlack, hi: C.fbBlackHi } };
+  CAST.fb_brother.ages.adult = CAST.fb_brother.ages.grown;
+  // the parents as they were when the hero was born: a plain headwrap, no grey, a lighter moustache, slimmer; opts.young or '.young'
+  CAST.fb_mum.young = { hair: { k: 'headwrap', c: C.mumWrap, sh: C.mumWrapSh, knot: 'small' }, wk: 1.0 };
+  CAST.fb_dad.young = { hair: { k: 'short', c: C.fbBlack, hi: C.fbBlackHi }, moustacheSmall: 1, wk: 1.0 };
+  function faceAdjust(E, ch) {
+    const o = Object.assign({}, E), a = ch.browAdj;
+    if (a) ['brows', 'browL', 'browR'].forEach(k => { if (o[k]) o[k] = Object.assign({}, o[k], { lift: (o[k].lift || 0) + (a.lift || 0), arch: (o[k].arch || 0) + (a.arch || 0), thick: (o[k].thick || 1) * (a.thick || 1) }); });
+    if (ch.young && o.eyes && !o.eyes.k) o.eyes = Object.assign({}, o.eyes, { r: (o.eyes.r || 1) * 1.06 });   // a touch rounder, younger
+    return o;
+  }
+  function blush(g, ch, F, G) { g.fillStyle = F.c(mix(ch.skin, ch.blush, 0.38)); [-1, 1].forEach(s => g.fill(ell(G.fx + s * (G.ES + 16), G.eyeY + 26, 15 * G.kx(s), 9))); }
+  function lashes(g, F, G, E, blink) {   // two small flicks at the outer corner of each eye
+    [-1, 1].forEach(s => { const e = Object.assign({}, E.eyes, s < 0 ? E.eyeL : E.eyeR); if (e.k === 'squeeze') return;
+      const er = 20 * (e.r || 1), ew = er * G.kx(s), ex = G.ex(s), shut = e.k || (blink || 0) >= 0.92, y0 = G.eyeY + (shut ? (e.k === 'happy' ? er * 0.2 : er * 0.1) : -er * 0.55), x0 = ex + s * ew * (shut ? 0.95 : 0.78);
+      [[0.9, 9], [0.45, 8]].forEach(([a, l]) => polyline(g, [[x0, y0], [x0 + s * Math.cos(a) * l, y0 - Math.sin(a) * l]], F.lw * 0.7)); });
+  }
+  function catGlasses(g, F, G, col) {   // frames with upswept outer corners
+    const y = G.eyeY, lw = F.lw * 0.85, fc = F.c(col || INK);
+    [-1, 1].forEach(s => { const ex = G.ex(s), k = G.kx(s), p = spl([[ex - s * 23 * k, y - 13], [ex + s * 6 * k, y - 17], [ex + s * 32 * k, y - 24, 1], [ex + s * 26 * k, y + 8], [ex + s * 4 * k, y + 19], [ex - s * 20 * k, y + 12]], true);
+      g.fillStyle = 'rgba(255,255,255,0.18)'; g.fill(p); strokeP(g, p, lw * 2.6); strokeP(g, p, lw * 1.1, fc);
+      if (s * (s * 97 - (ex + s * 30 * k)) > 2) polyline(g, [[ex + s * 30 * k, y - 18], [s * 97, y - 12]], lw * 0.8); });
+    polyline(g, quadPts([G.ex(-1) + 23 * G.kx(-1), y - 8], [G.fx, y - 15], [G.ex(1) - 23 * G.kx(1), y - 8], 6), lw * 0.9);
+  }
+  function headset(g, F, G) {   // head space: band over the top, ear cups, the mic boom to the mouth
+    const c = F.c, band = quadPts([-106, -8], [0, -158], [106, -8], 16);
+    strokeP(g, P(band, false), 13 + F.lw * 2); strokeP(g, P(band, false), 13, c(C.headset)); strokeP(g, P(quadPts([-80, -60], [0, -126], [80, -60], 10), false), 3, c(C.headsetHi));
+    const side = G.t > 0.15 ? -1 : 1;   // the boom on the side away from a turn
+    [-1, 1].forEach(s => { fs(g, rrect(s * 104 - 15, -16, 30, 50, 12), c(C.headsetCup), F.lw); fs(g, rrect(s * 104 - 8, -8, 16, 34, 7), c(C.headsetHi), F.lw * 0.6); });
+    const mx = G.mouthX + side * 26, my = G.eyeY + 0.47 * 100, boom = quadPts([side * 98, 22], [side * 80, my + 18], [mx, my + 4], 10);
+    strokeP(g, P(boom, false), 5 + F.lw * 2); strokeP(g, P(boom, false), 5, c(C.headset));
+    fs(g, rrect(mx - 9, my - 3, 18, 13, 6), c(C.headsetCup), F.lw * 0.7);
+  }
+  Object.assign(HOLD, { headset: p => ({ headset: true }) });   // worn on the head; the arms are left to the pose
+  HAIR2.gele2 = function (g, hr, F, back) {   // a tall swept wing rising off one side, a smaller wing behind the other
+    if (back) {
+      const wingL = spl([[-30, -130], [-96, -176], [-148, -176], [-160, -146], [-128, -128], [-80, -118]], true);
+      const wingR = spl([[-14, -148], [4, -224], [52, -276], [118, -298], [168, -286], [180, -258], [150, -236], [104, -214], [72, -186], [58, -146]], true);
+      [wingL, wingR].forEach(w => { fs(g, w, F.c(hr.c), 0); g.save(); g.clip(w); g.fillStyle = F.c(hr.sh); g.fill(spl([[40, -200], [120, -300], [200, -260], [180, -190], [90, -210]], true)); g.fillStyle = F.c(hr.hi || hr.c); g.fill(spl([[0, -180], [40, -250], [80, -270], [60, -220]], true)); if (hr.motif) motif(g, F.c(hr.motif), -170, -300, 370, 200, 'dot', 32); g.restore(); strokeP(g, w, F.lw); });
+      [[[10, -164], [44, -236], [116, -280]], [[30, -160], [76, -228], [156, -262]], [[44, -154], [96, -206], [150, -240]], [[-40, -138], [-100, -160], [-140, -158]]].forEach(q => strokeP(g, spl(q, false), F.ld));
+      return;
+    }
+    const p = spl([[-104, -16, 1], [-114, -70], [-100, -124], [-56, -152], [0, -158], [56, -152], [100, -124], [114, -70], [104, -16, 1], [64, -52], [0, -61], [-64, -52]], true, 0.9);
+    fs(g, p, F.c(hr.c), 0); g.save(); g.clip(p); g.fillStyle = F.c(hr.sh); g.fill(spl([[64, -150], [120, -96], [118, 0], [92, -24], [90, -96]], true)); if (hr.motif) motif(g, F.c(hr.motif), -120, -160, 240, 150, 'dot', 32); g.restore(); strokeP(g, p, F.lw);
+    [[[-104, -40], [-40, -104], [56, -140]], [[-60, -54], [20, -92], [108, -100]]].forEach(q => strokeP(g, spl(q, false), F.ld));
+  };
+  HAIR2.gele3 = function (g, hr, F, back) {   // wide and low: two big pleated lobes out to the sides, a knot at the front
+    if (back) {
+      [-1, 1].forEach(s => { const cx = s * 124, cy = -132, lobe = spl([[s * 20, -110], [s * 60, -176], [s * 140, -196], [s * 206, -160], [s * 212, -118], [s * 170, -86], [s * 90, -86]], true);
+        fs(g, lobe, F.c(hr.c), 0); g.save(); g.clip(lobe); g.fillStyle = F.c(hr.sh); g.fill(spl([[s * 40, -96], [s * 210, -110], [s * 220, -60], [s * 60, -70]], true)); if (hr.motif) motif(g, F.c(hr.motif), s > 0 ? 20 : -230, -210, 210, 140, 'dot', 30); g.restore(); strokeP(g, lobe, F.lw);
+        [0.18, 0.5, 0.82].forEach(t => { const tip = [lerp(s * 140, s * 210, t), lerp(-194, -96, t)]; polyline(g, quadPts([s * 30, -116], [lerp(s * 70, s * 130, t), lerp(-160, -110, t)], tip, 6), F.ld); });
+        void cx; void cy; });
+      return;
+    }
+    const p = spl([[-104, -16, 1], [-114, -66], [-100, -110], [-56, -132], [0, -138], [56, -132], [100, -110], [114, -66], [104, -16, 1], [64, -52], [0, -61], [-64, -52]], true, 0.9);
+    fs(g, p, F.c(hr.c), 0); g.save(); g.clip(p); g.fillStyle = F.c(hr.sh); g.fill(spl([[64, -136], [120, -90], [118, 0], [92, -24], [90, -90]], true)); if (hr.motif) motif(g, F.c(hr.motif), -120, -150, 240, 140, 'dot', 30); g.restore(); strokeP(g, p, F.lw);
+    strokeP(g, spl([[-100, -44], [-20, -98], [80, -116]], false), F.ld);
+    fs(g, spl([[-26, -142], [0, -158], [26, -142], [20, -112], [-20, -112]], true), F.c(hr.hi || hr.c), F.lw * 0.85); polyline(g, [[0, -154], [0, -116]], F.ld * 0.8);
+  };
 
   // ---- expressions added
   Object.assign(EXPR, {

@@ -2382,7 +2382,10 @@
   // ================================================================ SCHOOL (a classroom, or the results noticeboard)
   // SETS.school(g, o): o.view 'class' (default: the blackboard with chalk marks and no legible writing, louvre windows, the teacher's
   // table, two wooden desks in profile facing the board) | 'board' (the corridor noticeboard of results sheets; o.highlight = index of
-  // the sheet to light, 0-7, o.highlightK 0..1). o.sky, o.clock.
+  // the sheet to light, 0-7, o.highlightK 0..1) | 'stage' (a graduation stage; o.banner = banner text, blank by default). o.sky, o.clock.
+  // Anchors (stage): stage, stageL, stageR (on the stage, s 0.6), lectern (standing behind it), steps (foot of the centre steps),
+  // stepsTop, diplomas, banner, audience1-3 (front-row seats, seen from behind, s 0.8), aisle. schoolFront (stage): the front row of
+  // chairs and the lectern.
   // Anchors (class): teacher (standing at the board), board, desk1, desk2 (desk seats, sitters face left), table (teacher's table top),
   // left, center, right. Anchors (board): board, sheet0..sheet7 (sheet centres), left, center, right.
   // SETS.schoolFront: class: the near desk (desk2) over its sitter.
@@ -2492,8 +2495,92 @@
     SHEETS.forEach((s, i) => { a['sheet' + i] = { x: s[0] + s[2] / 2, y: s[1] + s[3] / 2, s: 1, w: s[2], h: s[3] }; });
     return a;
   }
+  // ---------------------------------------------------------------- graduation stage (view 'stage')
+  // A hall stage: maroon curtains with a gold valance and a banner (blank, or o.banner text), a raised stage with centre steps, a lectern
+  // (stage right) and a table of diplomas (stage left), a spotlight; rows of blue chairs seen from behind, with a centre aisle.
+  const GS = { curtain: '#9E4A43', curtainSh: '#8A3F3A', curtainDeep: '#74332F', gold: '#F4BF54', goldSh: '#DCA640', banner: '#FFF8EC', bannerSh: '#EFE2CC',
+    deck: '#D39A62', deckSh: '#B97F4C', face: '#B0703F', faceSh: '#965E35', skirt: '#3A8594', skirtSh: '#2F7280', chair: '#4F86A6', chairSh: '#43748F', floor: '#C98B5E', floorSh: '#A9714B' };
+  const GS_ROW1 = [120, 310, 500, 690, 1230, 1420, 1610, 1800], GS_ROW2 = [80, 245, 410, 575, 740, 1180, 1345, 1510, 1675, 1840], GS_ROW3 = [130, 275, 420, 565, 710, 1210, 1355, 1500, 1645, 1790];
+  function audienceChair(g, x, seatY, s) {
+    // a plastic chair seen from behind: the back rest, its two posts, the back edge of the seat, the back legs
+    const P = GS, bw = 150 * s, top = seatY - 200 * s;
+    for (const sx of [-1, 1]) shape(g, () => polyP(g, [x + sx * bw * 0.4 - 7 * s, seatY, x + sx * bw * 0.4 + 7 * s, seatY, x + sx * bw * 0.46 + 6 * s, seatY + 190 * s, x + sx * bw * 0.46 - 6 * s, seatY + 190 * s]), P.chairSh, LW.small);
+    shape(g, () => rrP(g, x - bw * 0.56, seatY - 12 * s, bw * 1.12, 24 * s, 8 * s), P.chair, LW.small, P.chairSh, () => rectP(g, x - bw, seatY, bw * 2, 20 * s));
+    for (const sx of [-1, 1]) shape(g, () => rectP(g, x + sx * bw * 0.38 - 7 * s, top + 60 * s, 14 * s, seatY - top - 60 * s), P.chairSh, LW.small);
+    shape(g, () => rrP(g, x - bw / 2, top, bw, 110 * s, [26 * s, 26 * s, 10 * s, 10 * s]), P.chair, LW.small, P.chairSh, () => rectP(g, x - bw / 2, top + 76 * s, bw, 40 * s));
+    rrP(g, x - bw * 0.24, top + 26 * s, bw * 0.48, 18 * s, 9 * s); paint(g, P.chairSh, LW.detail);
+  }
+  function gradLectern(g) {
+    const P = GS;
+    shape(g, () => polyP(g, [1360, 470, 1500, 470, 1520, 708, 1340, 708]), P.face, LW.big, P.faceSh, () => polyP(g, [1470, 470, 1500, 470, 1520, 708, 1490, 708]));
+    ellP(g, 1430, 570, 34, 34); paint(g, P.gold, LW.small); ellP(g, 1430, 570, 20, 20); paint(g, '#FFF4E3', LW.detail);
+    polyP(g, [1418, 560, 1442, 560, 1430, 582]); paint(g, P.skirt, 0);
+    shape(g, () => polyP(g, [1330, 440, 1530, 440, 1544, 474, 1316, 474]), mix(P.face, '#FFFFFF', 0.14), LW.big, P.faceSh, () => polyP(g, [1316, 466, 1544, 466, 1544, 474, 1316, 474]));
+    g.beginPath(); g.moveTo(1490, 442); g.quadraticCurveTo(1506, 400, 1468, 378); g.lineWidth = 4 + LW.detail * 2; g.strokeStyle = INK; g.stroke(); g.lineWidth = 4; g.strokeStyle = '#5A5E66'; g.stroke();
+    g.save(); g.translate(1464, 374); g.rotate(-0.8); shape(g, () => rrP(g, -9, -16, 18, 30, 9), '#2E3038', LW.detail); g.restore();
+  }
+  function gradStageStatic(g, o) {
+    const P = GS, banner = o.banner ? String(o.banner) : '';
+    // hall walls either side of the stage, the proscenium
+    rectP(g, 0, 0, W, 870); paint(g, SC.wall, 0);
+    rectP(g, 0, 620, W, 250); paint(g, SC.lower, 0);
+    shape(g, () => rectP(g, -10, 612, W + 20, 14), SC.frame, LW.small);
+    wallBand(g, SC.wall, SC.wallSh, [0, 0, W, 612], [-20, 140, 600, 40, 1300, 40, W + 20, 140]);
+    // backdrop curtain (pleats), side drapes tied back, valance with a gold trim
+    shape(g, () => rectP(g, 210, 20, 1500, 650), P.curtain, LW.small);
+    clipDo(g, () => rectP(g, 210, 20, 1500, 650), () => { g.fillStyle = P.curtainSh; for (let x = 210; x < 1710; x += 64) { polyP(g, [x + 36, 20, x + 64, 20, x + 60, 670, x + 40, 670]); g.fill(); } });
+    g.strokeStyle = rgba(INK, 0.4); g.lineWidth = 2; g.beginPath(); for (let x = 246; x < 1710; x += 64) { g.moveTo(x, 90); g.lineTo(x - 2, 668); } g.stroke();
+    softFill(g, 70, 'rgba(255,226,170,0.35)', () => ellP(g, 960, 420, 520, 300), 'screen');
+    for (const [x, flip] of [[170, false], [1600, true]]) {
+      const cx = flip ? x + 40 : x + 110;
+      shape(g, () => { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 150, 0); g.quadraticCurveTo(flip ? x + 110 : x + 150, 300, cx, 440); g.quadraticCurveTo(flip ? x + 20 : x + 150, 560, flip ? x : x + 160, 670); g.lineTo(flip ? x + 150 : x, 670); g.lineTo(flip ? x + 150 : x, 0); g.closePath(); }, P.curtainDeep, LW.small, dark(P.curtainDeep, 0.85), () => { g.beginPath(); for (const fx of [x + 30, x + 84]) g.rect(fx, 0, 24, 680); });
+      shape(g, () => rrP(g, cx - 30, 428, 60, 26, 12), P.gold, LW.small, P.goldSh, () => rectP(g, cx - 30, 442, 60, 12));
+    }
+    shape(g, () => { g.beginPath(); g.moveTo(150, 0); g.lineTo(1770, 0); g.lineTo(1770, 56); for (let i = 15; i >= 0; i--) g.arc(150 + (i + 0.5) * 101.25, 56, 50.6, 0, Math.PI, false); g.closePath(); }, P.curtainSh, LW.small, P.curtainDeep, () => rectP(g, 150, 0, 1620, 20));
+    g.beginPath(); g.moveTo(150, 56); for (let i = 0; i < 16; i++) g.arc(150 + (i + 0.5) * 101.25, 56, 50.6, Math.PI, 0, true); g.lineWidth = 9 + LW.detail * 2; g.strokeStyle = INK; g.stroke(); g.lineWidth = 9; g.strokeStyle = P.gold; g.stroke();
+    // proscenium columns
+    for (const px of [130, 1750]) shape(g, () => rectP(g, px, -10, 44, 890), SC.frame, LW.big, SC.frameSh, () => rectP(g, px + 28, -10, 16, 890));
+    // the banner: cream with a gold border and swallowtail ends; text from o.banner
+    for (const sx of [-1, 1]) shape(g, () => { const x0 = 960 + sx * 400; g.beginPath(); g.moveTo(x0, 112); g.lineTo(x0 + sx * 80, 112); g.lineTo(x0 + sx * 56, 150); g.lineTo(x0 + sx * 80, 188); g.lineTo(x0, 188); g.closePath(); }, P.goldSh, LW.small);
+    shape(g, () => rectP(g, 560, 94, 800, 112), P.banner, LW.small, P.bannerSh, () => rectP(g, 560, 182, 800, 24));
+    rectP(g, 574, 106, 772, 88); paint(g, null, 3, P.goldSh);
+    if (banner) { g.fillStyle = P.curtainDeep; g.textAlign = 'center'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = '6px'; fitFont(g, banner, 1000, 72, 700, 44); g.fillText(banner, 960, 152); if ('letterSpacing' in g) g.letterSpacing = '0px'; }
+    else for (const sx of [-1, 0, 1]) { const cx = 960 + sx * 120; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 11 : 26; g.lineTo(cx + Math.cos(a) * r, 150 + Math.sin(a) * r); } g.closePath(); paint(g, P.gold, LW.detail); }
+    // the stage: deck, front face with a teal skirt and gold scallops
+    shape(g, () => polyP(g, [210, 668, 1710, 668, 1750, 740, 170, 740]), P.deck, LW.small, P.deckSh, () => polyP(g, [210, 668, 1710, 668, 1712, 680, 208, 680]));
+    g.strokeStyle = rgba(INK, 0.25); g.lineWidth = 2; g.beginPath(); for (const y of [690, 712]) { g.moveTo(200, y); g.lineTo(1720, y); } g.stroke();
+    softFill(g, 24, 'rgba(255,244,210,0.55)', () => ellP(g, 960, 706, 300, 34), 'screen');
+    shape(g, () => rectP(g, 170, 740, 1580, 130), P.skirt, LW.big, P.skirtSh, () => { g.beginPath(); for (let x = 210; x < 1750; x += 110) g.rect(x, 740, 26, 140); });
+    g.beginPath(); for (let i = 0; i < 16; i++) { const x0 = 170 + i * 98.75; g.moveTo(x0, 748); g.quadraticCurveTo(x0 + 49.4, 800, x0 + 98.75, 748); } g.lineWidth = 12 + LW.detail * 2; g.strokeStyle = INK; g.stroke(); g.lineWidth = 12; g.strokeStyle = P.gold; g.stroke();
+    // a table of rolled diplomas (stage left), a plant at each corner
+    shape(g, () => rectP(g, 420, 600, 200, 100), P.skirt, LW.small, P.skirtSh, () => rectP(g, 580, 600, 40, 100));
+    shape(g, () => rrP(g, 410, 588, 220, 16, 4), '#FFF4E3', LW.small);
+    for (let i = 0; i < 4; i++) { const sx = 450 + i * 38, sy = 572 - (i % 2) * 8; g.save(); g.translate(sx, sy); g.rotate(-0.2); shape(g, () => rrP(g, -30, -9, 60, 18, 9), '#FFFDF6', LW.detail); rectP(g, -5, -10, 10, 20); paint(g, '#E5534B', 1.4); g.restore(); }
+    plant(g, 250, 742, 0.62, { pot: GS.gold, potSh: GS.goldSh }); plant(g, 1680, 742, 0.62, { pot: GS.gold, potSh: GS.goldSh });
+    // the steps up the middle
+    for (const [top, x0, x1] of [[748, 860, 1060], [792, 846, 1074], [836, 832, 1088]]) {
+      shape(g, () => polyP(g, [x0 + 6, top, x1 - 6, top, x1, top + 14, x0, top + 14]), P.deck, LW.small);
+      shape(g, () => rectP(g, x0, top + 14, x1 - x0, 884 - top - 14), P.face, LW.small, P.faceSh, () => rectP(g, x0, 870, x1 - x0, 14));
+    }
+    // hall floor and the far rows of chairs
+    rectP(g, 0, 870, W, H - 870); paint(g, P.floor, 0);
+    line(g, 0, 870, W, 870, LW.arch);
+    g.strokeStyle = rgba(INK, 0.18); g.lineWidth = 2.5; g.beginPath(); for (const y of [900, 950, 1020]) { g.moveTo(0, y); g.lineTo(W, y); } g.stroke();
+    floorShadow(g, 960, 884, 150, 10, P.floorSh, 4);
+    GS_ROW3.forEach(x => audienceChair(g, x, 902, 0.56));
+    GS_ROW2.forEach(x => audienceChair(g, x, 980, 0.67));
+    gradLectern(g);
+  }
+  function gradStageFront(g) { GS_ROW1.forEach(x => audienceChair(g, x, 1072, 0.8)); gradLectern(g); }
+  function gradStageAnchors() {
+    return { stage: { x: 960, y: 704, s: 0.6 }, stageL: { x: 690, y: 704, s: 0.6 }, stageR: { x: 1240, y: 704, s: 0.6 }, lectern: { x: 1430, y: 704, s: 0.6 },
+      steps: { x: 960, y: 884, s: 0.86 }, stepsTop: { x: 960, y: 748, s: 0.66 }, diplomas: { x: 520, y: 588, s: 0.6 }, banner: { x: 960, y: 150, s: 1 },
+      audience1: { x: 690, y: 1072, s: 0.8 }, audience2: { x: 500, y: 1072, s: 0.8 }, audience3: { x: 310, y: 1072, s: 0.8 }, aisle: { x: 960, y: 1000, s: 0.95 },
+      left: { x: 960, y: 1000, s: 0.95 }, center: { x: 960, y: 1000, s: 0.95 }, right: { x: 960, y: 1000, s: 0.95 } };
+  }
   SETS.school = function (g, o) {
     o = o || {}; const xf = camXf(o.cam), board = o.view === 'board';
+    if (o.view === 'stage') { blit(g, xf, layer('school|stage|' + (o.banner || ''), devRes(g, xf), (lg) => gradStageStatic(lg, o))); return result(xf, gradStageAnchors(), 1000, 870); }
     blit(g, xf, layer('school|' + (board ? 'board' : 'class') + '|' + (o.sky || 'day'), devRes(g, xf), (lg) => board ? boardStatic(lg, o) : classStatic(lg, o)));
     live(g, xf, (g2) => {
       if (!board) { clockHands(g2, 690, 80, 46, o.clock != null ? o.clock : 10.4); return; }
@@ -2512,6 +2599,7 @@
   };
   SETS.schoolFront = function (g, o) {
     o = o || {}; const xf = camXf(o.cam), board = o.view === 'board';
+    if (o.view === 'stage') { const c = layer('schoolFront|stage', devRes(g, xf), (lg) => gradStageFront(lg)); blit(g, xf, c, null, { x: 0, y: 860, w: W, h: 220 }); blit(g, xf, c, null, { x: 1300, y: 360, w: 260, h: 360 }); return result(xf, gradStageAnchors(), 1000, 870); }
     if (!board && o.desk !== false) blit(g, xf, layer('schoolFront', devRes(g, xf), (lg) => schoolDesk(lg, DESK2[0], DESK2[1], DESK2[2], true)), null, { x: 1400, y: 500, w: 520, h: 540 });
     return result(xf, board ? boardAnchors() : classAnchors(), 985, SC.FY);
   };
