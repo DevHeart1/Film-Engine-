@@ -457,8 +457,12 @@ def main():
         i0 = int(round(a * SR)); i1 = min(N, i0 + n)
         fx[i0:i1, 0] += L[: i1 - i0] * env[: i1 - i0] * g; fx[i0:i1, 1] += R[: i1 - i0] * env[: i1 - i0] * g
         fxbeds.append({'bed': b['name'], 'file': m['file'], 't0': round(a, 2), 't1': round(z, 2), 'rel_db': m['rel_db']})
-    # the voice's 3 s loudness on the control clock, for each effect's level as heard
+    # the voice's 3 s loudness on the control clock, for each effect's level as heard; its 20 ms level (10 ms hops), so an
+    # impact that would land on a stressed syllable is nudged a few frames off it instead of being lowered
     v3 = -0.691 + 10 * np.log10(ctl(ms_window(voice, 3.0)) + 1e-12)
+    v20 = 10 * np.log10(uniform_filter1d((voice[: nv * hv] ** 2).reshape(nv, hv).mean(axis=1), 2) + 1e-12)
+    vpk = maximum_filter1d(np.abs(voice[: nv * hv]).reshape(nv, hv).max(axis=1), 300)          # the voice's peak within +-1.5 s
+    nudges = []
 
     for c in sorted(cs['cues'], key=lambda c: c['t']):
         name = M['aliases'].get(c['name'], c['name']); e = M['cues'].get(name, 'missing')
@@ -496,7 +500,15 @@ def main():
             i = int(t_at * 100)
             while i < len(talking) and talking[i] and (i - int(t_at * 100)) < e['after_speech'] * 100: i += 1
             if i < len(talking) and not talking[i]: t_at = i / 100
+        t_at += float(e.get('offset_s', 0.0))
         s = int(round(t_at * SR)) - (pk if e.get('align', 'start') == 'peak' else 0)
+        if e.get('class') == 'impact' and MX.get('impact_nudge_s'):             # off a stressed syllable, a few frames
+            i_hit = int((s + pk) / SR * 100); lo_, hi_ = MX['impact_nudge_s']
+            if 0 <= i_hit < len(v20) and v20[i_hit] > v3[min(nc - 1, i_hit)] - 3:           # a loud syllable under the hit
+                cand = np.arange(max(0, i_hit + int(lo_ * 100)), min(len(v20), i_hit + int(hi_ * 100) + 1))
+                j = int(cand[np.argmin(v20[cand])])
+                if v20[i_hit] - v20[j] > 6:
+                    s += (j - i_hit) * SR // 100; nudges.append([c['name'], round(c['t'], 2), round((j - i_hit) / 100, 2)]); t_at += (j - i_hit) / 100
         x_on = c.get('x')
         if p.get('pan') is not None: pan = float(p['pan'])
         elif x_on is not None: pan = (float(x_on) / (MX['screen_width_px'] if float(x_on) > 1.5 else 1.0) - 0.5) * 2 * MX['pan_max']
@@ -506,15 +518,20 @@ def main():
         if a1 <= a0: continue
         fx[a0:a1, 0] += y[a0 - s:a1 - s] * g * np.cos(th) * np.sqrt(2); fx[a0:a1, 1] += y[a0 - s:a1 - s] * g * np.sin(th) * np.sqrt(2)
         heard = loud_max((y * g)[:, None], 0.4) - float(v3[min(nc - 1, int((s + pk) / SR * rate))])
+        peak_re = 20 * np.log10(np.max(np.abs(y)) * g + 1e-12) - 20 * np.log10(vpk[min(len(vpk) - 1, max(0, int((s + pk) / SR * 100)))] + 1e-12)
         fxlog.append({'cue': c['name'], 'file': fname, 't': round(c['t'], 3), 'placed_t': round(t_at, 3), 'pan': round(pan, 2),
                       'rel_db': e['rel_db'] + float(p.get('gain_db', 0) or 0) + float(p.get('level', 0) or 0),
-                      'heard_re_voice_db': round(heard, 1), 'class': e.get('class', 'pop')})
+                      'heard_re_voice_db': round(heard, 1), 'peak_re_voice_peak_db': round(float(peak_re), 1), 'class': e.get('class', 'pop')})
     by = {}
     for f_ in fxlog: by.setdefault(f_['class'], []).append(f_['heard_re_voice_db'])
     heard_sum = {k: {'n': len(v), 'median': round(float(np.median(v)), 1), 'min': round(float(np.min(v)), 1), 'max': round(float(np.max(v)), 1)}
                  for k, v in by.items()}
     silent = sorted({c['name'] for c in cs['cues'] if M['cues'].get(M['aliases'].get(c['name'], c['name']), 'missing') is None})
+    pk_by = {}
+    for f_ in fxlog: pk_by.setdefault(f_['class'], []).append(f_['peak_re_voice_peak_db'])
+    peak_sum = {k: {'median': round(float(np.median(v)), 1), 'min': round(float(np.min(v)), 1), 'max': round(float(np.max(v)), 1)} for k, v in pk_by.items()}
     report['effects'] = {'placed': len(fxlog), 'cues_in_sheet': len(cs['cues']), 'silent_on_purpose': silent, 'beds': fxbeds,
+                         'peak_re_voice_peak_db_by_class': peak_sum, 'impacts_nudged_off_a_syllable': nudges,
                          'heard_re_voice_db_by_class': heard_sum, 'dropped': dropped, 'cues': fxlog}
 
     # ---------------- 5. master ----------------
