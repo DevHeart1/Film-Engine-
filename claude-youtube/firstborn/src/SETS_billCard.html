@@ -7,9 +7,10 @@
 function draw(g, o, q) {
 
   SETS.plain(g, {});
-  SETS.billCard(g, { kind: 'bill', title: 'School fees', amount: 85000, sub: 'Due Friday', x: 360, y: 300, rot: -0.06, color: '#E37F78' });
-  SETS.billCard(g, { kind: 'bill', title: 'Rent', amount: 120000, x: 360, y: 760, rot: 0.05, color: '#7BAFE1' });
-  SETS.billCard(g, Object.assign({ title: 'INVOICE', x: 1200, y: 540, scale: 0.92, lines: [{ label: 'School fees', amount: 85000 }, { label: 'Rent', amount: 120000 }, { label: 'Hospital bill', amount: 45000 }, { label: 'Just a small thing', amount: 30000 }], total: 280000, stamp: 'BLACK TAX' }, o));
+  // the engine draws its bills small (scale ~0.5): the card grows so its text stays >= 48 px on screen
+  SETS.billCard(g, { kind: 'bill', title: 'LIGHT BILL', amount: 18000, x: 330, y: 300, rot: -0.05, color: '#F5A454', scale: 0.51 });
+  SETS.billCard(g, { kind: 'bill', title: 'RENT', amount: 120000, sub: 'DUE', x: 330, y: 790, rot: 0.04, color: '#7BAFE1', scale: 0.84 });
+  SETS.billCard(g, Object.assign({ title: 'INVOICE', x: 1250, y: 540, scale: 0.92, lines: [{ label: 'School fees', amount: 85000 }, { label: 'Rent', amount: 120000 }, { label: 'Hospital bill', amount: 45000 }, { label: 'Just a small thing', amount: 30000 }], total: 280000, stamp: 'BLACK TAX' }, o));
   return null;
 }
 window.addEventListener('load', async () => {

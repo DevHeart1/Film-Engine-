@@ -9,7 +9,7 @@ function draw(g, o, q) {
   const sit = (a, extra) => { if (!a) return; try { POV.figure(g, 'hero', Object.assign({ seatAt: { x: a.x, y: a.y }, scale: a.s, pose: 'sit_sofa' }, extra || {})); } catch (e) { console.log(e.message); } };
   const S = SETS.courtroom(g, o), A = S.anchors;
   if (q.get('fig')) { fig(A.judge); fig(A.accused, { scale: 0.6 }); sit(A.juryL); }
-  SETS.courtroomFront(g, o);
+  SETS.courtroomFront(g, Object.assign({ evidence: true }, o));
   return S;
 }
 window.addEventListener('load', async () => {

@@ -9,7 +9,7 @@ function draw(g, o, q) {
   const sit = (a, extra) => { if (!a) return; try { POV.figure(g, 'hero', Object.assign({ seatAt: { x: a.x, y: a.y }, scale: a.s, pose: 'sit_sofa' }, extra || {})); } catch (e) { console.log(e.message); } };
   const S = SETS.bankCounter(g, o), A = S.anchors;
   if (q.get('fig')) fig(A.teller, { facing: -1 });
-  SETS.bankCounterFront(g, Object.assign({ signs: [{ text: 'No interest' }, { text: 'No collateral' }, { text: 'No customer care' }] }, o));
+  SETS.bankCounterFront(g, Object.assign({ signs: [{ text: '0% INTEREST' }, { text: 'NO COLLATERAL' }, { text: 'CUSTOMER CARE: CLOSED', color: '#E5534B' }] }, o));
   if (q.get('fig')) { fig(A.q1); fig(A.q2); fig(A.q3, { scale: 0.7 }); }
   return S;
 }

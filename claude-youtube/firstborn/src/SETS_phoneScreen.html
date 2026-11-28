@@ -1,15 +1,15 @@
-<!doctype html><meta charset="utf-8"><title>SETS · Phone screens (bank, call, transfer banner)</title>
+<!doctype html><meta charset="utf-8"><title>SETS · Phone screens (bank, call, salary alert, transfer banner)</title>
 <script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
 <script>
-/* FIRSTBORN IN AN AFRICAN HOME · Sets kit test page: Phone screens (bank, call, transfer banner).
+/* FIRSTBORN IN AN AFRICAN HOME · Sets kit test page: Phone screens (bank, call, salary alert, transfer banner).
    node tools/shoot.js src/SETS_phoneScreen.html frames/SET_phoneScreen.png 1920 1080 300
    Query: ?o={...} set options (JSON) · &fig=1 stand the hero at the anchors (scale check) · &anchors=1 mark the anchors · &bench=1 time 48 frames */
 function draw(g, o, q) {
 
   SETS.plain(g, { color: '#F2B587' });
-  SETS.phoneScreen(g, Object.assign({ bg: false, mode: 'bank', x: 400, scale: 0.98, app: 'My Bank', balance: 250000, amount: 250000, rows: [{ label: 'School fees', amount: 85000 }, { label: 'Rent', amount: 120000 }, { label: 'Just a small thing', amount: 30000 }] }, o));
-  SETS.phoneScreen(g, { bg: false, mode: 'call', x: 1000, scale: 0.98, contact: 'Mum', t: o.t });
-  SETS.phoneScreen(g, { bg: false, mode: 'lock', x: 1580, scale: 0.98, time: '9:41', notes: [{ icon: 'transfer', title: 'Transfer', body: 'To Mum: ₦50,000.00' }], banner: { icon: 'transfer', title: 'Transfer to Mum…', body: '₦50,000.00 from your account', k: 1 } });
+  SETS.phoneScreen(g, Object.assign({ bg: false, mode: 'bank', x: 400, scale: 0.98, app: 'My Bank', balance: 350000, amount: 350000, rows: [{ label: 'School fees', amount: 85000 }, { label: 'Rent', amount: 120000 }] }, o));
+  SETS.phoneScreen(g, { bg: false, mode: 'lock', x: 1000, scale: 0.98, time: '9:41', date: 'Friday 28', notes: [{ icon: 'msg', title: 'MY BANK', body: 'Salary credited: ₦350,000.00', time: 'now' }] });
+  SETS.phoneScreen(g, { bg: false, mode: 'call', x: 1580, scale: 0.98, contact: 'Mum', t: o.t, banner: { icon: 'transfer', title: 'Transfer to Mum…', body: '₦50,000.00 sent', k: 1 } });
   return null;
 }
 window.addEventListener('load', async () => {
