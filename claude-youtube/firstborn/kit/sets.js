@@ -1226,22 +1226,24 @@
     notes.forEach((n, i) => {
       const k = clamp(shown - i); if (k <= 0) return;
       const e = easeOutBack(k);
-      g.font = font(700, PHT.body);
-      const body = wrap(g, n.body || '', cw - 170), hgt = 120 + body.length * 50;
+      // note text read on a phone: title 62 px, body 56 px (the body runs the card's full width under the icon row)
+      g.font = font(700, 56);
+      const body = wrap(g, n.body || '', cw - 52), hgt = 128 + body.length * 64;
       g.save(); g.globalAlpha *= clamp(k * 3); g.translate(0, y + hgt / 2); g.scale(0.85 + 0.15 * e, 0.85 + 0.15 * e); g.translate(0, (1 - e) * 30);
       const extra = Math.min(2, Math.max(0, (n.count || 1) - 1));
       for (let j = extra; j >= 1; j--) { rrP(g, L + j * 18, -hgt / 2 + j * 16, cw - j * 36, hgt, 34); paint(g, j === 1 ? '#EDE6DA' : '#DCD3C6', 3.5); }
       rrP(g, L, -hgt / 2, cw, hgt, 34); paint(g, 'rgba(255,252,246,0.97)', 3.5);
-      const icol = noteColour(n.icon), ix = L + 64, iy = -hgt / 2 + 64;   // noteColour/noteGlyph: call, mail, msg, bank, transfer
-      ellP(g, ix, iy, 44, 44); paint(g, icol, 3.5);
+      const icol = noteColour(n.icon), ix = L + 62, iy = -hgt / 2 + 62;   // noteColour/noteGlyph: call, mail, msg, bank, transfer
+      ellP(g, ix, iy, 42, 42); paint(g, icol, 3.5);
       noteGlyph(g, n.icon, ix, iy, 1.0, '#FFFFFF');
-      const tx = L + 130;
-      g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = '#1c1c1c'; g.font = font(900, PHT.title); g.fillText(n.title || '', tx, -hgt / 2 + 76);
-      g.font = font(700, PHT.body); g.fillStyle = '#333333';
-      body.forEach((l, j) => g.fillText(l, tx, -hgt / 2 + 130 + j * 50));
-      if (n.time) { g.textAlign = 'right'; g.font = font(700, PHT.small); g.fillStyle = '#8a8580'; g.fillText(n.time, L + cw - 26, -hgt / 2 + 66); }
+      const tx = L + 122, tw = cw - 148 - (n.time ? 96 : 0);
+      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; fitFont(g, n.title || '', 900, 62, tw, 52);
+      g.save(); rectP(g, tx, -hgt / 2, tw + 6, 124); g.clip(); moneyText(g, n.title || '', tx, iy + 2, 'left'); g.restore();
+      if (n.time) { g.textAlign = 'right'; g.font = font(700, 40); g.fillStyle = '#8a8580'; g.fillText(n.time, L + cw - 24, iy + 2); }
+      g.font = font(700, 56); g.fillStyle = '#333333'; g.textBaseline = 'middle';
+      body.forEach((l, j) => moneyText(g, l, L + 28, -hgt / 2 + 152 + j * 64, 'left'));
       g.restore();
-      y += (hgt + 26 + extra * 16) * easeOutCubic(k);
+      y += (hgt + 24 + extra * 16) * easeOutCubic(k);
     });
   }
   function chatScreen(g, o) {
@@ -2544,7 +2546,7 @@
     for (const sx of [-1, 1]) shape(g, () => { const x0 = 960 + sx * 400; g.beginPath(); g.moveTo(x0, 112); g.lineTo(x0 + sx * 80, 112); g.lineTo(x0 + sx * 56, 150); g.lineTo(x0 + sx * 80, 188); g.lineTo(x0, 188); g.closePath(); }, P.goldSh, LW.small);
     shape(g, () => rectP(g, 560, 94, 800, 112), P.banner, LW.small, P.bannerSh, () => rectP(g, 560, 182, 800, 24));
     rectP(g, 574, 106, 772, 88); paint(g, null, 3, P.goldSh);
-    if (banner) { g.fillStyle = P.curtainDeep; g.textAlign = 'center'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = '6px'; fitFont(g, banner, 1000, 72, 700, 44); g.fillText(banner, 960, 152); if ('letterSpacing' in g) g.letterSpacing = '0px'; }
+    if (banner) { g.fillStyle = P.curtainDeep; g.textAlign = 'center'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = '6px'; fitFont(g, banner, 1000, 76, 760, 60); g.fillText(banner, 960, 152); if ('letterSpacing' in g) g.letterSpacing = '0px'; }
     else for (const sx of [-1, 0, 1]) { const cx = 960 + sx * 120; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 11 : 26; g.lineTo(cx + Math.cos(a) * r, 150 + Math.sin(a) * r); } g.closePath(); paint(g, P.gold, LW.detail); }
     // the stage: deck, front face with a teal skirt and gold scallops
     shape(g, () => polyP(g, [210, 668, 1710, 668, 1750, 740, 170, 740]), P.deck, LW.small, P.deckSh, () => polyP(g, [210, 668, 1710, 668, 1712, 680, 208, 680]));
@@ -2997,7 +2999,8 @@
   // A living-room corner turned court: Mum's bench (a raised desk with a cloth, a sound block for the wooden spoon, case files), Dad's
   // high-back chair behind it, a little dock for the accused (left), the sofa as the jury box (right). Home palette; o.tod as home.
   // Anchors: judge (standing behind the bench; the bench hides the legs), judgeSeat (sitting in the chair), gavel (the sound block),
-  // accused (standing in the dock), juryL, juryR (sofa seats), left, center, right. SETS.courtroomFront: the bench and the dock.
+  // accused (standing in the dock), juryL, juryR (sofa seats), evidence, left, center, right. SETS.courtroomFront: the bench and the dock
+  // (o.parts), and o.evidence (true or {text: 'EVIDENCE', k, x, y}): an empty evidence tray on a stand with a 72 px tag.
   function courtBench(g, P) {
     shape(g, () => rectP(g, 690, 556, 540, 344), P.wood, LW.big, P.woodSh, () => rectP(g, 1170, 556, 60, 344));
     for (const [px, pw] of [[724, 220], [976, 220]]) { shape(g, () => rectP(g, px, 640, pw, 220), P.woodLt, LW.small, P.woodLtSh, () => rectP(g, px, 640, pw, 14)); rectP(g, px + 20, 664, pw - 40, 172); paint(g, null, LW.detail); }
@@ -3040,7 +3043,7 @@
   }
   function courtAnchors() {
     return { judge: { x: 960, y: 905, s: 1 }, judgeSeat: { x: 960, y: 640, s: 1 }, gavel: { x: 1125, y: 512, s: 1 }, accused: { x: 395, y: 985, s: 1 },
-      juryL: { x: 1570, y: 738, s: 1 }, juryR: { x: 1810, y: 738, s: 1 }, left: { x: 330, y: 990, s: 1.02 }, center: { x: 960, y: 990, s: 1.02 }, right: { x: 1560, y: 990, s: 1.02 } };
+      juryL: { x: 1570, y: 738, s: 1 }, juryR: { x: 1810, y: 738, s: 1 }, evidence: { x: 1480, y: 470, s: 1 }, left: { x: 330, y: 990, s: 1.02 }, center: { x: 960, y: 990, s: 1.02 }, right: { x: 1560, y: 990, s: 1.02 } };
   }
   SETS.courtroom = function (g, o) {
     o = o || {}; const tod = HOME_TOD[o.tod] ? o.tod : 'day', xf = camXf(o.cam);
@@ -3048,6 +3051,20 @@
     live(g, xf, (g2) => clockHands(g2, 960, 130, 60, o.clock != null ? o.clock : 18.6));
     return result(xf, courtAnchors(), 990, HM.FY, { tint: HOME_TOD[tod].tint });
   };
+  // the evidence box: an empty white tray on a stand with a big EVIDENCE tag (o.evidence: true | {text, k, x, y}); text 72 px
+  function evidenceBox(g, ev) {
+    const k = ev.k == null ? 1 : clamp(ev.k); if (k <= 0) return;
+    const x = ev.x == null ? 1480 : ev.x, y = ev.y == null ? 470 : ev.y, e = easeOutBack(k), text = ev.text == null ? 'EVIDENCE' : String(ev.text);
+    g.save(); g.translate(x, y); g.scale(e, e); g.globalAlpha *= clamp(k * 3);
+    shape(g, () => rectP(g, -8, 70, 16, 140), '#8A8F96', LW.small); shape(g, () => rrP(g, -70, 204, 140, 18, 8), '#8A8F96', LW.small);
+    rrP(g, -186, -66, 384, 150, 22); g.fillStyle = 'rgba(70,32,16,0.2)'; g.fill();
+    shape(g, () => rrP(g, -192, -76, 384, 150, 22), '#FFFFFF', LW.frame - 1, '#E3E8EE', () => rectP(g, -192, 40, 384, 40));
+    g.save(); g.setLineDash([16, 12]); rrP(g, -150, -42, 300, 84, 14); g.lineWidth = 4; g.strokeStyle = '#B9C0C8'; g.stroke(); g.restore();
+    g.font = font(1000, 72); const tw = g.measureText(text).width;
+    shape(g, () => rrP(g, -tw / 2 - 30, -196, tw + 60, 104, 18), '#F4BF54', LW.frame - 1, '#DCA640', () => rectP(g, -tw / 2 - 30, -112, tw + 60, 20));
+    g.fillStyle = '#1c1c1c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, -142);
+    g.restore();
+  }
   SETS.courtroomFront = function (g, o) {
     o = o || {}; const tod = HOME_TOD[o.tod] ? o.tod : 'day', xf = camXf(o.cam);
     const parts = o.parts || ['bench', 'dock'];
@@ -3055,6 +3072,7 @@
       if (parts.includes('bench')) courtBench(lg, HM); if (parts.includes('dock')) courtDock(lg, HM);
       if (tod !== 'day') maskedPass(lg, (g2) => { if (tod === 'night') grade(g2, 960, 200, 60, 1500, NIGHT); else grade(g2, 960, 200, 80, 1500, EVE); });
     }), null, { x: 200, y: 480, w: 1060, h: 450 });
+    if (o.evidence) live(g, xf, (g2) => evidenceBox(g2, o.evidence === true ? {} : o.evidence));
     return result(xf, courtAnchors(), 990, HM.FY);
   };
 
@@ -3115,8 +3133,9 @@
   // SETS.bankCounter(g, o): the teller's counter with a glass screen (right), the queue rope behind the queue (left), a bank clock, a
   // savings poster (coins, no text). Anchors: teller (standing behind the counter; legs hidden), window (the opening in the glass),
   // counter (counter top at the window), q1..q5 (queue places, q1 at the window; queuers face right), left, center, right.
-  // SETS.bankCounterFront(g, o): the counter front and the glass screen, then the signs: o.signs = [{text, k}] (up to 3 plaques hung
-  // on the glass right of the window, k 0..1 pops each in) and/or o.sign = 'text' (a desk sign on the counter, o.signK). Text is 44 px.
+  // SETS.bankCounterFront(g, o): the counter front and the glass screen, then the signs: o.signs = [{text, k, color}] (up to 3 plaques
+  // stacked on the glass, right-aligned to x 1810, sized to their text; color fills the plaque, e.g. '#E5534B' for CLOSED; k 0..1 pops
+  // each in) and/or o.sign = 'text' (a desk sign on the counter, o.signK, o.signColor). Sign text is 56 px.
   const BK = { FY: 820, wall: '#F3E4C8', wallSh: '#E3CDA8', band: '#3A8594', floor: '#E9D9BF', floorAlt: '#E1CFB2', floorLine: '#CDB894', floorSh: '#BBA37E', counter: '#3A8594', counterSh: '#2F7280', top: '#F3EEE6', topSh: '#DCD3C6', glass: 'rgba(200,232,240,0.32)' };
   function bankCounterPiece(g) {
     const P = BK;
@@ -3158,20 +3177,21 @@
   function bankAnchors() {
     return { teller: { x: 1300, y: 905, s: 1 }, window: { x: 1300, y: 470, s: 1 }, counter: { x: 1300, y: 606, s: 1 },
       q1: { x: 1060, y: 985, s: 1 }, q2: { x: 820, y: 985, s: 1 }, q3: { x: 590, y: 985, s: 1 }, q4: { x: 360, y: 985, s: 1 }, q5: { x: 130, y: 985, s: 1 },
-      sign0: { x: 1680, y: 300, s: 1 }, sign1: { x: 1680, y: 400, s: 1 }, sign2: { x: 1680, y: 500, s: 1 }, signDesk: { x: 1560, y: 606, s: 1 },
+      sign0: { x: 1810, y: 296, s: 1 }, sign1: { x: 1810, y: 404, s: 1 }, sign2: { x: 1810, y: 512, s: 1 }, signDesk: { x: 1560, y: 606, s: 1 },
       left: { x: 360, y: 990, s: 1.02 }, center: { x: 900, y: 990, s: 1.02 }, right: { x: 1560, y: 990, s: 1.02 } };
   }
-  // a desk sign on a little stand (standing on y), or a plaque hung on the glass (centred on y)
-  function signHolder(g, x, y, text, k, hung) {
+  // a desk sign on a little stand (standing on y), or a plaque hung on the glass (centred on y). align 'right': x is the right edge.
+  // col = the plaque's fill (default cream); dark fills get white text. Text 56 px; the plaque sizes to it.
+  function signHolder(g, x, y, text, k, hung, col, align) {
     if (!(k > 0)) return;
-    const e = easeOutBack(k);
-    g.save(); g.translate(x, y); g.scale(e, e); g.globalAlpha *= clamp(k * 3);
-    g.font = font(900, 44); const tw = g.measureText(text).width, w = tw + 48, h = 74, top = hung ? -h / 2 : -h - 14;
+    const e = easeOutBack(k), fill = col || '#FFFDF6', c = hex(fill), darkFill = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255 < 0.6;
+    g.save(); g.font = font(900, 56); const tw = g.measureText(text).width, w = tw + 56, h = 84, top = hung ? -h / 2 : -h - 14;
+    g.translate(align === 'right' ? x - w / 2 : x, y); g.scale(e, e); g.globalAlpha *= clamp(k * 3);
     if (hung) { line(g, -w * 0.3, top, 0, top - 30, 2.5); line(g, w * 0.3, top, 0, top - 30, 2.5); ellP(g, 0, top - 32, 5, 5); paint(g, '#C9CED3', 1.6); }
     else shape(g, () => polyP(g, [-30, 0, 30, 0, 18, -16, -18, -16]), '#C9CED3', LW.detail);
     rrP(g, -w / 2 + 6, top + 8, w, h, 12); g.fillStyle = 'rgba(70,32,16,0.2)'; g.fill();
-    shape(g, () => rrP(g, -w / 2, top, w, h, 12), '#FFFDF6', LW.small, '#EFE6D6', () => rectP(g, -w / 2, top + h - 12, w, 12));
-    g.fillStyle = '#1c1c1c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, top + h / 2 - 2);
+    shape(g, () => rrP(g, -w / 2, top, w, h, 12), fill, LW.small, dark(fill, 0.9), () => rectP(g, -w / 2, top + h - 12, w, 12));
+    g.fillStyle = darkFill ? '#FFFFFF' : '#1c1c1c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, top + h / 2 - 2);
     g.restore();
   }
   SETS.bankCounter = function (g, o) {
@@ -3185,8 +3205,10 @@
     blit(g, xf, layer('bankCounterFront', devRes(g, xf), (lg) => bankCounterPiece(lg)), null, { x: 960, y: 200, w: 960, h: 720 });
     const A = bankAnchors(), at = [A.sign0, A.sign1, A.sign2];
     live(g, xf, (g2) => {
-      if (o.sign) signHolder(g2, A.signDesk.x, A.signDesk.y, String(o.sign), o.signK == null ? 1 : o.signK, false);
-      (o.signs || []).slice(0, 3).forEach((s, i) => signHolder(g2, at[i].x, at[i].y, String(s.text || ''), s.k == null ? 1 : s.k, true));
+      if (o.sign) signHolder(g2, A.signDesk.x, A.signDesk.y, String(o.sign), o.signK == null ? 1 : o.signK, false, o.signColor);
+      // plaques: stacked, right-aligned to x 1810 (inside title-safe at zoom 1, and inside the frame for any camera that keeps x 1920
+      // in view); each sizes to its text and may carry its own color
+      (o.signs || []).slice(0, 3).forEach((s, i) => signHolder(g2, s.right || at[i].x, at[i].y, String(s.text || ''), s.k == null ? 1 : s.k, true, s.color, 'right'));
     });
     return result(xf, A, 990, BK.FY);
   };
@@ -3194,7 +3216,7 @@
   // ---------------------------------------------------------------- DOORS (Q04 "Doctor, lawyer, engineer ... the fourth one is also doctor")
   // SETS.doorTrio(g, o): o.labels (default ['Doctor', 'Lawyer', 'Engineer']; four for the gag), o.n (doors shown: a float, each pops in
   // as n passes its index; default all), o.open {i, k} (door i swings open to light), o.glow (index lit), o.bg (false: doors only, on
-  // whatever is under them), o.t. A door's colour and icon follow its label, so a second 'Doctor' matches the first. Plate text >= 44 px.
+  // whatever is under them), o.t. A door's colour and icon follow its label, so a second 'Doctor' matches the first. Plate text 56-60 px (plates widen to it).
   // Anchors: door0..door3 (standing in front of each door), center.
   const DOOR_COLS = ['#3A8594', '#E37F78', '#7BAFE1', '#77CC81', '#B07BD0', '#F2A264'];
   function doorGeom(n) { const dw = n >= 4 ? 300 : 340, gap = n >= 4 ? 120 : 190, tot = n * dw + (n - 1) * gap, x0 = 960 - tot / 2; return Array.from({ length: n }, (_, i) => ({ x: x0 + i * (dw + gap), w: dw, top: 270, bot: 850 })); }
@@ -3225,7 +3247,7 @@
       ellP(g, d.x + lw2 - 34, d.top + (d.bot - d.top) * 0.55, 13, 13); paint(g, '#F4BF54', LW.small);
     }
     // nameplate over the door
-    const fs = fitFont(g, label, 900, 58, d.w + 40, 44); const tw = g.measureText(label).width, pw = Math.max(d.w * 0.8, tw + 50), ph = fs * 1.5;
+    const fs = fitFont(g, label, 900, 60, d.w + 40, 56); const tw = g.measureText(label).width, pw = Math.max(d.w * 0.8, tw + 50), ph = fs * 1.5;
     rrP(g, cx - pw / 2 + 6, d.top - 52 - ph + 8, pw, ph, 14); g.fillStyle = 'rgba(70,32,16,0.22)'; g.fill();
     shape(g, () => rrP(g, cx - pw / 2, d.top - 52 - ph, pw, ph, 14), '#FFF8EC', LW.small, '#EFE2CC', () => rectP(g, cx - pw / 2, d.top - 52 - ph * 0.25, pw, ph * 0.25));
     g.fillStyle = '#1c1c1c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, cx, d.top - 52 - ph / 2 + 2);
@@ -3257,7 +3279,7 @@
   //     o.timer shows its time), o.t (the rings pulse).
   //   o.banner {icon: 'transfer'|'bank'|'call'|'msg', title, body, time, k}: a notification dropping in at the top of any mode
   //     (k 0..1 slides it down, 1..2 slides it away). The lock screen's notes also take icon 'bank' and 'transfer'.
-  // Text on the new screens is 40 px or more. A naira sign (U+20A6) in any amount is drawn as an N with two bars.
+  // Text on these screens is 48 px or more at scale 1 (keep the phone at scale >= 1; it fills the frame height). A naira sign (U+20A6) in any amount is drawn as an N with two bars.
   function bankGlyph(g, x, y, s, col) {
     g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = col;
     polyP(g, [-22, -8, 0, -22, 22, -8]); g.fill(); rectP(g, -20, 14, 40, 6); g.fill();
@@ -3289,44 +3311,44 @@
     // app bar
     ellP(g, L + 30, sy + 136, 30, 30); paint(g, '#FFFFFF', 0); bankGlyph(g, L + 30, sy + 138, 0.95, X.teal);
     g.textBaseline = 'middle'; g.textAlign = 'left';
-    if (o.app) { g.fillStyle = '#FFFFFF'; fitFont(g, o.app, 900, 44, cw - 90, 40); g.fillText(o.app, L + 76, sy + 138); }
+    if (o.app) { g.fillStyle = '#FFFFFF'; fitFont(g, o.app, 900, 54, cw - 90, 50); g.fillText(o.app, L + 76, sy + 138); }
     // balance
-    g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = font(700, 40); g.fillText(o.balanceLabel == null ? 'Balance' : o.balanceLabel, L, sy + 214);
+    g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = font(700, 50); g.fillText(o.balanceLabel == null ? 'Balance' : o.balanceLabel, L, sy + 208);
     if (o.balance != null) {
       const txt = fmtMoney(o.balance), bk = o.balanceK == null ? 0 : clamp(o.balanceK), bump = 1 + 0.12 * Math.sin(bk * Math.PI);
-      g.save(); g.translate(L, sy + 278); g.scale(bump, bump); g.fillStyle = '#FFFFFF'; fitFont(g, txt, 900, 72, cw, 44); g.textBaseline = 'middle'; moneyText(g, txt, 0, 0, 'left'); g.restore();
+      g.save(); g.translate(L, sy + 278); g.scale(bump, bump); g.fillStyle = '#FFFFFF'; fitFont(g, txt, 900, 78, cw, 56); g.textBaseline = 'middle'; moneyText(g, txt, 0, 0, 'left'); g.restore();
     }
     // the credited card
     const ck = o.creditK == null ? 1 : clamp(o.creditK);
     if (ck > 0) {
-      const e = easeOutBack(ck), cy = sy + 346, ch = 220;
+      const e = easeOutBack(ck), cy = sy + 334, ch = 236;
       g.save(); g.globalAlpha *= clamp(ck * 3); g.translate(sx + sw / 2, cy + ch / 2); g.scale(0.7 + 0.3 * e, 0.7 + 0.3 * e); g.translate(-(sx + sw / 2), -(cy + ch / 2));
       rrP(g, L + 6, cy + 10, cw, ch, 30); g.fillStyle = 'rgba(40,40,40,0.12)'; g.fill();
       rrP(g, L, cy, cw, ch, 30); paint(g, '#FFFFFF', 3.5);
-      ellP(g, L + 62, cy + 70, 38, 38); paint(g, C.bubGreen, 3);
-      g.beginPath(); g.moveTo(L + 44, cy + 70); g.lineTo(L + 58, cy + 85); g.lineTo(L + 82, cy + 56); g.lineWidth = 7; g.strokeStyle = '#FFFFFF'; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+      const bxC = L + cw - 34, byC = cy + 4; ellP(g, bxC, byC, 34, 34); paint(g, C.bubGreen, 3);
+      g.beginPath(); g.moveTo(bxC - 15, byC); g.lineTo(bxC - 4, byC + 12); g.lineTo(bxC + 16, byC - 11); g.lineWidth = 7; g.strokeStyle = '#FFFFFF'; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
       const title = o.title == null ? 'Salary credited' : o.title;
-      g.fillStyle = '#1c1c1c'; g.textAlign = 'left'; g.textBaseline = 'middle'; fitFont(g, title, 900, 44, cw - 130, 40); g.fillText(title, L + 118, cy + 72);
-      if (o.amount != null) { const at = fmtMoney(o.amount); g.fillStyle = '#3E9E57'; fitFont(g, at, 900, 60, cw - 50, 44); moneyText(g, (String(at).charAt(0) === '+' || String(at).charAt(0) === '-') ? at : '+' + at, L + 30, cy + 160, 'left'); }
+      g.fillStyle = '#1c1c1c'; g.textAlign = 'left'; g.textBaseline = 'middle'; fitFont(g, title, 900, 60, cw - 50, 52); g.fillText(title, L + 26, cy + 76);
+      if (o.amount != null) { const at = fmtMoney(o.amount); g.fillStyle = '#3E9E57'; fitFont(g, at, 900, 68, cw - 50, 54); moneyText(g, (String(at).charAt(0) === '+' || String(at).charAt(0) === '-') ? at : '+' + at, L + 26, cy + 168, 'left'); }
       g.restore();
     }
     // transactions: two-line rows (label, then amount), newest at the top when o.newestFirst
-    let y = sy + 620;
+    let y = sy + 596;
     const rows = (o.rows || []).slice(); if (o.newestFirst) rows.reverse();
-    g.save(); rectP(g, sx, sy + 600, sw, sh - 600 - 96); g.clip();
+    g.save(); rectP(g, sx, sy + 584, sw, sh - 584 - 96); g.clip();
     rows.forEach((r) => {
       const k = r.k == null ? 1 : clamp(r.k); if (k <= 0) return;
-      const e = easeOutCubic(k), rh = 140;
+      const e = easeOutCubic(k), rh = 158;
       g.save(); g.globalAlpha *= clamp(k * 2); g.translate((1 - e) * 120, 0);
       rrP(g, L, y, cw, rh - 16, 24); paint(g, '#FFFFFF', 2.5);
       const out = r.out !== false, ic = out ? C.badgeRed : C.bubGreen, my = y + (rh - 16) / 2;
       ellP(g, L + 50, my, 32, 32); paint(g, rgba(ic, 0.18), 0);
       g.save(); g.translate(L + 50, my); g.rotate(out ? -Math.PI / 4 : Math.PI * 3 / 4); g.strokeStyle = ic; g.fillStyle = ic; g.lineWidth = 5; g.lineCap = 'round';
       g.beginPath(); g.moveTo(-12, 0); g.lineTo(8, 0); g.stroke(); polyP(g, [6, -9, 18, 0, 6, 9]); g.fill(); g.restore();
-      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; fitFont(g, r.label || '', 700, 42, cw - 120, 40);
-      g.save(); rectP(g, L + 96, y, cw - 110, rh); g.clip(); g.fillText(r.label || '', L + 96, y + 38);
+      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; fitFont(g, r.label || '', 800, 52, cw - 120, 48);
+      g.save(); rectP(g, L + 96, y, cw - 110, rh); g.clip(); g.fillText(r.label || '', L + 96, y + 42);
       const amt = r.amount == null ? '' : fmtMoney(r.amount), amtTxt = amt && !/^[+-]/.test(amt) ? (out ? '-' : '+') + amt : amt;
-      if (amtTxt) { g.fillStyle = out ? '#C9443D' : '#3E9E57'; fitFont(g, amtTxt, 900, 44, cw - 120, 40); moneyText(g, amtTxt, L + 96, y + 88, 'left'); }
+      if (amtTxt) { g.fillStyle = out ? '#C9443D' : '#3E9E57'; fitFont(g, amtTxt, 900, 54, cw - 120, 48); moneyText(g, amtTxt, L + 96, y + 102, 'left'); }
       g.restore(); g.restore();
       y += rh * e;
     });
@@ -3340,8 +3362,8 @@
     const gr = g.createLinearGradient(0, sy, 0, sy + sh); gr.addColorStop(0, '#2C6E7B'); gr.addColorStop(1, '#1F4E58'); g.fillStyle = gr; g.fillRect(sx, sy, sw, sh);
     statusBar(g, o, true);
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = font(700, 40); g.fillText(o.answered ? (o.timer || '') : (o.status == null ? 'incoming call' : o.status), cx, sy + 170);
-    if (o.contact) { g.fillStyle = '#FFFFFF'; fitFont(g, o.contact, 900, 76, sw - 60, 44); g.fillText(o.contact, cx, sy + 250); }
+    g.fillStyle = 'rgba(255,255,255,0.85)'; fitFont(g, o.answered ? (o.timer || '') : (o.status == null ? 'incoming call' : o.status), 700, 52, sw - 60, 48); g.fillText(o.answered ? (o.timer || '') : (o.status == null ? 'incoming call' : o.status), cx, sy + 166);
+    if (o.contact) { g.fillStyle = '#FFFFFF'; fitFont(g, o.contact, 900, 80, sw - 60, 56); g.fillText(o.contact, cx, sy + 250); }
     const ay = sy + 520;
     if (!o.answered) for (let i = 0; i < 3; i++) { const ph = (t * 0.8 + i / 3) % 1; ellP(g, cx, ay, 130 + ph * 120, 130 + ph * 120); g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,' + (0.4 * (1 - ph)).toFixed(3) + ')'; g.stroke(); }
     ellP(g, cx, ay, 130, 130); paint(g, o.avatarColor || '#E9A73F', LW.frame);
@@ -3358,17 +3380,17 @@
     const k = b.k == null ? 1 : b.k; if (!(k > 0) || k >= 2) return;
     const kin = clamp(k), kout = clamp(k - 1), e = easeOutBack(kin) - easeInCubic(kout) * 1.2;
     const L = PH.sx + 16, cw = PH.sw - 32;
-    g.font = font(700, 40); const body = b.body ? wrap(g, b.body, cw - 150).slice(0, 2) : [];
-    const hgt = 108 + body.length * 48, y = PH.sy + 76 - (1 - e) * (hgt + 120);
+    g.font = font(700, 54); const body = b.body ? wrap(g, b.body, cw - 52).slice(0, 2) : [];
+    const hgt = 124 + body.length * 62, y = PH.sy + 76 - (1 - e) * (hgt + 120);
     g.save();
     rrP(g, L + 4, y + 8, cw, hgt, 32); g.fillStyle = 'rgba(40,40,40,0.25)'; g.fill();
     rrP(g, L, y, cw, hgt, 32); paint(g, 'rgba(255,252,246,0.98)', 3.5);
     const ix = L + 62, iy = y + 62; ellP(g, ix, iy, 40, 40); paint(g, noteColour(b.icon || 'transfer'), 3); noteGlyph(g, b.icon || 'transfer', ix, iy, 1.0, '#FFFFFF');
     g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c';
-    const tw = cw - 140 - (b.time ? 70 : 0); fitFont(g, b.title || '', 900, 44, tw, 40);
+    const tw = cw - 140 - (b.time ? 90 : 0); fitFont(g, b.title || '', 900, 60, tw, 52);
     g.save(); rectP(g, L + 118, y, tw + 4, hgt); g.clip(); moneyText(g, b.title || '', L + 118, y + 62, 'left'); g.restore();
     if (b.time) { g.font = font(700, 40); g.fillStyle = '#8a8580'; g.textAlign = 'right'; g.fillText(b.time, L + cw - 22, y + 62); }
-    g.font = font(700, 40); g.fillStyle = '#333333'; g.textAlign = 'left'; body.forEach((l, i) => moneyText(g, l, L + 118, y + 116 + i * 48, 'left'));
+    g.font = font(700, 54); g.fillStyle = '#333333'; g.textAlign = 'left'; body.forEach((l, i) => moneyText(g, l, L + 28, y + 150 + i * 62, 'left'));
     g.restore();
   }
   { const prevPhone = SETS.phoneScreen;
@@ -3401,16 +3423,22 @@
       return { screen: { x: cx + PH.sx * sc, y: cy + PH.sy * sc, w: PH.sw * sc, h: PH.sh * sc } };
     }; }
 
-  // ================================================================ CARDS (overlays: draw them over any set). All text >= 40 px at scale 1.
+  // ================================================================ CARDS (overlays: draw them over any set)
   // Each takes (g, o) with o.x, o.y (centre), o.scale, o.rot, o.k (0..1 entrance pop; 1..2 exit, as dayCard), o.t, and returns its rect.
-  function cardIn(g, o, defX, defY) {
+  // Legibility: a card's smallest label is at least o.minText px tall ON SCREEN (default MIN_TEXT = 48 at 1080p, counting o.scale and
+  // whatever transform g already has, e.g. a camera). If the caller's scale would make it smaller, the whole card grows; text is never
+  // shrunk to fit: cards widen to their longest line instead. o.minText: 0 turns the growth off (thumbnails).
+  const MIN_TEXT = 48;
+  function devScale(g) { const m = g.getTransform ? g.getTransform() : null; return m ? Math.hypot(m.a, m.b) : 1; }
+  function cardIn(g, o, defX, defY, minFont) {
     const k = o.k == null ? 1 : o.k, kin = clamp(k), kout = clamp(k - 1);
     const e = easeOutBack(kin / 0.6), a = clamp(kin / 0.12) * (1 - easeInCubic(kout));
     if (a <= 0.001) return null;
-    const x = o.x == null ? defX : o.x, y = o.y == null ? defY : o.y, sc = (o.scale || 1) * (0.4 + 0.6 * e) * (1 + 0.06 * kout);
+    const want = o.minText == null ? MIN_TEXT : o.minText, grow = want > 0 && minFont ? Math.max(1, want / (minFont * devScale(g) * (o.scale || 1))) : 1;
+    const x = o.x == null ? defX : o.x, y = o.y == null ? defY : o.y, sc = (o.scale || 1) * grow * (0.4 + 0.6 * e) * (1 + 0.06 * kout);
     g.save(); g.globalAlpha *= a; g.lineJoin = 'round'; g.lineCap = 'round';
     g.translate(x, y + 60 * (1 - e) - 50 * kout); g.rotate((o.rot == null ? -0.02 : o.rot) - 0.1 * (1 - e)); g.scale(sc, sc);
-    return { x, y, sc };
+    return { x, y, sc, grow };
   }
   function strikeLine(g, x0, x1, y, k, col) {
     if (!(k > 0)) return;
@@ -3425,7 +3453,11 @@
   SETS.badge = function (g, x, y, o) {
     o = o || {}; refresh();
     const k = o.k == null ? 1 : clamp(o.k); if (k <= 0) return null;
-    const e = easeOutBack(k), sc = (o.scale || 1) * (0.5 + 0.5 * e), col = o.color || X.teal, w = 300, h = 410;
+    const want = o.minText == null ? MIN_TEXT : o.minText, minF = o.sub ? 50 : 56;
+    const grow = want > 0 ? Math.max(1, want / (minF * devScale(g) * (o.scale || 1))) : 1;
+    const name = o.text == null ? 'FIRSTBORN' : String(o.text);
+    g.save(); g.font = font(1000, 56); const nw = g.measureText(name).width; g.font = font(800, 50); const subw = o.sub ? g.measureText(String(o.sub)).width : 0; g.restore();
+    const e = easeOutBack(k), sc = (o.scale || 1) * grow * (0.5 + 0.5 * e), col = o.color || X.teal, w = Math.max(360, nw + 48, subw + 48), h = o.sub ? 470 : 450, ph = o.photo !== false;
     g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.globalAlpha *= clamp(k * 3);
     g.translate(x, y); g.scale(sc, sc);
     if (o.lanyard) { const st = o.strap || 300; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 12, -6); g.lineTo(sx * 110, -st); g.lineWidth = 26 + 2 * LW.small; g.strokeStyle = INK; g.stroke(); g.lineWidth = 26; g.strokeStyle = C.lanyard || '#3E6FA6'; g.stroke(); } }
@@ -3436,7 +3468,7 @@
     clipDo(g, () => rrP(g, -w / 2, 22, w, h, 26), () => { rectP(g, -w / 2, 22, w, 92); paint(g, col, 0); ellP(g, w * 0.32, 60, 70, 70); g.fillStyle = 'rgba(255,255,255,0.12)'; g.fill(); });
     rrP(g, -46, 34, 92, 18, 9); paint(g, '#FFFFFF', 2.5);
     line(g, -w / 2, 114, w / 2, 114, LW.small);
-    if (o.photo !== false) {
+    if (ph) {
       shape(g, () => rrP(g, -72, 130, 144, 144, 16), '#D8ECEE', LW.small);
       clipDo(g, () => rrP(g, -72, 130, 144, 144, 16), () => {
         g.beginPath(); g.moveTo(-70, 290); g.quadraticCurveTo(-64, 230, 0, 226); g.quadraticCurveTo(64, 230, 70, 290); g.closePath(); paint(g, C.hoodie, LW.small);
@@ -3445,22 +3477,23 @@
       });
       rrP(g, -72, 130, 144, 144, 16); paint(g, null, LW.small);
     }
-    const name = o.text == null ? 'FIRSTBORN' : String(o.text);
     g.fillStyle = '#1c1c1c'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    fitFont(g, name, 1000, 52, w - 36, 40); g.fillText(name, 0, o.photo === false ? 200 : 318);
-    if (o.sub) { g.fillStyle = '#5E6064'; fitFont(g, o.sub, 800, 40, w - 36, 40); g.fillText(o.sub, 0, o.photo === false ? 256 : 366); }
-    if (!o.sub) { g.fillStyle = '#1c1c1c'; for (let i = 0; i < 22; i++) { const bw = (i * 7) % 3 + 2; rectP(g, -96 + i * 9, 362, bw, 34); g.fill(); } }
+    g.font = font(1000, 56); g.fillText(name, 0, ph ? 326 : 200);
+    if (o.sub) { g.fillStyle = '#5E6064'; g.font = font(800, 50); g.fillText(String(o.sub), 0, ph ? 388 : 262); }
+    else { g.fillStyle = '#1c1c1c'; for (let i = 0; i < 24; i++) { const bw = (i * 7) % 3 + 2; rectP(g, -106 + i * 9, 376, bw, 40); g.fill(); } }
     g.restore();
     return { x: x - w / 2 * sc, y: y + 22 * sc, w: w * sc, h: h * sc };
   };
   // ---------------------------------------------------------------- job offer card
   // SETS.jobCard(g, o): o.title ('JOB OFFER'), o.lines: strings or {text, strike: 0..1 (a red pen line through it)}, o.sign (false: no
   // signature line), o.badge (badge text, 'FIRSTBORN'; false hides the badge), o.badgeSub, o.badgeK (0..1), o.t (the badge swings).
-  // Card 980 x 660 at scale 1, centred on (o.x, o.y). Returns {x, y, w, h, badge: {x, y}} (the badge clip, screen space).
+  // Card 980 x 660 or wider (it follows the longest line, 52 px) at scale 1, centred on (o.x, o.y). Returns {x, y, w, h, badge: {x, y}} (the badge clip, screen space).
   SETS.jobCard = function (g, o) {
     o = o || {}; refresh();
-    const st = cardIn(g, o, 900, 540); if (!st) return null;
-    const w = 980, h = 660, x0 = -w / 2, y0 = -h / 2;
+    const lines = (o.lines || []).map(l => typeof l === 'string' ? { text: l } : l), LF = 52;
+    g.save(); g.font = font(800, LF); const maxL = lines.reduce((m, l) => Math.max(m, g.measureText(l.text || '').width), 0); g.restore();
+    const st = cardIn(g, o, 900, 540, o.badge === false ? LF : 50); if (!st) return null;
+    const w = Math.max(980, maxL + (o.badge === false ? 180 : 560)), h = Math.max(660, 300 + lines.length * 80), x0 = -w / 2, y0 = -h / 2;
     rrP(g, x0 + 16, y0 + 20, w, h, 30); g.fillStyle = 'rgba(70,32,16,0.25)'; g.fill();
     shape(g, () => rrP(g, x0, y0, w, h, 30), '#FFFAF0', LW.frame, '#F1E6D2', () => polyP(g, [x0, y0 + h - 60, x0 + w, y0 + h - 140, x0 + w, y0 + h, x0, y0 + h]));
     clipDo(g, () => rrP(g, x0, y0, w, h, 30), () => { rectP(g, x0, y0, w, 140); paint(g, X.teal, 0); rectP(g, x0, y0 + 112, w, 28); paint(g, C.hoodieSh || '#2F7280', 0); });
@@ -3470,9 +3503,8 @@
     g.fillStyle = '#FFF8EC'; g.textAlign = 'left'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = '4px';
     fitFont(g, title, 1000, 76, w - 120, 44); g.fillText(title, x0 + 56, y0 + 66);
     if ('letterSpacing' in g) g.letterSpacing = '0px';
-    const lines = (o.lines || []).map(l => typeof l === 'string' ? { text: l } : l);
     lines.forEach((l, i) => {
-      const ly = y0 + 214 + i * 74; g.fillStyle = '#1c1c1c'; fitFont(g, l.text || '', 800, 48, w - (o.badge === false ? 160 : 460), 40); g.textAlign = 'left';
+      const ly = y0 + 216 + i * 80; g.fillStyle = '#1c1c1c'; g.font = font(800, LF); g.textAlign = 'left';
       ellP(g, x0 + 70, ly, 9, 9); paint(g, X.teal, 0); g.fillText(l.text || '', x0 + 100, ly + 2);
       if (l.strike) strikeLine(g, x0 + 92, x0 + 108 + g.measureText(l.text || '').width, ly + 2, l.strike);
     });
@@ -3485,7 +3517,7 @@
     if (o.badge !== false) {
       const bx = x0 + w - 230, by = y0 + 150, bk = o.badgeK == null ? 1 : o.badgeK;
       const sw = Math.sin((o.t || 0) * 2.6) * 0.06 + (1 - clamp(bk)) * 0.4;
-      SETS.badge(g, bx, by, { text: o.badge == null ? 'FIRSTBORN' : o.badge, sub: o.badgeSub, k: bk, lanyard: true, strap: 200, swing: sw, scale: 0.92 });
+      SETS.badge(g, bx, by, { text: o.badge == null ? 'FIRSTBORN' : o.badge, sub: o.badgeSub, k: bk, lanyard: true, strap: 200, swing: sw, scale: 0.92, minText: 0 });
       const m = g.getTransform ? g.getTransform() : null; if (m) badge = { x: m.a * bx + m.c * by + m.e, y: m.b * bx + m.d * by + m.f };
     }
     g.restore();
@@ -3493,11 +3525,14 @@
   };
   // ---------------------------------------------------------------- rules board
   // SETS.rulesBoard(g, o): a framed chalkboard on a nail. o.title ('HOUSE RULES'), o.rules: strings or {text, strike: 0..1, k},
-  // o.ruleK (rules shown, a float; default all), o.check (true: a chalk box before each rule). 900 wide at scale 1; height follows.
+  // o.ruleK (rules shown, a float; default all), o.check (true: a chalk box before each rule). Rules 58 px; the board is 900 wide or more
+  // (it follows the longest rule); height follows the count.
   SETS.rulesBoard = function (g, o) {
     o = o || {}; refresh();
-    const st = cardIn(g, o, 960, 520); if (!st) return null;
-    const rules = (o.rules || []).map(r => typeof r === 'string' ? { text: r } : r), w = 900, h = 220 + Math.max(1, rules.length) * 92, x0 = -w / 2, y0 = -h / 2;
+    const rules = (o.rules || []).map(r => typeof r === 'string' ? { text: r } : r), RF = 58;
+    g.save(); g.font = font(800, RF); const maxR = rules.reduce((m, r) => Math.max(m, g.measureText(r.text || '').width), 0); g.restore();
+    const st = cardIn(g, o, 960, 520, RF); if (!st) return null;
+    const w = Math.max(900, maxR + 240), h = 230 + Math.max(1, rules.length) * 100, x0 = -w / 2, y0 = -h / 2;
     line(g, -150, y0 + 10, 0, y0 - 80, 3); line(g, 150, y0 + 10, 0, y0 - 80, 3); ellP(g, 0, y0 - 82, 9, 9); paint(g, '#8A8F96', 2);
     rrP(g, x0 + 14, y0 + 18, w, h, 22); g.fillStyle = 'rgba(70,32,16,0.28)'; g.fill();
     shape(g, () => rrP(g, x0, y0, w, h, 22), '#B0703F', LW.frame, '#965E35', () => rectP(g, x0, y0 + h - 30, w, 30));
@@ -3505,15 +3540,15 @@
     polyP(g, [x0 + w * 0.55, y0 + 30, x0 + w * 0.7, y0 + 30, x0 + w * 0.45, y0 + h - 30, x0 + w * 0.3, y0 + h - 30]); g.fillStyle = 'rgba(255,255,255,0.06)'; g.fill();
     const title = o.title == null ? 'HOUSE RULES' : String(o.title);
     g.fillStyle = '#FFF8E6'; g.textAlign = 'center'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = '3px';
-    fitFont(g, title, 1000, 64, w - 120, 44); g.fillText(title, 0, y0 + 100); if ('letterSpacing' in g) g.letterSpacing = '0px';
+    fitFont(g, title, 1000, 70, w - 120, 58); g.fillText(title, 0, y0 + 100); if ('letterSpacing' in g) g.letterSpacing = '0px';
     line(g, -g.measureText(title).width / 2, y0 + 142, g.measureText(title).width / 2, y0 + 142, 4, 'rgba(255,248,230,0.7)');
     const shown = o.ruleK == null ? rules.length : o.ruleK;
     rules.forEach((r, i) => {
       const k = r.k != null ? clamp(r.k) : clamp(shown - i); if (k <= 0) return;
-      const ry = y0 + 210 + i * 92;
+      const ry = y0 + 214 + i * 100;
       g.save(); g.globalAlpha *= k; g.translate((1 - easeOutCubic(k)) * -40, 0);
       if (o.check) { rrP(g, x0 + 80, ry - 22, 44, 44, 6); g.lineWidth = 4; g.strokeStyle = 'rgba(255,248,230,0.85)'; g.stroke(); } else { ellP(g, x0 + 100, ry, 10, 10); g.fillStyle = '#FFF8E6'; g.fill(); }
-      g.fillStyle = '#FFF8E6'; g.textAlign = 'left'; fitFont(g, r.text || '', 800, 52, w - 230, 40); g.fillText(r.text || '', x0 + 150, ry + 2);
+      g.fillStyle = '#FFF8E6'; g.textAlign = 'left'; g.font = font(800, RF); g.fillText(r.text || '', x0 + 150, ry + 2);
       if (r.strike) strikeLine(g, x0 + 140, x0 + 160 + g.measureText(r.text || '').width, ry + 2, r.strike, '#F28B82');
       g.restore();
     });
@@ -3523,52 +3558,61 @@
     return { x: st.x - w / 2 * st.sc, y: st.y - h / 2 * st.sc, w: w * st.sc, h: h * st.sc };
   };
   // ---------------------------------------------------------------- bill / invoice
-  // SETS.billCard(g, o): o.kind 'bill' (a small torn-off bill: o.title, o.amount, o.sub, o.color accent) or 'invoice' (default when
-  // o.lines are given: o.title ('INVOICE'), o.lines [{label, amount}], o.total {label, amount} or text, o.stamp (text, slammed on with
-  // o.stampK)). Amounts may be numbers (shown as naira) or text. 'bill' is 560 wide, 'invoice' 900 wide at scale 1.
+  // SETS.billCard(g, o): o.kind 'bill' (a small torn-off bill: o.title (84 px), o.amount (96 px), o.sub (64 px), o.color accent) or
+  // 'invoice' (default when o.lines are given: o.title ('INVOICE'), o.lines [{label, amount}] (54 px), o.total {label, amount} or text,
+  // o.stamp (text, slammed on with o.stampK)). Amounts may be numbers (shown as naira) or text. Cards widen to their text: 'bill' is
+  // 640 wide or more, 'invoice' 900 or more at scale 1, and both grow on screen to keep MIN_TEXT (see above).
   SETS.billCard = function (g, o) {
     o = o || {}; refresh();
-    const kind = o.kind || (o.lines ? 'invoice' : 'bill');
-    const st = cardIn(g, o, 960, 540); if (!st) return null;
-    const acc = o.color || C.badgeRed;
+    const kind = o.kind || (o.lines ? 'invoice' : 'bill'), acc = o.color || C.badgeRed;
+    const mw = (txt, wt, px) => { g.save(); g.font = font(wt, px); const v = g.measureText(String(txt).replace(/\u20A6/g, 'N')).width; g.restore(); return v; };
     const torn = (x0, y1, w) => { const n = Math.round(w / 40); g.lineTo(x0 + w, y1); for (let i = n; i >= 0; i--) g.lineTo(x0 + w * i / n, y1 + (i % 2 ? 0 : 18)); };
-    let w, h;
+    const darkAcc = (() => { const c = hex(acc); return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255 < 0.72; })();
+    let w, h, st;
     if (kind === 'bill') {
-      w = 560; h = 360; const x0 = -w / 2, y0 = -h / 2;
+      const title = o.title || '', at = o.amount != null ? fmtMoney(o.amount) : '', sub = o.sub ? String(o.sub) : '';
+      w = Math.max(640, mw(title, 1000, 84) + 90, mw(at, 1000, 96) + 90, mw(sub, 800, 64) + 90); h = sub ? 450 : 380;
+      st = cardIn(g, o, 960, 540, sub ? 64 : 84); if (!st) return null;
+      const x0 = -w / 2, y0 = -h / 2;
       const path = () => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + w, y0); torn(x0, y0 + h, w); g.closePath(); };
       g.save(); g.translate(12, 16); path(); g.fillStyle = 'rgba(70,32,16,0.25)'; g.fill(); g.restore();
       shape(g, path, '#FFFDF6', LW.frame - 1, '#F1E9DA', () => rectP(g, x0, y0 + h - 60, w, 80));
-      clipDo(g, path, () => { rectP(g, x0, y0, w, 104); paint(g, acc, 0); });
-      line(g, x0, y0 + 104, x0 + w, y0 + 104, LW.small);
-      g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle'; fitFont(g, o.title || '', 1000, 54, w - 60, 40); g.fillText(o.title || '', 0, y0 + 54);
-      if (o.amount != null) { g.fillStyle = '#1c1c1c'; const at = fmtMoney(o.amount); fitFont(g, at, 1000, 72, w - 60, 44); moneyText(g, at, 0, y0 + 190, 'center'); }
-      if (o.sub) { g.fillStyle = '#6A6A6A'; fitFont(g, o.sub, 800, 40, w - 60, 40); g.fillText(o.sub, 0, y0 + 270); }
+      clipDo(g, path, () => { rectP(g, x0, y0, w, 140); paint(g, acc, 0); });
+      line(g, x0, y0 + 140, x0 + w, y0 + 140, LW.small);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = darkAcc ? '#FFFFFF' : '#1c1c1c'; g.font = font(1000, 84); g.fillText(title, 0, y0 + 74);
+      if (at) { g.fillStyle = '#1c1c1c'; g.font = font(1000, 96); moneyText(g, at, 0, y0 + 248, 'center'); }
+      if (sub) { g.fillStyle = '#6A4A3A'; g.font = font(800, 64); g.fillText(sub, 0, y0 + 352); }
     } else {
-      const lines = o.lines || []; w = 900; h = 260 + lines.length * 76 + (o.total != null ? 110 : 0); const x0 = -w / 2, y0 = -h / 2;
+      const lines = o.lines || [], LF = 54, T = o.total == null ? null : typeof o.total === 'object' ? o.total : { label: 'Total', amount: o.total };
+      const maxRow = lines.reduce((m, l) => Math.max(m, mw(l.label || '', 700, LF) + mw(fmtMoney(l.amount), 900, LF)), 0), totRow = T ? mw(T.label || 'Total', 1000, 64) + mw(fmtMoney(T.amount), 1000, 64) : 0;
+      w = Math.max(900, maxRow + 190, totRow + 160, mw(o.title == null ? 'INVOICE' : o.title, 1000, 80) + 120); h = 270 + lines.length * 84 + (T ? 120 : 0);
+      st = cardIn(g, o, 960, 540, LF); if (!st) return null;
+      const x0 = -w / 2, y0 = -h / 2;
       const path = () => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + w, y0); torn(x0, y0 + h, w); g.closePath(); };
       g.save(); g.translate(14, 18); path(); g.fillStyle = 'rgba(70,32,16,0.25)'; g.fill(); g.restore();
       shape(g, path, '#FFFDF6', LW.frame, '#F1E9DA', () => polyP(g, [x0, y0 + h - 40, x0 + w, y0 + h - 120, x0 + w, y0 + h + 30, x0, y0 + h + 30]));
-      clipDo(g, path, () => { rectP(g, x0, y0, w, 130); paint(g, acc, 0); });
-      line(g, x0, y0 + 130, x0 + w, y0 + 130, LW.small);
+      clipDo(g, path, () => { rectP(g, x0, y0, w, 136); paint(g, acc, 0); });
+      line(g, x0, y0 + 136, x0 + w, y0 + 136, LW.small);
       const title = o.title == null ? 'INVOICE' : String(o.title);
-      g.fillStyle = '#FFFFFF'; g.textAlign = 'left'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = '4px';
-      fitFont(g, title, 1000, 78, w - 120, 44); g.fillText(title, x0 + 50, y0 + 66); if ('letterSpacing' in g) g.letterSpacing = '0px';
+      g.fillStyle = darkAcc ? '#FFFFFF' : '#1c1c1c'; g.textAlign = 'left'; g.textBaseline = 'middle'; if ('letterSpacing' in g) g.letterSpacing = '4px';
+      g.font = font(1000, 80); g.fillText(title, x0 + 50, y0 + 70); if ('letterSpacing' in g) g.letterSpacing = '0px';
       lines.forEach((l, i) => {
-        const ly = y0 + 196 + i * 76, k = l.k == null ? 1 : clamp(l.k); if (k <= 0) return;
+        const ly = y0 + 206 + i * 84, k = l.k == null ? 1 : clamp(l.k); if (k <= 0) return;
         g.save(); g.globalAlpha *= k;
-        const amt = fmtMoney(l.amount); g.font = font(900, 46); const aw = amt ? g.measureText(String(amt).replace('₦', 'N')).width : 0;
-        g.fillStyle = '#1c1c1c'; g.textBaseline = 'middle'; if (amt) moneyText(g, amt, x0 + w - 50, ly, 'right');
-        fitFont(g, l.label || '', 700, 46, w - 140 - aw, 40); g.textAlign = 'left'; g.fillText(l.label || '', x0 + 50, ly);
-        const lw2 = g.measureText(l.label || '').width; g.fillStyle = '#C9C2B5'; for (let x = x0 + 70 + lw2; x < x0 + w - 70 - aw; x += 18) { ellP(g, x, ly + 14, 3, 3); g.fill(); }
+        const amt = fmtMoney(l.amount), aw = amt ? mw(amt, 900, LF) : 0;
+        g.fillStyle = '#1c1c1c'; g.textBaseline = 'middle'; g.font = font(900, LF); if (amt) moneyText(g, amt, x0 + w - 50, ly, 'right');
+        g.font = font(700, LF); g.textAlign = 'left'; g.fillText(l.label || '', x0 + 50, ly);
+        const lw2 = g.measureText(l.label || '').width; g.fillStyle = '#C9C2B5'; for (let x = x0 + 70 + lw2; x < x0 + w - 70 - aw; x += 18) { ellP(g, x, ly + 16, 3, 3); g.fill(); }
         g.restore();
       });
-      if (o.total != null) {
-        const ty = y0 + 196 + lines.length * 76 + 30, T = typeof o.total === 'object' ? o.total : { label: 'Total', amount: o.total };
-        line(g, x0 + 40, ty - 36, x0 + w - 40, ty - 36, 4);
-        g.fillStyle = '#1c1c1c'; g.textBaseline = 'middle'; g.font = font(1000, 58); const amt = fmtMoney(T.amount); if (amt) moneyText(g, amt, x0 + w - 50, ty + 6, 'right');
-        g.textAlign = 'left'; fitFont(g, T.label || 'Total', 1000, 58, w * 0.45, 40); g.fillText(T.label || 'Total', x0 + 50, ty + 6);
+      if (T) {
+        const ty = y0 + 206 + lines.length * 84 + 36;
+        line(g, x0 + 40, ty - 42, x0 + w - 40, ty - 42, 4);
+        g.fillStyle = '#1c1c1c'; g.textBaseline = 'middle'; g.font = font(1000, 64); const amt = fmtMoney(T.amount); if (amt) moneyText(g, amt, x0 + w - 50, ty + 6, 'right');
+        g.textAlign = 'left'; g.font = font(1000, 64); g.fillText(T.label || 'Total', x0 + 50, ty + 6);
       }
-      if (o.stamp) { g.save(); SETS.stamp(g, x0 + w * 0.68, y0 + h * 0.42, String(o.stamp), o.stampK == null ? 1 : o.stampK, { size: 96, rot: -0.22, color: C.badgeRed }); g.restore(); }
+      if (o.stamp) { g.save(); SETS.stamp(g, x0 + w * 0.68, y0 + h * 0.42, String(o.stamp), o.stampK == null ? 1 : o.stampK, { size: 104, rot: -0.22, color: C.badgeRed }); g.restore(); }
     }
     g.restore();
     return { x: st.x - w / 2 * st.sc, y: st.y - h / 2 * st.sc, w: w * st.sc, h: h * st.sc };

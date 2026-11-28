@@ -45,7 +45,7 @@
       S.bed('music', 0, T.end, { mood: 'tender, playful, Afro-pop colour: kalimba and light shaker' });
       S.cue('baby_coo', T.born + 0.2, { x: 960 }); S.cue('chime', T.welcome + 0.1, { x: 960 });
       S.cue('baby_breath', T.breath, { x: 960 }); S.cue('whoosh', T.hired - 0.05, { x: 1500 });
-      ROWS.forEach(([, t]) => S.cue('cross', t + 0.12));
+      ROWS.forEach(([, t]) => S.cue('cross', t));
       S.cue('baby_hmm', T.because + 0.4, { x: 900 }); S.cue('whoosh', T.first + 0.3); S.cue('stamp', T.firstborn + 0.1, { x: 960 });
       S.cue('grow', T.career - 0.1, { x: 960 }); S.cue('sparkle', T.career + 0.9);
     },

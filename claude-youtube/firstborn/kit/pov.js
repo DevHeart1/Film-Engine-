@@ -39,7 +39,11 @@
    Second pass: fb_auntie2 (tall, slim, long dress, swept-wing headwrap), fb_auntie3 (short, round, wide bow headwrap, cat-eye glasses),
      fb_brother.grown (also .adult), young parents: opts.young: true or 'fb_mum.young' / 'fb_dad.young', the headset: holding 'headset',
      opts.headset or the token '.headset' (the token leaves holding free for another prop). Character keys added: lashes, mole, blush,
-     browAdj {lift, arch, thick}, glasses: 'cat', moustacheSmall, young (a variant merged in). */
+     browAdj {lift, arch, thick}, glasses: 'cat', moustacheSmall, young (a variant merged in).
+   Third pass (review 1): fb_cousin1 / fb_cousin2 redesigned under the same ids (a stocky man in a cream agbada and kufi; a woman in a lime
+     print peplum, mermaid skirt and twisted headwrap); holding 'crayon', pose 'scribble' (crayon on a wall at shoulder height, phase loops
+     the hand; anchors.tool = the crayon tip; POV.scribbles(g, x, y, {w, h, t}) draws the marks), holding 'wallet_empty' (phase flies the
+     moth; POV.wallet). swoonPair: Dad stands further back and leans away, so his face shows past Mum's headwrap. */
 (function (global) {
   'use strict';
   const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;

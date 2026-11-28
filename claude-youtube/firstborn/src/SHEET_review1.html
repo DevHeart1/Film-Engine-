@@ -43,7 +43,7 @@ window.addEventListener('load', () => {
   POV.crayon(g, 1650, r2 - 30, { s: 1.4, a: 0.5 }); POV.crayon(g, 1720, r2 - 30, { s: 1.4, a: 0.2, c: POV.C.paintBlue }); POV.crayon(g, 1790, r2 - 30, { s: 1.4, a: -0.2, c: POV.C.paintGreen }); label('POV.crayon', 1720, r2 + 46, 22, '{ c }');
 
   band(1380, 600, '#FFFFFF', 'THE SWOON, AS THE TIMELINE DRAWS IT (facing -1): DAD LEANS CLEAR');
-  [0.35, 0.55, 0.75, 1].forEach((t, i) => { const x = 330 + i * 450; POV.swoonPair(g, { x, y: 1900, scale: 0.52, facing: -1, t, shadow: SH }); label('t = ' + t, x + 70, 1930, 22); });
+  [0.35, 0.55, 0.75, 1].forEach((t, i) => { const x = 270 + i * 440; POV.swoonPair(g, { x, y: 1900, scale: 0.52, facing: -1, t, shadow: SH }); label('t = ' + t, x + 70, 1930, 22); });
   window.FRAME_READY = true;
 });
 </script>
