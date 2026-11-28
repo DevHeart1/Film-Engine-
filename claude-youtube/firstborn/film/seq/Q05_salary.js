@@ -28,6 +28,12 @@
   };
   const EYE = STAGE.EYE, DAY = { tod: 'day' };
   const KITGOWN = () => !!(POV && POV.OUTFITS && POV.OUTFITS.gown), KE = n => !!(POV && POV.EXPR && POV.EXPR[n]), KP = n => !!(POV && POV.POSES && POV.POSES[n]);
+  // the hero as the teller: his head framed in the glass screen's arched window (the opening is untinted, so his face reads at full
+  // contrast), and nothing of him below the counter top (clipped there; the counter front is drawn over him after)
+  function teller(c, o) {
+    const tl = c.anchor('bankCounter', 'window', [1300, 470]), g = c.g; g.save(); g.beginPath(); g.rect(0, 0, 1920, 612); g.clip();
+    const f = c.fig('hero', Object.assign({ x: tl.x, y: 1062, s: 0.9, face: -1, pose: 'stand', expr: 'happy', turn: 0, look: [0, 0] }, o)); g.restore(); return f;
+  }
   // the gown and cap over a standing figure (until the kit dresses one)
   function gradOutfit(c, f, o) { o = o || {}; const hd = ART.head(f.who || 'hero', f), s = hd.r / 100; GFX.gown(c.g, hd.x, hd.y + hd.r * 1.05, s, o.gown); GFX.gradCap(c.g, hd.x, hd.y - hd.r * 0.85 - (o.lift || 0), s * 0.9, o.rot || -0.06); }
   // a bill flying in from off frame to its place on the pile (t0 when it lands)
@@ -120,7 +126,7 @@
         draw(c) {
           const t = c.t; c.set('bankCounter', {}); const tl = c.anchor('bankCounter', 'teller', [960, 900, 0.95]);
           const Q = ['mum', 'dad', 'auntie', 'uncle', 'brother'];
-          c.fig('hero', { x: tl.x, y: tl.y + 38, s: tl.s, face: -1, pose: 'hands_clasped', expr: 'happy', turn: 0.4, look: [1, 0] });
+          teller(c, { pose: 'hands_clasped', expr: 'happy', turn: 0.4, look: [1, 0] });
           c.setFront('bankCounter', {}); if (!ART.hasSet('bankCounter')) { GFX.rr(c.g, 300, 640, 1320, 50, 8); GFX.inked(c.g, '#C98E5A', 6); GFX.rr(c.g, 320, 690, 1280, 295, 0); GFX.inked(c.g, '#A8723F', 5); }
           // the queue on the customers' side, in front of the counter and its glass (Mum at the window)
           Q.slice().reverse().forEach((w, j) => { const i = Q.length - 1 - j, q = c.anchor('bankCounter', 'q' + (i + 1), [1060 - 230 * i, 985]); c.fig(w, { x: q.x - (i === 0 ? 30 : 0), y: q.y, s: q.s || 1, face: 1, age: w === 'brother' ? 'teen' : undefined, pose: i === 0 ? 'hold_card' : 'stand', expr: 'happy', turn: 0.3, look: [1, -0.1], dy: -Math.abs(Math.sin(t * 2 + i)) * 5 }); });
@@ -129,7 +135,7 @@
       { at: T.interest, name: 'the whole counter: three signs hang on the counter, 0% INTEREST, NO COLLATERAL, CUSTOMER CARE: CLOSED (red); the hero in a headset', in: 'cut', push: { from: 1, to: 1.05, x: 1000, y: 520 },
         draw(c) {
           const t = c.t; c.set('bankCounter', {}); const tl = c.anchor('bankCounter', 'teller', [960, 900, 0.95]);
-          c.fig('hero', { x: tl.x, y: tl.y + 38, s: tl.s, face: -1, pose: 'shrug', expr: 'neutral', turn: 0, look: [0, 0], headset: true });
+          teller(c, { pose: 'shrug', expr: 'happy', faceOver: { mouth: { k: 'grin', w: 0.3 }, sweat: 1 }, turn: 0, look: [0, 0], headset: true });
           const SIGNS = [[T.interest, '0% INTEREST', null], [T.collateral, 'NO COLLATERAL', null], [T.care, 'CUSTOMER CARE: CLOSED', '#D9443B']];
           if (ART.hasSet('bankCounter')) c.setFront('bankCounter', { signs: SIGNS.map(([t0, text, color]) => ({ text, k: seg(t, t0, t0 + 0.35), color })) });
           else { GFX.rr(c.g, 300, 640, 1320, 50, 8); GFX.inked(c.g, '#C98E5A', 6); GFX.rr(c.g, 320, 690, 1280, 295, 0); GFX.inked(c.g, '#A8723F', 5);
