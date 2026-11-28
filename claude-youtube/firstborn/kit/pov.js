@@ -1633,7 +1633,7 @@
   // ---- third pass (review of preview 1): the cousins redesigned, the crayon and the scribble, the empty wallet
   Object.assign(C, {
     c1Agbada: '#EFE3C8', c1AgbadaSh: '#DBCBA6', c1Thread: '#8A5A3C', c1Kufi: '#7A4A32', c1KufiSh: '#633B27',
-    c2Print: '#A3C53F', c2PrintSh: '#8AAA32', c2Ink: '#3B3F8C', wallet: '#8A5A3E', walletSh: '#734A32', walletIn: '#C99E72', walletInSh: '#B48A60', moth: '#CBBBA0',
+    c2Print: '#A3C53F', c2PrintSh: '#8AAA32', c2Ink: '#3B3F8C', wallet: '#5B3A27', walletSh: '#472D1E', walletIn: '#6E4730', walletInSh: '#5E3C28', walletStitch: '#D8B183', walletLining: '#7E2C2C', walletLiningHi: '#9A3A38', moth: '#CBBBA0',
   });
   Object.assign(TOPS, {
     agbada: { sw: 94, hw: 114, hem: 16, arm: 70, cuff: 0, sleeve: 'long', long: 212, bell: 1 },     // the wide flowing robe, deep sleeves
@@ -1677,14 +1677,21 @@
     strokes.forEach((sk, i) => { const k0 = i / strokes.length, k1 = (i + 1) / strokes.length, f = clamp((t - k0) / (k1 - k0), 0, 1); if (f <= 0) return; const m = Math.max(2, Math.round(f * sk.pts.length)); strokeP(g, P(sk.pts.slice(0, m), false), o.lw || 7, sk.col); });
     g.restore();
   };
-  PROPS.wallet = function (g, x, y, o) {   // an open bifold wallet, the inside toward us, empty; x, y = the fold; o.moth (true or 0..1 flight)
-    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s;
+  PROPS.wallet = function (g, x, y, o) {   // an open bifold leather wallet, inside toward us, empty: card slots left, note pocket right; x, y = the fold; o.moth (true or 0..1 flight)
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = LW.detail / s;
     g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
-    [-1, 1].forEach(sd => { const out = P([[0, -48], [sd * 82, -54], [sd * 86, 50], [0, 54]]); fs(g, out, tc(o, C.wallet), lw);
-      const inn = P([[sd * 6, -40], [sd * 74, -45], [sd * 77, 42], [sd * 6, 46]]); fs(g, inn, tc(o, C.walletIn), lw * 0.7);
-      g.save(); g.clip(inn); g.fillStyle = tc(o, C.walletInSh); g.fill(P([[sd * 6, 20], [sd * 80, 14], [sd * 80, 50], [sd * 6, 50]])); g.restore();
-      [-24, -6].forEach(yy => polyline(g, [[sd * 12, yy], [sd * 70, yy - 3]], LW.detail * 0.75 / s)); polyline(g, [[sd * 10, 20], [sd * 76, 14]], LW.detail * 0.8 / s); });
-    fs(g, P([[-6, -50], [6, -50], [6, 56], [-6, 56]]), tc(o, C.walletSh), lw * 0.7);
+    const half = (sd, inset) => { const e = 2 + inset, X = 98 - inset, Y = 56 - inset, r = Math.max(2, 13 - inset), p = new Path2D(); p.moveTo(sd * e, -Y); p.lineTo(sd * (X - r), -Y); p.quadraticCurveTo(sd * X, -Y, sd * X, -Y + r); p.lineTo(sd * X, Y - r); p.quadraticCurveTo(sd * X, Y, sd * (X - r), Y); p.lineTo(sd * e, Y); p.closePath(); return p; };
+    const stitch = (p, col) => { g.save(); g.setLineDash([5.5, 4.5]); strokeP(g, p, 2.3 / s, tc(o, col || C.walletStitch)); g.restore(); };
+    [-1, 1].forEach(sd => { const h = half(sd, 0); fs(g, h, tc(o, C.wallet), 0); g.save(); g.clip(h); g.fillStyle = tc(o, C.walletSh); g.fillRect(sd > 0 ? 84 : -100, -60, 16, 120); g.restore(); strokeP(g, h, lw); stitch(half(sd, 6)); });
+    // left: three card slots, the edges of two cards showing above them
+    [[-34, C.bookBlue], [-12, C.paintRed], [10, null]].forEach(([yy, col]) => { if (col) fs(g, rrect(-82, yy - 11, 66, 20, 3), tc(o, col), ld * 0.8); const pk = new Path2D(); pk.moveTo(-88, yy); pk.lineTo(-12, yy); pk.lineTo(-12, 46); pk.lineTo(-88, 46); pk.closePath(); fs(g, pk, tc(o, C.walletIn), 0); polyline(g, [[-88, yy], [-12, yy]], ld * 1.1); g.save(); g.setLineDash([4, 4]); polyline(g, [[-84, yy + 5], [-16, yy + 5]], 1.8 / s, tc(o, C.walletStitch)); g.restore(); });
+    // right: the empty note pocket, its striped lining showing in the open mouth
+    const mouth = rrect(12, -44, 74, 24, 4); fs(g, mouth, tc(o, C.walletLining), ld * 0.9);
+    g.save(); g.clip(mouth); for (let k = -2; k < 9; k++) polyline(g, [[12 + k * 11, -20], [24 + k * 11, -44]], 3 / s, tc(o, C.walletLiningHi)); g.restore(); strokeP(g, mouth, ld * 0.9);
+    const np = new Path2D(); np.moveTo(10, -26); np.quadraticCurveTo(49, -18, 88, -26); np.lineTo(88, 46); np.lineTo(10, 46); np.closePath(); fs(g, np, tc(o, C.walletIn), 0); polyline(g, quadPts([10, -26], [49, -18], [88, -26], 8), ld * 1.1);
+    g.save(); g.setLineDash([4, 4]); polyline(g, quadPts([14, -20], [49, -12], [84, -20], 8), 1.8 / s, tc(o, C.walletStitch)); g.restore();
+    // the fold
+    fs(g, P([[-5, -57], [5, -57], [5, 57], [-5, 57]]), tc(o, C.walletSh), lw * 0.8);
     if (o.moth) { const t = o.moth === true ? 0.5 : o.moth, mx = 70 + 70 * t + 14 * Math.sin(t * 9), my = -64 - t * 70, fl = Math.abs(Math.sin(t * 40));
       g.save(); g.translate(mx, my); [-1, 1].forEach(sd => fs(g, ell(sd * 11, 0, 12, 7 + 4 * fl, sd * 0.5), tc(o, C.moth), lw * 0.6)); fs(g, ell(0, 0, 4, 9), tc(o, '#6B5D4C'), 0); g.restore(); }
     g.restore();
@@ -1692,8 +1699,8 @@
   Object.assign(HOLD, {
     crayon: p => ({ armR: { ik: [70, -150], bend: -1, fl: 0.66, hand: 'fist', flip: -1, hrot: -0.2 }, prop: { k: 'crayon', hand: 'R', along: 14, align: true, a: 0.5, s: 1.25, tipLen: 50 } }),
     // both hands hold it open at the chest, the empty inside toward us; phase flies the moth
-    wallet_empty: (p, o) => ({ head: Object.assign({}, p.head, { nod: 0.3 }), armL: { ik: [-96, -136], bend: 1, fl: 0.7, hand: 'hold', flip: -1, hrot: -1.1 }, armR: { ik: [96, -136], bend: -1, fl: 0.7, hand: 'hold', flip: 1, hrot: 1.1 },
-      prop: { k: 'wallet', at: [0, -150], s: 1.22, moth: o && o.phase != null ? (o.phase % 1) : true } }),
+    wallet_empty: (p, o) => ({ head: Object.assign({}, p.head, { nod: 0.3 }), armL: { ik: [-122, -128], bend: 1, fl: 0.8, hand: 'hold', flip: -1, hrot: -1.2 }, armR: { ik: [122, -128], bend: -1, fl: 0.8, hand: 'hold', flip: 1, hrot: 1.2 },
+      prop: { k: 'wallet', at: [0, -146], s: 1.25, under: 'LR', moth: o && o.phase != null ? (o.phase % 1) : true } }),   // arms behind it, the hands on its edges
   });
   // scribbling on the wall in front of him (the facing side): crayon at shoulder height, the hand looping with phase; anchors.tool = the crayon tip
   POSES.scribble = o => {
