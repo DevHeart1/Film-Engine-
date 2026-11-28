@@ -60,8 +60,6 @@ def main():
                      'query': VOICE_Q, 'alts': VOICE_ALTS})
     for name, a, b in STORY:
         jobs.append({'key': f'{name} {a:.1f}-{b:.1f}', 'op': 'match', 'path': mix, 'start': a, 'end': b, 'query': VOICE_Q, 'alts': VOICE_ALTS})
-    jobs.append({'key': 'party murmur alone (fx stem) 264-291', 'op': 'match', 'path': os.path.join(MIX, 'stems', 'fx.flac'), 'start': 264.0,
-                 'end': 271.0, 'query': 'a crowd of people murmuring softly in a hall', 'alts': ['people chanting', 'applause', 'rain', 'wind']})
     jobs.append({'key': f'end screen {T - 8:.1f}-{T:.1f}', 'op': 'match', 'path': mix, 'start': T - 8.0, 'end': T,
                  'query': 'warm, playful music ending on a final chord', 'alts': ['a woman talking', 'a pop song with vocals', 'music cut off abruptly', 'silence']})
     jobs.append({'key': 'describe end screen', 'op': 'describe', 'path': mix, 'start': T - 8.0, 'end': T})

@@ -9,7 +9,7 @@ AudioSet tags (singing, speech, a choir or a drum kit would rule a take out); a 
 role must be and must not be; the loudness envelope in 5 s steps (where it breathes, where it ends) and, for the
 closing take, where its final chord dies away.
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 import numpy as np, librosa
 from earshot import api
 
@@ -60,7 +60,8 @@ for f in files:
     last_loud = float(np.max(np.where(db > ref - 20)[0]) * 0.05); dead = np.where(db > ref - 50)[0]; last_audible = float(dead.max() * 0.05)
     d = api.describe(f); m = api.match(f, WANT[role], alts=NOT)
     ds = d.get('summary', '') if isinstance(d, dict) else str(d); ms = m.get('summary', '') if isinstance(m, dict) else str(m)
-    tags = ds[ds.find('AudioSet'):].split('.')[0] if 'AudioSet' in ds else ''
+    mt = re.search(r'AudioSet: (.*?)(?:\. [A-Za-z]|$)', ds)                 # the tags sentence (its numbers have points in them)
+    tags = mt.group(1) if mt else ''
     flag = any(w in tags for w in ('Singing', 'Speech', 'Choir', 'Vocal', 'Humming', 'Drum kit', 'Rapping'))
     fc = ms[ms.find('Forced choice'):ms.find('It sounds')].strip() if 'Forced choice' in ms else ms[:240]
     out[tid] = dict(role=role, dur_s=round(len(y) / sr, 2), tune_cents=round(tune, 1), strongest_pitch_class=PCS[int(np.argmax(chroma))],
