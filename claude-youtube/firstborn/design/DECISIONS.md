@@ -11,3 +11,7 @@ Settled with the author. Started 2026-11-28.
 | Cast | A new African family in the same style: Mum, Dad, a younger sister and a younger brother (each at the ages the story needs), an auntie, two uncles, two cousins, and the neighbour's child (Mrs. Okafor's son). Brown skin tones of the reference's range, everyday Nigerian-flavoured dress (a headwrap for occasions, a wrapper, a kaftan), warm and dignified, never caricatured. |
 | Build | In code, the Claude Film way, on the "What If You Said No" engine (`film/`, copied): every shot anchored to a spoken word. |
 | Sound | A warm, playful music bed with Afro-pop colour (light percussion, guitar, kalimba or marimba), gentler in the sincere last third; effects reused from "What If You Said No" plus new ones the story needs. |
+| Music | Five Lyria 3.5 takes (5 of 8 requests) transposed to E-flat: two alternating comedy beds, a party take (Q06), a guitar-and-kalimba bed for the honest part and the advice (294.8–365.9 s), a closing take whose last chord lands at 405 s. Ducked about 15 dB under the voice. |
+| Reviews | Independent reviews on a fixed rubric (bar: mean ≥ 7.5, nothing under 6): preview 1 7.3 (fail, eight fixes made), preview 3 7.8 (pass; its eight polish fixes made before the master). |
+| Thumbnails | Three illustrated posters for Test & Compare, each paired with a title in `publish/titles.md`: A "CARRYING EVERYONE", B "CAN'T RESIGN", C "THE FAMILY BANK". |
+| Master | 1080p24 H.264 CRF 18 capped at 12 Mbps, AAC 320 kbps stereo, −14 LUFS / −1.5 dBTP, `+faststart`. |
