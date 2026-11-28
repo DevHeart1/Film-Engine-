@@ -34,7 +34,7 @@ Mux over the picture with `-c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +fas
 | `score_plan.json` | The five Lyria takes (prompts, what each came back as) and the five beds (take, transposition, windows, loop, levels, why). |
 | `score/T1-T5.mp3`, `score/*.json`, `score/check.json`, `score/requests.json` | The takes, their sidecars, the listening check and the request ledger. |
 | `sound_map.json` | Cue names to sounds, levels and classes; the music timeline; the party murmur bed; the mix settings; aliases for the Engine's names. |
-| `sfx/*.flac`, `sfx/plan.json`, `sfx/check.json` | The 68 finished effects (48 kHz mono, 24-bit, peak −1 dBFS), with the source and earshot verdict for each. |
+| `sfx/*.flac`, `sfx/plan.json`, `sfx/check.json` | The 86 finished effects (48 kHz mono, 24-bit, peak −1 dBFS), with the source and earshot verdict for each. |
 | `cues_draft.json` | The draft cue sheet (103 cues), drafted before the Engine's cue sheet existed. |
 | `*_seven_days.*` | The last video's sound README, credits and sound map, kept for reference. |
 
@@ -66,14 +66,20 @@ Lyria returned the takes in F, C, G, D-flat and F-sharp major, ignoring the C ma
 
 Each effect is levelled from its loudest 100 ms relative to the narration. `report.json` gives each one as heard: its loudest 400 ms against the voice's 3 s loudness around it.
 
-- **Story effects** sit 11–16.5 dB under the voice (median 14.8): loud enough for phone speakers.
-- **Pops, whooshes, card slaps and UI ticks** sit 20–28 dB under (median 22.8).
-- **The cheeky sting** plays in the stop-down at 11 dB under.
+- **Impacts and key gag hits** (class `impact`) sit 7–12 dB under the voice (median 9.4); their peaks sit a median 8.9 dB under the voice's peak. They were raised after the review of preview 3 (`design/REVIEW_preview3.md`, fix 1):
+  - the stamps and cross-outs, the gavels, the door slams, the paper slaps;
+  - the sign-flip sting, the ka-ching, the pot lid, the name meter, the bank bell, the record-scratch "nope", the swoon, the cheeky sting.
+- **Nudged, not lowered:** an impact that would land on a stressed syllable moves up to 3 frames earlier or 4 later, to the voice's quietest 10 ms in that window (`mix.impact_nudge_s`). Of 33 impacts, 15 moved, by 0.03–0.16 s; `report.json` lists them.
+- **Story effects** sit 12–20 dB under (median 15.7). The softest are the sincere part's (the baby "hm" in Q07 at 20).
+- **Pops, whooshes, UI ticks and the party murmur** stay 20–28 dB under (median 22.8).
 
 | Sound | Source |
 |---|---|
 | `baby_cry` (two windows), `sneeze` (+4 semitones), `ka_ching`, `gavel` (two hollow knocks), `coins`, `party_murmur` (two takes of a café murmur, top softened at 3.5 kHz), `page_flip`, `clap`, `applause`, `bank_bell`, `pot_lid`, `stir`, `thud` | `earshot make`, learned from public-domain recordings |
 | `credit_alert` (marimba E-flat5–G5–B-flat5–E-flat6), `swoon` (harp glissando B-flat6→E-flat5 with a soft falling swish), `sting_1` (pizzicato falling, deadpan), `sting_2` (pizzicato rising, landing in octaves), `meter_1–3` (low pizzicato E-flat, G, B-flat, one per name) | earshot's real marimba, harp and pizzicato notes (VCSL, VSCO-2 CE, CC0) |
+| `crunch`, `snore`/`snore_2` (earshot's snore in, a whistle out), `water_slosh`, `chatter` (the gossip and the cousins' argument), `moth`, `sniff`, `huff`, `sigh`, `strain`, `lid_creak`, `laugh` (+1.5 semitones), `baby_hmm`, `door_slam`/`door_slam_2` (the career doors) | `earshot make`, learned from public-domain recordings |
+| `gulp`, `lab_beep` | Synthesised in `synth_sfx.py` |
+| `chairs` | One Too Many's chair2 (CC0) |
 | `phone_ring` (two electronic trills, B-flat5/D6), `siren` (a toy "nee-naw") and Seven Days of No's 24 sketches (pops, whooshes, dings, chimes, the clang; the tonal ones re-pitched into E-flat) | Synthesised in `synth_sfx.py` |
 | `clock_tick`, `heartbeat`, `receipt`, `clink`, and the reused stamp, steps and card slaps | One Too Many's recordings (CC0) |
 | `door`, `run`, `typing`, `camera_shutter`, `plate_slide`, `pile_topple` | Stable Audio 3.0 Small takes from Seven Days of No, kept as committed FLAC |
@@ -104,15 +110,22 @@ Raised a minor third into E-flat, `wrong` and `battery_low` read as a success ch
 | `page_flip` | Reads as paper rustling or tearing |
 | `run`, `bird`, `rain` | As last time; `bird` and `rain` are not used |
 | `stamp_yes` (53 % against 34 %), `card_land` (55 % against 23 %) | Unchanged from last time |
+| `gulp` | Reads as a bubble pop: a cartoon glunk |
+| `huff`, `sigh` | Breaths, which earshot hears as a whoosh |
+| `strain` | Reads as a door creaking: it is a creak, of wood under the house's weight |
+| `sniff` | 51 % against 31 % for a gasp |
+| `chatter` | 43 % against 27 % for rain |
+| `baby_hmm` | 56 % "a baby" against 25 % for a squeaky toy |
 
 **The Engine's cue sheet** names about 100 kinds of cue:
 
 - Aliases map each one to a sound here.
-- Mouth sounds and voices are silent on purpose (`baby_breath`, `baby_hmm`, `gulp`, `huff`, `sniff`, `sigh`, `strain`, `argue`, `whisper`, `laugh`, `crunch`, `snore`), as are a few gags the narration carries (`water_slosh`, `lid_creak`, `chairs`, `lab_beep`, `moth`).
-- Two cues are muted by a variant: the stamp right after the gavel, and the baby cry over the young parents in Q07.
-- In the cue sheet of 19:07, 142 of its 163 cues play.
+- After the review of preview 3, **every cue plays: 163 of 163** in the final cue sheet (20:07). None is silent: the one silence that is the joke ("The room goes silent") is the music's stop-down, and its clock still ticks.
+- Two cues take a variant:
+  - the stamp after the gavel on "passed" plays 0.45 s later, after the tok-tok;
+  - the baby_coo over the young parents in Q07 is a soft "hm", not a cry.
 
-## The mix (`out/mix/report.json`, from the Engine's cue sheet of 19:07)
+## The mix (`out/mix/report.json`, from the Engine's final cue sheet of 20:07)
 
 | Measure | Value |
 |---|---|
@@ -120,7 +133,7 @@ Raised a minor third into E-flat, `wrong` and `battery_low` read as a success ch
 | True peak | **−1.5 dBTP** (sample peak −1.5 dBFS); after an AAC 256 kbps encode, −14.0 LUFS and −1.4 dBTP |
 | Loudness range | 4.1 LU |
 | Voice | High-pass at 70 Hz, a gentle 2:1 compressor (at most 5.1 dB); −14.0 LUFS in the mix |
-| Master | +0.79 dB of gain; the true-peak limiter (4× oversampled, now in 20 s chunks for memory) does at most 1.0 dB; the stems take the same gain curve, so they sum to the mix |
+| Master | +0.80 dB of gain; the true-peak limiter (4× oversampled, now in 20 s chunks for memory) does at most 1.0 dB; the stems take the same gain curve, so they sum to the mix |
 | Music under the voice | Median **15.2 dB under** (3 s windows inside speech; p95 12.4). By bed: main_a 15.3, main_b 15.0, party 14.3, sincere 16.0, end 14.9. The ducker's target is 12.5 dB under the speech region's integrated loudness against the music's louder 1 s reading, which measures as 15 |
 | End screen | Music at −17.7 LUFS (about 4 LU under the speech); the final chord dies away by 409.5 s |
 | Party murmur | 263.3–292.1 s, 30 dB under the voice (felt more than heard). Left and right are two offsets of the loop |
@@ -128,7 +141,18 @@ Raised a minor third into E-flat, `wrong` and `battery_low` read as a success ch
 
 **earshot on the mix** (`out/mix/listen.json`):
 
-- **Every narration window** reads 98–100 % "a woman talking over soft background music". "Music drowning out a voice" is at most 1 %, and "loud sound effects drowning out a voice" under 1 %.
+- **Every narration window** reads 98–100 % "a woman talking over soft background music". "Music drowning out a voice" is at most 1 %, and "loud sound effects drowning out a voice" under 1 %, even with the impacts raised.
+- **The impacts, A/B against the mix without effects** (a forced choice of the impact against "a woman talking"):
+
+  | Impact | Without effects | With effects |
+  |---|---|---|
+  | The gavel on "passed" | 76 % | 96 % |
+  | The door slams | 2 % | 15 % |
+  | The paper slaps | 5 % | 62 % |
+  | The United Nations gavel | 37 % | 32 % |
+  | The NO stamps | 1 % | 1 % |
+
+  Over continuous speech, earshot still does not pick out the UN gavel or the NO stamps, though both sit 8–9 dB under the voice as heard and 6 dB under its peak. The ear decides.
 - **The windows checked:**
   - the hook's four NO stamps;
   - the sneezes and the hospital run;
@@ -149,4 +173,5 @@ Raised a minor third into E-flat, `wrong` and `battery_low` read as a success ch
 3. **The two stop-downs** (165.6 and 292.1 s), the clock in the first, and the cheeky sting after "When."
 4. **The baby cry**: two one-second windows of a real-sounding cry, soft. Is it cartoonish enough? A coo would need a recording.
 5. **The siren** at 40.5 s ("it is an emergency"), the page flips, and the party murmur's level (30 dB under the voice).
-6. **The density.** The Engine's sheet plays 142 effects in 6:50 (about one every 2.9 s), most of them 20+ dB under the voice. The author has asked for few, quiet effects. Muting a name in `sound_map.json` (`null`) thins them without touching the picture.
+6. **The density.** The Engine's sheet plays all 163 effects in 6:50 (about one every 2.5 s): impacts at about 9 dB under the voice, the rest 15–28 dB under. The author has asked for few, quiet effects before; the review of preview 3 asked for every on-screen sound and louder impacts. Muting a name in `sound_map.json` (`null`), or lowering a class, changes them without touching the picture.
+7. **The new mouth sounds** (the gulp, sniff, sigh, huff and laugh, the gossip chatter) under the narrator, and the louder impacts on the NO stamps (9–14 s) and the bills (214–218 s).

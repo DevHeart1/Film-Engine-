@@ -17,7 +17,7 @@ All the effects are in `audio/sfx/`. `audio/sfx/plan.json` gives the source, the
 
 ### Made for this video, or for Seven Days of No (no licence needed)
 
-Synthesised in `tools/synth_sfx.py`: `phone_buzz`, `notify`, `pop`, `pop_2`, `pop_3`, `send`, `receive`, `ding`, `bulb`, `cloud`, `whoosh`, `whoosh_2`, `wrong`, `clang`, `stomach_drop`, `wobble`, `bird`, `battery_low`, `swell`, `rain`, `grow`, `click`, `dim`, `shout_no`, `phone_ring`, `siren`.
+Synthesised in `tools/synth_sfx.py`: `gulp`, `lab_beep`, `phone_buzz`, `notify`, `pop`, `pop_2`, `pop_3`, `send`, `receive`, `ding`, `bulb`, `cloud`, `whoosh`, `whoosh_2`, `wrong`, `clang`, `stomach_drop`, `wobble`, `bird`, `battery_low`, `swell`, `rain`, `grow`, `click`, `dim`, `shout_no`, `phone_ring`, `siren`.
 
 ### earshot renders
 
@@ -40,6 +40,7 @@ Synthesised in `tools/synth_sfx.py`: `phone_buzz`, `notify`, `pop`, `pop_2`, `po
 | `stir` | `spoon/stir` | "Spoon into a Mug of Coffee", BigSoundBank, https://bigsoundbank.com/spoon-into-a-mug-of-coffee-s0410.html |
 | `thud` | `book/place` | "rpg-audio/bookPlace1" and "bookPlace2" by Kenney, https://kenney.nl/assets/rpg-audio |
 | `bank_bell` | `bell/desk` | Made in code by earshot (`earshot/sounds/object.py`); no recording |
+| `crunch`, `snore`, `snore_2`, `water_slosh`, `chatter`, `moth`, `sniff`, `huff`, `sigh`, `strain`, `lid_creak`, `laugh`, `baby_hmm`, `door_slam`, `door_slam_2` | `apple/bite`, `snore/person`, `splash/plunge`, `cafe/busy`, `wings/flap`, `gasp/breath`, `blow/puff`, `sigh/person`, `floor/creak`, `door/creak`, `laugh/person`, `baby/cry`, `door/slam` | Public-domain recordings credited per design in earshot's `earshot/data/resyn/CREDITS.md` and `earshot/data/textures/CREDITS.md` (cafe/busy: "Restaurant" by Joseph Sardin, BigSoundBank) |
 
 **Played on earshot's instrument notes** (single notes recorded by their authors and dedicated CC0; each note is credited in earshot's `earshot/data/notes/CREDITS.md`):
 
@@ -62,6 +63,7 @@ These are in `claude-film/one-too-many/audio/sfx/`. All are CC0, found on Freeso
 | `heartbeat` | "heartbeat-80bpm.wav" by loudernoises, https://freesound.org/people/loudernoises/sounds/332820/ |
 | `receipt` | "Sharp and quick teabag paper envelope rip 1" by FOSSarts, https://freesound.org/people/FOSSarts/sounds/740171/ |
 | `clink` | "Glass Clink2.m4a" by RoyalRose, https://freesound.org/people/RoyalRose/sounds/560297/ |
+| `chairs` | "Chair Scrape mp3" by ME_Studios_Official, https://freesound.org/people/ME_Studios_Official/sounds/656682/ |
 
 ### Stable Audio 3.0 Small SFX
 
