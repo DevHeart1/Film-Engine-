@@ -32,8 +32,8 @@
   function gradOutfit(c, f, o) { o = o || {}; const hd = ART.head(f.who || 'hero', f), s = hd.r / 100; GFX.gown(c.g, hd.x, hd.y + hd.r * 1.05, s, o.gown); GFX.gradCap(c.g, hd.x, hd.y - hd.r * 0.85 - (o.lift || 0), s * 0.9, o.rot || -0.06); }
   // a bill flying in from off frame to its place on the pile (t0 when it lands)
   function flyBill(c, t, t0, x, y, rot, o) { if (t < t0 - 0.35) return; const k = ease.outCubic(seg(t, t0 - 0.35, t0)); const dx = (1 - k) * (x < 960 ? -1100 : 1100), dy = (1 - k) * -300; STAGE.bill(c, x + dx, y + dy, o.s || 1, Object.assign({ rot: rot * k + (1 - k) * 0.8 }, o)); }
-  const BILLS = () => [[T.fees, 560, 330, -0.12, { title: 'SCHOOL FEES', amount: 180000, color: '#4E8FC4' }], [T.rent, 1360, 300, 0.1, { title: 'RENT', amount: 250000, color: '#E5534B' }],
-    [T.hospital, 520, 760, 0.08, { title: 'HOSPITAL', amount: 95000, color: '#3E8A5A' }], [T.small, 1340, 720, -0.06, { title: 'A SMALL THING', amount: 400000, color: '#7B5EA7', s: 1.3, due: true }]];
+  const BILLS = () => [[T.fees, 440, 290, -0.1, { title: 'SCHOOL FEES', amount: 180000, color: '#4E8FC4', s: 0.85 }], [T.rent, 1480, 280, 0.08, { title: 'RENT', amount: 250000, color: '#E5534B', s: 0.85 }],
+    [T.hospital, 430, 760, 0.07, { title: 'HOSPITAL', amount: 95000, color: '#3E8A5A', s: 0.85 }], [T.small, 1470, 740, -0.05, { title: 'A SMALL THING', amount: 400000, color: '#7B5EA7', s: 1.05, due: true }]];
 
   FILM.seq({
     id: 'Q05', title: 'The first salary', chapter: 'The first salary', from: T.start,
@@ -110,10 +110,10 @@
             total: { label: 'TOTAL', amount: 925000 }, stamp: 'DUE', stampK: seg(t, T.real, T.real + 0.3) });
           c.fig('hero', { x: 1450, y: 1000, s: 1.05, face: -1, pose: 'hand_mouth', expr: 'surprised', turn: 0.4, look: [1, -0.6 + 0.8 * seg(t, T.invoiceW, T.real + 0.6)] });
         } },
-      { at: T.budget, name: '"nobody asked if you have a budget": his empty wallet, a moth flies out', in: 'cut', push: { from: 1.05, to: 1.15, x: 960, y: 440 },
+      { at: T.budget, name: '"nobody asked if you have a budget": his empty wallet, a moth flies out', in: 'cut', push: { from: 1.08, to: 1.18, x: 960, y: 520 },
         draw(c) {
           const t = c.t; c.set('plain', {}); const kw = !!(POV && POV.HOLD && POV.HOLD.wallet_empty);
-          const h = c.fig('hero', { x: 960, y: 1060, s: 1.25, face: 1, pose: kw ? 'stand' : 'carry', hold: kw ? 'wallet_empty' : undefined, phase: kw ? (t - T.budget) * 0.5 : undefined, expr: t > T.budgetW - 0.5 ? 'sad' : 'worried', look: [0, 0.8], nod: 0.3 });
+          const h = c.fig('hero', { x: 960, y: 1090, s: 1.15, face: 1, pose: kw ? 'stand' : 'carry', hold: kw ? 'wallet_empty' : undefined, phase: kw ? (t - T.budget) * 0.5 : undefined, expr: t > T.budgetW - 0.5 ? 'sad' : 'worried', look: [0, 0.8], nod: 0.3 });
           if (!kw) { const hl = h.A.handL, hr = h.A.handR, open = FILM.ease.outBack(seg(t, T.budget + 0.1, T.budget + 0.5)); GFX.at(c.g, (hl[0] + hr[0]) / 2, Math.min(hl[1], hr[1]) - 50, { sx: 0.4 + 0.6 * open, sy: 1, a: 1 }, q => GFX.wallet(q, 0, 0, 1.15, t > T.budget + 0.5 ? t - (T.budget + 0.5) : null)); }
         } },
       { at: T.congrats, name: '"the family bank": the hero behind the FAMILY BANK counter, the family queueing', in: { type: 'wipe', dir: 'right' }, push: { from: 1, to: 1.04 },
@@ -126,19 +126,19 @@
           Q.slice().reverse().forEach((w, j) => { const i = Q.length - 1 - j, q = c.anchor('bankCounter', 'q' + (i + 1), [1060 - 230 * i, 985]); c.fig(w, { x: q.x - (i === 0 ? 30 : 0), y: q.y, s: q.s || 1, face: 1, age: w === 'brother' ? 'teen' : undefined, pose: i === 0 ? 'hold_card' : 'stand', expr: 'happy', turn: 0.3, look: [1, -0.1], dy: -Math.abs(Math.sin(t * 2 + i)) * 5 }); });
           if (ART.hasSet('bankCounter')) STAGE.tag(c, 1300, 150, 'FAMILY BANK', { t0: T.bank, size: 60, fill: '#3A8594', color: '#FFFFFF', anim: 'slide' });
         } },
-      { at: T.interest, name: 'the whole counter: three signs stack on the wall, 0% INTEREST, NO COLLATERAL, NO CUSTOMER CARE (red); the hero in a headset', in: 'cut', push: { from: 1, to: 1.05, x: 1000, y: 520 },
+      { at: T.interest, name: 'the whole counter: three signs hang on the counter, 0% INTEREST, NO COLLATERAL, CUSTOMER CARE: CLOSED (red); the hero in a headset', in: 'cut', push: { from: 1, to: 1.05, x: 1000, y: 520 },
         draw(c) {
           const t = c.t; c.set('bankCounter', {}); const tl = c.anchor('bankCounter', 'teller', [960, 900, 0.95]);
           c.fig('hero', { x: tl.x, y: tl.y + 38, s: tl.s, face: -1, pose: 'shrug', expr: 'neutral', turn: 0, look: [0, 0], headset: true });
-          c.setFront('bankCounter', {}); if (!ART.hasSet('bankCounter')) { GFX.rr(c.g, 300, 640, 1320, 50, 8); GFX.inked(c.g, '#C98E5A', 6); GFX.rr(c.g, 320, 690, 1280, 295, 0); GFX.inked(c.g, '#A8723F', 5); }
-          // the three signs stacked on the wall left of the counter, well inside the frame; the last, the punchline, in red
-          [[T.interest, '0% INTEREST', '#3E8A5A'], [T.collateral, 'NO COLLATERAL', '#4E8FC4'], [T.care, 'NO CUSTOMER CARE', '#E5534B']].forEach(([t0, label, col], i) => {
-            if (t < t0) return; const k = seg(t, t0, t0 + 0.3, 'outCubic'); GFX.at(c.g, 520, 300 + i * 150, { s: 1, a: k, dx: -60 * (1 - k) }, () => STAGE.pill(c, 0, 0, label, { size: 60, fill: col, color: '#FFFFFF', rot: (i - 1) * 0.02 })); });
+          const SIGNS = [[T.interest, '0% INTEREST', null], [T.collateral, 'NO COLLATERAL', null], [T.care, 'CUSTOMER CARE: CLOSED', '#D9443B']];
+          if (ART.hasSet('bankCounter')) c.setFront('bankCounter', { signs: SIGNS.map(([t0, text, color]) => ({ text, k: seg(t, t0, t0 + 0.35), color })) });
+          else { GFX.rr(c.g, 300, 640, 1320, 50, 8); GFX.inked(c.g, '#C98E5A', 6); GFX.rr(c.g, 320, 690, 1280, 295, 0); GFX.inked(c.g, '#A8723F', 5);
+            SIGNS.forEach(([t0, label, col], i) => { if (t < t0) return; const k = seg(t, t0, t0 + 0.3, 'outCubic'); GFX.at(c.g, 520, 300 + i * 150, { s: 1, a: k, dx: -60 * (1 - k) }, () => STAGE.pill(c, 0, 0, label, { size: 60, fill: col || '#3E8A5A', color: '#FFFFFF' })); }); }
         } },
-      { at: T.ownRent, name: '"who is paying my own rent?": he holds up his own RENT DUE bill', in: 'cut', push: { from: 1, to: 1.08, x: 960, y: 440 },
+      { at: T.ownRent, name: '"who is paying my own rent?": he points at his own rent bill, DUE', in: 'cut', push: { from: 1, to: 1.08, x: 960, y: 440 },
         draw(c) {
-          const t = c.t; c.set('office', {}); const h = c.fig('hero', { x: 820, y: 962, s: 1.1, face: 1, pose: 'hold_card', expr: 'worried', talk: T.ownLine, turn: 0.1, look: [0, 0] });
-          const hl = h.A.handL, hr = h.A.handR; STAGE.bill(c, (hl[0] + hr[0]) / 2 + 60, Math.min(hl[1], hr[1]) - 100, 0.8, { title: 'MY RENT', amount: 250000, color: '#E5534B', due: true, rot: 0.05 });
+          const t = c.t; c.set('office', {}); const h = c.fig('hero', { x: 720, y: 962, s: 1.1, face: 1, pose: 'point', expr: 'worried', talk: T.ownLine, turn: 0.3, look: [0.6, -0.3] });
+          STAGE.bill(c, 1320, 400, 0.8, { title: 'MY RENT', amount: 250000, color: '#E5534B', due: true, rot: 0.05, k: seg(t, T.ownRent + 0.2, T.ownRent + 0.6) });
         } },
       { at: T.god, name: '"God will provide": Mum, hands raised, in a warm glow', in: 'cut', push: { from: 1, to: 1.08, x: 960, y: 440 },
         draw(c) {

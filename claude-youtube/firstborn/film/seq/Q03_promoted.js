@@ -40,8 +40,8 @@
     if (o.dad !== false) c.fig('dad', Object.assign({ x: a.x - 330, y: 990, s: 1.02, face: 1, pose: 'hands_clasped', expr: 'happy', turn: 0.4, look: [0.9, 0.7] }, o.dad || {}));
   }
   // the courtroom's front pieces over the figures: the kit's courtroomFront (o.part) when it has one, else the placeholder's
-  function courtFront(c, part) {
-    if (ART.hasSet('courtroom')) { c.setFront('courtroom', { parts: [part === 'witness' ? 'dock' : 'bench'] }); return; }
+  function courtFront(c, part, ev) {
+    if (ART.hasSet('courtroom')) { c.setFront('courtroom', Object.assign({ parts: [part === 'witness' ? 'dock' : 'bench'] }, ev ? { evidence: ev } : {})); return; }
     if (part === 'witness') { GFX.rr(c.g, 360, 760, 420, 225, 10); GFX.inked(c.g, '#8A5A3E', 6); GFX.rr(c.g, 340, 740, 460, 36, 8); GFX.inked(c.g, '#A8723F', 5); }
     else { GFX.rr(c.g, 1080, 560, 700, 425, 10); GFX.inked(c.g, '#8A5A3E', 6); GFX.rr(c.g, 1060, 540, 740, 40, 8); GFX.inked(c.g, '#A8723F', 5); }
   }
@@ -148,8 +148,8 @@
           const up = seg(t, T.judgment, hit - 0.12), down = seg(t, hit - 0.12, hit);
           const J = JUDGE(c); if (GAVEL()) c.fig('mum', { x: J.x, y: J.y, s: J.s || 1, face: -1, pose: 'gavel', phase: down, expr: 'stern', turn: 0.3, look: [1, 0.3] });
           else { const m = c.fig('mum', { x: 1430, y: 985, s: 1, face: -1, pose: 'stand', expr: 'firm', turn: 0.3, look: [1, 0.3], override: { armR: { ik: [120 - 20 * up + 40 * down, -300 - 140 * up + 200 * down], bend: 1, ul: 0.8, hand: 'hold', flip: 1, hrot: 0.2 } } }); const hn = ART.hand('mum', m); GFX.spoon(c.g, hn.x, hn.y + 30, 0.9, -0.5 - 0.6 * up + 1.2 * down); }
-          courtFront(c, 'bench');
-          GFX.at(c.g, 1480, 420, FILM.popInOut(t, T.evidence, T.passed - 0.1, 0.3), q => { GFX.rr(q, -200, -70, 400, 140, 22); GFX.inked(q, '#FFFFFF', 6); GFX.rr(q, -166, -38, 332, 84, 16); GFX.inked(q, '#E3E8EE', 4); GFX.text(q, 'EVIDENCE', 0, -122, { size: 66, weight: 900, color: '#FFFFFF', stroke: 10 }); });
+          courtFront(c, 'bench', t > T.evidence && t < T.passed - 0.1 ? { k: seg(t, T.evidence, T.evidence + 0.3) } : null);
+          if (!ART.hasSet('courtroom')) GFX.at(c.g, 1480, 420, FILM.popInOut(t, T.evidence, T.passed - 0.1, 0.3), q => { GFX.rr(q, -200, -70, 400, 140, 22); GFX.inked(q, '#FFFFFF', 6); GFX.rr(q, -166, -38, 332, 84, 16); GFX.inked(q, '#E3E8EE', 4); GFX.text(q, 'EVIDENCE', 0, -122, { size: 66, weight: 900, color: '#FFFFFF', stroke: 10 }); });
           STAGE.stamp(c, 520, 300, T.passed + 0.4, 'GUILTY', { size: 120, rot: -0.12 });
         } },
       { at: T.trouble, name: '"really in trouble": the hero tiptoes through the house, listening', in: 'fade', push: { from: 1, to: 1.05, x: 900, y: 600 },
