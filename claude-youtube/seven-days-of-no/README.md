@@ -37,4 +37,4 @@
 
 ## Credits
 
-Written and narrated by Osita Miles; animated and mixed with Claude. Music: Lyria 3.5 (SynthID-watermarked). Effects: synthesised in code, Stable Audio 3.0 Small (Stability AI Community Licence), and CC0 recordings (`audio/CREDITS.md`). Fonts: Nunito (SIL Open Font Licence).
+Written by Osita Miles; narration from the author's recording (`audio/vo/voice_2.mp3`; who voices it is to be confirmed for the credits); animated and mixed with Claude. Music: Lyria 3.5 (SynthID-watermarked). Effects: synthesised in code, Stable Audio 3.0 Small (Stability AI Community Licence), and CC0 recordings (`audio/CREDITS.md`). Fonts: Nunito (SIL Open Font Licence).

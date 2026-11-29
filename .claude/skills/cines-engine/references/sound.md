@@ -102,3 +102,14 @@ Voice early: take lengths fix subtitle holds and beat timing, so voice the scrip
 - `np.convolve` with a 24,000-tap window took half an hour a take; use running sums.
 - Put every sound decision in data (the sound map, the plan) so a re-cut or a re-time rebuilds the mix instead of chopping it.
 - Keep the score a hook in the mix (an empty `score_plan.json` builds the film without music): *Long Distance*'s author chose a sparse score after the mix was locked, and only the bed changed. Silences the story needs go in the plan too, so no cue lands on them.
+- **Measuring tuning:** `librosa.estimate_tuning(..., bins_per_octave=36)` returns a fraction of a bin, and a bin is 1200/36 cents. Multiply by 1200/36, not 100; the old `score_check.py` read drift three times too large.
+- **Transposing Lyria takes into one key** (*Seven Days of No*):
+  - Lyria's takes come back in whatever key they like.
+  - Pick the key needing the smallest shifts across the takes.
+  - Use rubberband to keep the tempo; plain resampling is fine for a semitone or two where a slower, warmer take helps.
+  - Re-pitch any pitched effects into that key too.
+- **Explainer effects for phone speakers:**
+  - Story effects 12–15 dB under the voice; pops 20 dB or more under, and thinned out.
+  - Pan each effect to its x on screen.
+  - Land a burst at the end of its word.
+  - The first *Seven Days* mix was mono by mistake: check the channel count and the mono downmix every time.

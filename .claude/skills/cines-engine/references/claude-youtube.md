@@ -33,6 +33,42 @@ The director's cut stays untouched; the YouTube cut is a second edit list beside
 - Narration and on-screen text say different things: text names, numbers and labels; the voice tells. Titles add; captions repeat.
 - End: the end screen needs a clean, quiet background for its last 5–20 s; keep important picture and captions out of that area.
 
+### POV explainers animated in code (the *Seven Days of No* method)
+
+*What If You Said No to Everyone for 7 Days?* (`claude-youtube/seven-days-of-no/`) is a 3:45 narrated POV explainer: "you" are the hero. It is drawn in the author's flat-cartoon references on the Claude Film engine. Later videos in the same look copy its kits and engine.
+
+- **The narration is the clock.**
+  - Use the author's take whole. Cut only what was read into it that isn't narration, such as a spoken slate, and ask first (`CUTS` in `tools/vo_edit.py`).
+  - Get word times from Whisper small.en in 25 s windows, then drop the duplicate words at window seams.
+  - Anchor every shot and sound cue to a word (`W('photo', 2)`, `Wend` for the end of a word), so a re-cut retimes the video.
+  - Add an 8 s end screen after the last word.
+- **Kits before sequences.**
+  - `kit/pov.js` (`POV.figure(g, who, opts)`) is a posable rig: joint angles, about 12 expressions, about 20 poses and props. Age and outfit variants are dot-ids (`hero.kid`).
+  - `kit/sets.js` sets return `{floorY, anchors}`. A `<set>Front` layer draws what stands in front of the figures, such as counters and cots.
+  - Draw sheets and style frames from the kits and look at them before writing sequences.
+  - A later video copies the kits and adds to them, never breaking them: old sheets must still render pixel-identical.
+- **Eyelines are the acting.** Make `turn` and `look` relative to the figure's facing, and give it a `lookAt` point; the first review found who-looks-at-whom unreadable. Check every pointing pose too: the thumbs-up first came out pointing down.
+- **On screen:**
+  - Text names, labels or shows a screen; it never repeats the narration.
+  - Text must read on a phone. Letters should be at least 44 px tall at 1080p, which takes about a 64 px font for titles. Check frames scaled to 480 px wide.
+  - Something changes every 4–8 s, and no frame holds still: breath, blinks seeded per character, a slow push.
+- **Sound** (with `sound.md`):
+  - Lyria beds transposed into one key.
+  - Story effects 12–15 dB under the voice, so they carry on phone speakers.
+  - Pops 20 dB or more under, and few of them: 57 became 25.
+  - Effects panned to their place on screen from the cue sheet's `x`.
+  - A burst lands at the end of its word (`Wend`), not the start.
+  - Check the mix is stereo (the first one was mono) and that its mono downmix holds up.
+- **A team of agents** makes it faster.
+  - Characters, sets, engine, sound, packaging and thumbnails each own their own files, guided by one shared team note (paths, rules, who owns what).
+  - The orchestrator relays requests between agents, commits snapshots and runs the reviews.
+- **Reviews:**
+  - Three independent reviews on a fixed rubric scored 7.2, 7.0 and 7.4, each followed by a fix round. That is under the 7.5 bar, so the author got the video with what was still short said plainly, and signed it off.
+  - The rubric: beat clarity (picture alone), sync to the words, picture adds to the words, characters and acting, staging, motion, phone text, pacing, tone, polish.
+- **Export:**
+  - Render the picture with `--no-audio` at CRF 18, capped at 12 Mbps, then mux the mix.
+  - Flat cartoon with no grain stays small: 75 MB for 3:45.
+
 ## 4. Shorts and vertical versions
 
 - **Re-lay out, never crop**: same timeline and soundtrack, one composition per aspect. In code, re-render each scene with a vertical layout or camera; for footage, the Reframe model or `crop` with a keyed `x`. Never letterbox a 16:9 into a Short.
@@ -56,6 +92,7 @@ The director's cut stays untouched; the YouTube cut is a second edit list beside
 - Make three variants for YouTube's Test & Compare and let the platform pick; keep all of them in `thumbs/` with a note of which won.
 - The thumbnail and the title work as a pair: the title should not repeat the thumbnail's words.
 - Offer more than frame grabs: for *Long Distance* the author rejected *Autopilot*-style frame grabs and chose illustrated posters in *One Too Many*'s idiom (`claude-film/long-distance/src/THUMB_youtube2.html`).
+- A video drawn with kits gets posters drawn with the same kits. *Seven Days of No* has `src/THUMB_youtube.html?v=a|b|c`: one big, bold expression, 2–4 words at the top, and a title idea paired with each in `publish/titles.md`.
 
 ## 7. Packaging
 
