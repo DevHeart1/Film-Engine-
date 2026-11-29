@@ -40,6 +40,7 @@ The director's cut stays untouched; the YouTube cut is a second edit list beside
 - **The narration is the clock.**
   - Use the author's take whole. Cut only what was read into it that isn't narration, such as a spoken slate, and ask first (`CUTS` in `tools/vo_edit.py`).
   - Get word times from Whisper small.en in 25 s windows, then drop the duplicate words at window seams.
+  - Drop a repeated word only when it starts inside the previous one. A looser rule cost *Firstborn* two real "You"s (`claude-youtube/firstborn/tools/vo_edit.py`).
   - Anchor every shot and sound cue to a word (`W('photo', 2)`, `Wend` for the end of a word), so a re-cut retimes the video.
   - Add an 8 s end screen after the last word.
 - **Kits before sequences.**
@@ -68,6 +69,47 @@ The director's cut stays untouched; the YouTube cut is a second edit list beside
 - **Export:**
   - Render the picture with `--no-audio` at CRF 18, capped at 12 Mbps, then mux the mix.
   - Flat cartoon with no grain stays small: 75 MB for 3:45.
+
+### The next video in the same look (*Firstborn in an African Home*)
+
+*Firstborn in an African Home* (`claude-youtube/firstborn/`) is the series' second video: 6:50, with a new cast and twelve new sets on the *Seven Days* kits.
+
+- **What carries over and what's new:**
+  - Copy the kits, the engine, the tools and the effects library from the last video, then add to them.
+  - The author asked for the hero exactly as he was. His younger ages are the same design made smaller, and the parents get `young` variants for the flashbacks.
+  - Settle the cast in DECISIONS. Here that was an African family drawn with warmth and dignity, never caricatured, in everyday Nigerian-flavoured dress.
+  - Side characters must not share a design with the family: the first review mistook the cousins for the siblings.
+  - On-screen text: naira amounts, no real brands or banks, neutral banners with no school names.
+- **The sequence of work:**
+  - Sheets for the cast and sets first.
+  - Then the full timeline with real kits.
+  - Then a preview with the narration alone. Send it while music is still being made.
+  - Then the mix, an independent review, and a fix round with all agents at once.
+  - Then a fresh reviewer on the fixed cut, polish fixes and the master.
+  - The scores were 7.3 (fail), then 7.8 (pass).
+- **What reviewers catch in kit-drawn explainers.** Check for these before the first review:
+  - Figures behind counters with their feet showing below: clip the figure at the counter top and draw the front layer after.
+  - Glass or tints washing out a face.
+  - Dissolves stacking two faces: use the orange wipe or a hard cut between character shots.
+  - Bubbles or labels covering faces.
+  - A wall clock behind a head reading as a hat.
+  - Kids and adults at the wrong scale.
+  - Continuity slips, such as a sneeze in the hospital before the rush to the hospital.
+  - Too much plain ground in the sincere part: stage sincere beats in a softened set, and keep the plain ground for one or two moments.
+  - A speech-bubble flip that squashes the text for long: at most about 0.3 s.
+  - Cards that shrink text to fit: they should grow or widen instead (titles at least 64 px, other lines at least 48 px).
+- **Sound:**
+  - Five Lyria takes:
+    - two comedy beds alternating by chapter, so five minutes don't loop one take;
+    - a party take;
+    - a guitar and kalimba bed for the sincere third;
+    - a closing take whose last chord lands on the end screen.
+  - Every sound action on screen needs a sound: the review found 18 silent cues.
+  - Impacts sit about 9 dB under the voice as heard (7–12). Nudge them a few frames off stressed syllables rather than lowering them.
+- **Previews and the master:**
+  - Previews: CRF 23, capped at 4 Mbps, about 110 MB.
+  - The master: 242 MB for 6:50. The picture takes about 10 minutes to render on 4 workers.
+- **Thumbnails:** three posters drawn with the kits, each paired with a title from `publish/titles.md`: "CARRYING EVERYONE", "CAN'T RESIGN", "THE FAMILY BANK".
 
 ## 4. Shorts and vertical versions
 

@@ -113,3 +113,8 @@ Voice early: take lengths fix subtitle holds and beat timing, so voice the scrip
   - Pan each effect to its x on screen.
   - Land a burst at the end of its word.
   - The first *Seven Days* mix was mono by mistake: check the channel count and the mono downmix every time.
+- **Impacts and silent cues** (*Firstborn*): the review found the gavel and the stamps inaudible and 18 cues silent.
+  - Every on-screen sound action gets a sound. Leave a cue silent only when the silence is the joke.
+  - Impacts sit about 9 dB under the voice as heard.
+  - Where an impact falls on a stressed syllable, move it up to 0.16 s off the syllable rather than lowering it.
+  - `build_mix.py` needs `pyloudnorm`, which the earshot venv lacks, so run it with `uv run`.
