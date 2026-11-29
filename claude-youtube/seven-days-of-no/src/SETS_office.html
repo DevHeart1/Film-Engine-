@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>SET office</title>
+<style>html,body{margin:0;background:#222}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../kit/pov.js"></script>
+<script src="../kit/sets.js"></script>
+<script>
+// ?view=door|desk  &night=1  &chair=1  &clock=21:10  &zoom=1.15&cx=1200&cy=600  &anchors=1  &front=1  &fig=coworker&at=door  &perf=1
+const q = new URLSearchParams(location.search);
+const g = document.getElementById('c').getContext('2d');
+SETS.ready().then(() => {
+  const opts = { view: q.get('view') || 'desk', night: q.get('night') === '1', chair: q.get('chair') === '1' || q.get('night') === '1', clock: q.get('clock') || (q.get('night') === '1' ? '21:10' : '17:30'),
+    cam: { zoom: +(q.get('zoom') || 1), x: +(q.get('cx') || 960), y: +(q.get('cy') || 540) } };
+  const S = SETS.office(g, opts);
+  if (q.get('fig') && POV.figure) { const a = S.anchors[q.get('at') || 'door']; POV.figure(g, q.get('fig'), { x: a.x, y: a.y, scale: a.s, facing: 1, pose: 'stand', expr: 'happy', tint: S.tint || undefined }); }
+  if (q.get('front') === '1') SETS.officeFront(g, opts);
+  if (q.get('anchors') === '1') {
+    g.font = SETS.font(800, 22); g.fillStyle = '#d0006f';
+    for (const [k, a] of Object.entries(S.anchors)) { g.beginPath(); g.arc(a.x, a.y, 9, 0, 7); g.fill(); g.fillText(k, a.x + 12, a.y - 10); }
+  }
+  if (q.get('perf') === '1') {
+    let t0 = performance.now(); for (let i = 0; i < 30; i++) { SETS.office(g, Object.assign({}, opts, { clock: 17 + i / 30 })); SETS.officeFront(g, opts); }
+    const ms = (performance.now() - t0) / 30;
+    g.fillStyle = '#000'; g.fillRect(0, 0, 420, 50); g.fillStyle = '#fff'; g.font = SETS.font(800, 28); g.fillText('cached frame ' + ms.toFixed(2) + ' ms', 12, 36);
+  }
+  window.FRAME_READY = true;
+});
+</script></body></html>
