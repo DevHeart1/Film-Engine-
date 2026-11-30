@@ -542,8 +542,8 @@
  "crickets": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "earshot night/crickets (seed 11, take 1 of 2), 2.6 s, 0.3 s in, 0.4 s out",
-  "dur_s": 2.6
+  "how": "earshot night/crickets (seed 11, take 1 of 2), 2.0 s, 0.15 s in, 0.6 s out",
+  "dur_s": 2.0
  },
  "crickets_loop": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
