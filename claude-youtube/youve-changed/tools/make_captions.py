@@ -1,6 +1,6 @@
 """Build the captions and the chapter list from the narration's word times.
 
-  python3 tools/make_captions.py           -> publish/firstborn.en.srt, publish/firstborn.en.vtt,
+  python3 tools/make_captions.py           -> publish/youve_changed.en.srt, publish/youve_changed.en.vtt,
                                               publish/chapters.txt (and the chapter lines in publish/description.md)
   python3 tools/make_captions.py --check   -> the same checks, nothing written
 
@@ -8,12 +8,12 @@ Text comes from publish/captions.txt (one caption per line, " / " for a line bre
 audio/vo/words.json (the narration's clock, written by tools/vo_edit.py), so after any change run vo_edit.py,
 then this.
 
-Whisper's artefacts are cleaned before matching: a word repeated where its windows overlapped ("happiest
-happiest", "Not not", "that. that.": same word, starting before the previous one ends) is dropped, a split
-hyphenated word ("water -carrying") is joined, FIXES rewrites single words it spelled oddly, and SPOKEN
-corrects what it misheard, dropped or split (each checked by ear: Whisper medium.en and large-v3-turbo on the
-spot, and the narration's own pauses). A SPOKEN entry whose heard words are no longer in words.json (because
-vo_edit.py was fixed) is skipped with a note; one found more than once stops the tool.
+Whisper's artefacts are cleaned before matching: a word repeated where its windows overlapped (same word,
+starting before the previous one ends) is dropped, a split hyphenated word is joined, FIXES rewrites single
+words to the captions' spelling, and SPOKEN corrects what it misheard or wrote as figures (each checked by ear:
+Whisper medium.en and large-v3-turbo on the whole narration and on the spot). A SPOKEN entry whose heard words
+are no longer in words.json (because vo_edit.py was fixed) is skipped with a note; one found more than once
+stops the tool.
 
 Timing: a caption starts on its first word and ends on its last word's end (held END_HOLD longer where there
 is room), clipped to the next caption's start. Whisper's word starts drift by up to 0.3 s around pauses, so
@@ -22,7 +22,8 @@ the voice that follows; if it starts inside the voice, it moves back to LEAD bef
 began after a silence (never onto the previous word; at most SNAP_LATER later or SNAP_MAX earlier). A caption shorter than MIN_DUR
 then borrows time: first by starting the next caption a little later (never past its first word), then by
 starting a little earlier. The checks: no overlaps, every caption at least MIN_DUR, at most two lines of at
-most MAX_LINE characters; chapters start at 0:00 and last at least 10 s.
+most MAX_LINE characters; chapters start at 0:00, each on the second its first word's voice begins (checked
+against the narration like the captions), and last at least 10 s.
 Stdlib, plus numpy for the onset check (skipped with a note if numpy or out/vo/narration.wav is missing).
 """
 import json, math, os, re, sys, wave
@@ -32,7 +33,7 @@ WORDS = os.path.join(ROOT, 'audio', 'vo', 'words.json')
 NARRATION = os.path.join(ROOT, 'out', 'vo', 'narration.wav')
 PUB = os.path.join(ROOT, 'publish')
 TEXT = os.path.join(PUB, 'captions.txt')
-BASE = os.path.join(PUB, 'firstborn.en')
+BASE = os.path.join(PUB, 'youve_changed.en')
 
 MIN_DUR = 1.2          # s, shortest caption
 MAX_LINE = 42          # characters per line
@@ -46,39 +47,38 @@ SNAP_LATER = 0.6       # s, the most it moves later (Whisper's starts run up to 
 END_HOLD = 0.4         # s, a caption stays this long after its last word when the next one is not due
 SILENT_DB, VOICE_DB = -50.0, -45.0   # dBFS per 10 ms; the take's floor is about -62, speech -10 to -30
 
-FIXES = [(r'^Kobo', 'kobo'),              # single words: the Nigerian currency is lower case,
-         (r'^apologiz', 'apologis'),      # and British (Nigerian) spelling, as in captions.txt
-         (r'^neighbor', 'neighbour')]
+FIXES = [(r'^counselor', 'counsellor'),   # single words: British (Nigerian) spelling, as in captions.txt
+         (r'^canceled', 'cancelled')]
 
 # (what words.json has, what is said, times for the said words or None, how we know). With None, the times
 # carry over word for word when the counts match, else the heard span is shared out by length. The heard
 # words must occur exactly once.
 SPOKEN = [
-    ('first born.', 'firstborn.', None, 'one word; medium.en and large-v3-turbo write it so'),
-    ('1 .0,', '1.0,', None, 'Whisper split the number at the point'),
-    ('Middle Surname.', 'Middle name. Surname.', [(108.68, 108.78), (108.78, 109.66), (109.66, 110.38)],
-     'small.en dropped "name"; medium.en and large-v3-turbo both hear it (their times)'),
-    ('Go in by salt.', 'Go and buy salt.', None, 'medium.en and large-v3-turbo both hear "and buy"'),
-    ('In the careers,', 'And the careers?', None, 'medium.en, large-v3-turbo and small.en on a shorter clip: "And"'),
-    ("Here's", 'Here is', None, 'medium.en and large-v3-turbo; she says "here is" elsewhere too'),
-    ('know the look.', 'You know the look.', [(78.22, 78.46), (78.46, 78.58), (78.58, 78.74), (78.74, 79.42)],
-     'vo_edit.py dropped "You" as a duplicate of "you." before it; restored from voice_words_whisper.json'),
-    ('graduate.', 'You graduate.', [(196.30, 196.76), (196.76, 197.52)],
-     'vo_edit.py dropped "You" as a duplicate of "you." before it; restored from voice_words_whisper.json'),
-    ('bed at 7.', 'bed at seven.', None, 'style: numbers to ten in words'),
+    ('Now, wahala, respect.', 'No wahala, respect.', None,
+     'small.en, medium.en and large-v3-turbo all write "Now," on the whole take; on the clip, offered both spellings '
+     'in the prompt, medium.en and large-v3-turbo both choose "No wahala" (Pidgin: no problem), as DECISIONS notes'),
+    ('Set like a judge', 'Said like a judge', None,
+     'all three models write "Set", even when offered "Said" (the final d is unreleased); the line is "Said like a '
+     'judge reading your sentence", as DECISIONS notes'),
+    ('Stage 1. Shock.', 'Stage one. Shock.', None, 'style: "Stage one", as "Stage two" and the rest'),
+    ('10 paragraph', 'ten-paragraph', None,
+     'style: numbers to ten in words (request number 17 and 2016 stay figures)'),
 ]
 
 # (title, words the chapter starts on; searched after the previous chapter's start). First is always 0:00.
-# Titles from design/SEQUENCES.md; each starts on the floor of its first word's second, so no word is missed.
-CHAPTERS = [('Born and hired', None),
-            ('Version 1.0', "So let's walk through your entire life"),
-            ('Promoted at six', 'Then a baby arrives'),
-            ('The teenage years', 'Now you are a teenager'),
-            ('The first salary', 'You graduate You get a job'),
-            ('Management at 30', 'By 30 your job title'),
-            ('The honest part', "Now let's be honest"),
-            ('One thing you can do', 'So here is something you can do'),
-            ('Call your elder sibling', 'So that is your whole life')]
+# Titles from design/SEQUENCES.md; each starts on the floor of the second its first word's voice begins, so no
+# word is missed.
+CHAPTERS = [('You said no', None),
+            ('The old you', 'First meet the old you'),
+            ('Stage 1: shock', 'Stage one Shock'),
+            ('Stage 2: guilt', 'Stage two guilt'),
+            ('Stage 3: the committee', 'Stage three the committee'),
+            ('Stage 4: the verdict', 'And now stage four The verdict'),
+            ('What "you\'ve changed" means', 'So what does you\'ve changed really mean'),
+            ('The four groups', 'Two weeks later'),
+            ('Yes, you changed', 'So yes you changed'),
+            ('Three steps', 'Now how do you do it without starting a war'),
+            ('One boundary', 'So one boundary')]
 
 
 def norm(s):
@@ -313,7 +313,7 @@ def stamp(t, sep):
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d}{sep}{ms % 1000:03d}"
 
 
-def chapters(words, video_end):
+def chapters(words, video_end, db=None):
     rows, p = [], 0
     for title, anchor in CHAPTERS:
         if anchor is None:
@@ -322,7 +322,11 @@ def chapters(words, video_end):
         k = next((k for k in range(p, len(words)) if [w['n'] for w in words[k:k + len(toks)]] == toks), None)
         if k is None:
             sys.exit(f"chapter {title!r}: words {anchor!r} not found in the narration")
-        rows.append((math.floor(words[k]['t0']), title, words[k]['t0'])); p = k + 1
+        t0 = words[k]['t0']
+        o = voice_onset(db, t0) if db is not None else None
+        if o is not None and o < t0 and (not k or o > words[k - 1]['t0']):
+            t0 = o                                       # the voice begins before Whisper's start
+        rows.append((math.floor(t0), title, t0)); p = k + 1
     errs = []
     if rows[0][0] != 0:
         errs.append('first chapter is not at 0:00')
@@ -352,7 +356,7 @@ def main():
         notes.append(note)
     log = time_captions(caps, video_end, db)
     errs = check(caps)
-    rows, ch_lines, ch_errs = chapters(words, video_end)
+    rows, ch_lines, ch_errs = chapters(words, video_end, db)
 
     print(f"{len(raw)} words -> {len(words)} after clean-up:")
     for n in notes:
@@ -365,7 +369,7 @@ def main():
           f"two-line captions {sum(len(c['lines']) == 2 for c in caps)}")
     print('chapters (video ' + f"{video_end:.1f} s):")
     for (s, t, w0), ln in zip(rows, ch_lines):
-        print(f"  {ln:32s} first word at {w0:6.2f} s")
+        print(f"  {ln:32s} first word's voice at {w0:6.2f} s")
     for w in warns:
         print('WARNING: ' + w)
     for e in errs + ch_errs:
