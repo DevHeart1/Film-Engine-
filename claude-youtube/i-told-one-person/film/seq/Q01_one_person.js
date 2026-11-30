@@ -26,11 +26,11 @@
     shots: [
       { at: 0, name: 'family room: you lean in and whisper to your best friend; "just one": one finger up to us', push: { from: 1.0, to: 1.06, x: 960, y: 560 },
         draw(c) {
-          const t = c.t; c.camera({ x: 980, y: 570, zoom: 1.25 }); c.set('home', { tod: 'day', t });
+          const t = c.t; c.camera({ x: 1000, y: 560, zoom: 1.14 }); c.set('home', { tod: 'day', t });
           const lean = t < T.just ? seg(t, T.told - 0.2, T.told + 0.2) : 1 - seg(t, T.just - 0.15, T.just + 0.2);
-          const f = c.fig('friend', Object.assign({ x: 1210, y: 1000, s: 1, face: -1, expr: t > T.person ? 'surprised' : 'neutral', dx: -18 * lean, blinks: [1.3, 3.0] }, EYE, { turn: 0.5 + 0.2 * lean }));
+          const f = c.fig('friend', Object.assign({ x: 1030, y: 1000, s: 1, face: -1, expr: t > T.person ? 'surprised' : 'neutral', dx: -18 * lean, blinks: [1.3, 3.0] }, EYE, { turn: 0.5 + 0.2 * lean }));
           const finger = t > T.just;
-          const y = TOLD.you(c, { x: 760, y: 1000, s: 1, face: 1, pose: finger ? 'finger_up' : 'whisper', oneFinger: true, expr: finger ? 'happy' : 'smug', dx: 24 * lean, turn: finger ? 0.05 : 0.6, look: finger ? [0, 0] : [1, 0], blinks: [2.6] });
+          const y = TOLD.you(c, { x: finger ? 680 : 760, y: 1000, s: 1, face: 1, pose: finger ? 'finger_up' : 'whisper', oneFinger: true, expr: finger ? 'happy' : 'smug', dx: 24 * lean, turn: finger ? 0.05 : 0.6, look: finger ? [0, 0] : [1, 0], blinks: [2.6] });
           // the whisper: three small arcs from your mouth toward his ear
           if (!finger && t > T.told && y.A) { const m = y.A.mouth, g = c.g; g.save(); g.lineCap = 'round'; for (let i = 0; i < 3; i++) { const u = ((t - T.told) * 1.6 + i / 3) % 1; g.globalAlpha = 1 - u; g.beginPath(); g.arc(m[0] + 30 + u * 90, m[1] - 10, 18 + u * 20, -0.7, 0.7); g.lineWidth = 6; g.strokeStyle = '#1c1c1c'; g.stroke(); } g.restore(); }
         } },

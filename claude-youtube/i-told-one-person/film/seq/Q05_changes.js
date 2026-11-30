@@ -74,12 +74,12 @@
       { at: T.mom, name: 'closer: "Mom, who told you?" "Nobody. A bird.": a bird flutters across her panel; Mum, innocent', in: 'cut',
         draw(c) {
           const t = c.t;
-          TOLD.call(c, (cc, r) => { STAGE.fit(cc, r, { x: 760, y: 440, zoom: 1.9 }); cc.set('mumKitchen', { t }); const inn = t > T.nobody2 - 0.1;
+          TOLD.call(c, (cc, r) => { STAGE.fit(cc, r, { x: 760, y: 470, zoom: 1.68 }); cc.set('mumKitchen', { t }); const inn = t > T.nobody2 - 0.1;
             mumOnPhone(cc, { talk: [T.nobody2, T.birdEnd], expr: inn ? 'innocent' : 'sweet', look: t > T.a + 0.4 ? [-0.7, -0.7] : inn ? [0.5, -0.8] : [-1, 0] });
             // the bird: in from the right on "bird", fluttering down onto her window sill beside her, then sitting there, innocent
             const u = seg(t, T.a - 0.05, T.a + 0.85, 'outCubic'); if (u > 0) { const landed = u >= 1;
               TOLD.bird(cc.g, lerp(1060, 950, u), lerp(190, 345, u) - (landed ? Math.max(0, Math.sin((t - T.a - 0.85) * 9)) * 8 : Math.sin(u * Math.PI * 4) * 14), 1.0, { flying: !landed, phase: t * 6, face: -1, expr: 'innocent', look: [1, 0.2], whistle: landed ? (t * 1.2) % 1 : false }); } },
-            (cc, r) => { STAGE.fit(cc, r, { x: 820, y: 440, zoom: 1.9 }); cc.set('home', { tod: 'evening', t }); youOnPhone(cc, { talk: [T.mom, T.toldEnd], expr: t > T.bird ? 'deadpan' : 'worried' }); });
+            (cc, r) => { STAGE.fit(cc, r, { x: 820, y: 470, zoom: 1.68 }); cc.set('home', { tod: 'evening', t }); youOnPhone(cc, { talk: [T.mom, T.toldEnd], expr: t > T.bird ? 'deadpan' : 'worried' }); });
         } },
       { at: T.tracking, name: 'tracking update #4: OUT FOR DELIVERY; the parcel rides a delivery scooter', in: 'cut', push: { from: 1.0, to: 1.04 },
         draw(c) {

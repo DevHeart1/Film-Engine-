@@ -18,14 +18,14 @@
   const GROUP = ['auntie3', 'uncle2', 'coworker'];
   // the spouse sitting up in bed on the phone (the bedroom at night), and the sister in her kitchen, for the call's two panels
   function spousePanel(cc, r, t, o) {
-    STAGE.fit(cc, r, { x: 760, y: 500, zoom: o.zoom || 1.45 }); cc.set('bedroom', { tod: 'night', lamp: true, clockX: 1480, t });
+    STAGE.fit(cc, r, { x: 760, y: o.zoom ? 470 : 500, zoom: o.zoom || 1.45 }); cc.set('bedroom', { tod: 'night', lamp: true, clockX: 1480, t });
     const up = cc.anchor('bedroom', 'sitUp', [720, 676, 0.9]); const g = cc.g;
     g.save(); g.beginPath(); g.rect(-2000, -2000, 6000, up.y + 34 + 2000); g.clip();
     cc.fig('auntie2', Object.assign({ x: up.x, y: up.y, s: up.s || 0.9, face: 1, pose: 'sit_up_bed', hold: 'phone_ear', shadow: false, expr: 'smug', turn: 0.5, look: [1, 0] }, o.fig || {}));
     g.restore(); cc.setFront('bedroom', { tod: 'night', lamp: true, clockX: 1480, sitUp: true, duvet: 0.55 });
   }
   function sisterPanel(cc, r, t, o) {
-    STAGE.fit(cc, r, { x: 760, y: 520, zoom: o.zoom || 1.3 }); cc.set('kitchen', { t });
+    STAGE.fit(cc, r, { x: 760, y: o.zoom ? 480 : 520, zoom: o.zoom || 1.3 }); cc.set('kitchen', { t });
     TOLD.fig(cc, 'cousin2', Object.assign({ x: 760, y: 985, s: 1 }, TOLD.CALL_R, o.fig || {}));
   }
 
@@ -52,8 +52,8 @@
       { at: T.i, name: 'closer: "I am only telling you because you are my sister": the sister gasps, a hand to her mouth', in: 'cut',
         draw(c) {
           const t = c.t, gasp = t > T.sister2;
-          TOLD.call(c, (cc, r) => spousePanel(cc, r, t, { zoom: 2.0, fig: { talk: [T.i, T.knockoutEnd], expr: 'sweet', nod: FILM.nod(t, [T.because, T.knockout]) * 0.4 } }),
-            (cc, r) => sisterPanel(cc, r, t, { zoom: 1.9, fig: gasp ? { pose: 'hand_mouth', expr: 'surprised', face: -1, turn: 0.2, look: [0.6, 0] } : { hold: 'phone_ear', expr: 'happy' } }));
+          TOLD.call(c, (cc, r) => spousePanel(cc, r, t, { zoom: 1.72, fig: { talk: [T.i, T.knockoutEnd], expr: 'sweet', nod: FILM.nod(t, [T.because, T.knockout]) * 0.4 } }),
+            (cc, r) => sisterPanel(cc, r, t, { zoom: 1.65, fig: gasp ? { pose: 'hand_mouth', expr: 'surprised', face: -1, turn: 0.2, look: [0.6, 0] } : { hold: 'phone_ear', expr: 'happy' } }));
         } },
       { at: T.her, name: 'the church hall from the back: the prayer group in the rows; the sister hurries up the aisle to join them', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 960, y: 560 },
         draw(c) {
