@@ -43,7 +43,8 @@ KEY_FX = [(('track_ding',), 'a pleasant notification ding', 0.05, 1.0), (('vault
           (('tiptoe',), 'a sneaky tiptoeing pizzicato tune', 0.05, 1.4), (('window_open',), 'windows and doors opening one after another', 0.0, 4.0),
           (('shop_bell',), 'a small shop door bell jingling', 0.05, 1.5), (('hands_raise', 'amen_murmur'), 'a soft church organ chord', 0.1, 2.0),
           (('drawer_close', 'lock', 'key_turn'), 'a drawer shut and locked', 0.1, 0.8), (('vault_spin',), 'a metal dial spinning fast', 0.05, 1.2),
-          (('sting_1', 'fanfare_small'), 'a short comedic musical sting', 0.1, 0.9), (('ka_ching',), 'a cash register ka-ching', 0.05, 1.2)]
+          (('sting_1', 'fanfare_small'), 'a short comedic musical sting', 0.1, 0.9), (('ka_ching',), 'a cash register ka-ching', 0.05, 1.2),
+          (('ice_crack',), 'ice cracking', 0.05, 0.7), (('van_door_slam',), 'a car door slammed shut', 0.05, 0.6), (('coin_drop',), 'a coin dropped on a table', 0.05, 1.0)]
 
 
 def summary_pct(s):

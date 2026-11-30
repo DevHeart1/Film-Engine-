@@ -1006,5 +1006,29 @@
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
   "how": "earshot lock/key (a key turned in a lock): the drawer locked on \"Keep it\"",
   "dur_s": 0.829
+ },
+ "ice_crack": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot ice/crack (seed 11, take 2 of 3), 0.6 s, high-passed at 1.5 kHz: a crisp, light ice crackle",
+  "dur_s": 0.6
+ },
+ "engine_idle": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot car_engine/start (the starter cranking, then idling), 3.6 s: the van waiting",
+  "dur_s": 3.761
+ },
+ "van_door_slam": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot car_door/slam (a car door slammed shut, heavy and close): the van doors on \"shipped\"",
+  "dur_s": 0.702
+ },
+ "coin_drop": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot coin/drop (a coin dropped on a wooden table, bouncing and spinning to rest): a coin off the scales",
+  "dur_s": 0.912
  }
 }

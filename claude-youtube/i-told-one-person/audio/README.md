@@ -4,7 +4,7 @@ The soundtrack has three parts, mixed for YouTube:
 
 - **The voice:** the author's narration, `out/vo/narration.wav` (206.5 s).
 - **The music:** the series' warm, playful bed with a light Afro-pop touch, sly and sneaky for the secret's journey; a lighter church colour under the prayer group; a steadier bed for the three steps; three comic stop-downs; and a satisfied closing take that ends on its own chord on the end screen.
-- **The effects:** cartoon-clean, the series library plus 27 new ones, led by the tracking-update ding.
+- **The effects:** cartoon-clean, the series library plus 31 new ones, led by the tracking-update ding.
 
 The video runs 214.5 s; the last 8 s are an end screen with music only. Every sound is named on the narration clock and placed from data, never by hand.
 
@@ -38,7 +38,7 @@ Mux over the picture with `-c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +fas
 | `score_plan.json` | The five Lyria takes (prompts, what each came back as) and the five beds (take, transposition, windows, loop, levels, why). |
 | `score/T1-T5.mp3`, `score/*.json`, `score/check.json`, `score/requests.json` | The takes, their sidecars, the listening check and the request ledger. |
 | `sound_map.json` | Cue names to sounds, levels and classes; the music timeline; the mix settings; aliases for other names. |
-| `sfx/*.flac`, `sfx/plan.json`, `sfx/check.json` | The 168 finished effects (48 kHz mono, 24-bit, peak −1 dBFS), with the source and earshot verdict for each. |
+| `sfx/*.flac`, `sfx/plan.json`, `sfx/check.json` | The 172 finished effects (48 kHz mono, 24-bit, peak −1 dBFS), with the source and earshot verdict for each. |
 | `cues_draft.json` | The draft cue sheet (143 cues from SEQUENCES.md, under the Engine's names), written before the Engine's cue sheet existed. |
 | `*_youve_changed.*` | The last video's sound README, credits and sound map, kept for reference. |
 
@@ -101,6 +101,9 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | `clock_spin` | The clock's hands racing from nine to six | 99.5 %, z +3.1 |
 | `toy_horn` | The PLAN scroll thumbing a ride: a small horn, twice | z +4.5 |
 | `boing` | The supplier popping out of the parcel: a jaw-harp boing on E♭3 | 76 %, z +4.4 |
+| `ice_crack` | The freeze becoming an ice block: a crisp, light crackle (earshot ice/crack, high-passed) | 92 % |
+| `engine_idle`, `van_door_slam` | The EXPRESS van idling under the drum roll; its door slammed on "shipped" | 99 %; 66 % |
+| `coin_drop` | A coin flipping off each pan of the scales, on "gain" and "lose" | 99.5 % |
 
 **Ideas from the brief served by the library:**
 
@@ -142,8 +145,8 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 
 ### The Engine's cue sheet
 
-- **The names:** 155 cues of 86 names, all mapped (aliases in `sound_map.json`). Nothing prints `MISSING`. The draft's 143 cues use the same names.
-- **153 of 155 cues play:**
+- **The names:** 161 cues of 89 names, all mapped (aliases in `sound_map.json`). Nothing prints `MISSING`. The draft's 143 cues use the same names.
+- **159 of 161 cues play:**
   - `wind` (11.92 s) is silent on purpose because it is merged: the Engine's `tumbleweed` 0.2 s later is that wind (a lonely howl with a dry rustle).
   - The third `tile`, 10 ms after the second, merges with it.
 - **Mapping notes:**
@@ -151,6 +154,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
   - `hands_raise` and `amen_murmur` are two soft organ chords. Voices would read as chanting, and bells as a gong.
   - `flutter` (95.4 s, on "A bird.") is the light flutter as the bird flies in; `bird` (96.3 s) is the three tweets as it lands on Mum's sill, in the stop-down.
   - The vault: `vault_swing` on "vault", `vault_shut` (the slam, boom and bolt) half a second later. The drawer: `drawer_set` (a soft thud), `drawer_close`, `lock` (the latch) and `key_turn` on "Keep it".
+  - The van: `engine_idle` under the drum roll, `van_door_slam` on "shipped", `van_zoom` after "Express.". The freeze: `frost`, then `ice_crack` as it becomes an ice block. `coin_drop` twice off the scales.
   - The second `hands_raise` (on "Pray for her") is a soft swish, since `amen_murmur` 0.25 s later is the second organ chord. The last `peek` (the parcel peeking in on "traveled") is a tiny pop; the first is the mirror's shimmer.
   - `beam` and `peek` are earshot's shimmer. `scooter_pass` (the PLAN thumbing a ride) is the small horn.
   - `hop` (the secret hopping along the chain of whispers) and `shrug` are tiny pops 24–26 dB under. `halo_ting` climbs the glockenspiel through E♭6, G6, B♭6 and E♭7.
@@ -174,22 +178,23 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | Class | As heard re the voice | Count |
 |---|---|---|
 | Impacts and gag hits (the vault door, the two stamps, the villain sting, PROMOTED) | Median **−8.6 dB** (−10.0 to −7.8) | 5 |
-| Story effects | Median **−14.4 dB** (−19.1 to −10.9) | 76 |
-| Pops, swishes, card lands, ticks | Median **−22.9 dB** (−28.1 to −18.2) | 72 |
+| Story effects | Median **−14.4 dB** (−19.1 to −10.9) | 80 |
+| Pops, swishes, card lands, ticks | Median **−22.9 dB** (−28.7 to −18.2) | 74 |
 
 - **Nudged, not lowered:** the CONTENTS CHANGED stamp moves 0.13 s and the villain sting 0.16 s off a stressed syllable.
 - **The quietest story sounds are soft on purpose:** the chain of four whispers (−17 to −19 dB, a gesture under the narrator) and the neighbours' chatter (−18 dB; voices under the voice).
 
 **earshot on the mix** (`out/mix/listen.json`):
 
-- **The voice:** every story window and the three busiest 8 s windows (120.0, 11.5 and 79.5 s) read 95–100 % "a person talking over soft background music". "Loud sound effects drowning out a voice" is under 1 % everywhere; "music drowning out a voice" is 1–5 %, highest in the "Express." stop-down where the steady bed comes in.
+- **The voice:** every story window and the three busiest 8 s windows (123.5, 9.0 and 113.5 s) read 94–100 % "a person talking over soft background music". "Loud sound effects drowning out a voice" is under 1 % everywhere; "music drowning out a voice" is 1–5 %, highest in the "Express." stop-down where the steady bed comes in.
 - **The beds** (on the music stem): `main_a` 87–99 %, `main_b` 99.5 %, `church` 92 % "warm, light church organ music", `end` 99.5 %, no singing or choir anywhere. The `steady` bed reads 20 % its description against 70 % "a pop song with vocals" on the stem. The take itself reads 95 % (1–42 s); its fuller section from about 31 s carries a soft beat that CLAP files under pop (on the raw take, "instrumental music" beats "a person singing" by more than 99 to 1). Its Demucs vocal stem sits 20–33 dB under: there is no voice in it.
 - **The end screen** reads 99.5 % "warm, playful music ending on a final chord".
 - **The key effects over the voice** (the effect against plain talking over music):
 
   | Effect | Read |
   |---|---|
-  | The bird's tweets as it lands; the tiptoe as the parcel sneaks off | 98 % |
+  | The bird's tweets as it lands; the tiptoe as the parcel sneaks off; the ice crackle | 97–98 % |
+  | The coins off the scales | 86 %, 18 % |
   | The drawer latched and locked with the key | 83–93 % |
   | The vault dial spinning | 79 % |
   | The van zooming off | 82 % |
@@ -199,7 +204,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
   | The tracking ding | 3–52 % (52 % on stop 2, 15 % on NOTHING TO TRACK) |
   | The red stamp; the bird's flutter under "A bird." | 22 %; 7 % |
   | The shop bell, the organ chords, the ka-ching | 7–14 % |
-  | The vault slam, the 100 % stamp, the street's windows | 1 % |
+  | The van door, the vault slam, the 100 % stamp, the street's windows | 1–3 % |
 
   As in the last two videos, earshot does not pick short sounds out of continuous speech, though the impacts sit about 9 dB and the story effects about 14 dB under the voice as heard. The ear decides.
 

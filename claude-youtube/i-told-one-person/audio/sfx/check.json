@@ -2447,5 +2447,69 @@
   "best_alt_pct": 0.5,
   "pass": true,
   "summary": "key_turn.flac: 'a key turned in a lock' -> plausible (z +2.7; would rank #2 among 322 vocabulary descriptions; cosine 0.30). Forced choice vs your alternatives: 'a key turned in a lock' 100%, 'a gunshot' <1%, 'a door knock' <1%, 'typing on a keyboard' <1%, 'a clock ticking' <1%, 'coins jingling' <1%. It sounds most like: 'an old typewriter' (z +3.4), 'a spacebar press' (z +2.6), 'an enter key press' (z +2.6), 'a printer printing' (z +2.5). Evidence for 'plausible' (held-out library search, ~3% of candidate pairs true): the right kind of sound 41% of the time, the exact variant 22% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "ice_crack": {
+  "query": "ice cracking",
+  "alts": [
+   "rain",
+   "frying bacon",
+   "glass breaking",
+   "paper crumpling",
+   "static noise"
+  ],
+  "verdict": "strong",
+  "z": 3.39,
+  "forced_choice_pct": 92.0,
+  "best_alt_pct": 8.0,
+  "pass": true,
+  "summary": "ice_crack.flac: 'ice cracking' -> strong (z +3.3; would rank #2 among 322 vocabulary descriptions; cosine 0.28). Forced choice vs your alternatives: 'ice cracking' 92%, 'rain' <1%, 'frying bacon' <1%, 'glass breaking' <1%, 'paper crumpling' 8%, 'static noise' <1%. It sounds most like: 'a squishy wet squelch' (z +3.7), 'crisp hi-hats' (z +2.5), 'walking through dry leaves' (z +2.4), 'a ratchet clicking' (z +2.2). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "engine_idle": {
+  "query": "a car engine starting and idling",
+  "alts": [
+   "a helicopter",
+   "a lawn mower",
+   "thunder",
+   "a drum roll",
+   "an airplane"
+  ],
+  "verdict": "strong",
+  "z": 5.68,
+  "forced_choice_pct": 99.0,
+  "best_alt_pct": 1.0,
+  "pass": true,
+  "summary": "engine_idle.flac: 'a car engine starting and idling' -> strong (z +5.6; would rank #1 among 322 vocabulary descriptions; cosine 0.32). Forced choice vs your alternatives: 'a car engine starting and idling' 99%, 'a helicopter' <1%, 'a lawn mower' 1%, 'thunder' <1%, 'a drum roll' <1%, 'an airplane' <1%. It sounds most like: 'a car engine starting' (z +5.4), 'a motorcycle revving' (z +2.7), 'a snare hit' (z +2.5), 'an electric guitar' (z +2.3). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "van_door_slam": {
+  "query": "a car door slammed shut",
+  "alts": [
+   "a gunshot",
+   "a drum hit",
+   "a door knock",
+   "an explosion",
+   "a hand clap"
+  ],
+  "verdict": "strong",
+  "z": 3.63,
+  "forced_choice_pct": 66.0,
+  "best_alt_pct": 34.0,
+  "pass": true,
+  "summary": "van_door_slam.flac: 'a car door slammed shut' -> strong (z +3.6; would rank #2 among 322 vocabulary descriptions; cosine 0.23). Forced choice vs your alternatives: 'a car door slammed shut' 66%, 'a gunshot' <1%, 'a drum hit' 34%, 'a door knock' <1%, 'an explosion' <1%, 'a hand clap' <1%. It sounds most like: 'a punchy impact hit' (z +3.8), 'a kick drum' (z +3.2), 'a heavy thud' (z +2.8), 'a punchy kick drum pattern' (z +2.8). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "coin_drop": {
+  "query": "a coin dropped on a table, spinning to rest",
+  "alts": [
+   "a bell",
+   "glass breaking",
+   "a phone ringing",
+   "keys jingling",
+   "a doorbell"
+  ],
+  "verdict": "strong",
+  "z": 3.79,
+  "forced_choice_pct": 99.5,
+  "best_alt_pct": 0.5,
+  "pass": true,
+  "summary": "coin_drop.flac: 'a coin dropped on a table, spinning to rest' -> strong (z +3.7; would rank #1 among 322 vocabulary descriptions; cosine 0.30). Forced choice vs your alternatives: 'a coin dropped on a table, spinning to rest' >99%, 'a bell' <1%, 'glass breaking' <1%, 'a phone ringing' <1%, 'keys jingling' <1%, 'a doorbell' <1%. It sounds most like: 'coins dropping' (z +3.1), 'ice cubes in a glass' (z +2.5), 'dominoes falling' (z +2.5), 'a triangle hit' (z +2.4). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
  }
 }

@@ -153,6 +153,7 @@ clock_spin      the wall clock's hands spinning from nine to six: earshot whoosh
 toy_horn        the PLAN scroll thumbing a ride: a small horn beeping twice (earshot car_horn/honk 7 semitones up)
 boing, drawer_open, drawer_close, key_turn   for the Engine's names: a jaw-harp boing on E-flat3; earshot open/drawer, close/drawer, lock/key
 vault_swing, vault_slam   vault_clunk in two parts: the whoosh, then the slam, boom and bolt
+ice_crack, engine_idle, van_door_slam, coin_drop   the final cue sheet's: a light ice crackle, the van's engine and its door, a coin off the scales
 
 Every pick was ranked with earshot against its description and alternatives (audio/sfx/check.json; the variants that
 lost are listed in audio/README.md). The chosen Stable Audio takes (tools/sfx_gen.py, audio/gen_plan.json) are kept
@@ -916,6 +917,12 @@ def told(W):
     W('drawer_open', fade(one('open/drawer'), 0.002, 0.08), 'earshot open/drawer (a wooden drawer slid open, its runners and a soft knock)', ES_SRC, ES_LIC)
     W('drawer_close', fade(one('close/drawer'), 0.002, 0.08), 'earshot close/drawer (a wooden drawer pushed shut and its knock)', ES_SRC, ES_LIC)
     W('key_turn', fade(one('lock/key'), 0.002, 0.06), 'earshot lock/key (a key turned in a lock): the drawer locked on "Keep it"', ES_SRC, ES_LIC)
+    # the final cue sheet: the freeze becoming an ice block, the van's engine and door, the coins off the scales
+    W('ice_crack', fade(hp(es('ice/crack', 2)[: int(0.6 * SR)], 1500), 0.001, 0.15),
+      'earshot ice/crack (seed 11, take 2 of 3), 0.6 s, high-passed at 1.5 kHz: a crisp, light ice crackle', ES_SRC, ES_LIC)
+    W('engine_idle', fade(one('car_engine/start'), 0.01, 0.6), 'earshot car_engine/start (the starter cranking, then idling), 3.6 s: the van waiting', ES_SRC, ES_LIC)
+    W('van_door_slam', fade(one('car_door/slam'), 0.0005, 0.08), 'earshot car_door/slam (a car door slammed shut, heavy and close): the van doors on "shipped"', ES_SRC, ES_LIC)
+    W('coin_drop', fade(one('coin/drop'), 0.0005, 0.1), 'earshot coin/drop (a coin dropped on a wooden table, bouncing and spinning to rest): a coin off the scales', ES_SRC, ES_LIC)
 
 
 if __name__ == '__main__':

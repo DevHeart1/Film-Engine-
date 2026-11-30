@@ -1131,6 +1131,30 @@
    "class": "story",
    "file": "door_slam_2"
   },
+  "van_door_slam": {
+   "rel_db": -10,
+   "align": "start",
+   "class": "story",
+   "file": "van_door_slam"
+  },
+  "engine_idle": {
+   "rel_db": -18,
+   "align": "start",
+   "class": "story",
+   "file": "engine_idle"
+  },
+  "ice_crack": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "ice_crack"
+  },
+  "coin_drop": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "coin_drop"
+  },
   "window_open": {
    "rel_db": -12,
    "align": "start",
@@ -1450,6 +1474,9 @@
   "vault_swing, vault_shut": "the vault door in two parts: its heavy swing on \"vault\", then the slam, boom and bolt",
   "drawer_set, drawer_close, lock, key_turn": "the parcel set in the drawer, the drawer shut, latched and locked with a key on \"Keep it\"",
   "hands_raise": "the pastor's wife raises her arms: a soft organ chord; raised again on \"Pray for her\", a soft swish, as the group's amen_murmur is the second chord",
+  "ice_crack": "the freeze becoming an ice block, 0.5 s after the frost: a crisp, light crackle",
+  "engine_idle, van_door_slam, van_zoom": "the EXPRESS van idling under the drum roll, its door slammed on \"shipped\", then zooming off after \"Express.\"",
+  "coin_drop": "a coin flipping off each pan of the scales, on \"gain\" and on \"lose\"",
   "peek": "the bathroom mirror's shimmer; at the end, the parcel peeking in, a tiny pop",
   "van_zoom": "after \"Express.\" in the third stop-down (moved into the pause after the word)",
   "hands_raise / amen_murmur": "the pastor's wife raises her arms and the group prays harder: two soft organ chords of E-flat major in a small hall (voices would read as chanting, and church bells as a gong)",

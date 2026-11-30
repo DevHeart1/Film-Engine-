@@ -42,6 +42,10 @@ Synthesised in `tools/synth_sfx.py`: `whisper` (filtered air), `organ_chord` (an
 | `drawer_lock` | `close/drawer` (made in code), `lock/latch` | "rpg-audio/metalLatch" by Kenney, https://kenney.nl/assets/rpg-audio |
 | `drawer_open`, `drawer_close`, `shop_bell`, `mirror_shimmer` | `open/drawer`, `close/drawer`, `bell/shop`, `shine/sweep` | Made in code by earshot (`earshot/sounds/`); no recording |
 | `key_turn` | `lock/key` | "Interior door lock", BigSoundBank, https://bigsoundbank.com/interior-door-lock-s0037.html |
+| `ice_crack` | `ice/crack` | "Cracking ice #2" and "#3", BigSoundBank, https://bigsoundbank.com/cracking-ice-2-s2206.html (and s2207) |
+| `engine_idle` | `car_engine/start` | "Big diesel engine", "Car, Starting and Departure" and "Small gasoline engine", BigSoundBank, https://bigsoundbank.com/big-diesel-engine-s0967.html (and s0189, s0966) |
+| `van_door_slam` | `car_door/slam` | "Car door #1", "#3" and "#4" by Joseph Sardin, BigSoundBank, https://bigsoundbank.com/car-door-1-s0971.html (and s1524, s1526) |
+| `coin_drop` | `coin/drop` | Made in code by earshot (`earshot/sounds/`); no recording |
 
 **Played on earshot's instruments:** `track_ding` on its FM bell (a patch made in code); `tiptoe` on pizzicato: Versilian Studios / Sam Gossner, Ivy Audio / Simon Dalzell, VSCO-2 Community Edition (github.com/sgossner/VSCO-2-CE) and VCSL (github.com/sgossner/VCSL), single notes dedicated CC0, each credited in earshot's `earshot/data/notes/CREDITS.md`.
 
