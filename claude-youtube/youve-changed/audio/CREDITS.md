@@ -19,7 +19,7 @@ All the effects are in `audio/sfx/`. `audio/sfx/plan.json` gives the source, the
 
 #### Made for this video (no licence needed)
 
-Synthesised or assembled in `tools/synth_sfx.py` from the library's own sounds: `loading`, `chat_flurry` (the library's send and receive), `notif_flood` (the library's phone_buzz, notify and pop).
+Synthesised or assembled in `tools/synth_sfx.py` from the library's own sounds: `mobile_ring` (a synthesised trill over the library's phone_buzz), `loading`, `chat_flurry` (the library's send and receive), `notif_flood` (the library's phone_buzz, notify and pop).
 
 #### earshot renders and earshot's instrument notes
 
@@ -34,15 +34,16 @@ Synthesised or assembled in `tools/synth_sfx.py` from the library's own sounds: 
 | `dream_pop` | `balloon/burst` | "Balloon: burst", BigSoundBank, https://bigsoundbank.com/balloon-burst-s0551.html |
 | `curtains` | `curtain/draw` | "Open Close Curtain.wav" by shelbyshark, https://freesound.org/people/shelbyshark/sounds/521218/ |
 | `gasp` | `gasp/breath` (take 2) | "Male Gasp 4.wav" by jawbutch, https://freesound.org/people/jawbutch/sounds/344415/ |
-| `gavel_judge` | `gavel/strike` | "Gavel, 3 Blows", BigSoundBank, https://bigsoundbank.com/gavel-3-blows-s1590.html |
+| `gavel_bang` | `knock/hollow`, `book/place` | "Wood Knock" by Mrguff, https://freesound.org/people/Mrguff/sounds/369710; "rpg-audio/bookPlace1" by Kenney, https://kenney.nl/assets/rpg-audio |
+| `gavel_judge` (replaced, unused) | `gavel/strike` | "Gavel, 3 Blows", BigSoundBank, https://bigsoundbank.com/gavel-3-blows-s1590.html |
 | `frost` | `ice/crack` | "Cracking ice #2", BigSoundBank, https://bigsoundbank.com/cracking-ice-2-s2206.html |
 | `paper_tear` | `envelope/tear` | "Tearing an envelope.wav" by 16HPanskaTyllova_Terezie, https://freesound.org/people/16HPanskaTyllova_Terezie/sounds/497337/ |
 | `crumple` | `paper/ball` | "Ball paper #1", BigSoundBank, https://bigsoundbank.com/ball-paper-1-s1220.html |
 | `zip` | `zipper/jacket` | "Zip #7", BigSoundBank, https://bigsoundbank.com/zip-7-s1862.html |
 | `lock` | `lock/latch` | "rpg-audio/metalLatch" by Kenney, https://kenney.nl/assets/rpg-audio |
 | `spotlight` | `switch/panel` | "Switch #5", BigSoundBank, https://bigsoundbank.com/switch-5-s0321.html |
-| `pickup`, the click in `ring_pickup` | `switch/small` | "ui-audio/switch1" by Kenney, https://kenney.nl/assets/ui-audio |
-| `ring_once` | `phone/ring` | "Phone Old Landline Ringing" by robotjay, https://freesound.org/people/robotjay/sounds/275163/ |
+| `pickup`, the clicks in `ring_pickup` and `mobile_ring_pickup` | `switch/small` | "ui-audio/switch1" by Kenney, https://kenney.nl/assets/ui-audio |
+| `ring_once` (replaced, unused) | `phone/ring` | "Phone Old Landline Ringing" by robotjay, https://freesound.org/people/robotjay/sounds/275163/ |
 | `sofa_sit` | `sofa/sit` | "Leather Sofa, Sit Down, Stand Up" by Kinoton, https://freesound.org/people/Kinoton/sounds/397847/ |
 | `yawn` | `yawn/person` | "Yawn #1", BigSoundBank, https://bigsoundbank.com/yawn-1-s1406.html |
 | `throat_clear` | `cough/person` (take 2) | "Woman cough", BigSoundBank, https://bigsoundbank.com/woman-cough-s0654.html |

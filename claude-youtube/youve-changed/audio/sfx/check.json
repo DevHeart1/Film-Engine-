@@ -1958,5 +1958,58 @@
   "best_alt_pct": 0.5,
   "pass": true,
   "summary": "warm_chord.flac: 'a warm strummed harp chord' -> strong (unvalidated: music / instrument / voice description) (z +3.3; would rank #1 among 322 vocabulary descriptions; cosine 0.39). Forced choice vs your alternatives: 'a warm strummed harp chord' >99%, 'a doorbell' <1%, 'an error sound' <1%, 'a phone ringing' <1%, 'glass breaking' <1%. It sounds most like: 'a ukulele' (z +3.2), 'a sustained glass harp tone' (z +3.0), 'pizzicato strings' (z +2.9), 'cheerful ukulele music' (z +2.9)."
+ },
+ "mobile_ring": {
+  "query": "a mobile phone ringtone ringing",
+  "alts": [
+   "a doorbell",
+   "an alarm clock",
+   "an old telephone ringing",
+   "a music box",
+   "a typewriter",
+   "a bird chirping",
+   "a success chime"
+  ],
+  "verdict": "strong",
+  "z": 3.8,
+  "forced_choice_pct": 72.0,
+  "best_alt_pct": 16.0,
+  "pass": true,
+  "summary": "mobile_ring.flac: 'a mobile phone ringtone ringing' -> strong (z +3.8; would rank #2 among 322 vocabulary descriptions; cosine 0.33). Forced choice vs your alternatives: 'a mobile phone ringtone ringing' 72%, 'a doorbell' 0%, 'an alarm clock' <1%, 'an old telephone ringing' 10%, 'a music box' <1%, 'a typewriter' <1%, 'a bird chirping' <1%, 'a success chime' 16%. It sounds most like: 'a success chime' (z +2.9), 'chiptune video game music' (z +2.8), 'a phone ringing' (z +2.6), 'cheerful ukulele music' (z +2.3). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "mobile_ring_pickup": {
+  "query": "a mobile phone ringtone ringing",
+  "alts": [
+   "a doorbell",
+   "an alarm clock",
+   "an old telephone ringing",
+   "a music box",
+   "a typewriter",
+   "a bird chirping",
+   "a success chime"
+  ],
+  "verdict": "strong",
+  "z": 4.17,
+  "forced_choice_pct": 67.0,
+  "best_alt_pct": 31.0,
+  "pass": true,
+  "summary": "mobile_ring_pickup.flac: 'a mobile phone ringtone ringing' -> strong (z +4.1; would rank #1 among 322 vocabulary descriptions; cosine 0.39). Forced choice vs your alternatives: 'a mobile phone ringtone ringing' 67%, 'a doorbell' <1%, 'an alarm clock' <1%, 'an old telephone ringing' 31%, 'a music box' <1%, 'a typewriter' <1%, 'a bird chirping' <1%, 'a success chime' 2%. It sounds most like: 'a phone ringing' (z +3.2), 'a cash register' (z +2.8), 'a success chime' (z +2.7), 'a doorbell' (z +2.6). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "gavel_bang": {
+  "query": "a single wooden gavel bang",
+  "alts": [
+   "a typewriter",
+   "a door knock",
+   "a gunshot",
+   "a drum hit",
+   "a ratchet",
+   "a hand clap"
+  ],
+  "verdict": "strong",
+  "z": 5.18,
+  "forced_choice_pct": 99.5,
+  "best_alt_pct": 0.5,
+  "pass": true,
+  "summary": "gavel_bang.flac: 'a single wooden gavel bang' -> strong (z +5.1; would rank #1 among 322 vocabulary descriptions; cosine 0.34). Forced choice vs your alternatives: 'a single wooden gavel bang' >99%, 'a typewriter' <1%, 'a door knock' <1%, 'a gunshot' <1%, 'a drum hit' <1%, 'a ratchet' <1%, 'a hand clap' <1%. It sounds most like: 'a wooden block hit' (z +4.3), 'a snare hit' (z +3.6), 'a wooden knock' (z +2.9), 'a box lid closing' (z +2.5). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
  }
 }

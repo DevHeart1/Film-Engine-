@@ -4,7 +4,7 @@ The soundtrack has three parts, mixed for YouTube:
 
 - **The voice:** the author's narration, `out/vo/narration.wav` (270.6 s).
 - **The music:** the series' warm, playful bed with a light Afro-pop touch, cheeky for the four stages and the four groups; a gentler, steadier bed for "What it means", "Yes, you changed" and the three steps; two comic stop-downs; and a closing take that ends on its own chord on the end screen.
-- **The effects:** cartoon-clean, the library from the last two videos plus 52 new ones.
+- **The effects:** cartoon-clean, the library from the last two videos plus 55 new ones.
 
 The video runs 278.6 s; the last 8 s are an end screen with music only. Every sound is named on the narration clock and placed from data, never by hand.
 
@@ -35,7 +35,7 @@ Mux over the picture with `-c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +fas
 | `score_plan.json` | The four Lyria takes (prompts, what each came back as) and the four beds (take, transposition, windows, loop, levels, why). |
 | `score/T1-T4.mp3`, `score/*.json`, `score/check.json`, `score/requests.json` | The takes, their sidecars, the listening check and the request ledger. |
 | `sound_map.json` | Cue names to sounds, levels and classes; the music timeline; the mix settings; aliases for the Engine's names. |
-| `sfx/*.flac`, `sfx/plan.json`, `sfx/check.json` | The 138 finished effects (48 kHz mono, 24-bit, peak −1 dBFS), with the source and earshot verdict for each. |
+| `sfx/*.flac`, `sfx/plan.json`, `sfx/check.json` | The 141 finished effects (48 kHz mono, 24-bit, peak −1 dBFS), with the source and earshot verdict for each. |
 | `cues_draft.json` | The draft cue sheet (134 cues), written before the Engine's cue sheet existed. |
 | `*_firstborn.*` | The last video's sound README, credits and sound map, kept for reference. |
 
@@ -70,18 +70,18 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 
 | Class | As heard re the voice | Count | What |
 |---|---|---|---|
-| Impacts and gag hits | Median **−9.3 dB** (−15.7 to −7.8); peaks a median 9.2 dB under the voice's peak | 14 | The stamps, the gavel, the ATM going offline, the dream popping, THE OLD DEAL torn, the zipped mouth, the chalk crosses, the pile crash, the swoon, the stings |
-| Story effects | Median **−14.2 dB** (−18.4 to −9.9) | 86 | Everything else on screen that makes a sound |
+| Impacts and gag hits | Median **−9.3 dB** (−15.7 to −7.8) | 12 | The stamps, the gavel, the ATM going offline, the dream popping, THE OLD DEAL torn, the zipped mouth, the pile crash, the swoon, the stings |
+| Story effects | Median **−14.4 dB** (−18.4 to −9.7) | 88 | Everything else on screen that makes a sound |
 | Pops, whooshes, card lands, clicks | Median **−22.5 dB** (−28.7 to −19.5) | 80 | — |
 
-- **Nudged, not lowered:** six impacts that fell on a stressed syllable moved by 0.03–0.16 s (`mix.impact_nudge_s`). They are the dramatic sting, the 2016 stamp, the gavel, the pile crash, the paper tear and the first chalk cross.
+- **Nudged, not lowered:** five impacts that fell on a stressed syllable moved by 0.03–0.12 s (`mix.impact_nudge_s`). They are the dramatic sting, the 2016 stamp, the gavel (to 108.40 s, the onset of "changed"), the pile crash and the paper tear.
 - **The effects are in tune:** the tonal ones (the stage dings, the found and feature chimes, the update chime, the harp dream, the sad note, the warm chord, the pizzicato slump) are in E-flat major.
 
 ### New sounds (`tools/synth_sfx.py`, `youve_changed`)
 
 | Sound | What it is |
 |---|---|
-| `ring_once`, `pickup`, `ring_pickup` | One ring and the first-ring pickup (earshot's phone ring; a switch click) |
+| `mobile_ring`, `pickup`, `mobile_ring_pickup` | One ring and the first-ring pickup: a synthesised ringtone burst (a B-flat5/D6 trill over the phone's vibration, 0.5 s, cut off as it is answered; 72 % 'a mobile phone ringtone', 99.5 % over the voice) and a switch click. It replaced `ring_once` (earshot's landline ring), which the review of preview 2 heard as a doorbell |
 | `dream_in`, `dream_waves`, `dream_pop` | The dream bubble: a harp glissando up, the beach, a balloon pop when he jolts awake |
 | `crickets` | "Silence." (earshot night/crickets, 2 s) |
 | `curtains`, `drum_roll` | "Now the show begins" |
@@ -89,8 +89,8 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | `glitch`, `feature_chime`, `toggle_on` | The hack, the NEW FEATURE pop-up, the No toggle |
 | `spotlight`, `found`, `loading` | The aunty's spotlight; the memory search's one result; the loading bar |
 | `chat_flurry`, `throat_clear` | The group chat; the committee's "ahem" |
-| `gavel_judge`, `rewind`, `power_down`, `slump` | The verdict; the flashback; the YES button and the ATM going dark; the queue's sad pizzicato |
-| `flip`, `chalk`, `chalk_stroke`, `chalk_x` | The translation flips and cards; the RULES board; the chalk crosses on Mum and the boss |
+| `gavel_bang`, `rewind`, `power_down`, `slump` | The verdict: one solid wooden bang with a short room tail (>99 % 'a single wooden gavel bang'), struck on "changed". It replaced `gavel_judge`, whose four blows the review heard as a typewriter. Then the flashback; the YES button and the ATM going dark; the queue's sad pizzicato |
+| `flip`, `chalk`, `chalk_stroke`, `chalk_x` | The translation flips and cards; the RULES board; the chalk crosses on Mum and the boss, now story effects (about 14–16 dB under the voice, peaks 14 dB under its peak) in the pauses after "mother." and "boss." (review of preview 2, fix 7) |
 | `stomp`, `stomp_1-4`, `yawn` | The big problem's heavy steps; Old You tired |
 | `frost`, `sofa_scrape`, `fade_shimmer`, `sad_note`, `warm_chord` | The cold shoulder, the sofa carried off, the disappearer, "It stings", PERMISSION GRANTED |
 | `gasp`, `paper_tear`, `update_chime`, `lock` | The cameos' gasp; THE OLD DEAL; UPDATE INSTALLED; the locked restart button |
@@ -111,6 +111,10 @@ Some ideas from the brief came from the library instead:
 
 | Variant | Read as |
 |---|---|
+| Melodic ringtone phrases (glass pluck, FM bell, square lead, mallet synth) | >99 % a success chime |
+| earshot's landline phone ring (the old `ring_once`) | A doorbell (review of preview 2) |
+| `gavel_judge`: two gavel/strike takes, each already two blows | A typewriter (review of preview 2); a slapstick or a book slam with the body read as a drum hit |
+| A quicker chalk cross to fit the 0.3 s gaps | Paper tearing: the full cross plays in the pause instead |
 | One Too Many's gasp | A sigh |
 | Three pitched sighs as the queue's groan | A dog growling or an engine |
 | A soft crowd boo as the groan | Chanting or cheering |
@@ -137,7 +141,6 @@ Some ideas from the brief came from the library instead:
 
 | Sound | earshot |
 |---|---|
-| `gavel_judge` | 93 % "a door knock", as Firstborn's gavel did. earshot's own gavel/strike is a wooden knock, and the picture shows the gavel |
 | `stage_1` | 60 % "a bell ding" against 38 % "a gong" (it wins, but not by twice) |
 | `stomp_1` | A drum hit on its own; in a row (`stomp`, the Engine's `big_footsteps`) it reads 64 % heavy footsteps |
 | `yawn`, `sigh`, `huff` | Breaths, which earshot hears as a whoosh |
@@ -156,35 +159,36 @@ Some ideas from the brief came from the library instead:
   - The stamp on "permission" is the YES stamp.
 - **Mouth sounds** (the yawn, the "ahem", the snore, the gasps, the huff, the sighs) are soft, and the sighs and gasps move into the narration's pauses. The tea sip is the cup's clink, not a slurp. The cousin's "hmm" nod, the head scratch and the blinks are tiny pops 26 dB under the voice, because the narrator voices everyone.
 
-## The mix (`out/mix/report.json`, on the Engine's cue sheet)
+## The mix (`out/mix/report.json`, on the Engine's final cue sheet, after the review of preview 2)
 
 | Measure | Value |
 |---|---|
 | Integrated loudness | **−14.0 LUFS** |
 | True peak | **−1.5 dBTP** (sample peak −1.5 dBFS); after an AAC 256 kbps encode, −14.0 LUFS and −1.4 dBTP |
-| Loudness range | 4.5 LU |
+| Loudness range | 4.6 LU |
 | Voice | High-pass at 70 Hz, a gentle 2:1 compressor (at most 4.9 dB); −14.0 LUFS in the mix |
 | Master | +2.0 dB of gain; the true-peak limiter does at most 2.3 dB, on the loudest syllables; the stems take the same gain curve, so they sum to the mix |
-| Music under the voice | Median **15.0 dB under** (3 s windows inside speech; p95 12.2). By bed: main_a 14.7, main_b 14.2, steady 15.7, end 15.3 |
+| Music under the voice | Median **15.0 dB under** (3 s windows inside speech; p95 12.2). By bed: main_a 14.7, main_b 14.3, steady 15.7, end 15.3 |
 | End screen | Music at −17.9 LUFS (about 4 LU under the speech); the final chord dies away by 278.6 s |
 | Stereo, mono | The voice is centred and the music stays stereo. Effects are panned by their cue's x, at most ±0.3. Mix L/R correlation 0.99 (lowest 400 ms window +0.15). The mono downmix is −14.01 LUFS against −14.0, with no cancellation |
 
 **earshot on the mix** (`out/mix/listen.json`):
 
-- **The voice:** every story window and the three busiest 8 s windows (57.5, 234.5 and 93.5 s) read 92–99 % "a person talking over soft background music". "Loud sound effects drowning out a voice" is under 1 % everywhere. "Music drowning out a voice" is 1–5 %, and 8 % in the ATM stop-down, where the steady bed fades in.
+- **The voice:** every story window and the three busiest 8 s windows (57.5, 92.5 and 234.5 s) read 92–99 % "a person talking over soft background music". "Loud sound effects drowning out a voice" is under 1 % everywhere. "Music drowning out a voice" is 1–5 %, and 8 % in the ATM stop-down, where the steady bed fades in.
 - **Every bed** reads as its description: 97–99.5 %, no singing.
 - **The end screen** reads 94 % "warm, playful music ending on a final chord".
 - **The key effects over the voice** (the effect against plain talking):
 
   | Effect | Read |
   |---|---|
+  | The mobile ring | 99.5 % |
   | The crickets | 99.5 % |
   | The YES-button and ATM power-downs | 99.5–100 % |
   | The silent switch | 72 % |
-  | The first chalk cross | 66 % |
+  | The second chalk cross | 68 % |
   | The queue's sad pizzicato | 41 % |
-  | The gavel, the zip, the paper tear and the 2016 stamp | 10–15 % |
-  | The dream pop, the other stamps and the sigh | Under 10 % |
+  | The zip, the paper tear, the first chalk cross and the 2016 stamp | 10–14 % |
+  | The gavel, the dream pop, the other stamps and the sigh | Under 10 % |
 
   Over continuous speech, earshot does not pick out short impacts, though they sit about 9 dB under the voice as heard, as in Firstborn. The ear decides.
 
@@ -196,9 +200,9 @@ Some ideas from the brief came from the library instead:
 4. **The impacts over speech** that earshot cannot pick out:
    - the dream pop on "no, no";
    - the stamps on 2016, CANCELLED and PERMISSION;
-   - the gavel;
+   - the gavel, now one bang on "changed" (on its own it reads >99 % a gavel bang);
    - the zip;
    - the chalk crosses on "Not your mother. Not your boss."
 5. **The density.** The Engine's sheet plays 180 effects in 4:39, about one every 1.5 s, mostly pops 20 dB or more under the voice. Impacts sit about 9 dB under the voice, story effects about 14. Muting a name in `sound_map.json` (`null`) or lowering a class changes them without touching the picture.
 6. **The mouth sounds** (the yawn, the "ahem", the snore, the gasps, the sighs) under the narrator.
-7. **The gavel.** earshot hears every gavel as a knock; is it a judge's gavel to the ear?
+7. **The ring and the gavel**, both replaced after the review of preview 2: is the ring unmistakably a mobile, and the gavel one solid bang?

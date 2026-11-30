@@ -35,8 +35,8 @@ STORY = [('cold open: the cameos pop in, the bubbles flip', 2.5, 9.5), ('the fir
          ('what it means (steady bed)', 128.0, 156.7), ('the four groups', 156.7, 195.3), ('yes, you changed', 195.3, 207.2),
          ('three steps (steady bed)', 207.2, 250.8), ('one boundary', 250.8, 270.6)]
 # key effects over the voice: (cue names in the cue sheet, what it is, seconds before and after where it was placed)
-KEY_FX = [(('crickets',), 'crickets chirping', 0.1, 1.1), (('bubble_pop', 'dream_pop'), 'a balloon popping', 0.2, 0.8),
-          (('stamp',), 'a rubber stamp thumping on paper', 0.3, 1.0), (('gavel',), 'a wooden gavel banged on a block', 0.2, 1.0),
+KEY_FX = [(('ring', 'ring_pickup'), 'a mobile phone ringtone ringing', 0.05, 0.6), (('crickets',), 'crickets chirping', 0.1, 1.1), (('bubble_pop', 'dream_pop'), 'a balloon popping', 0.2, 0.8),
+          (('stamp',), 'a rubber stamp thumping on paper', 0.3, 1.0), (('gavel',), 'a single wooden gavel bang', 0.2, 1.0),
           (('atm_offline', 'power_down'), 'an electronic machine powering down', 0.1, 1.4), (('crowd_groan', 'groan'), 'a sad descending pizzicato sting', 0.1, 1.4),
           (('paper_tear',), 'paper tearing', 0.2, 1.2), (('zip',), 'a zipper', 0.2, 1.2), (('chalk_cross', 'cross'), 'chalk scratching on a board', 0.2, 0.9),
           (('switch_silent', 'silent_click'), 'a switch clicking', 0.2, 0.6), (('content_sigh', 'sigh'), 'a person sighing', 0.1, 1.8)]

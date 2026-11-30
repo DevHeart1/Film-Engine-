@@ -535,7 +535,7 @@
   },
   "ring_once": {
    "file": "mobile_ring",
-   "rel_db": -14,
+   "rel_db": -16.5,
    "align": "start",
    "class": "story"
   },
@@ -660,7 +660,7 @@
   },
   "gavel": {
    "file": "gavel_bang",
-   "rel_db": -6,
+   "rel_db": -8.5,
    "align": "start",
    "class": "impact"
   },
