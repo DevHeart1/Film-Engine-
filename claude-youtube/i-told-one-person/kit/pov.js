@@ -83,7 +83,8 @@
      cute). (x, y) = the ground under it (the box's bottom centre without legs; anchor:'center' = the box's middle). s = 1: the front is
      160 x 134 px. opts: expr neutral | worried | sly | proud | shocked | happy (POV.PARCEL_EXPR; opts.face overrides parts), look [x, y],
      blink, mouth (0..1 talks), facing 1|-1, legs (true | {phase, mode 'walk'|'tiptoe'|'stand'|'sit'}; opts.phase also drives them),
-     suitcase (in the back hand), badge (true = a PROMOTED rosette, or the rosette's word), label (true = a tracking sticker, or a short
+     suitcase (in the back hand), badge (true = PROMOTED on a ribbon across the lower front and a rosette on the top corner, or another
+     word; badgeSize = its letters in px at scale 1, default 22: about 44 px at scale 2), label (true = a tracking sticker, or a short
      word on it), wave (true or a phase: a little arm waving), thumb (a little arm thumbing a ride), grow 0..1 (bits stuck on in transit,
      popping in order: bow 0.1, a second box taped on 0.34, a tiny shop roof 0.58 (shopText: its sign), a ring box 0.82), bits (['bow',
      'box','shop','ring'] or {bow: 0..1, ...} instead of grow), open 0..1 (the flaps lift), squash -1..1, rot, shadow, tint, lw.
@@ -2623,15 +2624,21 @@
     fs(g, circ(-1, 34, 6), c('#FFFFFF'), ld * 0.8);
     g.restore();
   }
-  function rosetteDraw(g, x, y, c, lw, ld, txt) {   // a PROMOTED rosette: a pleated ring, a gold heart with a star, two tails, the word on a ribbon
-    g.save(); g.translate(x, y);
-    [-1, 1].forEach(sd => fs(g, P([[sd * 4, 6], [sd * 16, 6], [sd * 20, 44], [sd * 12, 38], [sd * 6, 46]]), c(sd < 0 ? C.rosette : C.rosetteSh), ld));
+  // the badge: the word on a ribbon across the lower front (size = its letters in px at scale 1; the ribbon grows to fit), and a
+  // rosette pinned on the top corner (a pleated ring, a gold heart with a star, two tails)
+  function badgeDraw(g, hw, bh, c, lw, ld, txt, size) {
+    g.save(); g.font = `900 ${size}px "Inter", "Helvetica Neue", Arial, sans-serif`; const tw = g.measureText(txt).width; g.restore();
+    const bw = Math.max(70, tw + size * 0.9), rh = size * 1.32, cy = -rh / 2 - 3, nt = size * 0.5;
+    [-1, 1].forEach(sd => { const xe = sd * bw / 2; fs(g, P([[xe - sd * 6, cy - rh * 0.34], [xe + sd * nt * 1.5, cy - rh * 0.34], [xe + sd * nt * 0.85, cy + rh * 0.16], [xe + sd * nt * 1.5, cy + rh * 0.66], [xe - sd * 6, cy + rh * 0.66]]), c(C.ribbonSh), ld); });
+    fs(g, rrect(-bw / 2, cy - rh / 2, bw, rh, 3), c(C.ribbon), ld * 1.1);
+    readText(g, txt, 0, cy + size * 0.04, size, '#FFFFFF', 900);
+    const k = clamp(size / 22, 0.8, 1.6);
+    g.save(); g.translate(hw - 8, -bh + 26); g.scale(k, k);
+    [-1, 1].forEach(sd => fs(g, P([[sd * 4, 6], [sd * 16, 6], [sd * 20, 46], [sd * 12, 40], [sd * 6, 48]]), c(sd < 0 ? C.rosette : C.rosetteSh), ld / k));
     const ring = new Path2D(); for (let i = 0; i <= 28; i++) { const a = TAU * i / 28, r = i % 2 ? 19 : 23; i ? ring.lineTo(Math.cos(a) * r, Math.sin(a) * r) : ring.moveTo(Math.cos(a) * r, Math.sin(a) * r); } ring.closePath();
-    fs(g, ring, c(C.rosette), ld * 1.1);
-    fs(g, circ(0, 0, 13), c(C.gold), ld);
+    fs(g, ring, c(C.rosette), ld * 1.1 / k); fs(g, circ(0, 0, 13), c(C.gold), ld / k);
     const st = new Path2D(); for (let i = 0; i < 10; i++) { const a = -PI / 2 + PI * i / 5, r = i % 2 ? 3.4 : 8; i ? st.lineTo(Math.cos(a) * r, Math.sin(a) * r) : st.moveTo(Math.cos(a) * r, Math.sin(a) * r); } st.closePath();
-    fs(g, st, c('#FFFFFF'), ld * 0.6);
-    if (txt) { const bw = 88, bn = P([[-bw / 2 - 8, 16], [bw / 2 + 8, 16], [bw / 2 + 2, 26], [bw / 2 + 8, 36], [-bw / 2 - 8, 36], [-bw / 2 - 2, 26]]); fs(g, bn, c(C.ribbon), ld); readText(g, txt, 0, 26.5, 13, '#FFFFFF', 900, bw - 4); }
+    fs(g, st, c('#FFFFFF'), ld * 0.6 / k);
     g.restore();
   }
   function trackLabel(g, x, y, a, txt, c, lw, ld) {   // a tracking sticker: a red strip, a short code or word, a barcode
@@ -2669,7 +2676,7 @@
   // POV.parcel(g, x, y, scale, opts) (or (g, x, y, opts) with opts.s): (x, y) = the ground point under it (the box's bottom centre
   // without legs; the middle of the box with opts.anchor 'center'). opts: expr (PARCEL_EXPR), look [x, y], blink, mouth (0..1 talks),
   // facing 1|-1, legs (true | {phase, mode: 'walk'|'tiptoe'|'stand'|'sit'}; opts.phase also drives them), suitcase, badge (true or the
-  // rosette's word, default PROMOTED), grow 0..1 (bow, then a second box taped on, a tiny shop roof, a ring box; opts.bits overrides:
+  // ribbon's word, default PROMOTED; badgeSize: its letters in px at scale 1, default 22), grow 0..1 (bow, then a second box taped on, a tiny shop roof, a ring box; opts.bits overrides:
   // ['bow','box','shop','ring'] or {bow: 0..1, ...}), shopText (the shop roof's sign), label (true or a short word: the tracking sticker),
   // wave (true or a phase: a little arm waving), thumb (a little arm thumbing a ride), open 0..1 (the flaps lift), squash -1..1, rot,
   // shadow (true or a colour), tint, lw. Returns anchors (canvas space): center, top, face, mouth, bottom, feet, handL, handR, w.
@@ -2746,7 +2753,7 @@
     [-1, 1].forEach(sd => { const b = Object.assign({}, E.brows, sd < 0 ? E.browL : E.browR); brow(g, sd * PCL.eyeX + sd * 0.01 * R, ey - 0.36 * R, sd, b, R, c(INK)); });
     mouthDraw(g, 0, ey + 0.42 * R, { mouth: E.mouth }, R, o.mouth || 0, lw, '#FFFFFF');
     if (E.sweat) { drop(g, -hw + 12, -bh + 26, 7, c(C.sweat), lw * 0.55, -0.3); drop(g, hw - 10, -bh + 40, 5.5, c(C.sweat), lw * 0.55, 0.35); }
-    if (badgeTxt) rosetteDraw(g, hw - 26, -32, c, lw, ld, badgeTxt);
+    if (badgeTxt) badgeDraw(g, hw, bh, c, lw, ld, badgeTxt, o.badgeSize || 22);
     pop(bits.shop, 0, -bh, () => awningDraw(g, hw, bh, dx, dy, c, lw, ld, o.shopText));
     // ---- the little arms: the back one (left) carries the suitcase, the front one (right) waves or thumbs a ride
     const out = {};
@@ -3003,7 +3010,7 @@
     wrap: { k: 'wrapknot', c: C.herWrap, sh: C.herWrapSh, hi: C.herWrapHi, motif: C.herWrapDot, hair: C.herHair },
   };
   CAST.heroine = { skin: C.herSkin, top: CAST.hero.top, bottom: CAST.hero.bottom, shoes: CAST.hero.shoes, hair: HER_HAIR.puffs, brow: '#2A1E18',
-    lashes: 1, studs: C.gold, browAdj: { lift: 0.02, arch: 0.06, thick: 0.85 }, h: 0.97, wk: 0.97,
+    lashes: 1, studs: C.gold, browAdj: { lift: 0.02, arch: 0.06, thick: 0.85 }, h: 1, wk: 0.97,   // the hero's height: the sets' anchors fit her as they fit him
     ages: { kid: { kind: 'kid' }, teen: { kind: 'teen' } },
     variants: { puffs: { hair: HER_HAIR.puffs }, twists: { hair: HER_HAIR.twists }, wrap: { hair: HER_HAIR.wrap }, cream: { skin: C.skin } } };
 
@@ -3027,7 +3034,7 @@
       'variant', 'number', 'boardText', 'boardScale', 'heavy', 'parcel', 'parcelExpr', 'oneFinger', 'contents'],
     variants: { heroine: Object.keys(CAST.heroine.variants) },
     parcelExpr: Object.keys(PARCEL_EXPR), parcelBits: PARCEL_BITS.map(b => b[0]),
-    parcelOpts: ['expr', 'look', 'blink', 'mouth', 'facing', 'legs', 'phase', 'suitcase', 'badge', 'grow', 'bits', 'shopText', 'label', 'wave', 'thumb', 'open', 'squash', 'rot', 'shadow', 'tint', 'lw', 'anchor', 'face'],
+    parcelOpts: ['expr', 'look', 'blink', 'mouth', 'facing', 'legs', 'phase', 'suitcase', 'badge', 'badgeSize', 'grow', 'bits', 'shopText', 'label', 'wave', 'thumb', 'open', 'squash', 'rot', 'shadow', 'tint', 'lw', 'anchor', 'face'],
     birdOpts: ['phase', 'flying', 'look', 'facing', 'blink', 'expr', 'mouth', 'whistle', 'hop', 'shadow', 'tint', 'lw'],
   };
   const FEAT_KEY = { pose: 'poses', holding: 'holdings', hold: 'holdings', arms: 'arms', view: 'views', expr: 'expressions', hand: 'hands', who: 'who', outfit: 'outfits', age: 'ages', prop: 'props', opt: 'opts', anchor: 'anchors' };

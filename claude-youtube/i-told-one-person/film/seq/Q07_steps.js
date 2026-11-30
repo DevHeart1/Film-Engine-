@@ -19,7 +19,8 @@
   };
   T.no = W('no', { after: T.if }); T.vaultSay = W('i am a vault', { after: T.careful }); T.vaultSayEnd = Wend('vault', { after: T.careful });
   T.face2 = W('face', { after: T.face + 0.5 });
-  const STEP = (c, n, title, x, y, sc, k, o) => YC.card(c, 'stepCard', Object.assign({ x, y, scale: sc, n, title, k }, o || {}));
+  const ICONS = ['news', 'moon', 'scales'];
+  const STEP = (c, n, title, x, y, sc, k, o) => YC.card(c, 'stepCard', Object.assign({ x, y, scale: sc, n, title, k, icon: ICONS[n - 1] }, o || {}));
   const TITLES = ['RESULTS, NOT PLANS', 'THE TONIGHT TEST', 'CHOOSE CAREFULLY'];
 
   FILM.seq({
@@ -37,7 +38,7 @@
     shots: [
       { at: T.so, name: 'you raise a calm palm: "So here is how to stop it"', in: { type: 'wipe', dir: 'right' }, push: { from: 1.02, to: 1.1, x: 960, y: 460 },
         draw(c) {
-          const t = c.t; c.camera({ x: 760, y: 560, zoom: 1.3 }); c.set('home', { tod: 'day', t });
+          const t = c.t; c.camera({ x: 760, y: 540, zoom: 1.3 }); c.set('home', { tod: 'day', t });
           TOLD.you(c, { x: 700, y: 1004, s: 1, face: 1, pose: t > T.stop - 0.1 ? 'no' : 'stand', expr: 'neutral', turn: 0.1, look: [0.2, 0], blinks: [T.so + 0.5], nod: FILM.nod(t, [T.stop]) * 0.3 });
         } },
       { at: T.three - 0.15, name: 'three step cards pop in across the frame', in: 'cut', push: { from: 1.0, to: 1.04 },
@@ -104,7 +105,7 @@
         } },
       { at: T.say, name: '"Say it plainly. This stops with you.": you, a calm open hand, to a listener', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 960, y: 520 },
         draw(c) {
-          const t = c.t; c.camera({ x: 960, y: 560, zoom: 1.3 }); c.set('home', { tod: 'day', t });
+          const t = c.t; c.camera({ x: 960, y: 540, zoom: 1.3 }); c.set('home', { tod: 'day', t });
           TOLD.fig(c, 'auntie3', { x: 1240, y: 1000, s: 1, face: -1, expr: 'happy', turn: 0.6, look: [1, 0], nod: FILM.nod(t, [T.stopsEnd + 0.1]) * 0.5 });
           c.setFront('home', { tod: 'day' });
           TOLD.you(c, { x: 720, y: 1004, s: 1, face: 1, pose: t > T.this - 0.1 ? 'explain' : 'stand', expr: 'neutral', turn: 0.6, look: [1, 0], talk: [T.say, T.stopsEnd], blinks: [T.plainly + 0.3] });

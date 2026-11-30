@@ -18,11 +18,11 @@
   const GROUP = ['auntie3', 'uncle2', 'coworker'];
   // the spouse sitting up in bed on the phone (the bedroom at night), and the sister in her kitchen, for the call's two panels
   function spousePanel(cc, r, t, o) {
-    STAGE.fit(cc, r, { x: 760, y: 500, zoom: o.zoom || 1.45 }); cc.set('bedroom', { tod: 'night', lamp: true, t });
+    STAGE.fit(cc, r, { x: 760, y: 500, zoom: o.zoom || 1.45 }); cc.set('bedroom', { tod: 'night', lamp: true, clockX: 1480, t });
     const up = cc.anchor('bedroom', 'sitUp', [720, 676, 0.9]); const g = cc.g;
     g.save(); g.beginPath(); g.rect(-2000, -2000, 6000, up.y + 34 + 2000); g.clip();
     cc.fig('auntie2', Object.assign({ x: up.x, y: up.y, s: up.s || 0.9, face: 1, pose: 'sit_up_bed', hold: 'phone_ear', shadow: false, expr: 'smug', turn: 0.5, look: [1, 0] }, o.fig || {}));
-    g.restore(); cc.setFront('bedroom', { tod: 'night', lamp: true, sitUp: true, duvet: 0.55 });
+    g.restore(); cc.setFront('bedroom', { tod: 'night', lamp: true, clockX: 1480, sitUp: true, duvet: 0.55 });
   }
   function sisterPanel(cc, r, t, o) {
     STAGE.fit(cc, r, { x: 760, y: 520, zoom: o.zoom || 1.3 }); cc.set('kitchen', { t });
@@ -59,7 +59,7 @@
         draw(c) {
           const t = c.t, r = TOLD.church(c, { view: 'hall', t }), rows = TOLD.rows(r);
           rows[1].slice(0, 3).forEach((p, i) => c.fig(GROUP[i], { x: p.x, y: p.y, s: p.s, face: 1, view: 'back', pose: 'stand' }));
-          c.setFront('church', { view: 'hall', rows: 2 });
+          c.setFront('church', { view: 'hall', rows: [1, 2] });
           const a = rows.aisle, wk = FILM.walk(t, T.her, T.group + 0.5, 0, 1, {});
           const x = lerp(a.x, rows[1][3] ? rows[1][3].x : a.x, wk.u), y = lerp(a.y, rows[1][3] ? rows[1][3].y : a.y, wk.u), s = lerp(a.s, rows[1][3] ? rows[1][3].s : a.s, wk.u);
           c.fig('cousin2', { x, y, s, face: x < a.x ? -1 : 1, view: 'back', pose: wk.moving ? 'walk' : 'stand', walk: (t - T.her) * 2.2 });
@@ -68,9 +68,9 @@
         draw(c) {
           const t = c.t, r = TOLD.church(c, { view: 'front', t }), rows = TOLD.rows(r), fr = rows.front;
           c.fig('auntie', { x: fr.x, y: fr.y, s: fr.s, face: 1, pose: t > T.let - 0.15 ? 'praise' : 'stand', expr: 'serene', talk: [T.let, T.daughtersEnd], blinks: [T.on + 0.8] });
-          c.setFront('church', { view: 'front', lectern: true });
+          // far to near: the group in row 1, its chair backs, then rows 2 and 3 in front
           const seats = rows[0].slice(1, 5); [...GROUP, 'cousin2'].forEach((who, i) => { const p = seats[i]; if (p) c.fig(who, { x: p.x, y: p.y, s: p.s, face: 1, view: 'back', pose: 'pray', nod: 0.3 }); });
-          c.setFront('church', { view: 'front', rows: 1 });
+          c.setFront('church', { view: 'front', rows: 1 }); c.setFront('church', { view: 'front', rows: [2, 3] });
         } },
       { at: T.she, name: 'the reverse shot: the group facing us, eyes shut, praying harder; the pastor\'s wife\'s back at the left', in: 'cut', push: { from: 1.02, to: 1.1, x: 1100, y: 520 },
         draw(c) {

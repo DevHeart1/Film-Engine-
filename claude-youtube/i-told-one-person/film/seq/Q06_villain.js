@@ -34,7 +34,7 @@
       S.cue('camera_shutter', T.so + 0.05, { x: 960 }); S.cue('sting_1', T.villain, { x: 960 });
       FIVE.forEach((w, i) => S.cue('shrug', T.nobody + i * 0.12, { x: XS[i] }));
       FIVE.forEach((w, i) => S.cue('halo_ting', T.lied + 0.2 + i * 0.6, { x: XS[i] }));
-      [0, 1, 2, 3].forEach(i => S.cue('whisper', T.everyone + i * (T.trick + 0.5 - T.everyone) / 4, { x: XS[i] + 150 }));
+      [0, 1, 2, 3].forEach(i => { const d = (T.trick + 0.6 - T.everyone) / 4; S.cue('whisper', T.everyone + i * d, { x: 960 }); S.cue('hop', T.everyone + (i + 0.7) * d, { x: 1100 }); });
       FIVE.forEach((w, i) => S.cue('sign_pop', T.every + 0.1 + i * 0.5, { x: XS[i] + 120 }));
       S.cue('window_open', T.tells, { x: 600, n: 12, spread: T.businessEnd - T.tells }); S.cue('chatter', T.whole, { x: 960 });
       S.cue('drum_roll', T.plot, { x: 960 }); S.cue('van_doors', T.shipped, { x: 900 }); S.cue('van_zoom', T.express, { x: 1400 });
@@ -52,15 +52,19 @@
           const figs = lineup(c, i => ({ expr: 'happy', blinks: [T.lied + 0.4 + i * 0.6] }));
           figs.forEach((f, i) => { const hd = ART.head(null, f); TOLD.halo(c.g, hd.x, hd.y - hd.r - 34, hd.r * 0.75, seg(t, T.lied + 0.2 + i * 0.6, T.lied + 0.55 + i * 0.6)); });
         } },
-      { at: T.everyone, name: '"Everyone just told one person": the five in a row, each turning to whisper to the next; the parcel hops along above them', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05, x: 960, y: 560 },
+      { at: T.everyone, name: '"Everyone just told one person": along the street, each turns and whispers to the next; the parcel hops from one to the next', in: { type: 'wipe', dir: 'left' },
         draw(c) {
-          const t = c.t; ground(c, 'peach', '#E8A06E'); const u = 4 * seg(t, T.everyone, T.trick + 0.5), k = Math.min(3, Math.floor(u));
-          const figs = FIVE.map((who, i) => { const tell = i === k && u < 4, hear = i === k + 1 && u < 4;
-            return TOLD.fig(c, who, { x: XS[i], y: 960, s: 0.66, face: 1, pose: tell ? 'whisper' : 'stand', expr: hear ? 'surprised' : tell ? 'smug' : i <= k ? 'happy' : 'neutral', turn: tell ? 0.6 : hear ? -0.4 : 0.2, look: tell ? [1, 0] : hear ? [-1, 0] : [0.3, 0], dx: tell ? 26 : 0 }); });
-          // the parcel hopping from head to head
-          const f = u - Math.floor(u), a = figs[Math.min(4, Math.floor(u))], b = figs[Math.min(4, Math.floor(u) + 1)];
-          if (a && a.A) { const ha = ART.head(null, a), hb = ART.head(null, b); const x = lerp(ha.x, hb.x, ease.inOutSine(f)), y = lerp(ha.y, hb.y, f) - ha.r - 40 - Math.sin(f * Math.PI) * 110;
-            TOLD.parcel(c.g, x, y, 0.55, { expr: 'happy', grow: 0.46, t }); }
+          // five in a row on the pavement of the street of houses, big; the camera follows the pair whispering now
+          const t = c.t, u = 4 * seg(t, T.everyone, T.trick + 0.6), k = Math.min(3, Math.floor(u)), f = u - Math.floor(u);
+          const X = [300, 640, 980, 1320, 1660], mid = lerp((X[Math.min(3, Math.floor(u))] + X[Math.min(4, Math.floor(u) + 1)]) / 2, (X[Math.min(4, Math.floor(u) + 1)] + X[Math.min(4, Math.floor(u) + 2)]) / 2, ease.inOutCubic(seg(f, 0.75, 1)));
+          c.camera({ x: mid, y: 640, zoom: 1.4 }); TOLD.street(c, { windows: 0, t }); TOLD.streetFront(c, { windows: 0, t });
+          const figs = FIVE.map((who, i) => { const tell = i === k && u < 4 && f < 0.8, hear = i === k + 1 && u < 4;
+            return TOLD.fig(c, who, { x: X[i], y: 1000, s: 0.78, face: hear ? -1 : 1, pose: tell ? 'whisper' : 'stand', expr: hear ? (f > 0.35 ? 'surprised' : 'neutral') : tell ? 'smug' : i <= k ? 'happy' : 'neutral',
+              turn: tell ? 0.6 : hear ? 0.6 : 0.15, look: tell || hear ? [1, 0] : [0.3, 0], dx: tell ? 34 : hear ? 8 : 0 }); });
+          // the parcel hops from the teller's head to the listener's at the end of each whisper
+          const a = figs[Math.min(4, Math.floor(u))], b = figs[Math.min(4, Math.floor(u) + 1)];
+          if (a && a.A && b && b.A) { const ha = ART.head(null, a), hb = ART.head(null, b), h = ease.inOutSine(seg(f, 0.65, 1)); const x = lerp(ha.x, hb.x, h), y = lerp(ha.y, hb.y, h) - ha.r - 30 - Math.sin(h * Math.PI) * 70;
+            TOLD.parcel(c.g, x, y, 0.6, { expr: 'happy', grow: 0.46, t }); }
         } },
       { at: T.every, name: '"Every person believes they are the last stop": each stands beside a little LAST STOP sign, quite sure', in: 'cut', push: { from: 1.02, to: 1.08, x: 960, y: 540 },
         draw(c) {

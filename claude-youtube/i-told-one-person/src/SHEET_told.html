@@ -33,8 +33,8 @@ window.addEventListener('load', async () => {
 
   // ---- band 3: what it wears and carries
   y0 = 1240; base = y0 + 500;
-  band(y0, 620, '#FFFFFF', "BADGE (a PROMOTED rosette, or badge: 'WORD') · LABEL (true or a short word) · WAVE (true / phase) · THUMB (thumbing a ride) · OPEN 0..1 · SQUASH -1..1 · BLINK");
-  POV.parcel(g, 150, base, 1.3, { expr: 'proud', legs: true, badge: true, shadow: SH }); label('PROMOTED', 150, base + 50, "badge: true, expr 'proud'");
+  band(y0, 620, '#FFFFFF', "BADGE (PROMOTED on a ribbon + a rosette; badge: 'WORD', badgeSize px) · LABEL (true or a short word) · WAVE (true / phase) · THUMB (thumbing a ride) · OPEN 0..1 · SQUASH -1..1 · BLINK");
+  POV.parcel(g, 150, base, 1.3, { expr: 'proud', legs: true, badge: true, shadow: SH }); label('PROMOTED', 150, base + 50, "badge: true (22 px at s 1), 'proud'");
   POV.parcel(g, 430, base, 1.3, { expr: 'sly', legs: true, label: true, shadow: SH }); label('LABEL', 430, base + 50, 'label: true');
   POV.parcel(g, 700, base, 1.3, { expr: 'neutral', legs: true, label: 'SECRET', shadow: SH }); label('LABEL', 700, base + 50, "label: 'SECRET'");
   [0, 0.25].forEach((ph, i) => { const x = 950 + i * 210; POV.parcel(g, x, base, 1.1, { expr: 'happy', legs: true, wave: ph, shadow: SH }); label('WAVE', x, base + 50, 'wave: ' + ph); });

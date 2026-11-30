@@ -534,8 +534,10 @@ def main():
         a0, a1 = max(0, s), min(N, s + len(y))
         if a1 <= a0: continue
         fx[a0:a1, 0] += y[a0 - s:a1 - s] * g * np.cos(th) * np.sqrt(2); fx[a0:a1, 1] += y[a0 - s:a1 - s] * g * np.sin(th) * np.sqrt(2)
-        heard = loud_max((y * g)[:, None], 0.4) - float(v3[min(nc - 1, int((s + pk) / SR * rate))])
-        peak_re = 20 * np.log10(np.max(np.abs(y)) * g + 1e-12) - 20 * np.log10(vpk[min(len(vpk) - 1, max(0, int((s + pk) / SR * 100)))] + 1e-12)
+        # as heard against the voice's 3 s loudness there; where the narration is silent (the end screen), against its
+        # integrated loudness instead
+        heard = loud_max((y * g)[:, None], 0.4) - max(float(v3[min(nc - 1, int((s + pk) / SR * rate))]), Lv - 10)
+        peak_re = 20 * np.log10(np.max(np.abs(y)) * g + 1e-12) - 20 * np.log10(max(vpk[min(len(vpk) - 1, max(0, int((s + pk) / SR * 100)))], 0.05) + 1e-12)
         fxlog.append({'cue': c['name'], 'file': fname, 't': round(c['t'], 3), 'placed_t': round(t_at, 3), 'pan': round(pan, 2),
                       'rel_db': e['rel_db'] + float(p.get('gain_db', 0) or 0) + float(p.get('level', 0) or 0),
                       'heard_re_voice_db': round(heard, 1), 'peak_re_voice_peak_db': round(float(peak_re), 1), 'class': e.get('class', 'pop')})

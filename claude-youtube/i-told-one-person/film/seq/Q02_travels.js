@@ -35,7 +35,7 @@
         } },
       { at: T.thinking, name: 'the office: you daydream at your desk; a thought cloud holds a little shop of your own', in: 'cut', push: { from: 1.0, to: 1.06, x: 1200, y: 520 },
         draw(c) {
-          const t = c.t; c.camera({ x: 1180, y: 580, zoom: 1.3 }); c.set('office', { clock: '9:40', t });
+          const t = c.t; c.camera({ x: 1180, y: 530, zoom: 1.22 }); c.set('office', { clock: '9:40', t });
           const y = TOLD.you(c, { x: 1420, y: 962, s: 1, face: -1, pose: t > T.start - 0.2 ? 'think' : 'stand', hold: t > T.start - 0.2 ? null : 'mug', expr: t > T.start ? 'happy' : 'neutral', turn: 0.3, look: [0.6, -0.8], blinks: [T.thinking + 0.6] });
           c.setFront('office', {});
           const hd = ART.head('you', y), st = FILM.pop(t, T.start - 0.1, 0.4);
@@ -54,7 +54,7 @@
         } },
       { at: T.but, name: 'the secret as a parcel with a face, heavy in your arms; you stagger', in: 'cut', push: { from: 1.05, to: 1.12, x: 960, y: 560 },
         draw(c) {
-          const t = c.t; c.camera({ x: 700, y: 520, zoom: 1.55 }); c.set('home', { tod: 'day', t });
+          const t = c.t; c.camera({ x: 700, y: 560, zoom: 1.27 }); c.set('home', { tod: 'day', t });
           const drop = Math.max(0, Math.sin(seg(t, T.heavy, T.heavy + 0.5) * Math.PI)) * 26;
           TOLD.you(c, { x: 640, y: 1004, s: 1, face: 1, hold: 'parcel', heavy: true, expr: 'worried', sweat: 0.7, dy: drop, tremble: t > T.heavy ? 2.5 : 0, turn: 0.2, look: [0.3, 0.4], parcelS: 1.45, parcel: { expr: 'happy', look: [-0.6, -0.6] } });
         } },
@@ -70,7 +70,7 @@
         } },
       { at: T.swear, name: 'close on you, earnest: "swear it stays with you"', in: 'cut', push: { from: 1.0, to: 1.07, x: 900, y: 420 },
         draw(c) {
-          const t = c.t; c.camera({ x: 760, y: 420, zoom: 1.9 }); c.set('home', { tod: 'day', t });
+          const t = c.t; c.camera({ x: 760, y: 445, zoom: 1.78 }); c.set('home', { tod: 'day', t });
           TOLD.you(c, { x: 700, y: 1004, s: 1, face: 1, hold: 'phone_ear', expr: 'worried', turn: 0.15, look: [0.2, 0], talk: [T.swear, T.staysEnd], nod: FILM.nod(t, [T.swear + 0.1]) * 0.3, faceOver: { brows: { lift: 0.2 } } });
         } },
       { at: T.says, name: 'your friend, hand on heart: "I am a vault"; a huge vault door swings shut behind him', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.08, x: 960, y: 500 },

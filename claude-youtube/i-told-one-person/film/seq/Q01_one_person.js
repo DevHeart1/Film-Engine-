@@ -44,7 +44,7 @@
         } },
       { at: T.uncle, name: 'evening at home: your uncle beams with a thumbs-up, "so how\'s the business going?"; you freeze', in: { type: 'wipe', dir: 'left' }, push: { from: 1.02, to: 1.08, x: 900, y: 520 },
         draw(c) {
-          const t = c.t; c.camera({ x: 1150, y: 600, zoom: 1.32 }); c.set('home', { tod: 'evening', doorOpen: true, t });
+          const t = c.t; c.camera({ x: 1150, y: 580, zoom: 1.27 }); c.set('home', { tod: 'evening', doorOpen: true, t });
           const walk = FILM.walk(t, T.uncle - 0.2, T.uncle + 0.7, 1760, 1500, { s: 1 });
           c.fig('uncle', Object.assign({ x: walk.x, y: 1000, s: 1, face: -1, pose: walk.moving ? 'walk' : t > T.ask ? 'thumbs_up' : 'wave', walk: walk.walk, expr: 'happy', talk: [T.so, T.goingEnd], nod: FILM.nod(t, [T.business, T.going]) * 0.4 }, EYE));
           c.setFront('home', { tod: 'evening', doorOpen: true });

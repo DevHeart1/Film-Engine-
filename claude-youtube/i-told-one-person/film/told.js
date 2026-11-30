@@ -437,7 +437,7 @@
   // ================================================================ the running gag: every tracking update the same shot
   // A hard cut to the sky ground with a faint dotted route, the card sliding up from below (0.5 s) at the right, the newest stop lighting
   // at litAt (the ding: S.cue('track_ding', litAt)), o.left(c) the handler or the parcel at the left.
-  TOLD.TRACK_X = 1260;
+  TOLD.TRACK_X = 1220; TOLD.TRACK_S = 0.86;   // the wide card (constant width when the stamp lands), its right edge inside the frame
   TOLD.track = function (c, o) {
     const t = c.t, t0 = c.shot.at; YC.ground(c, o.ground || 'sky');
     const g = c.g; g.save(); g.setLineDash([22, 26]); g.lineDashOffset = -t * 60; line(g, -40, 900, 760, 900, 8, 'rgba(58,133,148,0.35)'); g.restore();
@@ -446,7 +446,7 @@
     const lit = o.empty ? 0 : (o.lit - 1) + seg(t, o.litAt == null ? t0 + 0.55 : o.litAt, (o.litAt == null ? t0 + 0.55 : o.litAt) + 0.32);
     // the stops still to come stay blank (the gag: nobody knows the next stop until it lights)
     const stops = TOLD.STOPS.map((l, i) => i < (o.lit || 0) ? { label: l, time: TOLD.TIMES[i] } : { label: '', time: '' });
-    TOLD.card(c, 'tracking', { x: TOLD.TRACK_X, y, scale: o.scale || 1, lit, time: t, seal: o.seal, sealK: o.sealAt == null ? null : seg(t, o.sealAt - 0.05, o.sealAt + 0.4),
+    TOLD.card(c, 'tracking', { x: TOLD.TRACK_X, y, scale: o.scale || TOLD.TRACK_S, wide: true, lit, time: t, seal: o.seal, sealK: o.sealAt == null ? null : seg(t, o.sealAt - 0.05, o.sealAt + 0.4),
       stamp: o.stamp, stampK: o.stampAt == null ? null : seg(t, o.stampAt - 0.05, o.stampAt + 0.4), empty: !!o.empty, stops, emptyK: o.emptyAt == null ? 1 : seg(t, o.emptyAt, o.emptyAt + 0.4), labels: o.labels, subs: o.subs });
   };
   // the split-screen call, eyelines toward the other panel (YC's)

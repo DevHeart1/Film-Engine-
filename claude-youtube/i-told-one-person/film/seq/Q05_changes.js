@@ -36,7 +36,7 @@
       S.cue('mobile_ring', T.your, { x: 960 }); S.cue('pickup', T.my - 0.2, { x: 960 });
       S.cue('bird', T.a + 0.05, { x: 700 }); S.cue('flutter', T.bird, { x: 500 });
       S.cue('track_slide', T.tracking, { x: 1260 }); S.cue('scooter', T.tracking + 0.3, { x: 430 }); S.cue('track_ding', T.out, { x: 1260 });
-      S.cue('tick', T.quit, { x: 1000 }); S.cue('box_open', T.bought - 0.15, { x: 1300 }); S.cue('pop', T.shop, { x: 1150 }); S.cue('ring_sparkle', T.marrying + 0.1, { x: 1460 }); S.cue('boing', T.supplier + 0.1, { x: 1300 });
+      S.cue('box_open', T.quit - 0.3, { x: 1200 }); S.cue('tick', T.quit, { x: 1200 }); S.cue('pop', T.shop, { x: 1200 }); S.cue('ring_sparkle', T.marrying + 0.1, { x: 1200 }); S.cue('boing', T.supplier + 0.1, { x: 1200 });
       S.cue('paper', T.wanted + 0.1, { x: 1100 });
       S.cue('grow', T.bedroom + 0.3, { x: 900 }); S.cue('grow', T.church + 0.3, { x: 1300 }); S.cue('pop', T.shop2, { x: 1300 }); S.cue('ring_sparkle', T.husband, { x: 1300 });
       S.cue('track_slide', T.tracking2, { x: 1260 }); S.cue('track_ding', T.delivered, { x: 1260 }); S.cue('stamp', T.changed + 0.05, { x: 1280 });
@@ -86,22 +86,27 @@
             TOLD.card(cc, 'scooter', { x: 440, y: 985, scale: 1.3, facing: 1, speed: 0.8, content: (g, x, y, s) => TOLD.parcel(g, x, y, 0.95 * s, { expr: 'happy', badge: 'PROMOTED', grow: GROW.box, t }) });
           } });
         } },
-      { at: T.mother2, name: 'Mum in her kitchen, the parcel on her counter: "quit your job" a tick, "bought a shop" a shop pops out, "marrying the supplier" a ring, then the supplier', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.14, x: 1250, y: 480 },
+      { at: T.mother2, name: 'Mum on the phone, the parcel on her counter: on each clause one thing comes out of it, big and centred, the last one moving aside: a tick, a shop, a ring, the supplier with his crate', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 1150, y: 520 },
         draw(c) {
-          const t = c.t, g = c.g; c.set('mumKitchen', { t });
-          TOLD.fig(c, 'mum', { x: 480, y: 985, s: 1, face: 1, hold: 'phone_ear', expr: 'happy', turn: 0.4, look: [1, -0.1], talk: [T.iheard, T.supplierEnd], nod: FILM.nod(t, [T.quit, T.shop, T.supplier]) * 0.5 });
-          const px = 1300, py = 640, open = seg(t, T.bought - 0.25, T.bought + 0.05);
-          // the supplier rising out of the open parcel with his crate (clipped at the box's top edge), behind its front
-          const su = seg(t, T.supplier - 0.05, T.supplier + 0.45, 'outBack');
-          if (su > 0) { g.save(); g.beginPath(); g.rect(0, 0, 1920, py - 100); g.clip(); TOLD.fig(c, 'cousin', { x: px + 20, y: py + 520 - 540 * su, s: 0.7, face: -1, hold: 'crate', expr: 'happy', turn: 0.3, look: [1, 0] }); g.restore(); }
-          TOLD.parcel(g, px, py, 1.5, { expr: t > T.supplier ? 'shocked' : t > T.bought ? 'worried' : 'happy', open, look: [-1, -0.3], t });
-          const tick = FILM.pop(t, T.quit, 0.35); GFX.at(g, 1000, 300, tick, q => { q.beginPath(); q.arc(0, 0, 70, 0, Math.PI * 2); GFX.inked(q, '#5FAF6E', 6); q.lineCap = 'round'; q.lineJoin = 'round'; q.lineWidth = 18; q.strokeStyle = '#FFFFFF'; q.beginPath(); q.moveTo(-32, 0); q.lineTo(-8, 26); q.lineTo(34, -26); q.stroke(); });
-          const sh = seg(t, T.shop - 0.15, T.shop + 0.35, 'outBack'); if (sh > 0) TOLD.shopIcon(g, lerp(px, 1150, sh), lerp(py - 60, 470, sh), 0.25 + 0.45 * sh);
-          const rg = seg(t, T.marrying - 0.1, T.marrying + 0.35, 'outBack'); if (rg > 0) TOLD.ring(g, lerp(px, 1520, rg), lerp(py - 60, 300, rg), 0.3 + 0.6 * rg, { t, box: true });
+          const t = c.t, g = c.g; c.camera({ x: 1080, y: 520, zoom: 1.12 }); c.set('mumKitchen', { t });
+          TOLD.fig(c, 'mum', { x: 430, y: 985, s: 1, face: 1, hold: 'phone_ear', expr: 'happy', turn: 0.4, look: [1, -0.1], talk: [T.iheard, T.supplierEnd], nod: FILM.nod(t, [T.quit, T.shop, T.supplier]) * 0.5 });
+          const px = 1200, py = 650, open = seg(t, T.quit - 0.3, T.quit);
+          // each piece: out of the box to centre stage (big) on its word, then aside (smaller) when the next arrives
+          const SLOTS = { centre: [1200, 175, 1], left: [880, 150, 0.55], right: [1540, 150, 0.6], far: [1550, 380, 0.55] };
+          const place = (t0, t1, aside) => { const kin = seg(t, t0 - 0.1, t0 + 0.4, 'outBack'), kout = t1 == null ? 0 : seg(t, t1 - 0.1, t1 + 0.35, 'inOutCubic'); if (kin <= 0) return null;
+            const c0 = SLOTS.centre, a = SLOTS[aside]; return { x: lerp(lerp(px, c0[0], kin), a[0], kout), y: lerp(lerp(py - 80, c0[1], kin), a[1], kout), s: lerp(lerp(0.3, c0[2], kin), a[2], kout) }; };
+          const tk = place(T.quit, T.shop, 'left'), sh = place(T.shop, T.marrying, 'right'), rg = place(T.marrying, T.supplier, 'far');
+          if (tk) GFX.at(g, tk.x, tk.y, { s: tk.s }, q => { q.beginPath(); q.arc(0, 0, 110, 0, Math.PI * 2); GFX.inked(q, '#5FAF6E', 7); q.lineCap = 'round'; q.lineJoin = 'round'; q.lineWidth = 26; q.strokeStyle = '#FFFFFF'; q.beginPath(); q.moveTo(-50, 0); q.lineTo(-12, 40); q.lineTo(54, -40); q.stroke(); });
+          if (sh) TOLD.shopIcon(g, sh.x, sh.y + 150 * sh.s, 1.05 * sh.s, { sign: '' });
+          if (rg) TOLD.ring(g, rg.x, rg.y + 40 * rg.s, 1.5 * rg.s, { t, box: true });
+          // the supplier rises out of the open parcel with his crate, a proper size (clipped at the box's top, he stands inside it)
+          const su = seg(t, T.supplier - 0.1, T.supplier + 0.5, 'outBack');
+          if (su > 0) { g.save(); g.beginPath(); g.rect(0, -2000, 3840, py - 205 + 2000); g.clip(); TOLD.fig(c, 'cousin', { x: px, y: py + 800 - 690 * su, s: 0.95, face: -1, hold: 'crate', expr: 'happy', turn: 0.35, look: [1, 0] }); g.restore(); }
+          TOLD.parcel(g, px, py, 1.9, { expr: t > T.supplier ? 'shocked' : t > T.shop ? 'worried' : 'happy', open, look: [-1, -0.4], t });
         } },
       { at: T.wanted, name: 'you, holding a tiny note: QUIT JOB ("that was the whole plan")', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 460 },
         draw(c) {
-          const t = c.t; c.camera({ x: 760, y: 520, zoom: 1.55 }); c.set('home', { tod: 'evening', t });
+          const t = c.t; c.camera({ x: 760, y: 560, zoom: 1.3 }); c.set('home', { tod: 'evening', t });
           const shrug = t > T.plan - 0.2 && t < T.planEnd + 0.6;
           const f = TOLD.you(c, { x: 640, y: 1000, s: 1, face: 1, pose: shrug ? 'shrug' : 'explain', expr: shrug ? 'deadpan' : 'flat', turn: 0.15, look: [0.2, 0.1], blinks: [T.wanted + 1.0, T.planEnd + 0.3] });
           const hand = ART.hand('you', f), st = FILM.pop(t, T.wanted + 0.1, 0.35);
