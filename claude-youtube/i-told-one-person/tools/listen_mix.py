@@ -37,12 +37,12 @@ STORY = [('cold open: the whisper, the clock, the uncle', 0.0, 9.5), ('"a busine
          ('"Express." (stop-down), the van, the steady bed', 141.5, 147.5), ('three steps (steady bed)', 147.5, 184.5),
          ('six months later: the shop, the bell, nothing to track', 184.5, 197.7), ('the comments, the parcel sneaks off', 197.7, 206.5)]
 # key effects over the voice: (cue names in the cue sheet, what it is, seconds before and after where it was placed)
-KEY_FX = [(('track_ding',), 'a pleasant notification ding', 0.05, 1.0), (('vault_shut',), 'a heavy metal vault door slamming shut', 0.1, 1.6),
-          (('tumbleweed',), 'a lonely wind howling', 0.1, 2.0), (('bird',), 'a small bird chirping and fluttering', 0.05, 1.3),
+KEY_FX = [(('track_ding',), 'a pleasant notification ding', 0.05, 1.0), (('vault_shut',), 'a heavy metal vault door slamming shut', 0.05, 1.2),
+          (('tumbleweed',), 'a lonely wind howling', 0.1, 2.0), (('flutter',), 'small wings fluttering', 0.0, 0.7), (('bird',), 'a small bird chirping', 0.05, 0.5),
           (('stamp',), 'a rubber stamp thumping on paper', 0.3, 1.0), (('van_zoom',), 'a car zooming away', 0.05, 1.8),
           (('tiptoe',), 'a sneaky tiptoeing pizzicato tune', 0.05, 1.4), (('window_open',), 'windows and doors opening one after another', 0.0, 4.0),
           (('shop_bell',), 'a small shop door bell jingling', 0.05, 1.5), (('hands_raise', 'amen_murmur'), 'a soft church organ chord', 0.1, 2.0),
-          (('drawer_close', 'lock'), 'a drawer shut and locked', 0.1, 0.8), (('vault_spin',), 'a metal dial spinning fast', 0.05, 1.2),
+          (('drawer_close', 'lock', 'key_turn'), 'a drawer shut and locked', 0.1, 0.8), (('vault_spin',), 'a metal dial spinning fast', 0.05, 1.2),
           (('sting_1', 'fanfare_small'), 'a short comedic musical sting', 0.1, 0.9), (('ka_ching',), 'a cash register ka-ching', 0.05, 1.2)]
 
 

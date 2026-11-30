@@ -19,7 +19,7 @@ All the effects are in `audio/sfx/`. `audio/sfx/plan.json` gives the source, the
 
 #### Made for this video (no licence needed)
 
-Synthesised in `tools/synth_sfx.py`: `whisper` (filtered air), `organ_chord` (an additive organ in a synthetic hall), `boing`.
+Synthesised in `tools/synth_sfx.py`: `whisper` (filtered air), `organ_chord` (an additive organ in a synthetic hall), `boing` (a filtered buzz), `bird_tweet` (sine tweets).
 
 #### earshot renders and earshot's instrument notes
 
@@ -29,10 +29,10 @@ Synthesised in `tools/synth_sfx.py`: `whisper` (filtered air), `organ_chord` (an
 
 | Effect | earshot design | Source recordings (CC0 1.0) |
 |---|---|---|
-| `vault_clunk` | `whoosh/heavy`, `door/slam`, `boom/heavy`, `lock/latch` | "Deep Whoosh #6" by Kinoton, https://freesound.org/people/Kinoton/sounds/558826; "Freezer closure" and "Door closures", BigSoundBank, https://bigsoundbank.com/freezer-closure-s0446.html, https://bigsoundbank.com/door-closures-s0545.html; "[Boom SFX] air effect 1" by waveplaySFX, https://freesound.org/people/waveplaySFX/sounds/264211, and "BOOM IMPACT 2" by XHALE303, https://freesound.org/people/XHALE303/sounds/535592; "rpg-audio/metalLatch" by Kenney, https://kenney.nl/assets/rpg-audio |
+| `vault_clunk`, `vault_swing`, `vault_slam` | `whoosh/heavy`, `door/slam`, `boom/heavy`, `lock/latch` | "Deep Whoosh #6" by Kinoton, https://freesound.org/people/Kinoton/sounds/558826; "Freezer closure" and "Door closures", BigSoundBank, https://bigsoundbank.com/freezer-closure-s0446.html, https://bigsoundbank.com/door-closures-s0545.html; "[Boom SFX] air effect 1" by waveplaySFX, https://freesound.org/people/waveplaySFX/sounds/264211, and "BOOM IMPACT 2" by XHALE303, https://freesound.org/people/XHALE303/sounds/535592; "rpg-audio/metalLatch" by Kenney, https://kenney.nl/assets/rpg-audio |
 | `vault_spin` | `bicycle/freewheel` | "Bicycle Rear Wheel", BigSoundBank, https://bigsoundbank.com/bicycle-rear-wheel-s0140.html |
 | `paper_flurry` | `cloth/flag`, `page/turn` | "Flag #6" and "Flag #4", BigSoundBank, https://bigsoundbank.com/flag-6-s1792.html, https://bigsoundbank.com/flag-4-s1790.html; "Pages that Turn #9" and "#5", BigSoundBank, https://bigsoundbank.com/pages-that-turn-9-s2216.html (and s2212) |
-| `bird_flutter`, `wing_flutter` | `wings/flap` (the tweets are synthesised) | "Flight of a pigeon", BigSoundBank, https://bigsoundbank.com/flight-of-a-pigeon-s0476.html |
+| `bird_flutter`, `wing_flutter` | `wings/flap` (the tweets, also `bird_tweet`, are synthesised) | "Flight of a pigeon", BigSoundBank, https://bigsoundbank.com/flight-of-a-pigeon-s0476.html |
 | `scooter` | `motorcycle/pass` | "2 motorcycle passing 90km/h", BigSoundBank, https://bigsoundbank.com/2-motorcycle-passing-s0906.html |
 | `van_zoom` | `pass/car` | "Car passing 50km/h #2" and "Scooter Passage", BigSoundBank, https://bigsoundbank.com/car-passage-at-50km-h-s0388.html, https://bigsoundbank.com/scooter-passage-s0533.html |
 | `window_open`, `door_pop`, `street_open` | `window/open`, `door/opening` | "opening window.wav" by hsmith1986, https://freesound.org/people/hsmith1986/sounds/458100/; "Opening bathroom window OWI.wav" by DavidFrbr, https://freesound.org/people/DavidFrbr/sounds/327504/; "Door, opening #1" and "Apartment door, opening #4", BigSoundBank, https://bigsoundbank.com/door-opening-1-s2428.html, https://bigsoundbank.com/apartment-door-opening-4-s2419.html |
@@ -41,6 +41,7 @@ Synthesised in `tools/synth_sfx.py`: `whisper` (filtered air), `organ_chord` (an
 | `toy_horn` | `car_horn/honk` | "Recent Car Horn #2" and "Horn #12", BigSoundBank, https://bigsoundbank.com/recent-car-horn-2-s0258.html, https://bigsoundbank.com/horn-12-s3505.html |
 | `drawer_lock` | `close/drawer` (made in code), `lock/latch` | "rpg-audio/metalLatch" by Kenney, https://kenney.nl/assets/rpg-audio |
 | `drawer_open`, `drawer_close`, `shop_bell`, `mirror_shimmer` | `open/drawer`, `close/drawer`, `bell/shop`, `shine/sweep` | Made in code by earshot (`earshot/sounds/`); no recording |
+| `key_turn` | `lock/key` | "Interior door lock", BigSoundBank, https://bigsoundbank.com/interior-door-lock-s0037.html |
 
 **Played on earshot's instruments:** `track_ding` on its FM bell (a patch made in code); `tiptoe` on pizzicato: Versilian Studios / Sam Gossner, Ivy Audio / Simon Dalzell, VSCO-2 Community Edition (github.com/sgossner/VSCO-2-CE) and VCSL (github.com/sgossner/VCSL), single notes dedicated CC0, each credited in earshot's `earshot/data/notes/CREDITS.md`.
 
