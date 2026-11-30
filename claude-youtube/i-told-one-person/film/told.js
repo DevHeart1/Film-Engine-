@@ -223,10 +223,10 @@
     g.filter = 'blur(8px)'; g.beginPath(); g.moveTo(0, -w0 / 2); g.lineTo(Lk, -w1 / 2); g.lineTo(Lk, w1 / 2); g.lineTo(0, w0 / 2); g.closePath(); g.fillStyle = gr; g.fill(); g.filter = 'none';
     // rays along the beam, and little stars drifting down it
     g.globalAlpha *= 0.7; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(20, i * w0 * 0.18); g.lineTo(Lk * 0.96, i * w1 * 0.18); g.lineWidth = 6; g.strokeStyle = 'rgba(255,246,214,0.8)'; g.lineCap = 'round'; g.stroke(); }
-    g.globalAlpha /= 0.7; for (let i = 0; i < 6; i++) { const u = ((t * 0.45 + i / 6) % 1), px = u * Lk, py = Math.sin(i * 2.3 + t * 2) * lerp(w0, w1, u) * 0.3; star(g, px, py, 16 + 6 * Math.sin(t * 6 + i)); }
+    g.globalAlpha /= 0.7; for (let i = 0; i < 6; i++) { const u = ((t * 0.45 + i / 6) % 1) * 0.8, px = u * Lk, py = Math.sin(i * 2.3 + t * 2) * lerp(w0, w1, u) * 0.3; star(g, px, py, 16 + 6 * Math.sin(t * 6 + i)); }
     g.restore();
     // the warm pool where it lands
-    if (k > 0.6) { g.save(); g.globalCompositeOperation = 'screen'; const r = w1 * 0.9, gg = g.createRadialGradient(x1, y1, 10, x1, y1, r); gg.addColorStop(0, `rgba(255,220,140,${0.55 * (k - 0.6) / 0.4})`); gg.addColorStop(1, 'rgba(255,220,140,0)'); g.fillStyle = gg; g.fillRect(x1 - r, y1 - r, 2 * r, 2 * r); g.restore(); }
+    if (k > 0.6) { g.save(); g.globalCompositeOperation = 'screen'; const r = w1 * 0.5, gg = g.createRadialGradient(x1, y1, 10, x1, y1, r); gg.addColorStop(0, `rgba(255,220,140,${0.55 * (k - 0.6) / 0.4})`); gg.addColorStop(1, 'rgba(255,220,140,0)'); g.fillStyle = gg; g.fillRect(x1 - r, y1 - r, 2 * r, 2 * r); g.restore(); }
   };
   // a sticky note with a short label (QUIT JOB): (x, y) centre
   TOLD.note = function (g, x, y, s, label, rot) {

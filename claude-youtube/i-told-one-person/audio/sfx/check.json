@@ -2126,20 +2126,21 @@
   "summary": "organ_chord.flac: 'a soft church organ chord' -> strong (z +3.4; would rank #1 among 322 vocabulary descriptions; cosine 0.20). Forced choice vs your alternatives: 'a soft church organ chord' 99%, 'a synthesizer pad' 1%, 'an accordion' <1%, 'a harmonica' <1%, 'a choir singing' <1%, 'a car horn' <1%. It sounds most like: 'a warm analog synth pad' (z +3.3), 'a success chime' (z +3.1), 'a snare hit' (z +3.1), 'an electric piano' (z +2.6). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
  },
  "bird_flutter": {
-  "query": "a small bird chirping and fluttering its wings",
+  "query": "a small bird fluttering its wings and chirping",
   "alts": [
-   "a phone ringing",
-   "a whistle",
+   "a record scratch",
    "a squeaky toy",
+   "an alarm",
+   "a whistle",
    "a mouse squeaking",
-   "applause"
+   "a phone ringing"
   ],
   "verdict": "weak",
-  "z": 2.38,
-  "forced_choice_pct": 91.0,
-  "best_alt_pct": 9.0,
-  "pass": true,
-  "summary": "bird_flutter.flac: 'a small bird chirping and fluttering its wings' -> weak (z +2.3; would rank #5 among 322 vocabulary descriptions; cosine 0.14). Forced choice vs your alternatives: 'a small bird chirping and fluttering its wings' 91%, 'a phone ringing' <1%, 'a whistle' <1%, 'a squeaky toy' 9%, 'a mouse squeaking' <1%, 'applause' <1%. It sounds most like: 'a record scratch' (z +4.1), 'a balloon squeak' (z +3.4), 'a snare roll' (z +2.7), 'a finger squeaking on glass' (z +2.5). Evidence for 'weak' (held-out library search, ~3% of candidate pairs true): the right kind of sound 28% of the time, the exact variant 17% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  "z": 2.4,
+  "forced_choice_pct": 33.0,
+  "best_alt_pct": 43.0,
+  "pass": false,
+  "summary": "bird_flutter.flac: 'a small bird fluttering its wings and chirping' -> weak (z +2.4; would rank #3 among 322 vocabulary descriptions; cosine 0.15). Forced choice vs your alternatives: 'a small bird fluttering its wings and chirping' 33%, 'a record scratch' 20%, 'a squeaky toy' 43%, 'an alarm' 3%, 'a whistle' <1%, 'a mouse squeaking' <1%, 'a phone ringing' <1%. It sounds most like: 'a stick swung fast through the air' (z +2.5), 'a snare roll' (z +2.4), 'a ratchet clicking' (z +2.2), 'a fast whoosh' (z +2.1). Evidence for 'weak' (held-out library search, ~3% of candidate pairs true): the right kind of sound 28% of the time, the exact variant 17% (a close variant such as an Enter key for a spacebar counts as wrong then)."
  },
  "scooter": {
   "query": "a small motorbike driving past",
@@ -2364,5 +2365,22 @@
   "best_alt_pct": 0.5,
   "pass": true,
   "summary": "drawer_close.flac: 'a drawer pushed shut' -> strong (z +3.7; would rank #1 among 322 vocabulary descriptions; cosine 0.30). Forced choice vs your alternatives: 'a drawer pushed shut' >99%, 'a door knock' <1%, 'a gunshot' <1%, 'footsteps' <1%, 'typing on a keyboard' <1%, 'a car door' <1%. It sounds most like: 'a drawer closing' (z +3.4), 'a record scratch' (z +3.0), 'a box lid closing' (z +2.6), 'a body falling on the ground' (z +2.4). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "wing_flutter": {
+  "query": "small wings fluttering",
+  "alts": [
+   "a record scratch",
+   "applause",
+   "paper rustling",
+   "a helicopter",
+   "a fan",
+   "wind blowing"
+  ],
+  "verdict": "plausible",
+  "z": 2.82,
+  "forced_choice_pct": 91.0,
+  "best_alt_pct": 8.0,
+  "pass": true,
+  "summary": "wing_flutter.flac: 'small wings fluttering' -> plausible (z +2.8; would rank #2 among 322 vocabulary descriptions; cosine 0.29). Forced choice vs your alternatives: 'small wings fluttering' 91%, 'a record scratch' 8%, 'applause' <1%, 'paper rustling' <1%, 'a helicopter' <1%, 'a fan' <1%, 'wind blowing' <1%. It sounds most like: 'an old typewriter' (z +2.9), 'a horse galloping' (z +2.3), 'a punchy impact hit' (z +2.3), 'a bird flapping its wings' (z +2.2). Evidence for 'plausible' (held-out library search, ~3% of candidate pairs true): the right kind of sound 41% of the time, the exact variant 22% (a close variant such as an Enter key for a spacebar counts as wrong then)."
  }
 }

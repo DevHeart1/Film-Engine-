@@ -140,7 +140,8 @@ vault_spin      the vault door spinning open far too easily: earshot bicycle/fre
 paper_flurry    papers flying out: earshot cloth/flag 4 semitones up (fluttering sheets) and a page flap
 tiptoe          the parcel tiptoeing out: staccato pizzicato G3 C4 G3 D4 G3 E-flat4 D4 C4, 0.18 s apart
 organ_chord     the prayer group: a soft organ chord of E-flat major (E-flat3 B-flat3 E-flat4 G4 B-flat4) in a small hall
-bird_flutter    "Nobody. A bird.": a robin's chirps and its wings (earshot chirp/robin, wings/flap 3 semitones up)
+bird_flutter    "Nobody. A bird.": a light wing flutter (earshot wings/flap at its own pitch) and three short innocent tweets
+wing_flutter    the flutter alone
 scooter         the parcel on the delivery scooter: earshot motorcycle/pass 2 semitones up, 2.8 s around its pass
 van_zoom        the EXPRESS van zooming off: the second half of earshot pass/car, 3 semitones up, 2 s
 window_open, door_pop, street_open   the street's windows and doors popping open (earshot window/open, door/opening)
@@ -843,10 +844,19 @@ def told(W):
     y = lp(y * np.minimum(1, t / 0.06) * np.clip((d - t) / 0.6, 0, 1) * (1 + 0.03 * np.sin(2 * np.pi * 6.2 * t)) + click, 5000)
     W('organ_chord', room(y, 2.2, 0.4)[: int(3.2 * SR)], 'a pipe-organ-like chord of E-flat major (E-flat3 B-flat3 E-flat4 G4 B-flat4; '
       "drawbar partials 16' to 1', a key click, a 6.2 Hz tremulant) held 2 s in a small hall (RT 2.2 s, wet -8 dB)")
-    # the bird: a robin's chirps, then its wings
-    cr = one('chirp/robin'); wf = es('wings/flap', 2)
-    x = np.zeros(int(1.5 * SR)); place(x, norm(cr[: int(0.9 * SR)]), 0.0); place(x, norm(varispeed(wf[: int(0.9 * SR)], 3)[: int(0.7 * SR)]) * 0.35, 0.7)
-    W('bird_flutter', fade(x, 0.005, 0.25), 'earshot chirp/robin, its first 0.9 s, then wings/flap (take 2) 3 semitones up at 0.7 s (-9 dB)', ES_SRC, ES_LIC)
+    # the bird (after the review: the robin and the wings raised in pitch read as a record scratch): a light flutter of a
+    # pigeon's wings at their own pitch, darkened (91 % 'small wings fluttering', 8 % a record scratch), then three short
+    # innocent tweets falling 4.2 -> 3.0 kHz. Every real chirp tried (earshot's robin, its forest dawn) read as a record
+    # scratch or a squeaky toy in a window this short; this pair reads 33 % bird, 43 % squeaky toy, 20 % record scratch
+    def tweet(f0, f1, d, h2=0.25):
+        t_ = T(d); ph_ = 2 * np.pi * np.cumsum(f0 * (f1 / f0) ** (t_ / d)) / SR
+        return fade((np.sin(ph_) + h2 * np.sin(2 * ph_)) * np.sin(np.pi * t_ / d) ** 1.2, 0.001, 0.004)
+    fl = fade(lp(es('wings/flap', 1)[int(0.1 * SR): int(0.7 * SR)], 2500), 0.01, 0.15)
+    W('wing_flutter', fl, 'earshot wings/flap (take 1 of 3), 0.1-0.7 s at its own pitch, low-passed at 2.5 kHz: a light flutter', ES_SRC, ES_LIC)
+    tw = np.zeros(int(0.35 * SR)); place(tw, tweet(4200, 3000, 0.05), 0.0); place(tw, tweet(4400, 3200, 0.05), 0.09); place(tw, tweet(4300, 3600, 0.07), 0.18)
+    x = np.zeros(int(1.0 * SR)); place(x, norm(fl) * 0.8, 0.0); place(x, norm(tw) * 0.63, 0.3)
+    W('bird_flutter', fade(x, 0.003, 0.1), "wing_flutter, then three short tweets at 0.3 s (sines with a little octave, 4.2 -> 3.0 kHz, "
+      "4.4 -> 3.2 kHz and 4.3 -> 3.6 kHz, 50-70 ms, 90 ms apart, -4 dB): the bird flying through", ES_SRC, ES_LIC)
     # the scooter: a small motorbike puttering past (56 % 'a small motorbike driving past'; the bike as rendered, or 5
     # semitones up, read as a helicopter; a synthesised two-stroke putt as a lawn mower or a helicopter)
     mp = one('motorcycle/pass'); k = int(np.argmax(np.convolve(np.abs(mp), np.ones(4800) / 4800, mode='same')))

@@ -14,14 +14,16 @@
     escape: W('escape'), promoted: W('promoted'), promotedEnd: Wend('promoted'), tracking: W('tracking update'), transit: W('transit'), bedroom2: W('bedroom', 2), t1040: W('1040'), end: FILM.W('the spouse calls'),
   };
   const NIGHT = { tod: 'night', lamp: true, two: true, clock: false };
+  const SHIFT1 = -60, SHIFT2 = -40;   // toward the headboard
   // the couple in bed (the kit's o.two): the spouse at lie2 (behind and above, drawn first), your friend at lie, both awake, the duvet
   // over both from the chest down (bedroomFront with two); clipped at the mattress so nothing shows below the bed
   function couple(c, so, o) {
     o = o || {}; const g = c.g, t = c.t; c.set('bedroom', Object.assign({ t }, so));
     const a2 = c.anchor('bedroom', 'lie2', [960, 640, 0.86]), a1 = c.anchor('bedroom', 'lie', [880, 672, 0.9]);
     g.save(); g.beginPath(); g.rect(-2000, -2000, 6000, a1.y + 40 + 2000); g.clip();
-    const sp = c.fig('auntie2', Object.assign({ x: a2.x, y: a2.y, s: a2.s || 0.86, face: -1, pose: 'lie', expr: 'neutral', shadow: false }, o.spouse || {}));
-    const fr = c.fig('friend', Object.assign({ x: a1.x, y: a1.y, s: a1.s || 0.9, face: -1, pose: 'lie', expr: 'happy', shadow: false }, o.friend || {}));
+    // both heads well up the pillows, so the duvet's hem crosses their chests, never their faces
+    const sp = c.fig('auntie2', Object.assign({ x: a2.x + SHIFT2, y: a2.y, s: a2.s || 0.86, face: -1, pose: 'lie', expr: 'neutral', shadow: false }, o.spouse || {}));
+    const fr = c.fig('friend', Object.assign({ x: a1.x + SHIFT1, y: a1.y, s: a1.s || 0.9, face: -1, pose: 'lie', expr: 'happy', shadow: false }, o.friend || {}));
     g.restore();
     if (o.under) o.under(c, a1, a2);
     c.setFront('bedroom', Object.assign({}, so, { duvet: 1 }));

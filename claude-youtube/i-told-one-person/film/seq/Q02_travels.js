@@ -25,7 +25,7 @@
       S.cue('dream_in', T.start - 0.1, { x: 820 });
       S.cue('peek', T.nobody + 0.1, { x: 640 }); S.cue('shh', T.mirror + 0.05, { x: 1330 });
       S.cue('strain', T.heavy, { x: 960 }); S.cue('thud', T.heavy + 0.25, { x: 960 }); S.cue('phone_ring', T.call, { x: 1440 }); S.cue('pickup', T.friend + 0.3, { x: 1440 });
-      S.cue('vault_shut', T.vaultEnd - 0.05, { x: 960 }); S.cue('vault_spin', T.vaultEnd + 0.25, { x: 960 });
+      S.cue('vault_swing', T.vault - 0.05, { x: 1200 }); S.cue('vault_shut', T.vault + 0.5, { x: 1200 });
       S.cue('track_slide', T.tracking, { x: 1260 }); S.cue('catch', T.package + 0.45, { x: 430 }); S.cue('track_ding', T.accepted, { x: 1260 }); S.cue('stamp', T.pct + 0.05, { x: 1600 });
     },
     shots: [
@@ -48,9 +48,10 @@
           // the reflection, facing you in the glass: it mirrors you (a glance each way on "Nobody knows"), then on "mirror" it puts a
           // finger to its lips on its own, smug; the real you, seen from behind, jumps
           g.save(); m.clip(g);
-          TOLD.you(c, { x: m.reflection.x, y: m.reflection.y, s: m.reflection.s || 0.9, face: 1, pose: shh ? 'finger_lips' : 'stand', expr: shh ? 'smug' : 'worried', turn: shh ? 0 : 0.35 * glance, look: shh ? [0, 0] : [glance, 0], shadow: false, blinks: [T.told, T.knows + 0.3] });
+          const RX = m.reflection.x - 150, YX = m.reflection.x + 210;   // you in front of the basin, just off centre; your reflection opposite
+          TOLD.you(c, { x: RX, y: m.reflection.y, s: 0.9, face: 1, pose: shh ? 'finger_lips' : 'stand', expr: shh ? 'smug' : 'worried', turn: shh ? 0 : 0.35 * glance, look: shh ? [0, 0] : [glance, 0], shadow: false, blinks: [T.told, T.knows + 0.3] });
           g.restore(); c.setFront('mirror', { t });
-          if (m.you) TOLD.you(c, { x: m.you.x, y: m.you.y, s: m.you.s || 1.3, face: 1, view: 'back', dy: shh ? -16 * Math.sin(seg(t, T.mirror, T.mirror + 0.35) * Math.PI) : 0, turn: glance ? 1 - 0.1 * glance : 1 });
+          if (m.you) TOLD.you(c, { x: YX, y: m.you.y, s: m.you.s || 1.25, face: 1, view: 'back', dy: shh ? -16 * Math.sin(seg(t, T.mirror, T.mirror + 0.35) * Math.PI) : 0, turn: glance ? 1 - 0.1 * glance : 1 });
         } },
       { at: T.but, name: 'the secret as a parcel with a face, heavy in your arms; you stagger', in: 'cut', push: { from: 1.05, to: 1.12, x: 960, y: 560 },
         draw(c) {
@@ -76,7 +77,7 @@
       { at: T.says, name: 'your friend, hand on heart: "I am a vault"; a huge vault door swings shut behind him', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.08, x: 960, y: 500 },
         draw(c) {
           const t = c.t; YC.ground(c, 'lilac');
-          const shut = seg(t, T.vault - 0.45, T.vaultEnd, 'inCubic'); if (t > T.vaultEnd) c.impact(T.vaultEnd, 0.35, 12);
+          const shut = seg(t, T.vault - 0.1, T.vault + 0.5, 'inCubic'); if (t > T.vault + 0.5) c.impact(T.vault + 0.5, 0.35, 12);
           TOLD.card(c, 'vault', { x: 1200, y: 500, scale: 1.0, t: shut });
           c.fig('friend', { x: 600, y: 1050, s: 1.06, face: 1, pose: 'hand_chest', fling: 0, expr: t > T.asking ? 'proud' : 'happy', turn: 0.1, look: [0, 0], talk: [T.are, T.vaultEnd], nod: FILM.nod(t, [T.asking, T.vault]) * 0.4, blinks: [T.vaultEnd + 0.2] });
         } },

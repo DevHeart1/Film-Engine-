@@ -2,7 +2,7 @@
  "note": "Maps every bed and cue name in the cue sheet (out/cuesheet.json from tools/cuesheet.js, or audio/cues_draft.json until it exists) to sound. Cues: rel_db is the sound's loudest 100 ms (K-weighted) relative to the narration's integrated loudness; class says whether it is an impact or gag hit (heard about 9 dB under the voice), a story effect (12-15 dB under, so it carries on a phone speaker) or a pop (pops, whooshes, card lands and UI ticks: 20 dB or more under); build_mix.py reports each one as heard (its loudest 400 ms against the voice's 3 s loudness around it). align peak puts the sound's loudest point on the cue time, start its onset; pan from the cue's x (pixels of a 1920 frame, or 0..1), at most +-0.3, else centre; after_speech S (in the map, or a cue's own p.after_speech): start where the narration's current word ends, if that is within S s; cycle rotates files by occurrence; steps lays a cue's p.n steps (else n) at its p.gap (else gap); per_n_s makes a cue p.n x per_n_s long; variants switch the file (or mute) by the cue's nearest word (if_word, a regex) or p.kind (if_kind); a cue's p.gain_db or p.level adds to rel_db. Beds: the music follows beds.music.timeline (phrases on the narration clock: which variation of audio/score_plan.json plays from where to where, null for a stop-down, gain_db for a softer passage), wherever the cue sheet has a music bed; a bed with a file is an effect bed; null is silent on purpose. aliases and bed_aliases map other names. Same-name cues closer than 120 ms play once. beds.music.cover 'timeline': the music plays wherever the timeline says, whatever spans of the cue sheet carry a music bed; a stepped cue's p.spread sets the gap between its p.n steps.",
  "mix": {
   "target_lufs": -14.0,
-  "true_peak_ceiling_dbtp": -1.5,
+  "true_peak_ceiling_dbtp": -2.0,
   "music_under_voice_db": 12.5,
   "speech_gap_merge_s": 1.2,
   "duck_attack_s": 0.35,
@@ -1079,10 +1079,10 @@
    "after_speech": 0.8
   },
   "flutter": {
-   "rel_db": -24,
+   "rel_db": -22,
    "align": "start",
    "class": "pop",
-   "file": "moth"
+   "file": "wing_flutter"
   },
   "scooter": {
    "rel_db": -16,
@@ -1398,7 +1398,8 @@
   "wind": "Silent on purpose, merged: the Engine cues 'wind' 0.2 s before 'tumbleweed', and the tumbleweed's sound is that wind (a lonely howl with a dry rustle rolling through), so the one action plays once",
   "track_ding": "the running gag: a pleasant FM-bell arpeggio (E-flat6 G6 B-flat6) each time the tracking card lights its next stop, six times, about 13 dB under the voice as heard so it carries on a phone",
   "stamp": "the 100% seal (stop 1) is the friendlier YES stamp; CONTENTS CHANGED is the red NO stamp, an impact",
-  "bird": "the punchline lands in the stop-down after \"A bird.\": a robin chirps and its wings flutter off (moved into the pause after the word)",
+  "bird": "the punchline lands in the stop-down after \"A bird.\": a light wing flutter and three short innocent tweets (moved into the pause after the word)",
+  "flutter": "the bird flying through Mum's panel on \"bird\": the light flutter alone, soft (wings at their own pitch: raised, they read as a record scratch)",
   "van_zoom": "after \"Express.\" in the third stop-down (moved into the pause after the word)",
   "hands_raise / amen_murmur": "the pastor's wife raises her arms and the group prays harder: two soft organ chords of E-flat major in a small hall (voices would read as chanting, and church bells as a gong)",
   "beam, peek": "the prayer's glow sweeping in through the window; the bathroom mirror: earshot's shimmer",

@@ -37,7 +37,7 @@
       S.bed('music', T.you, T.end, { mood: 'the sly bed back, a warm swell under the beam' });
       S.cue('phone_ring', T.calls, { x: 1440 }); S.cue('pickup', T.calls + 0.9, { x: 1440 }); S.cue('gasp', T.sister2 + 0.1, { x: 1440 });
       S.cue('footsteps', T.her + 0.1, { x: 960, n: 5 }); S.cue('chairs', T.group, { x: 960 });
-      S.cue('hands_raise', T.let - 0.1, { x: 960 }); S.cue('amen_murmur', T.pray + 0.2, { x: 960 });
+      S.cue('hands_raise', T.let - 0.1, { x: 900 }); S.cue('hands_raise', T.pray + 0.05, { x: 960 }); S.cue('amen_murmur', T.pray + 0.3, { x: 960 });
       S.cue('beam', T.being - 0.1, { x: 420 }); S.cue('warm_chord', T.prayed, { x: 820 });
       S.cue('track_slide', T.tracking, { x: 1260 }); S.cue('track_ding', T.departed, { x: 1260 });
     },
@@ -64,30 +64,39 @@
           const x = lerp(a.x, rows[1][3] ? rows[1][3].x : a.x, wk.u), y = lerp(a.y, rows[1][3] ? rows[1][3].y : a.y, wk.u), s = lerp(a.s, rows[1][3] ? rows[1][3].s : a.s, wk.u);
           c.fig('cousin2', { x, y, s, face: x < a.x ? -1 : 1, view: 'back', pose: wk.moving ? 'walk' : 'stand', walk: (t - T.her) * 2.2 });
         } },
-      { at: T.on, name: 'Sunday: the pastor\'s wife at the front, arms raised, "Let us remember one of our daughters"; the group with heads bowed', in: 'cut', push: { from: 1.0, to: 1.08, x: 960, y: 480 },
+      { at: T.on, name: 'Sunday: the pastor\'s wife at the front, facing us, arms raised, "Let us remember one of our daughters"; the group in the rows, heads bowed, none in front of her', in: 'cut',
         draw(c) {
-          const t = c.t, r = TOLD.church(c, { view: 'front', t }), rows = TOLD.rows(r), fr = rows.front;
+          // the camera lands on her by "the pastor's wife says"
+          const t = c.t, u = ease.inOutCubic(seg(t, T.on, T.pastors + 0.3)), cam = { zoom: lerp(1.45, 1.75, u), x: lerp(960, 900, u), y: lerp(470, 430, u) };
+          const r = TOLD.church(c, { view: 'front', t, cam, glow: seg(t, T.let, T.daughtersEnd) * 0.6 }), rows = TOLD.rows(r), fr = rows.front;
           c.fig('auntie', { x: fr.x, y: fr.y, s: fr.s, face: 1, pose: t > T.let - 0.15 ? 'praise' : 'stand', expr: 'serene', talk: [T.let, T.daughtersEnd], blinks: [T.on + 0.8] });
-          // far to near: the group in row 1, its chair backs, then rows 2 and 3 in front
-          const seats = rows[0].slice(1, 5); [...GROUP, 'cousin2'].forEach((who, i) => { const p = seats[i]; if (p) c.fig(who, { x: p.x, y: p.y, s: p.s, face: 1, view: 'back', pose: 'pray', nod: 0.3 }); });
-          c.setFront('church', { view: 'front', rows: 1 }); c.setFront('church', { view: 'front', rows: [2, 3] });
+          // the group in row 1, in the seats furthest from her (nobody's head over hers), then the chair backs far to near
+          const seats = rows[0].filter(p => Math.abs(p.x - fr.x) > 240 && p.x > 120 && p.x < 1800).sort((p, q) => Math.abs(p.x - fr.x) - Math.abs(q.x - fr.x)).slice(0, 4).sort((p, q) => p.x - q.x);
+          [...GROUP, 'cousin2'].forEach((who, i) => { const p = seats[i]; if (p) c.fig(who, { x: p.x, y: p.y, s: p.s, face: 1, view: 'back', pose: 'pray', nod: 0.3 }); });
+          c.setFront('church', { view: 'front', cam, rows: 1 }); c.setFront('church', { view: 'front', cam, rows: [2, 3] });
         } },
-      { at: T.she, name: 'the reverse shot: the group facing us, eyes shut, praying harder; the pastor\'s wife\'s back at the left', in: 'cut', push: { from: 1.02, to: 1.1, x: 1100, y: 520 },
+      { at: T.she, name: 'the reverse shot: the group facing us, eyes shut, hands together ("She is leaving her job")', in: 'cut', push: { from: 1.02, to: 1.08, x: 960, y: 560 },
         draw(c) {
-          const t = c.t, r = TOLD.church(c, { view: 'group', t }), rows = TOLD.rows(r);
+          const t = c.t, r = TOLD.church(c, { view: 'group', t, glow: 0.4 }), rows = TOLD.rows(r);
           const seats = rows[0]; ['cousin2', ...GROUP].forEach((who, i) => { const p = seats[i + 1] || seats[i]; if (!p) return;
-            const k = seg(t, T.pray - 0.2, T.pray + 0.3); c.fig(who, { x: p.x, y: p.y, s: p.s, face: i % 2 ? -1 : 1, pose: 'pray', expr: 'serene', faceOver: k > 0 ? { brows: { lift: 0.12 * k, tilt: 0.2 * k } } : null, tremble: k * 2, nod: 0.25 + 0.2 * Math.sin(t * 7 + i), blink: 1, noBlink: true }); });
+            c.fig(who, { x: p.x, y: p.y, s: p.s, face: i % 2 ? -1 : 1, pose: 'pray', expr: 'serene', nod: 0.25 + 0.08 * Math.sin(t * 3 + i), blink: 1, noBlink: true }); });
           c.setFront('church', { view: 'group' });
-          const fr = rows.front; c.fig('auntie', { x: fr.x, y: fr.y, s: fr.s, face: 1, view: 'back', pose: 'praise', talk: [T.she, T.prayEnd] });
         } },
-      { at: T.you, name: 'you on your sofa at home, puzzled, as a warm beam of prayer finds you through the window', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.06, x: 760, y: 480 },
+      { at: T.pray, name: '"Pray for her": closer, the group praying harder, hands lifted, eyes squeezed shut', in: 'cut', push: { from: 1.25, to: 1.35, x: 960, y: 700 },
         draw(c) {
+          const t = c.t, r = TOLD.church(c, { view: 'group', t, glow: 0.4 + 0.5 * seg(t, T.pray, T.prayEnd) }), rows = TOLD.rows(r);
+          const seats = rows[0]; ['cousin2', ...GROUP].forEach((who, i) => { const p = seats[i + 1] || seats[i]; if (!p) return; const lift = t > T.pray + 0.08 * i;
+            c.fig(who, { x: p.x, y: p.y, s: p.s, face: i % 2 ? -1 : 1, pose: lift ? 'praise' : 'pray', expr: 'serene', faceOver: { brows: { lift: 0.14, tilt: 0.24 }, eyes: { lid: 1 } }, tremble: 2.5, nod: 0.3 + 0.2 * Math.sin(t * 8 + i), blink: 1, noBlink: true }); });
+          c.setFront('church', { view: 'group' });
+        } },
+      { at: T.you, name: 'you on your sofa at home, puzzled, as a warm beam of prayer finds you through the window', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05, x: 900, y: 480 },
+        draw(c) {
+          // the series' sofa sit, framed from the knees up (YC.sofa's own camera); the beam comes in from the window at the left edge and
+          // lands on your chest, its light kept off your face
           const t = c.t, bk = seg(t, T.being - 0.3, T.prayed + 0.3);
-          const CAM = { x: 760, y: 545, zoom: 1.35 };
-          const f = YC.sofa(c, { tod: 'day', t }, { seat_at: 'sofaL', expr: bk > 0.5 ? 'confused' : 'neutral', turn: bk > 0.2 ? -0.35 : 0.1, look: bk > 0.2 ? [-1, -0.3] : [0.2, 0.3], hold: 'mug', cam: CAM, blinks: [T.there + 0.2, T.prayed + 0.5], nod: bk > 0.5 ? -0.15 : 0 }, 'you');
-          const w = c.anchor('home', 'window', [285, 318]); const hd = ART.head('you', f);
-          // the beam, in the camera's space: from the window to your head
-          c.camera(CAM); TOLD.beam(c.g, w.x + 60, w.y + 20, hd.x, hd.y + 20, 170, 320, bk, t);
+          const f = YC.sofa(c, { tod: 'day', t }, { seat_at: 'sofaL', cam: { x: 940, y: 560, zoom: 1.45 }, expr: bk > 0.5 ? 'confused' : 'neutral', turn: bk > 0.2 ? -0.35 : 0.1, look: bk > 0.2 ? [-1, -0.3] : [0.2, 0.3], hold: 'mug', blinks: [T.there + 0.2, T.prayed + 0.5], nod: bk > 0.5 ? -0.15 : 0 }, 'you');
+          const w = c.anchor('home', 'window', [285, 318]), hd = ART.head('you', f);
+          TOLD.beam(c.g, w.x + 60, w.y + 60, hd.x - hd.r * 0.3, hd.y + hd.r * 2.4, 170, 210, bk, t);
         } },
       { at: T.tracking, name: 'tracking update #3: DEPARTED; the parcel waves goodbye, suitcase in hand', in: 'cut', push: { from: 1.0, to: 1.04 },
         draw(c) {

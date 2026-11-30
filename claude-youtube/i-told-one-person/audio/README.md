@@ -4,7 +4,7 @@ The soundtrack has three parts, mixed for YouTube:
 
 - **The voice:** the author's narration, `out/vo/narration.wav` (206.5 s).
 - **The music:** the series' warm, playful bed with a light Afro-pop touch, sly and sneaky for the secret's journey; a lighter church colour under the prayer group; a steadier bed for the three steps; three comic stop-downs; and a satisfied closing take that ends on its own chord on the end screen.
-- **The effects:** cartoon-clean, the series library plus 22 new ones, led by the tracking-update ding.
+- **The effects:** cartoon-clean, the series library plus 23 new ones, led by the tracking-update ding.
 
 The video runs 214.5 s; the last 8 s are an end screen with music only. Every sound is named on the narration clock and placed from data, never by hand.
 
@@ -38,7 +38,7 @@ Mux over the picture with `-c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +fas
 | `score_plan.json` | The five Lyria takes (prompts, what each came back as) and the five beds (take, transposition, windows, loop, levels, why). |
 | `score/T1-T5.mp3`, `score/*.json`, `score/check.json`, `score/requests.json` | The takes, their sidecars, the listening check and the request ledger. |
 | `sound_map.json` | Cue names to sounds, levels and classes; the music timeline; the mix settings; aliases for other names. |
-| `sfx/*.flac`, `sfx/plan.json`, `sfx/check.json` | The 163 finished effects (48 kHz mono, 24-bit, peak −1 dBFS), with the source and earshot verdict for each. |
+| `sfx/*.flac`, `sfx/plan.json`, `sfx/check.json` | The 164 finished effects (48 kHz mono, 24-bit, peak −1 dBFS), with the source and earshot verdict for each. |
 | `cues_draft.json` | The draft cue sheet (143 cues from SEQUENCES.md, under the Engine's names), written before the Engine's cue sheet existed. |
 | `*_youve_changed.*` | The last video's sound README, credits and sound map, kept for reference. |
 
@@ -90,7 +90,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | `paper_flurry` | Papers flying (a flag flapping 4 semitones up, a page flap) | 97 % |
 | `tiptoe` | The parcel tiptoeing: staccato pizzicato in C minor | 96 % |
 | `organ_chord` | The prayer group: a soft organ chord of E-flat major in a small hall | 99 %, z +3.5 |
-| `bird_flutter` | "A bird.": a robin's chirps, then its wings | 91 % |
+| `bird_flutter`, `wing_flutter` | "A bird.": a light flutter of wings at their own pitch, then three short innocent tweets; the flutter alone for the bird flying through on "bird" | accepted fail (below); the flutter 91 % |
 | `scooter` | The delivery scooter: a small motorbike puttering past | accepted fail (below) |
 | `van_zoom` | The EXPRESS van zooming away | 83 % |
 | `window_open`, `door_pop`, `street_open` | The street opening up | 81 %, 73 %, 99 % |
@@ -128,6 +128,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | Accelerating clock ticks as the clock spinning | A drum roll; with a ding at the end, a doorbell |
 | Metal ticks as the scales | Coins dropping. The scales use `wobble` |
 | A metal tick with a sparkle as the PROMOTED badge | A doorbell |
+| The review's bird: a robin's chirps with wings raised 3 semitones, and `moth` (wings raised 7) under "bird" | A record scratch (the review heard it too). Wings at their own pitch read 91 % small wings; the robin itself, earshot's forest-dawn chirps and a synthesised trill still read as a record scratch |
 | A plain spring tone as the boing (shout_no's), a rising spring twang | An error sound (67 %, 52 %) |
 
 **Accepted fails** (`sfx/check.json`; the ear decides):
@@ -136,6 +137,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 |---|---|
 | `whisper` | 43 % "a soft whoosh of breath" against 52 % "a snake hissing". A real whisper would crowd the narrator's own voice, so it is a breath; the picture shows the whisper |
 | `scooter` | 56 % "a small motorbike driving past" against 18 % a chainsaw (it wins, but under 60 %) |
+| `bird_flutter` | 33 % "a small bird fluttering its wings and chirping", 43 % a squeaky toy, 20 % a record scratch. In a window this short every chirp tried reads as a squeaky toy or a record scratch, real ones included |
 | The library's old fails | As in `README_youve_changed.md` |
 
 ### The Engine's cue sheet
@@ -147,6 +149,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 - **Mapping notes:**
   - `track_slide` is a soft swish as the card enters; `track_ding` is the new ding as the next stop lights.
   - `hands_raise` and `amen_murmur` are two soft organ chords. Voices would read as chanting, and bells as a gong.
+  - `bird` (moved into the pause after "A bird.") is the flutter and the tweets; `flutter`, on "bird" as it flies through Mum's panel, is the soft flutter alone.
   - `beam` and `peek` are earshot's shimmer. `scooter_pass` (the PLAN thumbing a ride) is the small horn.
   - `hop` (the secret hopping along the chain of whispers) and `shrug` are tiny pops 24–26 dB under. `halo_ting` climbs the glockenspiel through E♭6, G6, B♭6 and E♭7.
 - **Into the pauses:** `tumbleweed`, `bird`, `van_zoom`, `gasp` and `ka_ching` move into the narration's pause after their word, so the three stop-downs carry the tumbleweed, the bird and the van.
@@ -156,7 +159,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | Measure | Value |
 |---|---|
 | Integrated loudness | **−14.0 LUFS** |
-| True peak | **−1.5 dBTP** (sample peak −1.5 dBFS); after an AAC 256 kbps encode, −14.0 LUFS and −1.2 dBTP |
+| True peak | The limiter holds **−2.0 dBTP** (lowered from −1.5 after the review: an AAC 256 kbps encode of the −1.5 master measured −1.2 dBTP, so the upload now stays under −1.5) |
 | Loudness range | 4.1 LU |
 | Voice | High-pass at 70 Hz, a gentle 2:1 compressor (at most 4.2 dB); −14.0 LUFS in the mix |
 | Master | +2.1 dB of gain; the true-peak limiter does at most 2.2 dB, on the loudest syllables. The stems take the same gain curve, so they sum to the mix |

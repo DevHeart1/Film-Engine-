@@ -890,8 +890,8 @@
  "bird_flutter": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
-  "how": "earshot chirp/robin, its first 0.9 s, then wings/flap (take 2) 3 semitones up at 0.7 s (-9 dB)",
-  "dur_s": 1.5
+  "how": "wing_flutter, then three short tweets at 0.3 s (sines with a little octave, 4.2 -> 3.0 kHz, 4.4 -> 3.2 kHz and 4.3 -> 3.6 kHz, 50-70 ms, 90 ms apart, -4 dB): the bird flying through",
+  "dur_s": 1.0
  },
  "scooter": {
   "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
@@ -976,5 +976,11 @@
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
   "how": "earshot close/drawer (a wooden drawer pushed shut and its knock)",
   "dur_s": 0.741
+ },
+ "wing_flutter": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot wings/flap (take 1 of 3), 0.1-0.7 s at its own pitch, low-passed at 2.5 kHz: a light flutter",
+  "dur_s": 0.6
  }
 }
