@@ -141,6 +141,9 @@ CHECKS = {
     'chalk_x': ('two quick strokes of chalk on a board', ['a zipper', 'paper tearing', 'a whoosh', 'footsteps', 'a door knock']),
     'sad_note': ('a sad note', ['a doorbell', 'a success chime', 'a phone ringing', 'a happy chime']),
     'tiny_cannon': ('a tiny toy cannon firing', ['a gunshot', 'a door knock', 'a water drop', 'a balloon popping']),
+    'mobile_ring': ('a mobile phone ringtone ringing', ['a doorbell', 'an alarm clock', 'an old telephone ringing', 'a music box', 'a typewriter', 'a bird chirping', 'a success chime']),
+    'mobile_ring_pickup': ('a mobile phone ringtone ringing', ['a doorbell', 'an alarm clock', 'an old telephone ringing', 'a music box', 'a typewriter', 'a bird chirping', 'a success chime']),
+    'gavel_bang': ('a single wooden gavel bang', ['a typewriter', 'a door knock', 'a gunshot', 'a drum hit', 'a ratchet', 'a hand clap']),
     'warm_chord': ('a warm strummed harp chord', ['a doorbell', 'an error sound', 'a phone ringing', 'glass breaking']),
 }
 

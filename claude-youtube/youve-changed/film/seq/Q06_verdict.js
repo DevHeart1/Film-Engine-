@@ -17,16 +17,18 @@
     end: FILM.W('so what does'),
   };
   const COURT = { tod: 'day' };
-  const strike = T.changedEnd - 0.05;
+  const strike = W('changed', { after: T.yc }) + 0.06;   // on "changed" itself
   // the courtroom with the judge behind the bench and the hero in the dock; o.ft freezes the figures at that time
   function court(c, o) {
     o = o || {}; const t = o.ft || c.t; c.set('courtroom', { t });
     const j = c.anchor('courtroom', 'judge', [960, 905, 1]), d = c.anchor('courtroom', 'accused', [395, 985, 1]);
-    const ph = t < T.yc - 0.4 ? 0 : t < strike ? seg(t, T.yc - 0.4, T.yc) * 0 : seg(t, strike - 0.12, strike);
+    // the gavel rests half down with a little bob, lifts high on "You've" (the anticipation), and comes down on "changed"
+    const ph = t < T.yc - 0.05 ? 0.45 + 0.06 * Math.sin(t * 3) : t < strike - 0.1 ? 0.45 * (1 - ease.outCubic(seg(t, T.yc - 0.05, T.yc + 0.25))) : ease.inCubic(seg(t, strike - 0.1, strike));
     const frz = o.ft ? { blink: 0, breath: false } : {};
-    const judge = c.fig('guilt', Object.assign({ x: j.x, y: j.y, s: j.s || 1, face: -1, pose: o.scroll ? 'stand' : 'gavel', phase: ph, expr: 'stern', turn: 0.4, look: [1, 0.1], talk: o.talk }, frz));
+    const judge = c.fig('guilt', Object.assign({ x: j.x + 110, y: j.y, s: j.s || 1, face: -1, pose: o.scroll ? 'stand' : 'gavel', phase: ph, expr: 'stern', turn: 0.4, look: [1, 0.1], talk: o.talk }, frz));
     const hero = YC.hero(c, Object.assign({ x: d.x, y: d.y, s: d.s || 1, face: 1, expr: o.heroExpr || 'neutral', turn: 0.4, look: [1, -0.2], blinks: o.heroBlinks, nod: o.heroNod || 0 }, frz));
     c.setFront('courtroom', COURT);
+    YC.dockBase(c);
     return { judge, hero, j };
   }
   // a flashback inside the memory frame (sepia veil, cream border): fn draws the scene in world space
@@ -52,18 +54,18 @@
           YC.card(c, 'stageMeter', { x: 960, y: 420, scale: 1.0, lit: 3 + seg(t, T.four - 0.05, T.four + 0.2), flash: t > T.four ? 1 : 0 });
         } },
       { at: T.verdict, name: 'the courtroom: the guilt aunty as judge raises the gavel and brings it down on "changed"; the hero calm in the dock', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 900, y: 520 },
-        draw(c) { const t = c.t; if (t > strike) c.impact(strike, 0.3, 10); court(c, { talk: [T.yc, T.changedEnd], heroBlinks: [T.verdict + 0.4, strike + 0.2] }); } },
+        draw(c) { const t = c.t; if (t > strike) c.impact(strike, 0.32, 14); c.camera({ x: 900, y: 620, zoom: 1.25 }); court(c, { talk: [T.yc, T.changedEnd], heroBlinks: [T.verdict + 0.4, strike + 0.2] }); } },
       { at: T.set, name: 'closer: a scroll unrolls from her hand: THE VERDICT, CHARGED WITH: SAYING NO', in: 'cut', push: { from: 1.0, to: 1.05, x: 1100, y: 480 },
         draw(c) {
-          const t = c.t; c.camera({ x: 1190, y: 480, zoom: 1.4 }); const r = court(c, { scroll: true, talk: [T.judge, Wend('sentence')] });
-          YC.scroll(c.g, 1330, 330, 0.85, seg(t, T.set + 0.1, T.sentence + 0.3), [{ text: 'THE VERDICT', size: 60, color: '#B03A48' }, { text: 'CHARGED WITH:', size: 50 }, { text: 'SAYING NO', size: 72, color: '#1c1c1c' }, { text: '(once, politely)', size: 48 }]);
+          const t = c.t; c.camera({ x: 1240, y: 500, zoom: 1.4 }); const r = court(c, { scroll: true, talk: [T.judge, Wend('sentence')] });
+          YC.scroll(c.g, 1430, 330, 0.85, seg(t, T.set + 0.1, T.sentence + 0.3), [{ text: 'THE VERDICT', size: 60, color: '#B03A48' }, { text: 'CHARGED WITH:', size: 50 }, { text: 'SAYING NO', size: 72, color: '#1c1c1c' }, { text: '(once, politely)', size: 48 }]);
         } },
       { at: T.but, name: '"But notice something": the frame freezes and drains; the camera pulls back', in: 'cut',
         draw(c) {
           const t = c.t, k = ease.inOutCubic(seg(t, T.but + 0.1, T.nobody - 0.1));
-          c.camera({ x: lerp(1190, 960, k), y: lerp(480, 540, k), zoom: lerp(1.4, 1.0, k) });
+          c.camera({ x: lerp(1240, 960, k), y: lerp(500, 540, k), zoom: lerp(1.4, 1.0, k) });
           const r = court(c, { scroll: true, ft: T.but });
-          YC.scroll(c.g, 1330, 330, 0.85, 1, [{ text: 'THE VERDICT', size: 60, color: '#B03A48' }, { text: 'CHARGED WITH:', size: 50 }, { text: 'SAYING NO', size: 72, color: '#1c1c1c' }, { text: '(once, politely)', size: 48 }]);
+          YC.scroll(c.g, 1430, 330, 0.85, 1, [{ text: 'THE VERDICT', size: 60, color: '#B03A48' }, { text: 'CHARGED WITH:', size: 50 }, { text: 'SAYING NO', size: 72, color: '#1c1c1c' }, { text: '(once, politely)', size: 48 }]);
           YC.drain(c, seg(t, T.but, T.but + 0.3));
         } },
       { at: T.nobody, name: 'flashback: Old You hands over money to the asker', in: { type: 'iris', x: 960, y: 540 }, push: { from: 1.0, to: 1.05 },
@@ -75,7 +77,7 @@
       { at: T.covering, name: 'flashback: Old You at a kiosk counter in someone else\'s apron', in: 'cut', push: { from: 1.0, to: 1.05 },
         draw(c) {
           const t = c.t; memory(c, () => { c.set('shop', { t }); const a = c.anchor('shop', 'seller', [1150, 940, 0.95]);
-            YC.fig(c, 'hero', Object.assign({}, YC.OLD, { x: a.x, y: a.y + 12, s: (a.s || 0.95) * 0.84, face: -1, outfit: 'apron', apronName: 'TUNDE', hold: null, glow: 0, turn: 0.3, look: [0.6, 0] }));
+            YC.fig(c, 'hero', Object.assign({}, YC.OLD, { x: a.x, y: 948, s: 0.68, face: -1, outfit: 'apron', apronName: 'TUNDE', hold: null, glow: 0, turn: 0.3, look: [0.6, 0] }));
             c.setFront('shop', {}); });
         } },
       { at: T.answering, name: 'flashback: Old You in bed at 2:00, bleary, phone at his ear', in: 'cut', push: { from: 1.0, to: 1.05 },

@@ -174,7 +174,7 @@
     // You've Changed (design/DECISIONS.md): the asker, the guilt relative, the committee (mum, uncle, auntie), the quick adjusters,
     // the sulker, the disappearer, the doorway silhouette (the secret fourth group)
     asker: ['friend'], guilt: ['fb_auntie3', 'auntie3'], adjuster: ['coworker'], adjuster2: ['fb_cousin2', 'cousin2'],
-    sulker: ['fb_uncle2', 'uncle2'], disappearer: ['fb_cousin1', 'cousin'], secret: ['stranger'],
+    sulker: ['fb_uncle2', 'uncle2'], disappearer: ['fb_cousin1', 'cousin'], secret: ['fb_sister.grown'],   // the secret group: a cameo who does not come back (not the free-sample stranger)
   };
   // roles the kit has no figure for yet, drawn as a recoloured variant of one it has (a second and third auntie for the wedding)
   ART.VARIANTS = {};   // e.g. { auntie2: { base: 'fb_auntie', top: [c, sh], bottom: [c, sh], hair: [c, sh, hi], skin: 'fbSkinMum' } }

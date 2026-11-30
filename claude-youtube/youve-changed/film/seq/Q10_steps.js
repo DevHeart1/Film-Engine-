@@ -94,14 +94,14 @@
           YC.yesButton(c.g, bx, by, 0.86, 0, press, t);
           c.fig('asker', { x: 1110, y: 1008, s: 1, face: -1, pose: 'point', expr: t > T.people ? 'angry' : 'sweet', turn: 0.3, look: [1, 0.3], dx: -26 * press, override: { armR: { ik: [150 + 34 * press, -80], bend: 1, ul: 1, fl: 1, hand: 'point', flip: -1 } } });
         } },
-      { at: T.more, name: 'the phone floods: calls, guilt, voice notes', in: 'pop',
-        draw(c) { const t = c.t; YC.phone(c, 'flood', { scale: 1.2, y: 600, time: '9:41', n: YC.count(t, [T.calls - 0.1, T.guilt - 0.1, T.voice - 0.1]) + seg(t, T.voice, T.proof) * 3, buzz: 0.6,
+      { at: T.more, name: 'the phone floods: calls, guilt, voice notes', in: 'cut',
+        draw(c) { const t = c.t; YC.phone(c, 'flood', { scale: 1, y: YC.phoneY(c), time: '9:41', n: YC.count(t, [T.calls - 0.1, T.guilt - 0.1, T.voice - 0.1]) + seg(t, T.voice, T.proof) * 3, buzz: 0.6,
           items: [{ icon: 'call', title: 'Dayo', body: '5 missed calls', count: 5 }, { icon: 'msg', title: 'Auntie', body: 'After everything I did...' }, { icon: 'voice', title: 'Uncle', body: 'Voice note (7:01)' }, { icon: 'call', title: 'Mum', body: 'Missed call' }, { icon: 'voice', title: 'Auntie', body: 'Voice note (4:32)' }, { icon: 'msg', title: 'Dayo', body: 'Hello??' }] }); } },
       { at: T.proof, name: 'the hero calm, sipping tea, the phone buzzing face-down on the table', in: { type: 'wipe', dir: 'right' }, push: { from: 1.04, to: 1.1, x: 1000, y: 560 },
         draw(c) {
           const t = c.t; const so = Object.assign({ t }, ROOM);
           YC.sofa(c, so, { seat_at: 'sofaL', hold: 'sip', expr: 'serene', look: [0, 0], blinks: [] });
-          const tb = c.anchor('home', 'table', [935, 862]); c.g.save(); c.g.translate(tb.x + 110 + 4 * Math.sin(t * 60), tb.y - 14); GFX.rr(c.g, -54, -12, 108, 22, 8); GFX.inked(c.g, '#3D3F48', 4); c.g.restore(); c.prop('buzz', { x: tb.x + 110, y: tb.y - 16, s: 1, rx: 70, t });
+          const sp = { x: 1150, y: 722 }; c.g.save(); c.g.translate(sp.x + 4 * Math.sin(t * 60), sp.y); c.g.rotate(-0.08); GFX.rr(c.g, -54, -12, 108, 22, 8); GFX.inked(c.g, '#3D3F48', 4); c.g.restore(); c.prop('buzz', { x: sp.x, y: sp.y - 4, s: 1, rx: 70, t });   // face-down on the cushion beside him
         } },
       { at: T.system, name: 'LOADING OLD YOU, stuck', in: 'cut', push: { from: 1.0, to: 1.05 },
         draw(c) { const t = c.t; YC.ground(c, 'sky'); YC.card(c, 'loading', { x: 960, y: 560, scale: 1.05, label: 'OLD YOU', sub: 'still loading... 2%', stuck: true, k: YC.k(t, T.system - 0.05, 0.4) }); } },

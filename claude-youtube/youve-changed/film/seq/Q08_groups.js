@@ -63,8 +63,8 @@
           c.setFront('home', ROOM);
           const hd = ART.head(null, u); YC.frost(c.g, hd.x - 90, hd.y + hd.r * 1.55, 1.1, seg(t, T.shoulder - 0.1, T.shoulder + 0.4), t);
         } },
-      { at: T.dramatic, name: 'his dramatic status about loyalty', in: 'pop',
-        draw(c) { const t = c.t; YC.phone(c, 'status', { from: 'Uncle', when: 'just now', text: 'Loyalty is rare. Some people forget who was there for them.', highlight: 'Loyalty', color: '#7B5EA7', progress: seg(t, T.dramatic, T.andThen), avatarColor: '#E77944' }); } },
+      { at: T.dramatic, name: 'his dramatic status about loyalty', in: 'cut',
+        draw(c) { const t = c.t; YC.phone(c, 'status', { scale: 1, y: YC.phoneY(c), from: 'Uncle', when: 'just now', text: 'Loyalty is rare. Some people forget who was there for them.', highlight: 'Loyalty', color: '#7B5EA7', progress: seg(t, T.dramatic, T.andThen), avatarColor: '#E77944' }); } },
       { at: T.andThen, name: 'he and a neighbour carry a sofa away down the street', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05, x: 1100, y: 540 },
         draw(c) {
           const t = c.t; c.camera({ x: 1120, y: 600, zoom: 1.2 }); c.set('street', { t }); const w = FILM.walk(t, T.andThen, T.three + 0.3, 1320, 2500, { stride: 150 });   // framed past the tree: no crown behind a head
@@ -82,8 +82,8 @@
           c.fig('disappearer', { x: 1250, y: 990, s: 1, face: -1, pose: 'wave', phase: t * 1.2, expr: 'neutral', turn: 0.3, look: [1, 0], alpha: 1 - 0.92 * ease.inOutSine(seg(t, T.disappearers + 0.2, T.stings - 0.1)) });
           c.setFront('home', ROOM);
         } },
-      { at: T.stings, name: 'a "last seen" screen: unanswered messages, a cobweb', in: 'pop',
-        draw(c) { const t = c.t; YC.phone(c, 'lastSeen', { contact: 'Cousin', lastSeen: 'last seen 13 days ago', scale: 1.15, y: 520, avatarColor: '#77CC81', cobweb: true, messages: [{ text: 'You good?', k: 1 }, { text: 'Hello??', k: YC.k(t, T.stings + 0.4, 0.3) }] }); } },
+      { at: T.stings, name: 'a "last seen" screen: unanswered messages, a cobweb', in: 'cut',
+        draw(c) { const t = c.t; YC.phone(c, 'lastSeen', { scale: 1, y: YC.phoneY(c), contact: 'Cousin', lastSeen: 'last seen 13 days ago', avatarColor: '#77CC81', cobweb: true, messages: [{ text: 'You good?', k: 1 }, { text: 'Hello??', k: YC.k(t, T.stings + 0.4, 0.3) }] }); } },
       { at: T.liked2, name: 'the hero on the sofa, a little sad, looking at his phone', in: 'cut', push: { from: 1.04, to: 1.1, x: 935, y: 480 },
         draw(c) { YC.sofa(c, ROOM, { seat_at: 'sofaL', hold: 'phone_front', expr: 'sad', faceOver: { tears: 0 }, look: [0.3, 0.8], blinks: [T.liked + 0.5] }); } },
       { at: T.butThey, name: 'the favours hang on strings up out of the frame; none is tied to him', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.06, x: 960, y: 560 },
@@ -103,13 +103,13 @@
         } },
       { at: T.andFour, name: 'the board: the fourth zone reveals SECRET GROUP', in: 'cut', push: { from: 1.0, to: 1.04 }, draw(c) { const t = c.t; board(c, 3, t < T.andFour + 0.3, null, [1, 1, 1, seg(t, T.andFour + 0.2, T.andFour + 0.6)]); } },
       { at: T.secret, name: 'a silhouette in a warm doorway gives a small nod', in: { type: 'wipe', dir: 'right', color: '#FFD27A' }, push: { from: 1.0, to: 1.08, x: 960, y: 560 },
-        draw(c) { const t = c.t; YC.doorway(c, { open: seg(t, T.secret, T.secret + 0.6), figure: { who: 'stranger', nod: FILM.nod(t, [T.group + 0.3], 0.6) * 0.8 } }); c.setFront('doorway', {}); } },
-      { at: T.text, name: 'a private message: "I wish I could do that."', in: 'pop',
-        draw(c) { const t = c.t; YC.phone(c, 'dm', { scale: 1.25, y: 430, from: 'Kemi', text: 'I wish I could do that.', k: YC.k(t, T.wish - 0.1, 0.35), messages: [{ who: 'Kemi', text: 'Saw how you said no.', k: YC.k(t, T.text + 0.3, 0.35) }], buzz: t > T.wish - 0.1 && t < T.wish + 0.4 ? 0.6 : 0 }); } },
+        draw(c) { const t = c.t; YC.doorway(c, { open: seg(t, T.secret, T.secret + 0.6), figure: { who: 'secret', nod: FILM.nod(t, [T.group + 0.3], 0.6) * 0.8 } }); c.setFront('doorway', {}); } },
+      { at: T.text, name: 'a private message: "I wish I could do that."', in: 'cut',
+        draw(c) { const t = c.t; YC.phone(c, 'dm', { scale: 1, y: YC.phoneY(c), from: 'Kemi', text: 'I wish I could do that.', k: YC.k(t, T.wish - 0.1, 0.35), messages: [{ who: 'Kemi', text: 'Saw how you said no.', k: YC.k(t, T.text + 0.3, 0.35) }], buzz: t > T.wish - 0.1 && t < T.wish + 0.4 ? 0.6 : 0 }); } },
       { at: T.your, name: 'the silhouette steps into the light: PERMISSION GRANTED', in: { type: 'wipe', dir: 'left', color: '#FFD27A' }, push: { from: 1.0, to: 1.08, x: 960, y: 520 },
         draw(c) {
           const t = c.t, rv = ease.inOutSine(seg(t, T.your + 0.3, T.permission + 0.2));
-          YC.doorway(c, { open: 1, reveal: rv, figure: { who: 'stranger', expr: 'happy', s: 1 + 0.12 * rv }, figureY: lerp(878, 940, rv) });
+          YC.doorway(c, { open: 1, reveal: rv, figure: { who: 'secret', expr: 'happy', s: 1 + 0.12 * rv }, figureY: lerp(878, 940, rv) });
           c.setFront('doorway', {});
           YC.card(c, 'permission', { x: 1480, y: 330, scale: 0.85, granted: seg(t, T.permission, T.permission + 0.5), k: t > T.permission - 0.1 ? 1 : 0 });
         } },

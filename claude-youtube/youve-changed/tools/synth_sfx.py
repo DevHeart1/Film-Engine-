@@ -124,6 +124,9 @@ crumple         the apology scroll crumpled: earshot paper/ball, 1.3 s
 notif_flood     the phone flooded: buzzes, pings and pops piling up faster and faster, 2.4 s
 silent_click    the phone flipped to silent: earshot toggle/rocker_off
 sofa_sit        leaning back on the sofa: earshot sofa/sit (take 2), 1.3 s
+After the review of preview 2: mobile_ring (a synthesised ringtone burst over the vibration; the landline ring read as a
+doorbell), mobile_ring_pickup (the same, cut by the pickup click) and gavel_bang (one wooden bang with a short room tail;
+gavel_judge's four blows read as a typewriter).
 For the Engine's names: ring_once (earshot phone/ring, 0.45 s), pickup (earshot switch/small), stomp_1..4 (single heavy
 steps), yawn, drum_roll (earshot drum/roll), throat_clear (an "ahem", earshot cough/person), chalk, chalk_stroke, chalk_x
 (earshot pencil/write), sad_note (harp C5 -> G4), tiny_cannon (earshot cork/bottle), warm_chord (a harp strum of E-flat major).
@@ -730,6 +733,31 @@ def youve_changed(W):
     W('chalk_x', x, 'two quick strokes of earshot pencil/write, 0.3 s apart: a chalk cross', ES_SRC, ES_LIC)
     W('sad_note', ring_to(played('harp', [(0, 'C5', 0.7), (0.3, 'G4', 0.8)], vel=0.45), 1.6), "harp C5 falling to G4 (earshot's real harp, VCSL CC0), 1.6 s", ES_SRC, ES_LIC)
     W('tiny_cannon', one('cork/bottle'), 'earshot cork/bottle (a hollow cork pop): the tiny cartoon war', ES_SRC, ES_LIC)
+    # ---- the review of preview 2 (design/REVIEW_preview2.md, fixes 3 and 7) ----
+    # mobile_ring: earshot's landline ring (ring_once) read as a doorbell. One burst of a modern ringtone, synthesised: a
+    # bright trill (B-flat5/D6 alternating 16 times a second, odd harmonics) over the phone's vibration, 0.5 s, cut off
+    # as it is picked up (72 % 'a mobile phone ringtone ringing'; melodic ringtone phrases read >99 % as a success chime)
+    def trill(dur, f1, f2, rate=16):
+        t_ = T(dur); f = np.where(np.floor(t_ * rate * 2) % 2 > 0, f2, f1); ph = 2 * np.pi * np.cumsum(f) / SR
+        return (np.sin(ph) + np.sin(3 * ph) / 3 + np.sin(5 * ph) / 5) * np.minimum(1, t_ / 0.006) * np.minimum(1, (dur - t_) / 0.012)
+    pbz = lib('phone_buzz')
+    x = np.zeros(int(0.53 * SR)); place(x, norm(trill(0.5, 932.33, 1174.66)), 0.0); place(x, norm(pbz[: int(0.5 * SR)]) * 0.5, 0.0)
+    W('mobile_ring', lp(x, 7000), "one burst of a synthesised mobile ringtone: a trill B-flat5/D6 (16 a second, odd harmonics) over the library's "
+      'phone_buzz at -6 dB, 0.5 s, cut off as it is picked up')
+    x = np.zeros(int(0.8 * SR))
+    rr = np.zeros(int(0.42 * SR)); place(rr, norm(trill(0.42, 932.33, 1174.66)), 0.0); place(rr, norm(pbz[: int(0.42 * SR)]) * 0.5, 0.0); rr[-240:] *= np.linspace(1, 0, 240)
+    place(x, lp(rr, 7000), 0.0); place(x, norm(one('switch/small')) * 0.7, 0.415)
+    W('mobile_ring_pickup', fade(x, 0.001, 0.05), 'mobile_ring cut at 0.42 s by the pickup click (earshot switch/small, -3 dB)', ES_SRC, ES_LIC)
+    # gavel_bang: gavel_judge (two of earshot's gavel/strike, which already holds two blows) read as a typewriter. One solid
+    # wooden bang: earshot knock/hollow with a low wooden body (book/place, low-passed at 1.5 kHz, -6 dB) and a short room
+    # tail (filtered noise, RT 0.35 s, wet -13 dB): >99 % 'a single wooden gavel bang', z +5.1
+    from scipy.signal import fftconvolve
+    x = np.zeros(int(0.35 * SR)); place(x, norm(es('knock/hollow', 1)), 0.0); place(x, norm(lp(es('book/place', 1), 1500)) * 0.5, 0.002)
+    rng = np.random.default_rng(4); n = int(0.42 * SR); tt = np.arange(n) / SR
+    ir = lp(hp(rng.standard_normal(n) * np.exp(-6.91 * tt / 0.35), 200), 6000); ir[: int(0.012 * SR)] *= np.linspace(0, 1, int(0.012 * SR))
+    tail = fftconvolve(x, ir)[: len(x) + n]; y = np.zeros(len(x) + n); y[: len(x)] += x; y[: len(tail)] += 0.22 * tail / np.max(np.abs(tail)) * np.max(np.abs(x))
+    W('gavel_bang', fade(y, 0.0005, 0.08), 'earshot knock/hollow (take 1) over earshot book/place low-passed at 1.5 kHz (-6 dB), with a short room '
+      'tail (filtered noise, RT 0.35 s, -13 dB): one solid wooden bang', ES_SRC, ES_LIC)
     W('warm_chord', ring_to(played('harp', [(0, 'Eb4', 0.6), (0.03, 'Bb4', 0.65), (0.06, 'Eb5', 0.7), (0.09, 'G5', 0.75), (0.12, 'Bb5', 0.7)], vel=0.45), 2.0),
       "a harp strum of E-flat major (E-flat4 B-flat4 E-flat5 G5 B-flat5, 30 ms apart; earshot's real harp), 2.0 s", ES_SRC, ES_LIC)
 

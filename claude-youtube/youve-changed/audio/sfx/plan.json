@@ -826,5 +826,23 @@
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
   "how": "a harp strum of E-flat major (E-flat4 B-flat4 E-flat5 G5 B-flat5, 30 ms apart; earshot's real harp), 2.0 s",
   "dur_s": 2.0
+ },
+ "mobile_ring": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "one burst of a synthesised mobile ringtone: a trill B-flat5/D6 (16 a second, odd harmonics) over the library's phone_buzz at -6 dB, 0.5 s, cut off as it is picked up",
+  "dur_s": 0.53
+ },
+ "mobile_ring_pickup": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "mobile_ring cut at 0.42 s by the pickup click (earshot switch/small, -3 dB)",
+  "dur_s": 0.8
+ },
+ "gavel_bang": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot knock/hollow (take 1) over earshot book/place low-passed at 1.5 kHz (-6 dB), with a short room tail (filtered noise, RT 0.35 s, -13 dB): one solid wooden bang",
+  "dur_s": 0.77
  }
 }

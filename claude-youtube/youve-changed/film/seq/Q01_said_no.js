@@ -62,7 +62,7 @@
           const t = c.t, drop = (1 - ease.outBack(seg(t, T.stay, T.stay + 0.45), 2)) * -60;
           YC.sofa(c, { tod: 'day', t }, { seat_at: 'sofaL', expr: 'happy', dy: drop, look: [0.3, -0.1], turn: 0.2, blinks: [T.stay + 1.2] });
           const left = Math.max(0, 300 - Math.max(0, t - T.five) * 1);
-          YC.timerPill(c.g, 1400, 420, 1, left, seg(t, T.five - 0.05, T.five + 0.35));
+          c.reset(); YC.timerPill(c.g, 1500, 300, 1, left, seg(t, T.five - 0.05, T.five + 0.35));
         } },
       { at: T.willSee, name: 'close on his chest: a lit YES button flickers on "stop" and goes dark on "yes"', in: 'cut', push: { from: 1.0, to: 1.08, x: 960, y: 600 },
         draw(c) {

@@ -42,16 +42,16 @@
       { at: T.start, name: 'a TRANSLATE card: YOU\'VE CHANGED -> ?', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06 },
         draw(c) { const t = c.t; YC.ground(c, 'sky'); YC.card(c, 'translateCard', { x: 960, y: 560, scale: 1.12, from: "YOU'VE CHANGED", to: null, k: YC.k(t, T.start, 0.45) }); } },
       { at: T.yc1, name: 'the asker: "You\'ve changed" flips on "means" to "you used to be easier for me"', in: 'cut', push: { from: 1.0, to: 1.05, x: 900, y: 520 },
-        draw(c) { flipShot(c, 'asker', 'street', { t: c.t }, "YOU'VE CHANGED", 'YOU USED TO BE EASIER FOR ME', [T.yc1, T.yc1End], T.means1, { y: 975, x: 620, bx: 1300, w: 980 }); } },
+        draw(c) { flipShot(c, 'asker', 'street', { t: c.t }, "YOU'VE CHANGED", 'YOU USED TO BE EASIER FOR ME', [T.yc1, T.yc1End], T.means1, { y: 975, x: 790, bx: 1360, w: 900 }); } },
       { at: T.think, name: 'the uncle: "You think you\'re better than us now" flips to "you used to say yes"', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05, x: 900, y: 520 },
         draw(c) { flipShot(c, 'uncle', 'home', { tod: 'day', t: c.t }, "YOU THINK YOU'RE BETTER THAN US NOW", 'YOU USED TO SAY YES', [T.think, T.nowEnd], T.means2, { front: true, h: 420 }); } },
       { at: T.notLike, name: 'the guilt aunty: "This is not like you" flips to "not like the version of you that was good for me"', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 900, y: 520 },
         draw(c) { flipShot(c, 'guilt', 'home', { view: 'dining', tod: 'day', t: c.t }, 'THIS IS NOT LIKE YOU', 'NOT LIKE THE VERSION OF YOU THAT WAS GOOD FOR ME', [T.notLike, T.likeYouEnd], T.means3, { h: 440, by: 380, fig: { x: 400 } }); } },
-      { at: T.fair, name: '"Not everyone is a villain": the cousin, confused not hostile, scratching her head; question marks bob', in: { type: 'wipe', dir: 'left', color: '#9DCFC6' }, push: { from: 1.0, to: 1.12, x: 960, y: 480 },
+      { at: T.fair, name: '"Not everyone is a villain": the cousin, confused not hostile, scratching her head; question marks bob', in: { type: 'wipe', dir: 'left', color: '#9DCFC6' }, push: { from: 1.0, to: 1.12, x: 1120, y: 480 },
         draw(c) {
           const t = c.t; c.set('home', { tod: 'evening', t });
           c.setFront('home', { tod: 'evening' });
-          const f = c.fig('adjuster2', { x: 960, y: 1008, s: 1.02, face: -1, pose: 'head_scratch', phase: t * 0.8, expr: 'surprised', faceOver: { mouth: { k: 'wavy', w: 0.12 }, brows: { lift: 0.1, tilt: 0.1, arch: 0.3 } }, turn: 0.1, look: [0.2, -0.5], blinks: [T.fair + 0.8, T.some + 0.9] });
+          const f = c.fig('adjuster2', { x: 1140, y: 1008, s: 1.02, face: -1, pose: 'head_scratch', phase: t * 0.8, expr: 'surprised', faceOver: { mouth: { k: 'wavy', w: 0.12 }, brows: { lift: 0.1, tilt: 0.1, arch: 0.3 } }, turn: 0.1, look: [0.2, -0.5], blinks: [T.fair + 0.8, T.some + 0.9] });
           const hd = ART.head(null, f); [[-1, T.villain], [1, T.some + 0.3], [-1, T.confused]].forEach(([sd, t0], i) => GFX.at(c.g, hd.x + sd * (hd.r + 90 + i * 30), hd.y - hd.r - 40 - 14 * Math.sin(t * 3 + i), FILM.pop(t, t0, 0.3), g => GFX.text(g, '?', 0, 0, { size: 110 - i * 10, weight: 900, color: '#3A8594', stroke: 10, strokeColor: '#FFFFFF' })));
         } },
       { at: T.rulesShot, name: 'the rules board changes (ALWAYS YES struck, SOMETIMES NO); a MEMO envelope stuck in the hero\'s OUTBOX', in: 'cut', push: { from: 1.0, to: 1.05 },

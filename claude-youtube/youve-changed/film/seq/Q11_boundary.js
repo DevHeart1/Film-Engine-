@@ -37,13 +37,13 @@
           YC.card(c, 'boundaryLine', { x0: 330, x1: 1590, y: a.y + 46, draw: 1, k: 1 });   // the same chalk line along the front of the stage
           c.setFront('theatre', {});
         } },
-      { at: T.andYou, name: 'the phone flips to silent', in: 'pop',
-        draw(c) { const t = c.t; YC.phone(c, 'silent', { time: '9:41', k: seg(t, T.silent - 0.05, T.silent + 0.5), label: 'Silent' }); } },
+      { at: T.andYou, name: 'the phone flips to silent', in: 'cut',
+        draw(c) { const t = c.t; YC.phone(c, 'silent', { scale: 1, y: YC.phoneY(c), time: '9:41', k: seg(t, T.silent - 0.05, T.silent + 0.5), label: 'Silent' }); } },
       { at: T.say, name: '"say finally": on the sofa he leans back, eyes closed, a contented sigh', in: { type: 'wipe', dir: 'left' }, push: { from: 1.04, to: 1.12, x: 935, y: 520 },
         draw(c) {
           const t = c.t, k = ease.inOutSine(seg(t, T.say, T.finally2 + 0.6)); const so = Object.assign({ t }, ROOM);
           YC.sofa(c, so, { seat_at: 'sofaL', expr: t > T.finally2 ? 'serene' : 'neutral', talk: [T.say, Wend('finally', 2)], override: { lean: -0.06 - 0.06 * k }, dy: 4 * k, look: [0, -0.2] });
-          const tb = c.anchor('home', 'table', [935, 862]); c.g.save(); c.g.translate(tb.x + 110, tb.y - 14); GFX.rr(c.g, -54, -12, 108, 22, 8); GFX.inked(c.g, '#3D3F48', 4); c.g.restore();
+          c.g.save(); c.g.translate(1150, 722); c.g.rotate(-0.08); GFX.rr(c.g, -54, -12, 108, 22, 8); GFX.inked(c.g, '#3D3F48', 4); c.g.restore();   // the phone face-down on the cushion beside him
         } },
       { at: T.now, name: 'a comment bubble with a sample comment writing itself in', in: 'cut', push: { from: 1.0, to: 1.05 },
         draw(c) { const t = c.t; YC.ground(c, 'lilac'); GFX.at(c.g, 960, 540, FILM.pop(t, T.now, 0.35), g => GFX.comment(g, 0, 0, 1300, 560, { k: seg(t, T.now + 0.5, T.heard), t, heart: seg(t, T.heard + 0.2, T.heard + 0.7), lines: ['Said no to lending my car once.', 'So you\'re rich now?'] })); } },

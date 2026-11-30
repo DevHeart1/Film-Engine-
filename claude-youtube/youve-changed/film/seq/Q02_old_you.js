@@ -120,11 +120,11 @@
         draw(c) {
           const t = c.t, up = t > T.i - 0.4, so = { tod: 'night', t };
           if (!up) YC.sofa(c, so, { old: true, seat_at: 'sofaL', hold: 'phone_ear', expr: 'tired', faceOver: { sweat: 1 }, look: [0.3, -0.1] });
-          else { c.set('home', so); const lift = ease.outBack(seg(t, T.i - 0.4, T.i - 0.05), 1.6);
+          else { c.camera({ x: 940, y: 480, zoom: 1.45 }); c.set('home', so); const lift = ease.outBack(seg(t, T.i - 0.4, T.i - 0.05), 1.6);
             c.setFront('home', so);
             YC.hero(c, { x: 935, y: 1008 + 30 * (1 - lift), s: 1.02, face: 1, hold: 'phone_ear', expr: 'firm', faceOver: { mouth: { k: 'smile', w: 0.18, c: 0.04 } }, turn: 0.25, look: [0.4, 0], talk: T.line, blinks: [T.sorryEnd + 0.3] });
-            if (t < T.i + 0.4) GFX.sparkles(c.g, 935, 420, 260, (t - T.i) * 4, 8, '#FFE38A'); }
-          YC.ticks(c.g, 1370, 150, 0.85, YC.count(t, SEVEN.map(x => x + 0.04)), t);
+            if (t < T.i + 0.4) GFX.sparkles(c.g, 935, 420, 200, (t - T.i) * 4, 8, '#FFE38A'); }
+          c.reset(); YC.ticks(c.g, 1460, 96, 0.75, YC.count(t, SEVEN.map(x => x + 0.04)), t);
         } },
       { at: T.silence, name: '"Silence.": the call frozen, the asker mid-hope, the frame drained', in: 'cut', push: { from: 1.0, to: 1.05 },
         draw(c) {

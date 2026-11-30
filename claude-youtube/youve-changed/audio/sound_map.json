@@ -528,14 +528,14 @@
    "gap": 0.42
   },
   "ring_pickup": {
-   "file": "ring_pickup",
+   "file": "mobile_ring_pickup",
    "rel_db": -14,
    "align": "start",
    "class": "story"
   },
   "ring_once": {
-   "file": "ring_once",
-   "rel_db": -15.5,
+   "file": "mobile_ring",
+   "rel_db": -14,
    "align": "start",
    "class": "story"
   },
@@ -659,8 +659,8 @@
    "class": "story"
   },
   "gavel": {
-   "file": "gavel_judge",
-   "rel_db": -7,
+   "file": "gavel_bang",
+   "rel_db": -6,
    "align": "start",
    "class": "impact"
   },
@@ -824,9 +824,10 @@
   },
   "chalk_x": {
    "file": "chalk_x",
-   "rel_db": -7,
+   "rel_db": -13,
    "align": "start",
-   "class": "impact"
+   "class": "story",
+   "after_speech": 0.6
   },
   "pen_cross": {
    "file": "chalk",
@@ -962,11 +963,13 @@
  },
  "cues_why": {
   "levels": "Story effects (the ring, the dream, the crickets, the curtains, the stage dings, the glitch, the feature chime, the spotlight, the search, the chat, the ATM, the slump, the flips, the frost, the sofa, the shimmer, the gasps, the update chime, the lock, the scroll, the crumple, the flood, the silent switch, the sigh) sit about 12-15 dB under the voice as heard, loud enough for phone speakers; pops, whooshes, card lands, clicks and UI ticks stay 20 dB or more under (build_mix.py reports both).",
-  "impacts": "Impacts and gag hits (class impact: the stamps, the gavel, the ATM going offline, the dream popping, THE OLD DEAL torn, the zipped mouth, the chalk crosses, the swoon, the stings) sit about 9 dB under the voice as heard; one that would land on a stressed syllable is nudged up to 3 frames earlier or 4 later (mix.impact_nudge_s) rather than lowered. report.json lists each nudge.",
+  "impacts": "Impacts and gag hits (class impact: the stamps, the gavel, the ATM going offline, the dream popping, THE OLD DEAL torn, the zipped mouth, the pile crash, the swoon, the stings) sit about 9 dB under the voice as heard; one that would land on a stressed syllable is nudged up to 3 frames earlier or 4 later (mix.impact_nudge_s) rather than lowered. report.json lists each nudge.",
   "stage": "The stage meter: meter_lamp cycles one glockenspiel ding per stage climbing E-flat6, G6, B-flat6; on stage four the Engine's alarm 0.2 s later plays stage_4 (two dings on E-flat7), so the fourth lamp itself is muted (variant on the word 'four') rather than doubling it.",
   "bubble_pop": "On \"no, no\" (the dream) the bubble pop is the dream popping (dream_pop, an impact); anywhere else it is a small pop.",
   "stamp": "The stamps on '2016' and SUBSCRIPTION CANCELLED are the rubber stamp over a low thump; PERMISSION GRANTED is stamp_yes.",
-  "ring": "The Engine rings once on \"ring\" (ring_once, earshot's phone ring) and grabs the phone just after (pickup, a switch click); the draft's ring_pickup is both in one sound.",
+  "ring": "The Engine rings once on \"ring\" (mobile_ring: a synthesised ringtone burst over the vibration, cut off after 0.5 s; earshot's landline ring read as a doorbell in the review of preview 2) and grabs the phone just after (pickup, a switch click); the draft's ring_pickup is both in one sound.",
+  "gavel": "One solid wooden bang with a short room tail (gavel_bang), on \"changed\"; gavel_judge's four blows read as a typewriter in the review of preview 2.",
+  "chalk_cross": "The chalk crosses on the ladder sit with the story effects (about 14 dB under the voice), moved into the pause after \"mother.\" and \"boss.\" (after_speech), so they no longer mask \"Not your boss\" (review of preview 2, fix 7).",
   "mouth_sounds": "Every on-screen sound action plays: the yawn, the throat clear, the snore, the gasps, the huff and the sighs, each soft and placed in the narration's pauses where the Engine put them there. The narrator voices everyone, so no cameo speaks; the cousin's nod, the head scratch and the deadpan blink are tiny pops 26 dB under.",
   "tea_sip": "The tea sip is the cup's clink on its saucer, not a slurp: mouth sounds under the narrator read badly.",
   "silences": "No cue is silent on purpose. The two silences that are the jokes are the music's stop-downs (\"Silence.\" with its crickets, and \"The ATM went offline.\"); the effects still play in them."

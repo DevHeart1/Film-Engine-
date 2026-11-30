@@ -74,7 +74,11 @@
   };
   // the hero on the home sofa (seat sofaL | sofaM | sofaR), the coffee table drawn in front
   YC.sofa = function (c, so, fo, who) {
-    so = Object.assign({ tod: 'day' }, so || {}); c.set('home', so);
+    so = Object.assign({ tod: 'day' }, so || {});
+    // seated, he is framed from the knees up (the glass-topped coffee table below the frame), unless fo.crop is false
+    const a0 = c.anchor('home', (fo && fo.seat_at) || 'sofaL');
+    if (!(fo && fo.crop === false)) c.camera(Object.assign({ x: a0.x + 120, y: 480, zoom: 1.45 }, (fo && fo.cam) || {}));
+    c.set('home', so);
     const a = c.anchor('home', (fo && fo.seat_at) || 'sofaL');   // sofaL: his feet land under the middle of the coffee table, not past its end
     // the feet on the floor just behind the coffee table's front legs (y 948, short thighs), so the table drawn after him covers his shins
     const base = { x: a.x, y: 948, s: a.s || 1, seatAt: { x: a.x, y: a.y }, thigh: 118, face: 1, pose: 'sit_sofa', expr: 'neutral' };
@@ -107,6 +111,13 @@
     c.setFront('bedroom', Object.assign({}, so, o.sit ? { sitUp: true, duvet: 0.55 } : { duvet: 1, hump: 1 }));
     return f;
   };
+  // the courtroom dock's panel run down to the floor, drawn after the figure in it, so the dock stands on the floor instead of floating
+  YC.dockBase = function (c) {
+    if (!ART.hasSet('courtroom')) return; const g = c.g;
+    g.save(); rr(g, 228, 900, 332, 90, 4); inked(g, '#B0703E', 4.5); g.fillStyle = '#9A5F34'; g.fillRect(530, 902, 28, 86);
+    for (let i = 0; i < 6; i++) { rr(g, 262 + i * 46, 908, 22, 64, 3); inked(g, '#8B5331', 3); }
+    g.fillStyle = 'rgba(80,40,20,0.18)'; g.beginPath(); g.ellipse(394, 994, 190, 12, 0, 0, Math.PI * 2); g.fill(); g.restore();
+  };
   // the YES button on his chest: lit green, or switched off: an opaque dark-grey panel with a little unplugged cable (never see-through)
   YC.yesButton = function (g, x, y, s, on, press, t) {
     s = s || 1; on = clamp(on, 0, 1); press = clamp(press || 0, 0, 1);
@@ -119,6 +130,8 @@
     g.save(); g.translate(176 + 4 * Math.sin((t || 0) * 3), 160); rr(g, -14, -12, 28, 30, 6); inked(g, '#6B7078', 4); g.lineWidth = 4; g.strokeStyle = INK; g.beginPath(); g.moveTo(-6, 18); g.lineTo(-6, 30); g.moveTo(6, 18); g.lineTo(6, 30); g.stroke(); g.restore();
     g.restore();
   };
+  // a phone screen's entrance: a hard cut to the ground, the whole phone (scale 1) sliding up into frame
+  YC.phoneY = c => 540 + FILM.slide(c.t, c.shot.at, 900, 0.45, 'outCubic');
   // eyelines on a split-screen call: the phone at the ear away from the other panel, the face and eyes turned toward it
   YC.CALL_L = { face: -1, turn: -0.5, look: [-1, 0] };   // the person in the left panel, looking right
   YC.CALL_R = { face: 1, turn: -0.5, look: [-1, 0] };    // the person in the right panel, looking left
@@ -144,7 +157,7 @@
   };
   // the doorway with its silhouette (the kit draws the figure itself: o.figure {who, nod}, o.reveal 0..1), or the stand-in
   YC.doorway = function (c, o) {
-    o = o || {}; const fig = Object.assign({ who: 'stranger' }, o.figure || {});
+    o = o || {}; const fig = Object.assign({}, o.figure || {}); fig.who = ART.resolve(fig.who || 'secret') || fig.who || 'fb_sister.grown';
     if (ART.hasSet('doorway')) return c.set('doorway', { open: o.open == null ? 1 : o.open, light: o.light, figure: fig, reveal: o.reveal || 0, figureX: o.figureX, figureY: o.figureY, t: c.t });
     const r = c.set('doorway', o); const a = c.anchor('doorway', 'door', [960, 945, 0.95]);
     c.fig(fig.who, Object.assign({ x: o.figureX || a.x, y: o.figureY || a.y, s: (a.s || 0.95) * (fig.s || 1), face: 1, silhouette: 1 - (o.reveal || 0), expr: 'happy' }, fig));
