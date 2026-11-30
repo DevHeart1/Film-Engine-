@@ -265,11 +265,11 @@
   TOLD.say = (c, f, words, t0, t1, o) => YC.say(c, f, words, t0, t1, o);
 
   // ================================================================ cards (the kit's when it has them, else these stand-ins)
-  TOLD.card = function (c, name, o) { return TOLD.raw(c.g, name, Object.assign({ t: c.t }, o || {}), c.t); };
+  TOLD.card = function (c, name, o) { return TOLD.raw(c.g, name, Object.assign({}, o || {}), c.t); };   // o.t is the card's action (the kit's); the clock goes as o.time
   TOLD.raw = function (g, name, o, time) {
     const f = SK(name); g.save(); let r = null, done = false;
     if (f) { try { r = f(g, Object.assign({}, o, { time })) || null; done = true; } catch (e) { FILM.warn('SETS.' + name + ': ' + e.message); } }
-    if (!done && F[name]) { stoodSet('card ' + name); try { r = F[name](g, o) || null; } catch (e) { FILM.warn('TOLD.F.' + name + ': ' + e.message); } }
+    if (!done && F[name]) { stoodSet('card ' + name); try { r = F[name](g, Object.assign({ time }, o)) || null; } catch (e) { FILM.warn('TOLD.F.' + name + ': ' + e.message); } }
     g.restore(); return r;
   };
   const F = TOLD.F = {};
@@ -287,8 +287,9 @@
   // across the card at o.stampK; o.empty: no stops, NOTHING TO TRACK.
   TOLD.STOPS = ['ACCEPTED', 'BEDROOM', 'DEPARTED', 'OUT FOR DELIVERY', 'DELIVERED'];
   TOLD.SUBS = ['', '10:40 PM', 'church', '', ''];
+  TOLD.TIMES = ['', '10:40 PM', '', '', ''];
   F.tracking = function (g, o) {
-    if (!enter(g, o)) return; const t = o.t || 0, w = 900, rowH = 108, n = 5, h = 140 + n * rowH + 40;
+    if (!enter(g, o)) return; const t = o.time || 0, w = 900, rowH = 108, n = 5, h = 140 + n * rowH + 40;
     body(g, w, h, { band: C.teal, title: o.title || 'TRACKING UPDATE', titleSize: 64, bandH: 130 });
     const x0 = -w / 2 + 80, y0 = -h / 2 + 130 + 30 + rowH / 2, labels = o.labels || TOLD.STOPS, subs = o.subs || TOLD.SUBS;
     if (o.empty) {
@@ -322,11 +323,11 @@
     const pk = clamp(o.stampK == null ? (o.stamp ? 1 : 0) : o.stampK, 0, 1);
     if (o.stamp && pk > 0) { const st = FILM.stamp(pk * 0.6, 0.12); g.save(); g.translate(st.dx + 210, 250 + st.dy); g.scale(st.s, st.s); g.globalAlpha *= st.a;
       g.save(); g.rotate(-0.16); g.fillStyle = 'rgba(255,248,236,0.9)'; rr(g, -250, -80, 500, 250, 26); g.fill(); g.restore();
-      GFX.stamp(g, 0, 0, { text: 'CONTENTS', size: 76, rot: -0.16 }); GFX.stamp(g, 18, 96, { text: 'CHANGED', size: 76, rot: -0.16, seed: 3 }); g.restore(); }
+      const sl = String(o.stamp).split('\n'); sl.forEach((ln, i) => GFX.stamp(g, i * 18, i * 96, { text: ln, size: 76, rot: -0.16, seed: i })); g.restore(); }
   };
   // ---- the vault door: a huge round steel door in its frame, o.open 0 shut .. 1 wide open (hinged at the left), o.spin turns the wheel
   F.vault = function (g, o) {
-    if (!enter(g, o)) return; const R = 380, lw = LW() + 1, open = clamp(o.open || 0, 0, 1), spin = o.spin || 0;
+    if (!enter(g, o)) return; const R = 380, lw = LW() + 1, sp = clamp(o.spin || 0, 0, 1), open = sp > 0 ? ease.outBack(sp, 1.4) : clamp(o.open != null ? o.open : 1 - (o.t == null ? 1 : o.t), 0, 1), spin = sp * 9 + (o.time || 0) * 0.2;
     rr(g, -R - 70, -R - 70, 2 * R + 140, 2 * R + 140, 40); inked(g, '#6B7480', lw); rr(g, -R - 40, -R - 40, 2 * R + 80, 2 * R + 80, 30); inked(g, '#7E8892', 4);
     ell(g, 0, 0, R + 6, R + 6); inked(g, '#2B2F36', lw);
     if (open > 0.02) { // the dark inside: shelves with papers
@@ -340,6 +341,7 @@
     g.restore();
     // the hinges
     for (const yy of [-R * 0.55, R * 0.55]) { rr(g, -R - 40, yy - 40, 60, 80, 10); inked(g, '#59616C', 4); }
+    if (sp > 0.2) TOLD.papers(g, 60, -40, 1, (sp - 0.2) / 0.8, o.time || 0);
   };
   // ---- the line-up wall: a full-frame backdrop (dark wall, height lines and numbers); draw it like a set
   F.lineup = function (g, o) {
@@ -352,9 +354,9 @@
   F.busStop = function (g, o) {
     const s = o.scale || 1, k = o.k == null ? 1 : clamp(o.k, 0, 1); if (k <= 0) return; g.translate(o.x || 0, o.y || 0); g.scale(s, s * (0.35 + 0.65 * ease.outBack(k, 2))); g.globalAlpha *= clamp(k * 4, 0, 1);
     rr(g, -12, -560, 24, 560, 10); inked(g, '#9AA0A6', LW()); ell(g, 0, 0, 60, 12); g.fillStyle = 'rgba(80,40,20,0.2)'; g.fill();
-    g.save(); g.translate(0, -560); g.rotate(Math.sin((o.t || 0) * 2.2) * 0.03);
+    g.save(); g.translate(0, -560); g.rotate(Math.sin((o.time || 0) * 2.2) * 0.03);
     rr(g, -170, -150, 340, 230, 30); inked(g, '#E5534B', LW()); rr(g, -150, -132, 300, 194, 22); inked(g, '#FFFFFF', 4);
-    const lab = String(o.label || 'LAST STOP').split(' '); lab.forEach((wd, i) => text(g, wd, 0, -80 + i * 68 + (lab.length === 1 ? 30 : 0), { size: 60, weight: 900, color: '#C0364A' }));
+    const lab = String(o.text || o.label || 'LAST STOP').split(' '); lab.forEach((wd, i) => text(g, wd, 0, -80 + i * 68 + (lab.length === 1 ? 30 : 0), { size: 60, weight: 900, color: '#C0364A' }));
     g.restore();
   };
   // ---- the newspaper: masthead, a big headline, a picture (o.picture(g, x, y, w, h)) and column lines
@@ -377,7 +379,7 @@
   };
   // ---- the drawer: a little chest; the top drawer slides out by o.open; o.inside(g, x, y) draws what sits in it; o.lock 0..1 clicks
   F.drawer = function (g, o) {
-    if (!enter(g, o)) return; const lw = LW() + 1, op = clamp(o.open || 0, 0, 1);
+    if (!enter(g, o)) return; const lw = LW() + 1, tt = o.t == null ? null : clamp(o.t, 0, 1), op = tt == null ? clamp(o.open || 0, 0, 1) : 1 - seg(tt, 0, 0.55); if (o.content && !o.inside) o.inside = (g2, x, y) => o.content(g2, x, y, 1); if (tt != null) o.lock = seg(tt, 0.6, 0.8);
     rr(g, -330, -260, 660, 560, 16); inked(g, '#B07A55', lw); rr(g, -360, -290, 720, 50, 12); inked(g, '#C98A55', lw);
     for (let i = 1; i < 3; i++) { rr(g, -290, -220 + i * 170, 580, 140, 10); inked(g, '#C98A55', 4); rr(g, -50, -160 + i * 170, 100, 24, 12); inked(g, '#7A4E36', 3); }
     // the open drawer: the box comes forward (lower and bigger), with its inside visible
@@ -392,7 +394,7 @@
   // ---- the delivery van (side view, facing o.face): EXPRESS on its side, back doors (o.doors 0..1 open), wheels turning (o.spin).
   // (x, y) = the ground under its middle; returns {back: [x, y]} (the back opening, in the card's space)
   F.van = function (g, o) {
-    const s = o.scale || 1, f = o.face || 1, lw = LW() + 1, sp = o.spin || 0; g.translate(o.x || 960, o.y || 900); g.scale(s * f, s);
+    const s = o.scale || 1, f = o.facing || o.face || 1, lw = LW() + 1, sp = o.spin != null ? o.spin : (o.time || 0) * 12 * (o.speed || 0); if (o.door != null && o.doors == null) o.doors = o.door; g.translate(o.x || 960, o.y || 900); g.scale(s * f, s);
     ell(g, 0, 4, 470, 22); g.fillStyle = 'rgba(80,40,20,0.2)'; g.fill();
     rr(g, -440, -400, 640, 330, 26); inked(g, '#FFFFFF', lw); g.beginPath(); g.moveTo(200, -330); g.lineTo(330, -320); g.lineTo(430, -200); g.lineTo(440, -70); g.lineTo(200, -70); g.closePath(); inked(g, '#F5A454', lw);
     g.beginPath(); g.moveTo(230, -300); g.lineTo(320, -292); g.lineTo(396, -200); g.lineTo(230, -200); g.closePath(); inked(g, '#BFE3F2', 4);
@@ -401,33 +403,35 @@
     // speed stripes
     for (let i = 0; i < 3; i++) line(g, -400 + i * 40, -200 + i * 0, -300 + i * 40, -200, 0.1);
     // the back doors at the rear (-440): swing open outward
-    const dk = clamp(o.doors || 0, 0, 1); if (dk > 0) { rr(g, -440, -390, 40, 310, 6); g.fillStyle = '#3B414B'; g.fill(); g.save(); g.translate(-440, -235); g.scale(1, 1); rr(g, -150 * dk, -155, 150 * dk, 310, 8); inked(g, '#F2F2F2', 4); g.restore(); }
+    const dk = clamp(o.doors || 0, 0, 1); if (dk > 0 && o.content) o.content(g, -440, -150, 1); if (dk > 0) { rr(g, -440, -390, 40, 310, 6); g.fillStyle = '#3B414B'; g.fill(); g.save(); g.translate(-440, -235); g.scale(1, 1); rr(g, -150 * dk, -155, 150 * dk, 310, 8); inked(g, '#F2F2F2', 4); g.restore(); }
     for (const wx of [-300, 280]) { ell(g, wx, -60, 70, 70); inked(g, '#3D3F48', lw); ell(g, wx, -60, 32, 32); inked(g, '#C9CED4', 4); g.save(); g.translate(wx, -60); g.rotate(sp); line(g, -26, 0, 26, 0, 5); line(g, 0, -26, 0, 26, 5); g.restore(); }
     return { back: [-440, -240] };
   };
   // ---- the delivery scooter: (x, y) = the ground under it; returns {seat: [x, y]} in the caller's space
   F.scooter = function (g, o) {
-    const s = o.scale || 1, f = o.face || 1, lw = LW(), sp = o.spin || 0; g.translate(o.x || 960, o.y || 900); g.scale(s * f, s);
+    const s = o.scale || 1, f = o.facing || o.face || 1, lw = LW(), sp = o.spin != null ? o.spin : (o.time || 0) * 14; g.translate(o.x || 960, o.y || 900); g.scale(s * f, s);
     ell(g, 0, 4, 260, 16); g.fillStyle = 'rgba(80,40,20,0.2)'; g.fill();
     for (const wx of [-170, 180]) { ell(g, wx, -60, 60, 60); inked(g, '#3D3F48', lw); ell(g, wx, -60, 26, 26); inked(g, '#C9CED4', 4); g.save(); g.translate(wx, -60); g.rotate(sp); line(g, -22, 0, 22, 0, 4); line(g, 0, -22, 0, 22, 4); g.restore(); }
     g.beginPath(); g.moveTo(-230, -110); g.quadraticCurveTo(-200, -190, -60, -170); g.lineTo(60, -130); g.lineTo(120, -130); g.lineTo(150, -230); g.lineTo(190, -230); g.lineTo(200, -80); g.lineTo(-120, -70); g.closePath(); inked(g, '#E5534B', lw);
     line(g, 170, -230, 150, -330, 9); line(g, 120, -330, 190, -330, 9); rr(g, -250, -230, 150, 110, 14); inked(g, '#F4BF54', lw); g.save(); g.scale(f, 1); text(g, '→', f > 0 ? -175 : 175, -176, { size: 64, weight: 900, color: '#FFFFFF' }); g.restore();
-    const seat = [-60 * f * s + (o.x || 960), (o.y || 900) - 175 * s]; return { seat };
+    if (o.content) o.content(g, -175, -232, 1);
+    const seat = [-60 * f * s + (o.x || 960), (o.y || 900) - 175 * s]; return { seat, rack: { x: (o.x || 960) - 175 * f * s, y: (o.y || 900) - 232 * s, s } };
   };
   // ---- the warning sign: a yellow triangle with "!" on a post, swinging (o.swing 0..1)
   F.warningSign = function (g, o) {
-    if (!enter(g, o)) return; const sw = Math.sin((o.t || 0) * 5) * 0.06 * (o.swing == null ? 1 : o.swing) * Math.exp(-((o.t || 0) % 100) * 0);
+    if (!enter(g, o)) return; const sw = Math.sin((o.time || 0) * 5) * 0.06 * (o.swing == null ? 1 : o.swing);
     rr(g, -14, 100, 28, 420, 10); inked(g, '#9AA0A6', LW()); g.save(); g.translate(0, 120); g.rotate(sw); g.translate(0, -120);
     g.beginPath(); g.moveTo(0, -330); g.lineTo(330, 230); g.lineTo(-330, 230); g.closePath(); g.lineJoin = 'round'; g.lineWidth = 56; g.strokeStyle = INK; g.stroke(); g.lineWidth = 44; g.strokeStyle = '#F4BF54'; g.stroke(); g.fillStyle = '#F4BF54'; g.fill();
     text(g, '!', 0, 30, { size: 300, weight: 900 }); g.restore();
   };
   // ---- the shop-name board: o.name ('' = blank, an empty line), hanging on two chains, swinging
   F.nameSign = function (g, o) {
-    if (!enter(g, o)) return; const sw = Math.sin((o.t || 0) * 2.5) * 0.03 * (o.swing == null ? 1 : o.swing), w = 940, h = 230;
+    if (!enter(g, o)) return; const sw = Math.sin((o.time || 0) * 2.5) * 0.03 * (o.swing == null ? 1 : o.swing), w = 940, h = 230;
     for (const sd of [-1, 1]) line(g, sd * (w / 2 - 80), -h / 2 - 200, sd * (w / 2 - 80), -h / 2, 5, '#59616C');
     g.save(); g.rotate(sw); rr(g, -w / 2 + 10, -h / 2 + 14, w, h, 24); g.fillStyle = 'rgba(28,28,28,0.2)'; g.fill(); rr(g, -w / 2, -h / 2, w, h, 24); inked(g, '#C98A55', LW() + 1); rr(g, -w / 2 + 24, -h / 2 + 24, w - 48, h - 48, 14); inked(g, '#E8B47C', 4);
-    if (o.name) YC.lines(g, o.name, 0, 4, w - 100, 96, '#5A3A22'); else { g.save(); g.setLineDash([30, 22]); line(g, -300, 40, 300, 40, 9, '#8A5A35'); g.restore(); text(g, '?', 0, -10, { size: 110, weight: 900, color: 'rgba(90,58,34,0.35)' }); }
+    const nm = o.text != null ? o.text : o.name; if (nm) YC.lines(g, nm, 0, 4, w - 100, 96, '#5A3A22'); else { g.save(); g.setLineDash([30, 22]); line(g, -300, 40, 300, 40, 9, '#8A5A35'); g.restore(); text(g, '?', 0, -10, { size: 110, weight: 900, color: 'rgba(90,58,34,0.35)' }); }
     g.restore();
+    const tk = clamp(o.tumbleweed || 0, 0, 1); if (tk > 0 && tk < 1) { const gy = o.groundY == null ? 330 : o.groundY; TOLD.tumbleweed(g, lerp(-1300, 1300, tk), gy - 90 - Math.abs(Math.sin(tk * 12)) * 60, 1.2, tk * 16); }
   };
 
   // ================================================================ the running gag: every tracking update the same shot
@@ -440,8 +444,10 @@
     if (o.left) o.left(c);
     const y = 545 + FILM.slide(t, t0, 1000, 0.5, 'outCubic');
     const lit = o.empty ? 0 : (o.lit - 1) + seg(t, o.litAt == null ? t0 + 0.55 : o.litAt, (o.litAt == null ? t0 + 0.55 : o.litAt) + 0.32);
-    TOLD.card(c, 'tracking', { x: TOLD.TRACK_X, y, scale: o.scale || 1, lit, seal: o.seal, sealK: o.sealAt == null ? null : seg(t, o.sealAt - 0.05, o.sealAt + 0.4),
-      stamp: o.stamp, stampK: o.stampAt == null ? null : seg(t, o.stampAt - 0.05, o.stampAt + 0.4), empty: !!o.empty, emptyK: o.emptyAt == null ? 1 : seg(t, o.emptyAt, o.emptyAt + 0.4), labels: o.labels, subs: o.subs });
+    // the stops still to come stay blank (the gag: nobody knows the next stop until it lights)
+    const stops = TOLD.STOPS.map((l, i) => i < (o.lit || 0) ? { label: l, time: TOLD.TIMES[i] } : { label: '', time: '' });
+    TOLD.card(c, 'tracking', { x: TOLD.TRACK_X, y, scale: o.scale || 1, lit, time: t, seal: o.seal, sealK: o.sealAt == null ? null : seg(t, o.sealAt - 0.05, o.sealAt + 0.4),
+      stamp: o.stamp, stampK: o.stampAt == null ? null : seg(t, o.stampAt - 0.05, o.stampAt + 0.4), empty: !!o.empty, stops, emptyK: o.emptyAt == null ? 1 : seg(t, o.emptyAt, o.emptyAt + 0.4), labels: o.labels, subs: o.subs });
   };
   // the split-screen call, eyelines toward the other panel (YC's)
   TOLD.CALL_L = YC.CALL_L; TOLD.CALL_R = YC.CALL_R;

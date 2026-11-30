@@ -55,8 +55,14 @@ FIXES = [(r'^traveled', 'travelled')]   # single words: British (Nigerian) spell
 # candidate wordings (each model's log-probability of the text given the clip), and with a phoneme recogniser
 # (wav2vec2-lv-60-espeak-cv-ft): frame posteriors, and CTC scores of candidate phoneme strings.
 SPOKEN = [
+    ('says, are you even', 'says, Ugh, are you even', [(29.84, 30.26), (30.26, 30.62), (30.62, 30.76), (30.76, 30.92), (30.92, 31.14)],
+     'large-v3-turbo on the whole take writes "says, ugh, are you even asking"; small.en drops it. The phonemes have '
+     '"ʌ x" at 30.28-30.40 before the "ɑːɹ" of "are" at 30.68: the friend\'s mock-offended "Ugh"'),
+    ("you're marrying", 'you are marrying', None,
+     'large-v3-turbo writes "you are marrying"; the phonemes are "j uː ɑːɹ m æ ɹ i ɪ ŋ", two vowels, where his '
+     '"your" is one ("j ɔːɹ")'),
     ('I wanna tell', 'I want to tell', None,
-     'phonemes "aɪ w ʌ n t ə": the t is spoken, so "want to", not "wanna"'),
+     'large-v3-turbo writes "I want to"; the phonemes are "aɪ w ʌ n t ə": the t is spoken'),
     ('so it is knockout.', 'so it does not go out.', None,
      'small.en and medium.en write "so it is knockout" on the take, and both medium.en and large-v3-turbo write '
      '"so it does knock out" on the clip 58.3-63.1. The phonemes are "s oʊ ɪ ɾ ɪ z n ɑː k aʊ t": a short "not" vowel, '

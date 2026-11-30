@@ -13,9 +13,11 @@
 # British (Nigerian) spelling, as the series: "travelled", "Mum". The steps are "One." "Two." "Three." in
 # words; "100%" and "10:40 p.m." stay figures.
 #
-# Corrected by ear (Whisper small.en heard otherwise; checked on clips with medium.en and large-v3-turbo and a
-# phoneme recogniser, see SPOKEN in the tool): "I want to tell" (not "wanna"), "so it does not go out" (not
-# "so it is knockout"; to confirm with the author), "10:40 p.m." (not "1040 p .m."), "Mum" (not "Mom").
+# Corrected by ear (Whisper small.en heard otherwise; checked with large-v3-turbo on the whole take, with
+# medium.en and large-v3-turbo on clips, and with a phoneme recogniser; see SPOKEN in the tool): "Ugh, are you
+# even asking" (small.en drops the "Ugh"), "I want to tell" (not "wanna"), "you are marrying" (not "you're"),
+# "so it does not go out" (not "so it is knockout"; to confirm with the author), "10:40 p.m." (not
+# "1040 p .m."), "Mum" (not "Mom").
 # "but but" at 73 s was a window-seam duplicate and is dropped in tools/vo_edit.py.
 
 You told only one person, / just one.
@@ -29,7 +31,7 @@ Nobody knows.
 You have not even told your mirror.
 But it is heavy, / so you call your best friend.
 "I want to tell you something. / Swear it stays with you."
-Your friend says, / "Are you even asking? I am a vault."
+Your friend says, / "Ugh, are you even asking? I am a vault."
 Tracking update: package accepted. / Handler swears 100%.
 That night, your friend is in the bedroom / with their spouse,
 and they say five little words:
@@ -55,7 +57,7 @@ Your phone rings. It is your mother.
 "Nobody. A bird."
 Tracking update: out for delivery.
 Your mother continues, / "I heard you quit your job,
-and you bought a shop, / and you're marrying the supplier."
+and you bought a shop, / and you are marrying the supplier."
 You wanted to quit your job. / That was the whole plan.
 Somewhere between the bedroom / and the church,
 you got a shop and a husband.

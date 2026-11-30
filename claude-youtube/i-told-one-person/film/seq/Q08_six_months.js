@@ -39,29 +39,29 @@
       { at: T.six, name: 'a calendar flips to month six', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05 },
         draw(c) { const t = c.t; YC.ground(c, 'cream'); TOLD.card(c, 'calendar', { x: 960, y: 540, scale: 1.0, from: 1, to: 6, t: seg(t, T.six + 0.1, T.later + 0.6), unit: 'MONTH', k: YC.k(t, T.six - 0.05, 0.3) }); } },
       { at: T.you, name: 'your own little shop, its name on the board; you behind the counter', in: 'cut', push: { from: 1.0, to: 1.08, x: 1000, y: 520 },
-        draw(c) { const t = c.t; shopWith(c, {}, { expr: 'happy', turn: 0.1, look: [0, 0], blinks: [T.own + 0.4] }); } },
+        draw(c) { const t = c.t; c.camera({ x: 920, y: 520, zoom: 1.22 }); shopWith(c, {}, { expr: 'happy', turn: 0.1, look: [0, 0], blinks: [T.own + 0.4] }); } },
       { at: T.your, name: 'the door swings, the bell rings: your first customer walks in, smiling', in: 'cut', push: { from: 1.0, to: 1.04, x: 1100, y: 540 },
         draw(c) {
           const t = c.t, door = seg(t, T.your, T.your + 0.4) * (1 - seg(t, T.walks + 0.6, T.walks + 1.0)), ring = seg(t, T.your + 0.15, T.your + 1.4);
           shopWith(c, { door, ring }, { expr: 'happy', turn: 0.5, look: [1, 0] }, r => {
             const en = c.anchor('shop', 'enter', [2100, 985, 0.7]), cu = c.anchor('shop', 'customer', [800, 985, 0.7]);
-            const wk = FILM.walk(t, T.your + 0.1, T.walks + 0.9, en.x, cu.x + 120, { s: cu.s || 0.7 });
+            const wk = FILM.walk(t, T.your + 0.1, T.walks + 0.9, en.x, 1130, { s: cu.s || 0.7 });
             c.fig('stranger', { x: wk.x, y: cu.y, s: cu.s || 0.7, face: -1, pose: wk.moving ? 'walk' : 'wave', walk: wk.walk, expr: 'happy', turn: 0.4, look: [1, 0] });
           });
         } },
       { at: T.calm, name: 'you, calm and content behind your counter, as your first customer pays', in: 'cut', push: { from: 1.0, to: 1.06, x: 1000, y: 460 },
         draw(c) {
-          const t = c.t; c.camera({ x: 1000, y: 470, zoom: 1.45 });
-          shopWith(c, {}, { expr: t > T.nobody ? 'serene' : 'happy', turn: 0.45, look: [-1, 0.1], nod: FILM.nod(t, [T.ready]) * 0.3, blinks: [T.calm + 0.6, T.until + 0.3] }, r => {
+          const t = c.t; c.camera({ x: 990, y: 540, zoom: 1.45 });
+          shopWith(c, {}, { expr: t > T.nobody ? 'serene' : 'happy', turn: 0.5, look: [1, 0.05], nod: FILM.nod(t, [T.ready]) * 0.3, blinks: [T.calm + 0.6, T.until + 0.3] }, r => {
             const cu = c.anchor('shop', 'customer', [800, 985, 0.7]);
-            TOLD.fig(c, 'stranger', { x: cu.x, y: cu.y, s: cu.s || 0.7, face: 1, hold: t > T.until - 0.3 ? 'money_out' : null, expr: 'happy', turn: 0.4, look: [1, -0.1] });
+            TOLD.fig(c, 'stranger', { x: 1130, y: cu.y, s: cu.s || 0.7, face: -1, hold: t > T.until - 0.3 ? 'money_out' : null, expr: 'happy', turn: 0.5, look: [1, -0.1] });
           });
         } },
       { at: T.tracking, name: 'tracking update: the card is empty, NOTHING TO TRACK; the drawer from step two, still locked, snoring softly', in: 'cut', push: { from: 1.0, to: 1.04 },
         draw(c) {
           const t = c.t;
           TOLD.track(c, { empty: true, emptyAt: T.nothing, left(cc) {
-            TOLD.card(cc, 'drawer', { x: 430, y: 690, scale: 0.6, open: 0, lock: 1 });
+            TOLD.card(cc, 'drawer', { x: 430, y: 700, scale: 0.6, t: 1, prop: true });
             const Z = global_zzz(); if (Z) Z(cc.g, 560, 420, t, { s: 1.1 });
           } });
         } },

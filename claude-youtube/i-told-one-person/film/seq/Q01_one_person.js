@@ -57,8 +57,8 @@
           const t = c.t; c.set('street', { t });
           TOLD.you(c, { x: 900, y: 985, s: 0.84, face: 1, pose: 'stand', expr: 'deadpan', turn: 0.05, look: [0, t > T.business2 + 0.3 ? -0.6 : 0], blinks: [T.not + 0.2, T.yet + 0.5], nod: -0.1 });
           const dy = FILM.slide(t, T.business2 - 0.05, -520, 0.5, 'outBack');
-          TOLD.card(c, 'nameSign', { x: 900, y: 175 + dy, scale: 0.95, name: '', k: t > T.business2 - 0.05 ? 1 : 0 });
-          const u = seg(t, T.yet - 0.15, T.yet + 1.5); if (u > 0 && u < 1) { const x = lerp(2100, -200, u); TOLD.tumbleweed(c.g, x, 950 - Math.abs(Math.sin(u * 12)) * 60, 1.15, -u * 16); }
+          // the sign with no name yet; on "yet" a tumbleweed rolls under it
+          TOLD.card(c, 'nameSign', { x: 900, y: 175 + dy, scale: 0.95, text: '', k: t > T.business2 - 0.05 ? 1 : 0, tumbleweed: seg(t, T.yet - 0.15, T.yet + 1.5), groundY: (975 - 175) / 0.95 });
         } },
     ],
   });

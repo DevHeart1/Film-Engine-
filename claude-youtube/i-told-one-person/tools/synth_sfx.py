@@ -131,6 +131,27 @@ For the Engine's names: ring_once (earshot phone/ring, 0.45 s), pickup (earshot 
 steps), yawn, drum_roll (earshot drum/roll), throat_clear (an "ahem", earshot cough/person), chalk, chalk_stroke, chalk_x
 (earshot pencil/write), sad_note (harp C5 -> G4), tiny_cannon (earshot cork/bottle), warm_chord (a harp strum of E-flat major).
 
+New for I Told One Person (`--told` renders only these and merges them into plan.json; the music is in E-flat major
+again, so the tonal ones are too):
+track_ding      the tracking update (five or six times): a quick rising FM bell arpeggio E-flat6 G6 B-flat6, 70 ms apart
+whisper         a whisper swish: a soft, warm breath of air (band-pass 450 Hz -> 2 kHz -> 550 Hz, 0.65 s, low-passed at 5 kHz)
+vault_clunk     the friend's vault door swinging shut: a heavy whoosh, a heavy door slam 5 semitones down, a low boom, a bolt latch
+vault_spin      the vault door spinning open far too easily: earshot bicycle/freewheel 3 semitones up (a free-spinning dial)
+paper_flurry    papers flying out: earshot cloth/flag 4 semitones up (fluttering sheets) and a page flap
+tiptoe          the parcel tiptoeing out: staccato pizzicato G3 C4 G3 D4 G3 E-flat4 D4 C4, 0.18 s apart
+organ_chord     the prayer group: a soft organ chord of E-flat major (E-flat3 B-flat3 E-flat4 G4 B-flat4) in a small hall
+bird_flutter    "Nobody. A bird.": a robin's chirps and its wings (earshot chirp/robin, wings/flap 3 semitones up)
+scooter         the parcel on the delivery scooter: earshot motorcycle/pass 2 semitones up, 2.8 s around its pass
+van_zoom        the EXPRESS van zooming off: the second half of earshot pass/car, 3 semitones up, 2 s
+window_open, door_pop, street_open   the street's windows and doors popping open (earshot window/open, door/opening)
+drawer_lock     the parcel locked in a drawer: earshot close/drawer then lock/latch
+shop_bell       the first customer walks in: earshot bell/shop (take 2)
+tumbleweed      "you do not have a business yet": a lonely wind howling (earshot wind/window) with a dry tumbleweed rustle
+mirror_shimmer  the bathroom mirror: earshot shine/sweep, a shimmer sweeping across
+clock_spin      the wall clock's hands spinning from nine to six: earshot whoosh/spin, 1.4 s
+toy_horn        the PLAN scroll thumbing a ride: a small horn beeping twice (earshot car_horn/honk 7 semitones up)
+boing, drawer_open, drawer_close   for the Engine's names: a cartoon spring on B-flat3; earshot open/drawer, close/drawer
+
 Every pick was ranked with earshot against its description and alternatives (audio/sfx/check.json; the variants that
 lost are listed in audio/README.md). The chosen Stable Audio takes (tools/sfx_gen.py, audio/gen_plan.json) are kept
 raw as FLAC in audio/gen/ (fresh .wav takes are gitignored); TAKES says which take and window each finished sound is. Without the raw take, the
@@ -259,9 +280,9 @@ def main():
         sf.write(os.path.join(OUT, name + '.flac'), x.astype(np.float32), SR, subtype='PCM_24', format='FLAC')
         plan[name] = {'source': src, 'licence': lic, 'how': how, 'dur_s': round(len(x) / SR, 3)}
 
-    if '--new' in sys.argv:                  # only You've Changed's new effects, merged into the existing plan
+    if '--new' in sys.argv or '--told' in sys.argv:   # only one video's new effects, merged into the existing plan
         pj = os.path.join(OUT, 'plan.json'); plan.update(json.load(open(pj)) if os.path.exists(pj) else {})
-        youve_changed(W)
+        (told if '--told' in sys.argv else youve_changed)(W)
         json.dump(plan, open(pj, 'w'), indent=1)
         print('wrote', len(plan), 'entries in plan.json'); return
 
@@ -438,6 +459,8 @@ def main():
     firstborn(W, onset_trim)
     # ---- new for You've Changed ----
     youve_changed(W)
+    # ---- new for I Told One Person ----
+    told(W)
 
     json.dump(plan, open(os.path.join(OUT, 'plan.json'), 'w'), indent=1)
     print('wrote', ', '.join(f"{k} ({v['dur_s']} s)" for k, v in plan.items()))
@@ -760,6 +783,115 @@ def youve_changed(W):
       'tail (filtered noise, RT 0.35 s, -13 dB): one solid wooden bang', ES_SRC, ES_LIC)
     W('warm_chord', ring_to(played('harp', [(0, 'Eb4', 0.6), (0.03, 'Bb4', 0.65), (0.06, 'Eb5', 0.7), (0.09, 'G5', 0.75), (0.12, 'Bb5', 0.7)], vel=0.45), 2.0),
       "a harp strum of E-flat major (E-flat4 B-flat4 E-flat5 G5 B-flat5, 30 ms apart; earshot's real harp), 2.0 s", ES_SRC, ES_LIC)
+
+
+def told(W):
+    """I Told One Person's new effects. Each was ranked with earshot over its alternatives (audio/README.md lists the
+    losers); the music is in E-flat major again, so the tonal ones are in E-flat major too."""
+    from scipy.signal import fftconvolve
+    lib = lambda n: sf.read(os.path.join(OUT, n + '.flac'), dtype='float64')[0]
+    ring_to = lambda x, d: fade(x[: int(d * SR)], 0.0005, min(0.6, d / 3))
+    one = lambda s, **k: es(s, 1, 1, **k)                 # earshot's first take of a design, seed 11
+
+    def played_d(voice, notes_, vel=0.6, seed=7):
+        """as played(), but each note may carry its own length: [(t, note, velocity share, seconds)]"""
+        from earshot.synth import phrase
+        from earshot.forge import knobs
+        return phrase.play([(n[0], knobs.hz(n[1])) + tuple(n[2:]) for n in notes_], voice, np.random.default_rng(seed), vel=vel).mean(axis=1)
+
+    def room(x, rt, wet, seed=4):
+        """a small hall: filtered noise decaying over rt s (RT60), convolved, mixed wet against the dry peak"""
+        r = np.random.default_rng(seed); n = int(rt * 1.2 * SR); tt = np.arange(n) / SR
+        ir = lp(hp(r.standard_normal(n) * np.exp(-6.91 * tt / rt), 200), 6000); ir[: int(0.015 * SR)] *= np.linspace(0, 1, int(0.015 * SR))
+        tail = fftconvolve(x, ir)[: len(x) + n]; y = np.zeros(len(x) + n); y[: len(x)] += x
+        y[: len(tail)] += wet * tail / (np.max(np.abs(tail)) + 1e-12) * np.max(np.abs(x)); return y
+
+    # the tracking update: a quick rising FM bell arpeggio (81 % 'a pleasant notification ding', 14 % a doorbell; glockenspiel
+    # and celesta pairs, a kalimba pair, earshot's coin/bright and single dings read as a doorbell or an error sound)
+    W('track_ding', ring_to(played('fm_bell', [(0, 'Eb6', 0.7), (0.07, 'G6', 0.85), (0.14, 'Bb6', 1.0)], vel=0.45), 1.2),
+      "earshot's FM bell, E-flat6 G6 B-flat6, 70 ms apart, ringing 1.2 s: the tracking update", ES_SRC, ES_LIC)
+    # the whisper swish: a soft warm breath of air. Formant-filtered noise "whispers" read as a snake hissing or crisp hi-hats
+    # and would only crowd the narrator's own voice; a smooth breath is the gesture, the picture is the whisper
+    W('whisper', fade(lp(swept_air(0.65, [450, 1200, 2000, 1100, 550], 1.7, 17, 0.45), 5000), 0.01, 0.08),
+      'air through a band-pass sweeping 450 Hz -> 2 kHz -> 550 Hz, 0.65 s, low-passed at 5 kHz: a soft breath, the whisper')
+    # the vault door: whoosh, slam, boom, bolt (99 % 'a heavy metal vault door slamming shut and locking', z +3.6)
+    x = np.zeros(int(2.0 * SR)); place(x, norm(one('whoosh/heavy')) * 0.5, 0.0)
+    place(x, norm(varispeed(one('door/slam'), -5)), 0.42); place(x, norm(lp(one('boom/heavy'), 300)) * 0.5, 0.42)
+    place(x, norm(varispeed(one('lock/latch'), -7)) * 0.6, 0.8)
+    W('vault_clunk', fade(x, 0.01, 0.4), 'earshot whoosh/heavy (-6 dB), door/slam 5 semitones down at 0.42 s with boom/heavy low-passed at 300 Hz '
+      '(-6 dB), lock/latch 7 semitones down at 0.8 s (-4.4 dB): a heavy vault door swung shut and bolted', ES_SRC, ES_LIC)
+    # the over-easy spin: a free-spinning dial (100 % 'a metal dial spinning fast, clicking', z +4.4; a ratchet read as a rattlesnake)
+    W('vault_spin', fade(varispeed(one('bicycle/freewheel'), 3)[: int(1.4 * SR)], 0.01, 0.2),
+      'earshot bicycle/freewheel 3 semitones up by varispeed, 1.4 s: the vault dial spinning far too freely', ES_SRC, ES_LIC)
+    # papers flying (97 % 'papers flying and fluttering'; page turns alone read as fire crackling)
+    x = np.zeros(int(1.5 * SR)); place(x, norm(varispeed(one('cloth/flag'), 4)[: int(1.0 * SR)]) * 0.7, 0.0)
+    place(x, fade(lp(es('page/turn', 1)[: int(0.5 * SR)], 7000), 0.003, 0.1) * 0.8, 0.3)
+    W('paper_flurry', fade(x, 0.003, 0.3), 'earshot cloth/flag 4 semitones up (-3 dB), then page/turn low-passed at 7 kHz at 0.3 s: papers flying',
+      ES_SRC, ES_LIC)
+    # the parcel tiptoeing (96 % 'a sneaky tiptoeing pizzicato tune'; marimba and a wider pizzicato figure read as an error sound)
+    notes = [(0.0, 'G3'), (0.18, 'C4'), (0.36, 'G3'), (0.54, 'D4'), (0.72, 'G3'), (0.9, 'Eb4'), (1.08, 'D4'), (1.26, 'C4')]
+    W('tiptoe', played_d('pizzicato', [(t, n, 0.7 + 0.05 * (i % 2), 0.1) for i, (t, n) in enumerate(notes)], vel=0.55),
+      "a sneaky tiptoe on earshot's real pizzicato (VSCO-2 CE / VCSL, CC0): G3 C4 G3 D4 G3 E-flat4 D4 C4, 0.18 s apart, each 0.1 s", ES_SRC, ES_LIC)
+    # the prayer group: a soft organ chord in a small hall (99 % 'a soft church organ chord', z +3.4). Church bells (earshot's
+    # church bell, hand bell and tubular bell, with and without a hall) all read as a gong or a doorbell, so there is no bell
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12); r = np.random.default_rng(1); d = 2.0; t = T(d); y = np.zeros_like(t)
+    for f in (hz(51), hz(58), hz(63), hz(67), hz(70)):                    # E-flat3 B-flat3 E-flat4 G4 B-flat4
+        det = 1 + r.uniform(-0.0015, 0.0015)
+        for h, g in ((0.5, 0.6), (1, 1.0), (1.5, 0.25), (2, 0.7), (3, 0.35), (4, 0.4), (5, 0.12), (6, 0.15), (8, 0.12)):
+            if f * h < 10000: y += g * np.sin(2 * np.pi * f * h * det * t + r.uniform(0, 6))
+    click = bp(r.standard_normal(len(t)), 1500, 6000) * np.exp(-t / 0.006) * 0.4 * 5
+    y = lp(y * np.minimum(1, t / 0.06) * np.clip((d - t) / 0.6, 0, 1) * (1 + 0.03 * np.sin(2 * np.pi * 6.2 * t)) + click, 5000)
+    W('organ_chord', room(y, 2.2, 0.4)[: int(3.2 * SR)], 'a pipe-organ-like chord of E-flat major (E-flat3 B-flat3 E-flat4 G4 B-flat4; '
+      "drawbar partials 16' to 1', a key click, a 6.2 Hz tremulant) held 2 s in a small hall (RT 2.2 s, wet -8 dB)")
+    # the bird: a robin's chirps, then its wings
+    cr = one('chirp/robin'); wf = es('wings/flap', 2)
+    x = np.zeros(int(1.5 * SR)); place(x, norm(cr[: int(0.9 * SR)]), 0.0); place(x, norm(varispeed(wf[: int(0.9 * SR)], 3)[: int(0.7 * SR)]) * 0.35, 0.7)
+    W('bird_flutter', fade(x, 0.005, 0.25), 'earshot chirp/robin, its first 0.9 s, then wings/flap (take 2) 3 semitones up at 0.7 s (-9 dB)', ES_SRC, ES_LIC)
+    # the scooter: a small motorbike puttering past (56 % 'a small motorbike driving past'; the bike as rendered, or 5
+    # semitones up, read as a helicopter; a synthesised two-stroke putt as a lawn mower or a helicopter)
+    mp = one('motorcycle/pass'); k = int(np.argmax(np.convolve(np.abs(mp), np.ones(4800) / 4800, mode='same')))
+    m2 = varispeed(mp, 2); k2 = int(k / 2 ** (2 / 12))
+    W('scooter', fade(m2[max(0, k2 - int(1.5 * SR)): k2 + int(1.3 * SR)], 0.3, 0.6),
+      'earshot motorcycle/pass 2 semitones up by varispeed (a smaller engine), 2.8 s around its closest pass', ES_SRC, ES_LIC)
+    # the EXPRESS van zooming off (83 % 'a car zooming away')
+    pc = one('pass/car')
+    W('van_zoom', fade(varispeed(pc[int(len(pc) * 0.42):], 3)[: int(2.0 * SR)], 0.01, 0.6),
+      'earshot pass/car from 42 % of the way through (the car going away), 3 semitones up, 2 s', ES_SRC, ES_LIC)
+    # the street: windows and doors popping open (81 %, 72 %, 99 %)
+    wo = one('window/open'); do = one('door/opening')
+    W('window_open', fade(wo[: int(0.7 * SR)], 0.002, 0.15), 'earshot window/open, its first 0.7 s (the latch and the sash)', ES_SRC, ES_LIC)
+    W('door_pop', fade(do[: int(0.7 * SR)], 0.002, 0.15), 'earshot door/opening, its first 0.7 s (the handle and the latch)', ES_SRC, ES_LIC)
+    x = np.zeros(int(2.4 * SR))
+    for y_, t0, g in ((wo[: int(0.55 * SR)], 0.0, 0.9), (do[: int(0.55 * SR)], 0.38, 1.0), (wo[: int(0.5 * SR)], 0.7, 0.8), (lib('pop_2'), 0.95, 0.4),
+                      (do[: int(0.5 * SR)], 1.15, 0.9), (wo[: int(0.5 * SR)], 1.4, 0.8), (lib('pop'), 1.6, 0.4)):
+        place(x, fade(norm(y_), 0.002, 0.08) * g, t0)
+    W('street_open', fade(x, 0.002, 0.3), "earshot window/open and door/opening, five of them in 1.6 s, with two of the library's pops: "
+      'the street opening up', ES_SRC, ES_LIC)
+    # the drawer, clicked and locked (>99 %, z +3.1)
+    x = np.zeros(int(1.0 * SR)); place(x, norm(one('close/drawer')), 0.0); place(x, norm(one('lock/latch')) * 0.8, 0.45)
+    W('drawer_lock', fade(x, 0.002, 0.15), 'earshot close/drawer, then lock/latch at 0.45 s (-2 dB): the drawer pushed shut and locked', ES_SRC, ES_LIC)
+    # the shop door's bell (52 % 'a small bell jingling on a shop door', z +3.2; take 1 and a hand-bell jingle read as a doorbell)
+    W('shop_bell', ring_to(es('bell/shop', 2, 3), 2.2), 'earshot bell/shop (seed 11, take 2 of 3): a small shop door bell jingling', ES_SRC, ES_LIC)
+    # the tumbleweed: a lonely wind howling with a dry rustle rolling through (61 % 'a lonely desert wind howling'; gusts and
+    # rustling leaves read as fire crackling or static)
+    ww = one('wind/window'); x = np.zeros(int(2.6 * SR)); place(x, fade(ww[int(1 * SR): int(3.6 * SR)], 0.5, 0.8), 0.0); lv = one('step/leaves')
+    for t0, g in ((0.7, 0.25), (1.05, 0.3), (1.4, 0.22)): place(x, norm(lp(lv[: int(0.3 * SR)], 5000)) * g * np.max(np.abs(ww)), t0)
+    W('tumbleweed', fade(x, 0.3, 0.6), 'earshot wind/window (howling through a gap), 1.0-3.6 s, with three dry rustles of step/leaves '
+      '(low-passed at 5 kHz, -11 dB) rolling through', ES_SRC, ES_LIC)
+    # the mirror (>99 % 'a magical glassy shimmer', z +4.1)
+    W('mirror_shimmer', ring_to(one('shine/sweep'), 1.6), 'earshot shine/sweep: a shimmer sweeping across', ES_SRC, ES_LIC)
+    # the clock's hands racing from nine to six (>99 % 'a fast spinning whoosh, time racing by'; accelerating ticks read as a drum roll)
+    W('clock_spin', fade(one('whoosh/spin')[int(0.5 * SR): int(1.9 * SR)], 0.05, 0.25), 'earshot whoosh/spin, 0.5-1.9 s: time racing by', ES_SRC, ES_LIC)
+    # the PLAN scroll thumbing a ride: a little horn, twice (z +4.4)
+    hn = varispeed(one('car_horn/honk'), 7); x = np.zeros(int(0.7 * SR)); place(x, hn[: int(0.13 * SR)], 0.0); place(x, hn[: int(0.18 * SR)], 0.22)
+    W('toy_horn', fade(x, 0.002, 0.05), 'earshot car_horn/honk 7 semitones up, two short beeps (0.13 s, 0.18 s): a small horn', ES_SRC, ES_LIC)
+    # ---- for the Engine's cue sheet ----
+    # boing: the supplier popping out of the parcel: a cartoon spring on B-flat3 (shout_no's boing alone, in the key)
+    t = T(0.6); f = 233.08 * (1 + 0.6 * np.exp(-t / 0.04)) * (1 + 0.25 * np.exp(-t / 0.25) * np.sin(2 * np.pi * 9 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR; y = (np.sin(ph) + 0.3 * np.sin(2 * ph)) * np.exp(-5.5 * t) * np.minimum(1, t / 0.006)
+    W('boing', fade(y, 0.001, 0.08), 'a cartoon spring: a tone settling on B-flat3 from 60 % above, with a 9 Hz wobble dying in 0.25 s, 0.6 s')
+    W('drawer_open', fade(one('open/drawer'), 0.002, 0.08), 'earshot open/drawer (a wooden drawer slid open, its runners and a soft knock)', ES_SRC, ES_LIC)
+    W('drawer_close', fade(one('close/drawer'), 0.002, 0.08), 'earshot close/drawer (a wooden drawer pushed shut and its knock)', ES_SRC, ES_LIC)
 
 
 if __name__ == '__main__':

@@ -37,7 +37,45 @@
      apologyScroll {t, crumple}, invitation, volumeMeter {level}, loading {label 'OLD YOU'}, counter {n}, calendar {from, to, t, label},
      noLadder {rungs [{label, who, cross, lit}]} (returns slots), boundaryLine {t, w}, commentJar {n, comment}.
    Helpers: SETS.silhouette(g, draw, color, alpha), SETS.portrait(g, who, x, y, r, o) (a cast member's head in a round slot).
-   Test pages: src/SETS_youve_<group>.html (bedroom, atm, doorway, theatre, dream, phones, cards?p=1..11) -> frames/SET_youve_*.png. */
+   Test pages: src/SETS_youve_<group>.html (bedroom, atm, doorway, theatre, dream, phones, cards?p=1..11) -> frames/SET_youve_*.png.
+
+   I TOLD ONE PERSON additions (all backward compatible: every older set, screen and card draws pixel-identically; a wrapped set only
+   changes when a new option is passed). Details sit by each piece, in the section at the end of this file.
+   Sets ({floorY, anchors, tint, ...}, o.cam as above; <name>Front where something stands in front of figures):
+     mirror    o.light 0..1 (1: the bulbs on; lower: a blue night), o.t (a drip). A bathroom seen as if you stand at the basin; the glass shows
+               the room behind you. Draw the reflection inside S.clipGlass(g) (anchors.glass {x, y, w, h, r}; anchors.reflection, s 1),
+               then mirrorFront: the counter, vessel basin, tap, cup and soap in front of the glass and a sheen over it. Anchors also basin,
+               tap, light, towel, you (the real you from behind, cut by the frame: draw after mirrorFront).
+     church    o.view 'hall' (from the back: cross, two banners (a dove, a heart), arched windows, pendant lamps, a carpeted platform, lectern,
+               keyboard, flowers, the aisle runner, three rows of teal folding chairs) | 'front' (the platform close, from the third row) |
+               'group' (the reverse shot: the group faces you before empty chairs, the doors behind; the pastor's wife's back in front);
+               o.glow 0..1 (warm prayer light, motes with o.t). Anchors front (the pastor's wife on the platform), lectern, steps, row1..row3
+               (row1 = the front row; each with seats [{x, y, s, seat}]), aisle. churchFront: the chair backs (o.rows 1|2|3|[..], draw row by
+               row far to near); in 'group' the platform edge (hides the group's feet; draw the pastor's wife, view 'back', after it).
+     street    with o.tod 'day'|'night' or o.windows (or view 'houses'; also SETS.houses): five two-storey houses, a pavement, the road.
+               o.windows 0..1 pops shutters, sashes and doors open one by one; o.lit 0..1 lights rooms at night (default 1). Anchors
+               win1..win10, door1..door5 {x, y, s, k, clip} put a peeking neighbour's head in each opening (clip to it), then streetFront
+               (frames, sills, shutters). S.windows, S.doors (arrays). SETS.street(g, {}) is still the Seven Days street.
+     shop      o.sign (a board above the roof, 84 px; works on the old kiosk too), o.mine: true (your shop: fresh teal and cream, tidy shelves,
+               a glazed door with an OPEN sign and a brass bell over it, bunting, balloons, plants; o.door 0..1, o.ring 0..1, o.open false).
+               shopFront with o.mine: the counter (hides you from the waist down) and the door frame. Anchors (mine) stand (you behind the
+               counter, s 0.66), seller, sellerFloor, customer (s 0.7, in front: after shopFront), door, enter (off right), bell, sign, counter.
+     mapRoute  o.t (the hand-drawn map unrolls), o.stops [{label}] (5; YOU FRIEND BEDROOM SISTER CHURCH), o.route 0..1 (the dotted route; pins
+               pop as it arrives), o.arrows 0..1 (arrows to everywhere from the last pin), o.hl, o.time. Anchors pin1..pin5, center; S.pins,
+               S.at(u) -> {x, y, a} (walk the parcel along the route), S.stopU.
+     bedroom   (You've Changed) o.two: true adds a second sleeper: anchors.lie2 (behind and above anchors.lie, facing -1, pose 'lie'; draw
+               the far sleeper first) and pillow2; bedroomFront with o.two covers both from the chest down.
+   Cards (SETS.<card>(g, x, y, scale, o); titles >= 64 px, lines >= 48 px on screen, the card grows instead of shrinking):
+     tracking  {lit 0..5 (the newest pulses with o.time), stops [{label, time}], title, stamp ('CONTENTS\nCHANGED'), stampK, seal (true =
+               '100%'), sealK, empty (NOTHING TO TRACK), wide} -> rows [{x, y}]. Default stops ACCEPTED, BEDROOM 10:40 PM, DEPARTED, OUT FOR
+               DELIVERY, DELIVERED. vault {t (swings shut, clunk), spin (spins open, papers fly), label}. lineup {n, numbers} (the height wall,
+               5 FT to 7 FT; returns floorY, anchors slot1..slotN) and SETS.placard(g, x, y, text, s) (a number held up). busStop {text ('LAST
+               STOP'), time} ((x, y) = the pole's foot). newspaper {masthead, headline, kicker, picture} -> picture rect. scales {tilt, left,
+               right} (NOTHING TO GAIN / NOTHING TO LOSE). drawer {t (slides shut, padlock clicks, key turns), content(g, x, y, s)} -> inside.
+               van {speed, time, door, content, facing, text ('EXPRESS')} -> door {x, y, s}. scooter {speed, time, box, content, facing} ->
+               rack, seat. warningSign {label, time}. nameSign {text (blank by default), tumbleweed 0..1, groundY, time}.
+     stepCard (reused) takes o.icon 'news' | 'moon' | 'scales' as well. calendar and commentJar are reused as they are.
+   Test pages: src/SETS_told_<group>.html (mirror, church, street, shop, map, bedroom, cards?p=1..13) -> frames/SET_told_*.png. */
 (function (global) {
   'use strict';
   const W = 1920, H = 1080, TAU = Math.PI * 2;
@@ -3908,15 +3946,24 @@
   }
   function bedroomAnchors() {
     const [cx, cy, cr] = YB.clock, [px, py] = YB.phone;
-    return { pillow: { x: 620, y: 568, s: 0.9 }, lie: { x: 880, y: 672, s: 0.9, facing: -1 }, sitUp: { x: 720, y: 676, s: 0.9, facing: 1 }, bed: { x: 1010, y: 690, s: 0.95 },
+    return { pillow: { x: 620, y: 568, s: 0.9 }, lie: { x: 880, y: 672, s: 0.9, facing: -1 }, lie2: { x: 880 + LIE2.dx, y: 672 + LIE2.dy, s: LIE2.s, facing: -1 }, pillow2: { x: 620 + LIE2.dx, y: 568 + LIE2.dy, s: LIE2.s }, sitUp: { x: 720, y: 676, s: 0.9, facing: 1 }, bed: { x: 1010, y: 690, s: 0.95 },
       standL: { x: 330, y: 985, s: 1 }, standR: { x: 1500, y: 985, s: 1 }, door: { x: 1705, y: 905, s: 0.92 },
       phone: { x: px, y: py, s: 1 }, lamp: { x: 268, y: 500, s: 1 }, clock: { x: cx, y: cy, s: 1, r: cr }, window: { x: 940, y: 305, s: 1 },
       left: { x: 330, y: 985, s: 1 }, center: { x: 1000, y: 985, s: 1 }, right: { x: 1500, y: 985, s: 1 } };
   }
   function bedroomKey(o) { return 'bedroom|' + (o.tod === 'day' ? 'day' : 'night') + '|' + (o.lamp ? 1 : 0) + '|' + (o.phone == null ? 'table' : o.phone || 'none'); }
+  // the second sleeper (o.two): lies behind the first, further up the frame; its pillow peeks over the first pillow
+  const LIE2 = { dx: 100, dy: -122, s: 0.88 };
+  function bedPillow(g, dx, dy) {
+    const B = YB.bed, P = YB, path = () => { g.beginPath(); g.moveTo(498 + dx, B.edge + dy); g.bezierCurveTo(470 + dx, 630 + dy, 490 + dx, 580 + dy, 548 + dx, 576 + dy); g.quadraticCurveTo(620 + dx, 566 + dy, 700 + dx, 580 + dy); g.bezierCurveTo(746 + dx, 590 + dy, 748 + dx, 660 + dy, 726 + dx, B.edge + dy); g.closePath(); };
+    shape(g, path, P.sheet, LW.big, P.sheetSh, () => ellP(g, 660 + dx, 690 + dy, 120, 40));
+    g.beginPath(); g.moveTo(556 + dx, 630 + dy); g.quadraticCurveTo(610 + dx, 646 + dy, 672 + dx, 626 + dy); g.lineWidth = LW.detail; g.strokeStyle = rgba(INK, 0.5); g.stroke();
+    return path;
+  }
   SETS.bedroom = function (g, o) {
     o = o || {}; const xf = camXf(o.cam), day = o.tod === 'day';
     blit(g, xf, layer(bedroomKey(o), devRes(g, xf), (lg) => bedroomStatic(lg, o)));
+    if (o.two) live(g, xf, (g2) => { for (const [dx, dy] of [[LIE2.dx, LIE2.dy], [0, 0]]) { const path = bedPillow(g2, dx, dy); if (!day) { g2.save(); path(); g2.clip(); bedroomGrade(g2, o); g2.restore(); path(); paint(g2, null, LW.big); } } });
     live(g, xf, (g2) => {
       const [cx, cy, cr] = YB.clock; clockHands(g2, cx, cy, cr, o.clock != null ? o.clock : (day ? 7.5 : 23));
       const glow = clamp(o.phoneGlow || 0), ph = o.phone == null ? 'table' : o.phone;
@@ -3949,7 +3996,14 @@
       return path;
     }
     const prof = o.sitUp ? DUVET_SIT : DUVET_LIE, ex = o.duvetX != null ? o.duvetX : lerp(1150, 650, (cover - 0.12) / 0.88), hemY = B.side + 26, n = 28;
-    const tops = []; for (let i = 0; i <= n; i++) { const x = lerp(ex, foot, i / n); tops.push([x, duvetTop(x, hump, prof)]); }
+    // o.two (I Told One Person): a second sleeper at anchors.lie2, behind and above the first; the duvet's top follows the higher of the two
+    const topAt = (x) => {
+      const a = duvetTop(x, hump, prof), xs = DUVET_LIE[0][0] + LIE2.dx + 120; if (!o.two || o.sitUp || x < xs - 100) return a;
+      const far = duvetTop(Math.max(x, xs) - LIE2.dx, hump, prof) + LIE2.dy;
+      if (x >= xs) return Math.min(a, far);
+      const u = (x - xs + 100) / 100; return Math.min(a, lerp(a, far, u * u * (3 - 2 * u)));   // the duvet climbs over the far sleeper's shoulder
+    };
+    const tops = []; for (let i = 0; i <= n; i++) { const x = lerp(ex, foot, i / n); tops.push([x, topAt(x)]); }
     path = () => {
       g.beginPath(); g.moveTo(ex - 4, B.edge + 6); g.quadraticCurveTo(ex - 14, tops[0][1] + 10, tops[0][0] + 6, tops[0][1] - 2);
       for (let i = 1; i <= n; i++) g.lineTo(tops[i][0], tops[i][1]);
@@ -3961,10 +4015,10 @@
     // a print of soft dots, the side seam, a fold line or two
     clipDo(g, path, () => { g.fillStyle = P.duvetHi; for (let i = 0; i < 44; i++) { const x = ex + 30 + ((i * 97) % Math.max(60, foot - ex - 40)), y = B.edge - 250 + ((i * 53) % 330); ellP(g, x, y, 6, 6); g.fill(); } });
     g.beginPath(); for (let i = 0; i <= 12; i++) { const x = lerp(ex + 10, foot - 6, i / 12); i ? g.lineTo(x, B.edge + 12 + Math.sin(i * 1.3) * 5) : g.moveTo(x, B.edge + 12); } g.lineWidth = LW.detail; g.strokeStyle = rgba(INK, 0.55); g.stroke();
-    if (hump > 0.3) { g.beginPath(); g.moveTo(1095, duvetTop(1095, hump, prof) + 14); g.quadraticCurveTo(1080, B.edge - 20, 1050, B.edge - 6); g.lineWidth = LW.detail; g.strokeStyle = rgba(INK, 0.4); g.stroke(); }
+    if (hump > 0.3) { g.beginPath(); g.moveTo(1095, topAt(1095) + 14); g.quadraticCurveTo(1080, B.edge - 20, 1050, B.edge - 6); g.lineWidth = LW.detail; g.strokeStyle = rgba(INK, 0.4); g.stroke(); }
     // the turned-down sheet at the head end
     if (cover > 0.3) {
-      const bw = 40, top0 = tops[0][1], top1 = duvetTop(ex + bw, hump, prof);
+      const bw = 40, top0 = tops[0][1], top1 = topAt(ex + bw);
       shape(g, () => { g.beginPath(); g.moveTo(ex - 4, B.edge + 6); g.quadraticCurveTo(ex - 14, top0 + 10, ex + 6, top0 - 2); g.lineTo(ex + bw, top1 - 1); g.quadraticCurveTo(ex + bw - 8, lerp(top1, hemY, 0.5), ex + bw + 4, hemY + 6); g.lineTo(ex + 2, hemY + 4); g.closePath(); }, P.sheet, LW.small, P.sheetSh, () => rectP(g, ex - 20, B.edge + 10, 80, 80));
     }
     return path;
@@ -5036,6 +5090,9 @@
   function stepIcon(g, kind, x, y, s) {
     g.save(); g.translate(x, y); g.scale(s, s);
     if (kind === 'heart') heartIcon(g, 0, 0, 1.2, '#E5534B');
+    else if (kind === 'news') { g.rotate(-0.06); shape(g, () => rrP(g, -78, -54, 156, 108, 8), '#FAF6EC', 5); rectP(g, -62, -40, 124, 18); paint(g, '#2B2B2B', 0); rectP(g, -62, -12, 56, 48); paint(g, '#C9C2B5', 3); for (let i = 0; i < 4; i++) { rrP(g, 6, -10 + i * 13, 56, 6, 3); g.fillStyle = '#B8B0A2'; g.fill(); } }
+    else if (kind === 'moon') { g.beginPath(); g.arc(0, 0, 54, 0.9, TAU - 0.9 + 0.001, false); g.quadraticCurveTo(-10, 0, 54 * Math.cos(0.9), 54 * Math.sin(0.9)); g.closePath(); paint(g, '#F4BF54', 5); for (const [sx, sy, r] of [[62, -40, 9], [76, 14, 6], [40, 44, 5]]) { g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * 0.4 : r; g.lineTo(sx + Math.cos(a) * rr, sy + Math.sin(a) * rr); } g.closePath(); paint(g, '#F4BF54', 2.5); } }
+    else if (kind === 'scales') { line(g, 0, -50, 0, 44, 9); line(g, 0, -50, 0, 44, 5, '#E9B949'); line(g, -70, -40, 70, -40, 9); line(g, -70, -40, 70, -40, 5, '#E9B949'); for (const sx of [-1, 1]) { line(g, sx * 70, -40, sx * 52, 6, 3); line(g, sx * 70, -40, sx * 88, 6, 3); g.beginPath(); g.moveTo(sx * 70 - 30, 6); g.lineTo(sx * 70 + 30, 6); g.quadraticCurveTo(sx * 70, 34, sx * 70 - 30, 6); g.closePath(); paint(g, '#E9B949', 4); } rrP(g, -34, 40, 68, 14, 6); paint(g, '#C98A3E', 4); }
     else if (kind === 'speech') { rrP(g, -70, -48, 140, 84, 30); paint(g, '#FFFFFF', 5); polyP(g, [-34, 34, -50, 62, -10, 36]); paint(g, '#FFFFFF', 5); rrP(g, -66, -44, 132, 76, 26); paint(g, '#FFFFFF', 0); for (const dx of [-32, 0, 32]) { ellP(g, dx, -6, 9, 9); paint(g, INK, 0); } }
     else { rrP(g, -80, -30, 160, 60, 30); paint(g, '#E37F78', 5); line(g, -70, 0, 70, 0, 4); for (let i = -6; i <= 6; i++) line(g, i * 10, -8, i * 10, 8, 3); shape(g, () => rrP(g, 62, -10, 34, 46, 8), '#C9CED3', 4); }
     g.restore();
@@ -5312,7 +5369,7 @@
   // The glass shows the room behind you (a door, a towel hook). The Engine draws the reflection clipped to the glass:
   //   const S = SETS.mirror(g, o); g.save(); S.clipGlass(g); POV.figure(g, 'hero', {x: S.anchors.reflection.x, ...}); g.restore();
   //   SETS.mirrorFront(g, o);   // the counter, basin, tap, cup and soap in front of the glass, and a sheen over the reflection
-  // Anchors: glass {x, y (top left), w, h, r} (screen px), reflection (feet of a figure facing you in the glass, s 0.9: its head sits
+  // Anchors: glass {x, y (top left), w, h, r} (screen px), reflection (feet of a figure facing you in the glass, s 1: its head sits
   // in the upper glass, its waist behind the basin), basin, tap, light, towel, you (optional: the real you seen from behind, cut by the
   // frame bottom right: draw after mirrorFront), left, center, right. Also S.glass (= anchors.glass) and S.clipGlass(g).
   const MR = { wall: '#F6E1C3', wallSh: '#EAC9A2', tile: '#CFE7E1', tileSh: '#B9D9D2', grout: '#A9CBC4', frame: '#3A8594', frameSh: '#2F7280',
@@ -5609,9 +5666,9 @@
     chLectern(g, 1130, 604);
     plant(g, 400, 690, 0.66, { pot: P.gold, potSh: P.goldSh }); plant(g, 1520, 690, 0.66, { pot: P.gold, potSh: P.goldSh });
     // soft light from the windows across the floor
-    for (const [wx, dx] of [[170, 260], [410, 230], [1360, -230], [1600, -260]]) softFill(g, 26, 'rgba(255,240,200,0.28)', () => polyP(g, [wx + 10, 420, wx + 140, 420, wx + 140 + dx * 1.6, 900, wx + 10 + dx * 1.6, 900]), 'screen');
+    softFill(g, 26, 'rgba(255,240,200,0.28)', () => { g.beginPath(); for (const [wx, dx] of [[170, 260], [410, 230], [1360, -230], [1600, -260]]) { g.moveTo(wx + 10, 420); g.lineTo(wx + 140, 420); g.lineTo(wx + 140 + dx * 1.6, 900); g.lineTo(wx + 10 + dx * 1.6, 900); g.closePath(); } }, 'screen');
     // the chairs' floor shadows (the chairs themselves are the front layer)
-    for (let r = 0; r < 3; r++) for (const c of chRowSeats(r)) floorShadow(g, c.x, c.y + 2, 80 * c.s, 9 * c.s, P.floorSh, 3);
+    for (let r = 0; r < 3; r++) for (const c of chRowSeats(r)) softEll(g, c.x, c.y + 2, 92 * c.s, 15 * c.s, rgba(P.floorSh, 0.85));
   }
   function chGroupStatic(g, o) {
     // the reverse shot: the hall's entrance wall, double doors, two windows, a noticeboard and a clock; empty chairs facing you
@@ -5636,8 +5693,8 @@
     for (const sx of [-1, 1]) line(g, 960 + sx * 60, FY + 4, 960 + sx * 210, H + 10, 4, P.gold);
     for (const [wx, dx] of [[220, 200], [1550, -200]]) softFill(g, 26, 'rgba(255,240,200,0.26)', () => polyP(g, [wx + 10, 380, wx + 140, 380, wx + 140 + dx * 1.6, 860, wx + 10 + dx * 1.6, 860]), 'screen');
     // empty rows facing you (far), then the group's own chairs right behind where they stand
-    for (const [fy, s] of [[660, 0.5], [730, 0.6]]) for (let k = 0; k < 5; k++) for (const sx of [-1, 1]) { const x = 960 + sx * (260 + 230 * k) * s; floorShadow(g, x, fy + 2, 80 * s, 8 * s, P.floorSh, 3); foldChair(g, x, fy, s, true); }
-    for (const c of chGroupSpots()) { const x = c.x, fy = c.y - 70, s = c.s * 0.9; floorShadow(g, x, fy + 2, 80 * s, 8 * s, P.floorSh, 3); foldChair(g, x, fy, s, true); }
+    for (const [fy, s] of [[660, 0.5], [730, 0.6]]) for (let k = 0; k < 5; k++) for (const sx of [-1, 1]) { const x = 960 + sx * (260 + 230 * k) * s; softEll(g, x, fy + 2, 92 * s, 14 * s, rgba(P.floorSh, 0.85)); foldChair(g, x, fy, s, true); }
+    for (const c of chGroupSpots()) { const x = c.x, fy = c.y - 70, s = c.s * 0.9; softEll(g, x, fy + 2, 92 * s, 14 * s, rgba(P.floorSh, 0.85)); foldChair(g, x, fy, s, true); }
   }
   function chGroupSpots() { return [520, 740, 960, 1180, 1400].map(x => ({ x, y: 1000, s: 0.8, seat: 1000 - 224 * 0.8 })); }
   function chGroupFront(g) {
@@ -6279,7 +6336,7 @@
     const text = o.text == null ? 'LAST STOP' : String(o.text), rowsT = text.split('\n'), tw = Math.max(...rowsT.map(r => ycMeasure(g, r, 64, 1000))) + 70, ph = 40 + rowsT.length * 74, poleH = 560;
     const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 900, 64, 64); if (!st) return null;
     const sway = Math.sin((o.time || 0) * 1.7) * 0.02;
-    floorShadow(g, 0, 4, 80, 12, 'rgba(70,40,20,0.3)', 4);
+    softEll(g, 0, 4, (80) * 1.15, (12) * 1.6, 'rgba(70,40,20,0.3)');
     shape(g, () => rrP(g, -46, -16, 92, 20, 6), '#5E6064', LW.small);
     g.save(); g.rotate(sway);
     shape(g, () => rectP(g, -11, -poleH, 22, poleH - 10), '#8E99A4', LW.small, '#6F7A86', () => rectP(g, 2, -poleH, 9, poleH));
@@ -6339,7 +6396,7 @@
     const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 540, LF, 0); if (!st) return null;
     const tilt = clamp(o.tilt || 0, -1, 1) * 0.22 + Math.sin((o.time || 0) * 2.2) * 0.01, py = -h / 2 + 180;
     // base and post
-    floorShadow(g, 0, h / 2 - 20, 260, 20, 'rgba(70,40,20,0.3)', 6);
+    softEll(g, 0, h / 2 - 20, (260) * 1.15, (20) * 1.6, 'rgba(70,40,20,0.3)');
     shape(g, () => { g.beginPath(); g.moveTo(-220, h / 2 - 20); g.quadraticCurveTo(-200, h / 2 - 110, 0, h / 2 - 116); g.quadraticCurveTo(200, h / 2 - 110, 220, h / 2 - 20); g.closePath(); }, '#C98A3E', LW.big, '#A96F2E', () => rectP(g, 40, h / 2 - 130, 200, 120));
     shape(g, () => rectP(g, -18, py, 36, h / 2 - 110 - py), '#E9B949', LW.big, '#C9962F', () => rectP(g, 4, py, 14, h));
     // the beam, the pans on chains
@@ -6373,7 +6430,7 @@
     const t = o.t == null ? 1 : clamp(o.t), shut = easeInCubic(clamp(t / 0.55)), slam = t >= 0.55 && t < 0.62 ? Math.sin((t - 0.55) / 0.07 * Math.PI) * 6 : 0;
     const DW = 620, DH = 210, dx0 = -DW / 2, dyTop = -40;
     // the desk: top, body, legs
-    floorShadow(g, 0, h / 2 - 10, 520, 20, 'rgba(70,40,20,0.3)', 6);
+    softEll(g, 0, h / 2 - 10, (520) * 1.15, (20) * 1.6, 'rgba(70,40,20,0.3)');
     for (const sx of [-1, 1]) shape(g, () => rectP(g, sx * 470 - 22, -120, 44, h / 2 + 100), '#9C6A48', LW.big, '#86593C', () => rectP(g, sx * 470 + 4, -120, 18, h / 2 + 120));
     shape(g, () => rectP(g, -440, -120, 880, 340), '#B9824F', LW.big, '#9C6A48', () => rectP(g, 380, -120, 60, 340));
     shape(g, () => polyP(g, [-530, -150, 530, -150, 510, -196, -510, -196]), '#C98A55', LW.big, '#B07446', () => polyP(g, [-530, -160, 530, -160, 530, -150, -530, -150]));
@@ -6420,7 +6477,7 @@
     const sp = clamp(o.speed || 0), time = o.time || 0, bob = Math.sin(time * TAU * 3) * 5 * sp, door = clamp(o.door || 0);
     g.save(); g.scale(f, 1);
     if (sp > 0) { g.save(); g.globalAlpha *= sp; g.lineCap = 'round'; const r = rng(7); for (let i = 0; i < 7; i++) { const ly = -380 + i * 52 + r() * 20, len = 140 + r() * 220, ox = ((time * 900 + r() * 400) % 300); line(g, -520 - ox, ly, -520 - ox - len, ly, 10, i % 2 ? INK : '#FFFFFF'); } for (let i = 0; i < 4; i++) { const pr = 30 + i * 18, px = -520 - i * 60 - (time * 300) % 60; ellP(g, px, -40 - i * 6, pr, pr * 0.7); paint(g, 'rgba(230,214,190,0.8)', 3); } g.restore(); }
-    floorShadow(g, 0, 6, 480, 18, 'rgba(40,30,20,0.3)', 6);
+    softEll(g, 0, 6, (480) * 1.15, (18) * 1.6, 'rgba(40,30,20,0.3)');
     g.save(); g.translate(0, bob);
     // the back door opening (left end of the box) first, so the content sits in it
     const bx0 = -470, by0 = -430, boxW = 640, boxH = 360, opening = { x: bx0 + 6, y: by0 + 40, w: 120, h: boxH - 70 };
@@ -6455,7 +6512,7 @@
     const sp = clamp(o.speed || 0), time = o.time || 0, bob = Math.sin(time * TAU * 4) * 4 * sp;
     g.save(); g.scale(f, 1);
     if (sp > 0) { g.save(); g.globalAlpha *= sp; g.lineCap = 'round'; const r = rng(9); for (let i = 0; i < 5; i++) { const ly = -300 + i * 56 + r() * 16, len = 110 + r() * 160, ox = (time * 800 + r() * 300) % 240; line(g, -380 - ox, ly, -380 - ox - len, ly, 9, i % 2 ? INK : '#FFFFFF'); } g.restore(); }
-    floorShadow(g, 0, 6, 300, 14, 'rgba(40,30,20,0.3)', 5);
+    softEll(g, 0, 6, (300) * 1.15, (14) * 1.6, 'rgba(40,30,20,0.3)');
     g.save(); g.translate(0, bob);
     const rack = { x: -190, y: -270 }, seat = { x: -40, y: -262 };
     // body: rear panel, floor board, the front shield and the column
@@ -6526,7 +6583,6 @@
     return cardDone(g, st, w, h);
   };
 
-  // ---- ITOP_END ----
 
   // ================================================================ exports
   SETS.W = W; SETS.H = H;

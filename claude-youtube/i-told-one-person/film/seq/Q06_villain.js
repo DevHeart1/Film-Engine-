@@ -21,8 +21,8 @@
   const XS = [330, 645, 960, 1275, 1590];
   const ground = (c, col, floor) => { YC.ground(c, col); const g = c.g; g.fillStyle = floor; g.fillRect(0, 900, 1920, 180); g.beginPath(); g.moveTo(0, 900); g.lineTo(1920, 900); g.lineWidth = 4; g.strokeStyle = '#1c1c1c'; g.stroke(); };
   const lineup = (c, o) => {
-    const t = c.t; TOLD.card(c, 'lineup', {});
-    return FIVE.map((who, i) => TOLD.fig(c, who, Object.assign({ x: XS[i], y: 1000, s: 0.68, face: 1, hold: 'number_board', number: i + 1, expr: 'neutral', turn: 0, look: [0, 0], blinks: [T.so + 0.4 + i * 0.3] }, o ? o(i) : {})));
+    const t = c.t, L = TOLD.card(c, 'lineup', { numbers: false, n: 5 }), an = (L && L.anchors) || {};
+    return FIVE.map((who, i) => { const sl = an['slot' + (i + 1)]; return TOLD.fig(c, who, Object.assign({ x: sl ? sl.x : XS[i], y: sl ? sl.y : 1000, s: sl ? sl.s * 0.85 : 0.68, face: 1, hold: 'number_board', number: i + 1, expr: 'neutral', turn: 0, look: [0, 0], blinks: [T.so + 0.4 + i * 0.3] }, o ? o(i) : {})); });
   };
   const NEIGHBOURS = ['fb_dad', 'fb_sister.grown', 'boss', 'fb_okafor_son', 'fb_brother.grown', 'coworker', 'fb_uncle2', 'fb_auntie3', 'stranger', 'fb_cousin1'];
 
@@ -35,7 +35,7 @@
       FIVE.forEach((w, i) => S.cue('shrug', T.nobody + i * 0.12, { x: XS[i] }));
       FIVE.forEach((w, i) => S.cue('halo_ting', T.lied + 0.2 + i * 0.6, { x: XS[i] }));
       [0, 1, 2, 3].forEach(i => S.cue('whisper', T.everyone + i * (T.trick + 0.5 - T.everyone) / 4, { x: XS[i] + 150 }));
-      FIVE.forEach((w, i) => S.cue('pop', T.every + 0.1 + i * 0.22, { x: XS[i] + 120 }));
+      FIVE.forEach((w, i) => S.cue('sign_pop', T.every + 0.1 + i * 0.5, { x: XS[i] + 120 }));
       S.cue('window_open', T.tells, { x: 600, n: 12, spread: T.businessEnd - T.tells }); S.cue('chatter', T.whole, { x: 960 });
       S.cue('drum_roll', T.plot, { x: 960 }); S.cue('van_doors', T.shipped, { x: 900 }); S.cue('van_zoom', T.express, { x: 1400 });
     },
@@ -64,10 +64,13 @@
         } },
       { at: T.every, name: '"Every person believes they are the last stop": each stands beside a little LAST STOP sign, quite sure', in: 'cut', push: { from: 1.02, to: 1.08, x: 960, y: 540 },
         draw(c) {
-          const t = c.t; ground(c, 'sky', '#D9C9A6');
-          FIVE.forEach((who, i) => { const k = seg(t, T.every + 0.1 + i * 0.22, T.every + 0.45 + i * 0.22);
-            TOLD.card(c, 'busStop', { x: XS[i] + 125, y: 985, scale: 0.8, label: 'LAST STOP', k });
-            TOLD.fig(c, who, { x: XS[i] - 70, y: 990, s: 0.58, face: 1, pose: t > T.believes ? 'arms_folded' : 'stand', expr: t > T.last ? 'proud' : 'neutral', turn: 0.2, look: [0.6, -0.2], nod: t > T.last ? 0.12 : 0 }); });
+          // a slow pan along the five, each at their own LAST STOP sign (too wide for one frame: the row scrolls past)
+          const t = c.t; ground(c, 'sky', '#D9C9A6'); const pan = lerp(0, 1100, seg(t, T.every, T.but, 'inOutSine')), g = c.g;
+          g.save(); g.translate(-pan, 0);
+          FIVE.forEach((who, i) => { const x = 330 + i * 600, k = seg(t, T.every + 0.1 + i * 0.5, T.every + 0.45 + i * 0.5);
+            TOLD.card(c, 'busStop', { x: x - 100, y: 985, scale: 0.8, text: 'LAST STOP', k, time: t + i });
+            TOLD.fig(c, who, { x: x + 170, y: 995, s: 0.72, face: 1, pose: t > T.believes + i * 0.3 ? 'arms_folded' : 'stand', expr: t > T.last ? 'proud' : 'neutral', turn: 0.2, look: [0.6, -0.2], nod: t > T.last ? 0.12 : 0 }); });
+          g.restore();
         } },
       { at: T.but, name: 'the street of houses: shutters and doors pop open one by one, neighbours peeking out', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 960, y: 500 },
         draw(c) {
@@ -85,19 +88,15 @@
         draw(c) {
           const t = c.t; TOLD.street(c, { windows: 1, t }); TOLD.streetFront(c, { windows: 1, t });
           c.reset(); const vx = 1100, vy = 1010, s = 1.0;
-          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, face: 1, doors: 1, spin: 0, label: 'EXPRESS' });
-          TOLD.parcel(c.g, vx - 470 * s, vy - 92 * s, 0.95, { expr: 'proud', grow: 1, badge: 'PROMOTED', wave: t > T.your ? (t * 1.6) % 1 : false, t });
+          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, facing: 1, door: 1, time: t, content: (g, x, y, sc) => TOLD.parcel(g, x, y + 60 * sc, 0.8 * sc, { expr: 'proud', grow: 1, badge: 'PROMOTED', wave: t > T.your ? (t * 1.6) % 1 : false, t }) });
         } },
       { at: T.it, name: '"It was shipped. Express.": the doors shut and the van zooms off, the parcel waving from the back', in: 'cut',
         draw(c) {
           const t = c.t; TOLD.street(c, { windows: 1, t }); TOLD.streetFront(c, { windows: 1, t });
           c.reset(); const go = seg(t, T.express - 0.05, T.express + 0.9, 'inCubic'), vx = 1100 + go * 1700, vy = 1010, s = 1.0;
-          const doors = 1 - seg(t, T.shipped - 0.1, T.shipped + 0.25);
-          if (go > 0) GFX.speed(c.g, vx - 520, vy - 40, 360, 1, t);
-          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, face: 1, doors, spin: go * 40, label: 'EXPRESS' });
-          if (doors > 0.1) TOLD.parcel(c.g, vx - 470 * s, vy - 92 * s, 0.95, { expr: 'proud', grow: 1, badge: 'PROMOTED', t });
-          else TOLD.parcel(c.g, vx - 330 * s, vy - 400 * s, 0.7, { expr: 'happy', grow: 1, wave: (t * 2) % 1, t });
-          if (go > 0) { const g = c.g; g.save(); g.globalAlpha = 0.5 * (1 - go); for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(vx - 560 - i * 60, vy - 30 - i * 10, 30 + i * 12, 0, Math.PI * 2); g.fillStyle = '#E8DCC4'; g.fill(); } g.restore(); }
+          // the door swings almost shut on "shipped", the parcel still waving through the gap as it zooms off on "Express"
+          const door = 1 - 0.6 * seg(t, T.shipped - 0.1, T.shipped + 0.25);
+          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, facing: 1, door, speed: go > 0 ? 1 : 0, time: t, content: (g, x, y, sc) => TOLD.parcel(g, x, y + 60 * sc, 0.8 * sc, { expr: go > 0 ? 'happy' : 'proud', grow: 1, badge: 'PROMOTED', wave: (t * 2) % 1, t }) });
         } },
     ],
   });

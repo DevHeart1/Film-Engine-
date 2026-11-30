@@ -844,5 +844,137 @@
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
   "how": "earshot knock/hollow (take 1) over earshot book/place low-passed at 1.5 kHz (-6 dB), with a short room tail (filtered noise, RT 0.35 s, -13 dB): one solid wooden bang",
   "dur_s": 0.77
+ },
+ "track_ding": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot's FM bell, E-flat6 G6 B-flat6, 70 ms apart, ringing 1.2 s: the tracking update",
+  "dur_s": 1.2
+ },
+ "whisper": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "air through a band-pass sweeping 450 Hz -> 2 kHz -> 550 Hz, 0.65 s, low-passed at 5 kHz: a soft breath, the whisper",
+  "dur_s": 0.65
+ },
+ "vault_clunk": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot whoosh/heavy (-6 dB), door/slam 5 semitones down at 0.42 s with boom/heavy low-passed at 300 Hz (-6 dB), lock/latch 7 semitones down at 0.8 s (-4.4 dB): a heavy vault door swung shut and bolted",
+  "dur_s": 2.0
+ },
+ "vault_spin": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot bicycle/freewheel 3 semitones up by varispeed, 1.4 s: the vault dial spinning far too freely",
+  "dur_s": 1.4
+ },
+ "paper_flurry": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot cloth/flag 4 semitones up (-3 dB), then page/turn low-passed at 7 kHz at 0.3 s: papers flying",
+  "dur_s": 1.5
+ },
+ "tiptoe": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "a sneaky tiptoe on earshot's real pizzicato (VSCO-2 CE / VCSL, CC0): G3 C4 G3 D4 G3 E-flat4 D4 C4, 0.18 s apart, each 0.1 s",
+  "dur_s": 1.478
+ },
+ "organ_chord": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a pipe-organ-like chord of E-flat major (E-flat3 B-flat3 E-flat4 G4 B-flat4; drawbar partials 16' to 1', a key click, a 6.2 Hz tremulant) held 2 s in a small hall (RT 2.2 s, wet -8 dB)",
+  "dur_s": 3.2
+ },
+ "bird_flutter": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot chirp/robin, its first 0.9 s, then wings/flap (take 2) 3 semitones up at 0.7 s (-9 dB)",
+  "dur_s": 1.5
+ },
+ "scooter": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot motorcycle/pass 2 semitones up by varispeed (a smaller engine), 2.8 s around its closest pass",
+  "dur_s": 2.8
+ },
+ "van_zoom": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot pass/car from 42 % of the way through (the car going away), 3 semitones up, 2 s",
+  "dur_s": 2.0
+ },
+ "window_open": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot window/open, its first 0.7 s (the latch and the sash)",
+  "dur_s": 0.7
+ },
+ "door_pop": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot door/opening, its first 0.7 s (the handle and the latch)",
+  "dur_s": 0.7
+ },
+ "street_open": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot window/open and door/opening, five of them in 1.6 s, with two of the library's pops: the street opening up",
+  "dur_s": 2.4
+ },
+ "drawer_lock": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot close/drawer, then lock/latch at 0.45 s (-2 dB): the drawer pushed shut and locked",
+  "dur_s": 1.0
+ },
+ "shop_bell": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot bell/shop (seed 11, take 2 of 3): a small shop door bell jingling",
+  "dur_s": 1.815
+ },
+ "tumbleweed": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot wind/window (howling through a gap), 1.0-3.6 s, with three dry rustles of step/leaves (low-passed at 5 kHz, -11 dB) rolling through",
+  "dur_s": 2.6
+ },
+ "mirror_shimmer": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot shine/sweep: a shimmer sweeping across",
+  "dur_s": 1.6
+ },
+ "clock_spin": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot whoosh/spin, 0.5-1.9 s: time racing by",
+  "dur_s": 1.4
+ },
+ "toy_horn": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot car_horn/honk 7 semitones up, two short beeps (0.13 s, 0.18 s): a small horn",
+  "dur_s": 0.7
+ },
+ "boing": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a cartoon spring: a tone settling on B-flat3 from 60 % above, with a 9 Hz wobble dying in 0.25 s, 0.6 s",
+  "dur_s": 0.6
+ },
+ "drawer_open": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot open/drawer (a wooden drawer slid open, its runners and a soft knock)",
+  "dur_s": 0.691
+ },
+ "drawer_close": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot close/drawer (a wooden drawer pushed shut and its knock)",
+  "dur_s": 0.741
  }
 }

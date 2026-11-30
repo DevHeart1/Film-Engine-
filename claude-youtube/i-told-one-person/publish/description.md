@@ -15,7 +15,7 @@ Before posting:
 
 ```text
 You told one person, just one. By six that evening, your uncle is asking how the business is going.
-Follow your secret like a parcel, from "I am a vault" to your mother's phone call, see why nobody is the villain, and learn three steps to keep your plans yours until they are results.
+Track the secret like a parcel, from "I am a vault" to your mother's phone call. Nobody is the villain, and three steps keep your plans yours.
 
 0:00 Just one person
 0:13 How a secret travels

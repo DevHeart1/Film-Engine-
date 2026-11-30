@@ -77,7 +77,7 @@
         draw(c) {
           const t = c.t; YC.ground(c, 'lilac');
           const shut = seg(t, T.vault - 0.45, T.vaultEnd, 'inCubic'); if (t > T.vaultEnd) c.impact(T.vaultEnd, 0.35, 12);
-          TOLD.card(c, 'vault', { x: 1200, y: 500, scale: 1.0, open: 1 - shut, spin: Math.max(0, t - T.vaultEnd - 0.2) * 3 });
+          TOLD.card(c, 'vault', { x: 1200, y: 500, scale: 1.0, t: shut });
           c.fig('friend', { x: 600, y: 1050, s: 1.06, face: 1, pose: 'hand_chest', fling: 0, expr: t > T.asking ? 'proud' : 'happy', turn: 0.1, look: [0, 0], talk: [T.are, T.vaultEnd], nod: FILM.nod(t, [T.asking, T.vault]) * 0.4, blinks: [T.vaultEnd + 0.2] });
         } },
       { at: T.tracking, name: 'tracking update #1: the card slides up, ACCEPTED, the 100% seal; the parcel lands in your friend\'s arms', in: 'cut', push: { from: 1.0, to: 1.04, x: 960, y: 540 },

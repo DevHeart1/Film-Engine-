@@ -50,7 +50,7 @@ Swear it stays with you.”
 12
 00:00:29,380 --> 00:00:33,530
 Your friend says,
-“Are you even asking? I am a vault.”
+“Ugh, are you even asking? I am a vault.”
 
 13
 00:00:33,530 --> 00:00:38,040
@@ -167,7 +167,7 @@ Your mother continues,
 38
 00:01:41,560 --> 00:01:46,420
 and you bought a shop,
-and you’re marrying the supplier.”
+and you are marrying the supplier.”
 
 39
 00:01:46,420 --> 00:01:49,360

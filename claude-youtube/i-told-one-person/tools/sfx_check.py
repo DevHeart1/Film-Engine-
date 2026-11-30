@@ -1,7 +1,7 @@
-"""Check every finished effect in audio/sfx/ (the library and You've Changed's new ones) with earshot: a forced choice against what it must be and what it could be
+"""Check every finished effect in audio/sfx/ (the library and I Told One Person's new ones) with earshot: a forced choice against what it must be and what it could be
 mistaken for, plus its z against earshot's own 322 descriptions. One earshot process (tools/ears.py), models load once.
 
-  python3 tools/sfx_check.py      -> audio/sfx/check.json
+  python3 tools/sfx_check.py [name ...]     -> audio/sfx/check.json  (names: check only those, merged into the file)
 
 Pass rule (sound.md §4): the description beats every alternative and z >= 3, or holds >= 60 % of the choice and twice
 the best alternative. A fail is evidence, not a veto: the ear decides (see audio/README.md for the accepted ones).
@@ -145,15 +145,41 @@ CHECKS = {
     'mobile_ring_pickup': ('a mobile phone ringtone ringing', ['a doorbell', 'an alarm clock', 'an old telephone ringing', 'a music box', 'a typewriter', 'a bird chirping', 'a success chime']),
     'gavel_bang': ('a single wooden gavel bang', ['a typewriter', 'a door knock', 'a gunshot', 'a drum hit', 'a ratchet', 'a hand clap']),
     'warm_chord': ('a warm strummed harp chord', ['a doorbell', 'an error sound', 'a phone ringing', 'glass breaking']),
+    # new for I Told One Person
+    'track_ding': ('a pleasant notification ding', ['a doorbell', 'an alarm', 'a phone ringing', 'glass breaking', 'an error sound', 'a gong']),
+    'whisper': ('a soft whoosh of breath', ['a snake hissing', 'static noise', 'rain', 'a gunshot', 'a door closing']),
+    'vault_clunk': ('a heavy metal vault door slamming shut and locking', ['a gunshot', 'a drum hit', 'an explosion', 'thunder', 'a car door closing']),
+    'vault_spin': ('a metal dial spinning fast, clicking', ['a clock ticking', 'a drum roll', 'typing on a keyboard', 'a rattlesnake', 'a helicopter']),
+    'paper_flurry': ('papers flying and fluttering', ['applause', 'wind blowing', 'rain', 'fire crackling', 'a bird flapping its wings']),
+    'tiptoe': ('a sneaky tiptoeing pizzicato tune', ['a clock ticking', 'a doorbell', 'footsteps', 'an error sound', 'a drum beat']),
+    'organ_chord': ('a soft church organ chord', ['a synthesizer pad', 'an accordion', 'a harmonica', 'a choir singing', 'a car horn']),
+    'bird_flutter': ('a small bird chirping and fluttering its wings', ['a phone ringing', 'a whistle', 'a squeaky toy', 'a mouse squeaking', 'applause']),
+    'scooter': ('a small motorbike driving past', ['a helicopter', 'a chainsaw', 'an airplane', 'a drum roll', 'rain']),
+    'van_zoom': ('a car zooming away', ['an airplane', 'a helicopter', 'wind blowing', 'an explosion', 'a train passing']),
+    'window_open': ('a window being opened', ['a door knock', 'a gunshot', 'footsteps', 'typing on a keyboard', 'a drawer']),
+    'door_pop': ('a door being opened', ['a door knock', 'a gunshot', 'footsteps', 'typing on a keyboard', 'a window']),
+    'street_open': ('windows and doors opening one after another', ['a door knock', 'footsteps', 'typing on a keyboard', 'gunshots', 'applause']),
+    'drawer_lock': ('a drawer shut and locked with a key', ['a gunshot', 'a door knock', 'typing on a keyboard', 'a clock ticking', 'footsteps']),
+    'shop_bell': ('a small bell jingling on a shop door', ['a doorbell', 'a phone ringing', 'an alarm', 'glass breaking', 'a gong']),
+    'tumbleweed': ('a lonely desert wind howling', ['static noise', 'the sea', 'rain', 'fire crackling', 'a car passing']),
+    'mirror_shimmer': ('a magical glassy shimmer', ['a doorbell', 'glass breaking', 'a phone ringing', 'wind blowing', 'an alarm']),
+    'clock_spin': ('a fast spinning whoosh, time racing by', ['a drum roll', 'typing on a keyboard', 'rain', 'a helicopter', 'an explosion']),
+    'boing': ('a cartoon boing', ['a car horn', 'a dog barking', 'a gunshot', 'a doorbell', 'an error sound']),
+    'drawer_open': ('a drawer sliding open', ['a door knock', 'a gunshot', 'footsteps', 'typing on a keyboard', 'a car door']),
+    'drawer_close': ('a drawer pushed shut', ['a door knock', 'a gunshot', 'footsteps', 'typing on a keyboard', 'a car door']),
+    'toy_horn': ('a small car horn beeping twice', ['a duck quacking', 'a doorbell', 'a phone ringing', 'a trumpet', 'an alarm']),
 }
 
 
 def main():
+    import sys
+    only = set(sys.argv[1:])
     jobs = [{'key': k, 'op': 'match', 'path': os.path.join(ROOT, 'audio', 'sfx', k + '.flac'), 'query': q, 'alts': a}
-            for k, (q, a) in CHECKS.items() if os.path.exists(os.path.join(ROOT, 'audio', 'sfx', k + '.flac'))]
+            for k, (q, a) in CHECKS.items() if os.path.exists(os.path.join(ROOT, 'audio', 'sfx', k + '.flac')) and (not only or k in only)]
     jf = tempfile.mktemp(suffix='.json'); rf = jf + '.out'; json.dump(jobs, open(jf, 'w'))
     subprocess.run([EARSHOT_PY, os.path.join(ROOT, 'tools', 'ears.py'), jf, rf, '--threads', os.environ.get('EARSHOT_THREADS', '3')], check=True, capture_output=True)
-    res = json.load(open(rf)); os.remove(jf); os.remove(rf); out = {}
+    res = json.load(open(rf)); os.remove(jf); os.remove(rf)
+    ck = os.path.join(ROOT, 'audio', 'sfx', 'check.json'); out = json.load(open(ck)) if (only and os.path.exists(ck)) else {}
     for k, r in res.items():
         s = r.get('summary', ''); q, alts = CHECKS[k]
         fc = dict((m.group(1), float(m.group(2).replace('<1', '0.5').replace('>99', '99.5'))) for m in

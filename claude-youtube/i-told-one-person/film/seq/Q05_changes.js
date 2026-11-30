@@ -50,7 +50,7 @@
       { at: T.now, name: 'a warning sign swings in: the part nobody warns you about', in: 'cut', push: { from: 1.0, to: 1.06 },
         draw(c) {
           const t = c.t; YC.ground(c, 'sand'); const dy = FILM.slide(t, T.now, -900, 0.55, 'outBack');
-          TOLD.card(c, 'warningSign', { x: 960, y: 420 + dy, scale: 1.05, swing: 1, k: 1 });
+          TOLD.card(c, 'warningSign', { x: 960, y: 480 + dy, scale: 1.05, swing: 1, k: 1 });
         } },
       { at: T.the, name: 'the map: the parcel walks the route and at every pin something sticks to it', in: 'cut',
         draw(c) {
@@ -83,9 +83,7 @@
         draw(c) {
           const t = c.t;
           TOLD.track(c, { lit: 4, litAt: T.out, left(cc) {
-            const bob = Math.sin(t * 18) * 3, sc = TOLD.card(cc, 'scooter', { x: 440, y: 980 + bob, scale: 1.35, face: 1, spin: t * 14 }) || {};
-            const seat = sc.seat || [440 - 80, 980 - 236]; TOLD.parcel(cc.g, seat[0] + 10, seat[1] + bob, 1.3, { expr: 'happy', badge: 'PROMOTED', grow: GROW.box, t });
-            GFX.speed(cc.g, 110, 930, 360, 1, t);
+            TOLD.card(cc, 'scooter', { x: 440, y: 985, scale: 1.3, facing: 1, speed: 0.8, content: (g, x, y, s) => TOLD.parcel(g, x, y, 0.95 * s, { expr: 'happy', badge: 'PROMOTED', grow: GROW.box, t }) });
           } });
         } },
       { at: T.mother2, name: 'Mum in her kitchen, the parcel on her counter: "quit your job" a tick, "bought a shop" a shop pops out, "marrying the supplier" a ring, then the supplier', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.14, x: 1250, y: 480 },
@@ -103,23 +101,25 @@
         } },
       { at: T.wanted, name: 'you, holding a tiny note: QUIT JOB ("that was the whole plan")', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 460 },
         draw(c) {
-          const t = c.t; c.camera({ x: 960, y: 470, zoom: 1.6 }); c.set('home', { tod: 'evening', t });
+          const t = c.t; c.camera({ x: 760, y: 520, zoom: 1.55 }); c.set('home', { tod: 'evening', t });
           const shrug = t > T.plan - 0.2 && t < T.planEnd + 0.6;
-          const f = TOLD.you(c, { x: 860, y: 1000, s: 1, face: 1, pose: shrug ? 'shrug' : 'explain', expr: shrug ? 'deadpan' : 'flat', turn: 0.15, look: [0.2, 0.1], blinks: [T.wanted + 1.0, T.planEnd + 0.3] });
+          const f = TOLD.you(c, { x: 640, y: 1000, s: 1, face: 1, pose: shrug ? 'shrug' : 'explain', expr: shrug ? 'deadpan' : 'flat', turn: 0.15, look: [0.2, 0.1], blinks: [T.wanted + 1.0, T.planEnd + 0.3] });
           const hand = ART.hand('you', f), st = FILM.pop(t, T.wanted + 0.1, 0.35);
-          GFX.at(c.g, shrug ? 1240 : hand.x + 120, shrug ? 470 : hand.y - 150, st, q => TOLD.note(q, 0, 0, 0.8, 'QUIT JOB'));
+          // the note rests on your palm; on the shrug it stays hanging in the air where it was
+          const nx = hand.x + 30, ny = hand.y - 95; if (!shrug) T._note = [nx, ny]; const np = shrug && T._note ? T._note : [nx, ny];
+          GFX.at(c.g, np[0], np[1], st, q => TOLD.note(q, 0, 0, 0.7, 'QUIT JOB', -0.08 + 0.03 * Math.sin(t * 2)));
         } },
       { at: T.somewhere, name: 'the map again: bedroom to church, the parcel picking up a shop and then a husband on the way', in: { type: 'wipe', dir: 'left' },
         draw(c) {
           const t = c.t, k = lerp(2, 4, seg(t, T.bedroom - 0.1, T.church + 0.6));
           const m = TOLD.map(c, { t: 1, route: 1, hl: t > T.church ? 4 : t > T.bedroom ? 2 : null, time: t, cam: { x: lerp(1000, 1300, seg(t, T.somewhere, T.husband + 0.8)), y: 600, zoom: 1.4 } }), p = m.walk(k);
           const gr = t > T.husband ? GROW.ring : t > T.shop2 - 0.05 ? GROW.shop : GROW.box;
-          TOLD.parcel(c.g, p.x, p.y + 10, 0.85 * m.zoom, { legs: true, phase: u * 3, expr: t > T.husband ? 'shocked' : 'worried', grow: gr, look: [1, -0.2], t });
+          TOLD.parcel(c.g, p.x, p.y + 10, 0.85 * m.zoom, { legs: true, phase: k * 4, expr: t > T.husband ? 'shocked' : 'worried', grow: gr, look: [1, -0.2], t });
         } },
       { at: T.tracking2, name: 'tracking update #5: DELIVERED, a red CONTENTS CHANGED stamp; the parcel with all its pieces', in: 'cut', push: { from: 1.0, to: 1.05 },
         draw(c) {
           const t = c.t; if (t > T.changed + 0.05) c.impact(T.changed + 0.05, 0.3, 10);
-          TOLD.track(c, { lit: 5, litAt: T.delivered, stamp: 'CONTENTS CHANGED', stampAt: T.changed, left(cc) { TOLD.parcel(cc.g, 420, 940, 1.9, { expr: t > T.changed ? 'shocked' : 'proud', grow: 1, badge: 'PROMOTED', t }); } });
+          TOLD.track(c, { lit: 5, litAt: T.delivered, stamp: 'CONTENTS\nCHANGED', stampAt: T.changed, left(cc) { TOLD.parcel(cc.g, 420, 940, 1.9, { expr: t > T.changed ? 'shocked' : 'proud', grow: 1, badge: 'PROMOTED', t }); } });
         } },
     ],
   });
