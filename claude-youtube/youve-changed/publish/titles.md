@@ -45,7 +45,8 @@ and two cameos (the aunty and the uncle) gasp at the left edge.
 Words at the top: **UPDATE INSTALLED**. The title asks what the phrase means; the thumbnail answers with the
 video's best joke and leaves the honest answer for the video.
 
-For Test & Compare, run the three thumbnails under title 1. If title tests are available on the channel, test
-titles 1 and 2 with their own thumbnails. A fourth poster, if one is wanted: the four-step meter over the theatre
+For Test & Compare, run the three thumbnails under title 2. None of their words appear in it, whereas B's "YOU'VE
+CHANGED." repeats titles 1 and 3. If title tests are available on the channel, test titles 1 and 2 with their own
+thumbnails. A fourth poster, if one is wanted: the four-step meter over the theatre
 stage with all four lights on (SHOCK, GUILT, COMMITTEE, VERDICT), and **STAGE 4 GETS EVERYONE** at the top, which
 pairs with title 1 or 3. It does not pair with title 2, which uses those words.
