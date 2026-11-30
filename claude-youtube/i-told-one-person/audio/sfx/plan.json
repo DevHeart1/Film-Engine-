@@ -1,0 +1,848 @@
+{
+ "phone_buzz": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "two 0.34 s vibration-motor pulses, 0.5 s apart, with a clean table rattle",
+  "dur_s": 0.95
+ },
+ "notify": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "two soft glass notes rising a fifth, E-flat6 then B-flat6, 60 ms apart",
+  "dur_s": 0.5
+ },
+ "pop": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a sine gliding 392->1047 Hz in 35 ms, decaying in 90 ms",
+  "dur_s": 0.09
+ },
+ "pop_2": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a sine gliding 466->1245 Hz in 35 ms, decaying in 90 ms",
+  "dur_s": 0.09
+ },
+ "pop_3": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a sine gliding 350->932 Hz in 35 ms, decaying in 90 ms",
+  "dur_s": 0.09
+ },
+ "stamp": {
+  "source": "otm/stamp1: \"Stamp.wav\" by abstraktgeneriert, https://freesound.org/people/abstraktgeneriert/sounds/213003/",
+  "licence": "CC0",
+  "how": "One Too Many's sfx/stamp1 (a rubber stamp) over a small 180->110 Hz thump at -11 dB, high-passed at 90 Hz",
+  "dur_s": 0.4
+ },
+ "send": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a sine gliding up to E-flat6 in 60 ms, with its octave, 0.16 s",
+  "dur_s": 0.16
+ },
+ "receive": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "two soft glass notes falling a third, G6 then E-flat6, 90 ms apart",
+  "dur_s": 0.75
+ },
+ "ding": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a glockenspiel-like note on E-flat7 (partials 1, 2.76, 5.40, 8.93), 1.0 s",
+  "dur_s": 1.0
+ },
+ "bulb": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "five high bell notes rising E-flat6-G6-B-flat6-E-flat7-G7, 45 ms apart, over a faint 6-14 kHz shimmer",
+  "dur_s": 1.4
+ },
+ "cloud": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "warm air through a band-pass falling 1.2 kHz -> 300 Hz, a faint 85->60 Hz body, 30 ms onset, 0.6 s",
+  "dur_s": 0.6
+ },
+ "whoosh": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "air through a band-pass sweeping 500 Hz -> 2.6 kHz -> 700 Hz, 0.45 s, peak at mid-point",
+  "dur_s": 0.45
+ },
+ "whoosh_2": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a quicker swish, 700 Hz -> 3.2 kHz -> 1.2 kHz, 0.3 s",
+  "dur_s": 0.3
+ },
+ "footsteps": {
+  "source": "otm/step1-3: \"WoodType_1_Footstep_MensDressShoe_.wav\" by monte32 (https://freesound.org/people/monte32/sounds/405115/); otm/step4: \"Wood Floor Classic Shoe Footstep 1_10\" by Joao_Janz (https://freesound.org/people/Joao_Janz/sounds/504020/)",
+  "licence": "CC0",
+  "how": "One Too Many's step1-step4 (wood floor, CC0), 0.5 s apart, low-passed at 5.5 kHz",
+  "dur_s": 2.0
+ },
+ "door": {
+  "source": "Stable Audio 3.0 Small SFX (q8_0 GGUF via audio.cpp), generated locally in this production",
+  "licence": "Stability AI Community License",
+  "how": "Stable Audio 3.0 Small SFX take door_b (1.15-3.0 s), finished (onset trim, fade): prompt \"a wooden interior door closing gently, a soft thud and a clean latch click, small quiet carpeted room, close\", seed 1007",
+  "dur_s": 1.093
+ },
+ "run": {
+  "source": "Stable Audio 3.0 Small SFX (q8_0 GGUF via audio.cpp), generated locally in this production",
+  "licence": "Stability AI Community License",
+  "how": "Stable Audio 3.0 Small SFX take run_a (0.0-1.6 s), finished (onset trim, fade): prompt \"quick light running footsteps of sneakers on a pavement, a person running past, close, clean and dry\", seed 11",
+  "dur_s": 1.536
+ },
+ "typing": {
+  "source": "Stable Audio 3.0 Small SFX (q8_0 GGUF via audio.cpp), generated locally in this production",
+  "licence": "Stability AI Community License",
+  "how": "Stable Audio 3.0 Small SFX take typing_sa (0.25-2.1 s), finished (onset trim, hiss gate, fade): prompt \"a thumb typing quickly on a smartphone touchscreen, soft light taps on glass, close, quiet room\", seed 21",
+  "dur_s": 1.85
+ },
+ "camera_shutter": {
+  "source": "Stable Audio 3.0 Small SFX (q8_0 GGUF via audio.cpp), generated locally in this production",
+  "licence": "Stability AI Community License",
+  "how": "Stable Audio 3.0 Small SFX take shutter_sa (0.47-1.3 s), finished (onset trim, hiss gate, fade): prompt \"a camera shutter click, a single photo being taken with a small digital camera, crisp mechanical click, close, quiet room\", seed 31",
+  "dur_s": 0.72
+ },
+ "plate_slide": {
+  "source": "Stable Audio 3.0 Small SFX (q8_0 GGUF via audio.cpp), generated locally in this production",
+  "licence": "Stability AI Community License",
+  "how": "Stable Audio 3.0 Small SFX take plate_sa (0.2-1.3 s), finished (onset trim, fade): prompt \"a ceramic plate pushed and sliding across a wooden table, short scrape, close, quiet room\", seed 73",
+  "dur_s": 0.874
+ },
+ "pile_topple": {
+  "source": "Stable Audio 3.0 Small SFX (q8_0 GGUF via audio.cpp), generated locally in this production",
+  "licence": "Stability AI Community License",
+  "how": "Stable Audio 3.0 Small SFX take pile_sa (0.3-2.4 s), finished (onset trim, fade): prompt \"a tall stack of paper sheets and cards toppling over and sliding onto a wooden desk, papers fluttering, close, quiet room\", seed 81",
+  "dur_s": 1.856
+ },
+ "step_1": {
+  "source": "otm/step1 (as footsteps)",
+  "licence": "CC0",
+  "how": "One Too Many's step1, low-passed at 5.5 kHz",
+  "dur_s": 0.17
+ },
+ "step_2": {
+  "source": "otm/step2 (as footsteps)",
+  "licence": "CC0",
+  "how": "One Too Many's step2, low-passed at 5.5 kHz",
+  "dur_s": 0.202
+ },
+ "step_3": {
+  "source": "otm/step3 (as footsteps)",
+  "licence": "CC0",
+  "how": "One Too Many's step3, low-passed at 5.5 kHz",
+  "dur_s": 0.207
+ },
+ "step_4": {
+  "source": "otm/step4 (as footsteps)",
+  "licence": "CC0",
+  "how": "One Too Many's step4, low-passed at 5.5 kHz",
+  "dur_s": 0.17
+ },
+ "wrong": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "two square-ish notes falling, B-flat3 (0.14 s) then G3 (0.22 s), low-passed at 2.5 kHz",
+  "dur_s": 0.45
+ },
+ "clang": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a struck pan: six inharmonic partials (310-3990 Hz) dying fast and a 10 ms bright strike, 0.6 s",
+  "dur_s": 0.6
+ },
+ "stomach_drop": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a round tone gliding 700 -> 160 Hz over 0.5 s",
+  "dur_s": 0.6
+ },
+ "wobble": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a 180 Hz tone with a 9 Hz vibrato and tremble, 0.6 s",
+  "dur_s": 0.6
+ },
+ "bird": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "four 55 ms chirps falling from ~6 to ~3.6 kHz with a 38 Hz flutter, 80 ms apart",
+  "dur_s": 0.6
+ },
+ "battery_low": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "three square-ish beeps, C6, C6 and a longer F5 below",
+  "dur_s": 0.7
+ },
+ "swell": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "air through a band-pass rising 300 Hz -> 2.4 kHz, 0.8 s",
+  "dur_s": 0.8
+ },
+ "rain": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "pink noise band-passed 400 Hz-7 kHz with 60 soft 0.7-1.6 kHz drips, 1.8 s",
+  "dur_s": 1.8
+ },
+ "grow": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "three round plucks rising E-flat5-G5-B-flat5, 80 ms apart, each with a little upward glide",
+  "dur_s": 0.6
+ },
+ "click": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a 2.4 kHz tick over a 260 Hz body, 40 ms",
+  "dur_s": 0.04
+ },
+ "dim": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a round blip falling C6 -> F5 in 80 ms",
+  "dur_s": 0.16
+ },
+ "card_land_1": {
+  "source": "otm/card_slap1: \"Cards Sounds\" by uEffects, https://freesound.org/people/uEffects/sounds/208790/",
+  "licence": "CC0",
+  "how": "One Too Many's card_slap1, from its onset, 0.22 s, band-limited 150 Hz-7 kHz",
+  "dur_s": 0.22
+ },
+ "card_land_2": {
+  "source": "otm/card_slap2: \"Cards Sounds\" by uEffects, https://freesound.org/people/uEffects/sounds/208790/",
+  "licence": "CC0",
+  "how": "One Too Many's card_slap2, from its onset, 0.22 s, band-limited 150 Hz-7 kHz",
+  "dur_s": 0.22
+ },
+ "card_land_3": {
+  "source": "otm/card_slap3: \"Cards Sounds\" by uEffects, https://freesound.org/people/uEffects/sounds/208790/",
+  "licence": "CC0",
+  "how": "One Too Many's card_slap3, from its onset, 0.22 s, band-limited 150 Hz-7 kHz",
+  "dur_s": 0.22
+ },
+ "stamp_yes": {
+  "source": "otm/stamp2: \"Stamp\" by kermite607, https://freesound.org/people/kermite607/sounds/362624/",
+  "licence": "CC0",
+  "how": "One Too Many's stamp2 (high-passed at 200 Hz), a light 230->150 Hz thump and a small C7 glass ping",
+  "dur_s": 0.45
+ },
+ "shout_no": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a 0.22 s whoosh outward (700 Hz-3.4 kHz), a low thud at 0.15 s and a 240 Hz cartoon boing (9 Hz spring wobble) over it, 0.58 s",
+  "dur_s": 0.58
+ },
+ "baby_cry": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot baby/cry (seed 11, take 3), 0.25-1.25 s, low-passed at 6 kHz, 0.2 s fade",
+  "dur_s": 1.0
+ },
+ "baby_cry_2": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot baby/cry (seed 11, take 2), 0.9-1.9 s, low-passed at 6 kHz, 0.2 s fade",
+  "dur_s": 1.0
+ },
+ "sneeze": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot sneeze/person (seed 11, take 1), raised 4 semitones by varispeed (smaller, a child), 0.95 s",
+  "dur_s": 0.947
+ },
+ "phone_ring": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "two 0.55 s electronic trills (B-flat5/D6 alternating 16 times a second, odd harmonics), 0.3 s apart",
+  "dur_s": 1.45
+ },
+ "ka_ching": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot cash_register/open (seed 11, take 3), the first 1.3 s (strike and bell), 0.3 s fade",
+  "dur_s": 1.3
+ },
+ "credit_alert": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "four rising notes E-flat5 G5 B-flat5 E-flat6, 70 ms apart, on earshot's real marimba (VCSL, CC0)",
+  "dur_s": 2.238
+ },
+ "gavel": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "two of earshot knock/hollow (seed 11, takes 1, 2), 0.17 s apart, the second -2 dB",
+  "dur_s": 0.55
+ },
+ "gavel_1": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot knock/hollow (seed 11, take 1): one tap",
+  "dur_s": 0.301
+ },
+ "coins": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot coins/floor (seed 11, take 2)",
+  "dur_s": 0.828
+ },
+ "party_murmur": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "two takes of earshot cafe/busy (seed 11, takes 1 and 2; a seamless 20 s loop) summed, low-passed at 3.5 kHz (4th order)",
+  "dur_s": 20.0
+ },
+ "swoon": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "a harp glissando B-flat6 down to E-flat5 (11 notes, 35 ms apart) on earshot's real harp (VCSL, CC0), a soft swish falling 2.6 kHz -> 450 Hz under it at -7 dB",
+  "dur_s": 1.6
+ },
+ "sting_1": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "a deadpan sting: pizzicato G4, E-flat4, B-flat3 falling, 0.2 s apart (earshot's real pizzicato, VSCO-2 CE / VCSL, CC0)",
+  "dur_s": 2.379
+ },
+ "sting_2": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "a cheeky sting: pizzicato E-flat4 G4 B-flat4 rising, landing on E-flat in octaves (earshot's real pizzicato)",
+  "dur_s": 2.417
+ },
+ "siren": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a toy siren: B-flat5 and G5 alternating every 0.3 s (odd harmonics), 1.2 s, low-passed at 5 kHz",
+  "dur_s": 1.25
+ },
+ "page_flip": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot page/turn (seed 11, take 1), the first 0.8 s",
+  "dur_s": 0.8
+ },
+ "clap": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot clap/hands (seed 11, take 1): one clap",
+  "dur_s": 0.304
+ },
+ "applause": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot applause/audience (seed 11, take 1)",
+  "dur_s": 2.32
+ },
+ "bank_bell": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot bell/desk (seed 11, take 1), 1.6 s",
+  "dur_s": 1.6
+ },
+ "pot_lid": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot pot_lid/set (seed 11, take 1)",
+  "dur_s": 1.118
+ },
+ "stir": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot spoon/stir (seed 11, take 1), the first 1.4 s",
+  "dur_s": 1.4
+ },
+ "thud": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot book/place (seed 11, take 1): a soft thud on a table",
+  "dur_s": 0.321
+ },
+ "clock_tick": {
+  "source": "otm/tick1, tock1: \"Clock_Tick_Tock_Loop.wav\" by michael_grinnell, https://freesound.org/people/michael_grinnell/sounds/464402/",
+  "licence": "CC0",
+  "how": "One Too Many's tick1 and tock1 alternating, four, 0.5 s apart",
+  "dur_s": 1.75
+ },
+ "heartbeat": {
+  "source": "otm/beat: \"heartbeat-80bpm.wav\" by loudernoises, https://freesound.org/people/loudernoises/sounds/332820/",
+  "licence": "CC0",
+  "how": "One Too Many's beat (a heartbeat) twice, 0.75 s apart, low-passed at 2.5 kHz",
+  "dur_s": 1.45
+ },
+ "receipt": {
+  "source": "otm/tear: \"Sharp and quick teabag paper envelope rip 1\" by FOSSarts, https://freesound.org/people/FOSSarts/sounds/740171/",
+  "licence": "CC0",
+  "how": "One Too Many's tear (a quick paper rip)",
+  "dur_s": 0.211
+ },
+ "clink": {
+  "source": "otm/clink3: \"Glass Clink2.m4a\" by RoyalRose, https://freesound.org/people/RoyalRose/sounds/560297/",
+  "licence": "CC0",
+  "how": "One Too Many's clink3 (a glass clink)",
+  "dur_s": 0.407
+ },
+ "crunch": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot apple/bite (seed 11, take 2), the first 0.6 s",
+  "dur_s": 0.573
+ },
+ "snore": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot snore/person (seed 11, take 3), the first 1.35 s, then a whistled exhale (900-1400-900 Hz, 0.8 s, -12 dB)",
+  "dur_s": 2.4
+ },
+ "snore_2": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot snore/person (seed 11, take 1), the first 1.35 s, then a whistled exhale (900-1400-900 Hz, 0.8 s, -12 dB)",
+  "dur_s": 2.4
+ },
+ "gulp": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a cartoon gulp: a 10 ms click, then a tone falling 520 -> 230 Hz in 0.12 s with a 180 Hz body",
+  "dur_s": 0.4
+ },
+ "water_slosh": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot splash/plunge (seed 11, take 2), 0.7 s",
+  "dur_s": 0.668
+ },
+ "chatter": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot cafe/busy (seed 11, take 1), 9.0-10.6 s",
+  "dur_s": 1.6
+ },
+ "moth": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot wings/flap (seed 11, take 2), raised 7 semitones by varispeed, 0.7 s",
+  "dur_s": 0.667
+ },
+ "sniff": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot gasp/breath (seed 11, take 1), the first 0.35 s",
+  "dur_s": 0.35
+ },
+ "huff": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot blow/puff (seed 11, take 1)",
+  "dur_s": 0.73
+ },
+ "sigh": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot sigh/person (seed 11, take 1), 0.15-2.2 s",
+  "dur_s": 2.05
+ },
+ "strain": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot floor/creak (seed 11, take 1)",
+  "dur_s": 0.925
+ },
+ "lid_creak": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot door/creak (seed 11, take 1), 0.9 s",
+  "dur_s": 0.9
+ },
+ "chairs": {
+  "source": "otm/chair2: \"Chair Scrape mp3\" by ME_Studios_Official, https://freesound.org/people/ME_Studios_Official/sounds/656682/",
+  "licence": "CC0",
+  "how": "One Too Many's chair2, the first 0.9 s",
+  "dur_s": 0.9
+ },
+ "laugh": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot laugh/person (seed 11, take 2), raised 1.5 semitones by varispeed, 1.9 s",
+  "dur_s": 1.669
+ },
+ "baby_hmm": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot baby/cry (seed 11, take 2), 0.95-1.5 s, low-passed at 3.5 kHz, soft 50 ms onset",
+  "dur_s": 0.55
+ },
+ "lab_beep": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "two 0.1 s sine beeps on B-flat6, 0.2 s apart",
+  "dur_s": 0.45
+ },
+ "door_slam": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot door/slam (seed 11, take 1)",
+  "dur_s": 0.623
+ },
+ "door_slam_2": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot door/slam (seed 11, take 2)",
+  "dur_s": 0.683
+ },
+ "meter_1": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "one low pizzicato note, E-flat3 (earshot's real pizzicato), the first step of the meter",
+  "dur_s": 1.998
+ },
+ "meter_2": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "one low pizzicato note, G3 (earshot's real pizzicato), the second step of the meter",
+  "dur_s": 1.541
+ },
+ "meter_3": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "one low pizzicato note, B-flat3 (earshot's real pizzicato), the third step of the meter",
+  "dur_s": 1.997
+ },
+ "ring_pickup": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "the library's phone_ring, its first 0.32 s, cut off by earshot switch/small (the pickup) at -3 dB",
+  "dur_s": 0.85
+ },
+ "dream_in": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "a harp glissando rising E-flat5 -> B-flat6 (9 notes, 40 ms apart, earshot's real harp, VCSL CC0) over earshot heal/glow at -10 dB",
+  "dur_s": 1.8
+ },
+ "dream_waves": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot waves/sand, 2.0 s, 0.3 s in, 0.5 s out",
+  "dur_s": 2.0
+ },
+ "dream_pop": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot balloon/burst, its first 0.4 s",
+  "dur_s": 0.353
+ },
+ "crickets": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot night/crickets (seed 11, take 1 of 2), 2.0 s, 0.15 s in, 0.6 s out",
+  "dur_s": 2.0
+ },
+ "crickets_loop": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot night/crickets (seed 11, take 1 of 2), 6 s, for a looped bed",
+  "dur_s": 6.0
+ },
+ "curtains": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot curtain/draw (seed 11, take 2), 1.8 s",
+  "dur_s": 1.8
+ },
+ "stage_1": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "one glockenspiel ding, E-flat6: the meter lighting stage 1 (earshot's glockenspiel)",
+  "dur_s": 1.6
+ },
+ "stage_2": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "one glockenspiel ding, G6: the meter lighting stage 2 (earshot's glockenspiel)",
+  "dur_s": 1.6
+ },
+ "stage_3": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "one glockenspiel ding, B-flat6: the meter lighting stage 3 (earshot's glockenspiel)",
+  "dur_s": 1.6
+ },
+ "stage_4": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "two glockenspiel dings on E-flat7, 0.14 s apart: stage 4 lights red (a low pizzicato under it read as a gong)",
+  "dur_s": 1.5
+ },
+ "glitch": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot glitch/stutter",
+  "dur_s": 0.639
+ },
+ "feature_chime": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "glockenspiel E-flat6 then B-flat6, 0.1 s apart, 1.6 s",
+  "dur_s": 1.6
+ },
+ "toggle_on": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot toggle/up (a small switch, click-clack)",
+  "dur_s": 0.34
+ },
+ "spotlight": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot switch/panel (a big switch thrown)",
+  "dur_s": 0.459
+ },
+ "found": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "glockenspiel G6 B-flat6 E-flat7, 80 ms apart, 1.6 s",
+  "dur_s": 1.6
+ },
+ "loading": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "soft sine blips (8 ms decay) cycling 739-987 Hz, ten a second, every fourth louder, 1.6 s",
+  "dur_s": 1.6
+ },
+ "chat_flurry": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "the library's send, receive, send, receive, 0.25 s apart, each softer",
+  "dur_s": 1.5
+ },
+ "gavel_judge": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot gavel/strike twice (seed 11, takes 1 and 2), 0.22 s apart, the second -1.4 dB",
+  "dur_s": 0.8
+ },
+ "rewind": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot whoosh_fast/reverse",
+  "dur_s": 0.738
+ },
+ "power_down": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot downlifter/synth_fall (a synthesised fall: the machine powering down), 1.8 s",
+  "dur_s": 1.8
+ },
+ "slump": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "a sad comic fall on pizzicato, B-flat3 A3 A-flat3 G3, 0.3 s apart, 1.8 s (earshot's real pizzicato, VSCO-2 CE / VCSL, CC0)",
+  "dur_s": 1.8
+ },
+ "flip": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot paper/card (a card flicked and turned)",
+  "dur_s": 0.407
+ },
+ "stomp": {
+  "source": "otm/step1-4 (as footsteps)",
+  "licence": "CC0",
+  "how": "the library's footsteps (One Too Many's steps, CC0) lowered 5 semitones by varispeed: heavier, slower",
+  "dur_s": 2.67
+ },
+ "frost": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot ice/crack (take 1) with a glockenspiel sparkle B-flat6 E-flat7 G7 at -12 dB",
+  "dur_s": 1.2
+ },
+ "sofa_scrape": {
+  "source": "otm/chair2: \"Chair Scrape mp3\" by ME_Studios_Official, https://freesound.org/people/ME_Studios_Official/sounds/656682/",
+  "licence": "CC0",
+  "how": "One Too Many's chair2, its first 1.3 s, lowered 6 semitones (a heavy sofa)",
+  "dur_s": 1.58
+ },
+ "fade_shimmer": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot sparkle/magic, 1.6 s, fading out",
+  "dur_s": 1.6
+ },
+ "gasp": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot gasp/breath (seed 11, take 2)",
+  "dur_s": 0.701
+ },
+ "paper_tear": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot envelope/tear, 1.3 s",
+  "dur_s": 1.3
+ },
+ "update_chime": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "celesta B-flat5 E-flat6 G6 B-flat6, 0.1 s apart, 1.8 s",
+  "dur_s": 1.8
+ },
+ "lock": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot lock/latch (a small latch snapped shut)",
+  "dur_s": 0.308
+ },
+ "zip": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot zipper/jacket, 1.1 s",
+  "dur_s": 1.1
+ },
+ "unroll": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot tape/peel (paper peeling off a roll)",
+  "dur_s": 1.021
+ },
+ "crumple": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot paper/ball, 1.3 s",
+  "dur_s": 1.3
+ },
+ "notif_flood": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "the library's phone_buzz, notify and pop piling up, each gap 14 % shorter than the last (0.26 s down to 0.08 s), 2.4 s",
+  "dur_s": 2.4
+ },
+ "silent_click": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot toggle/rocker_off (a rocker switch flipped off)",
+  "dur_s": 0.248
+ },
+ "sofa_sit": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot sofa/sit (seed 11, take 2), 1.3 s",
+  "dur_s": 1.3
+ },
+ "ring_once": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot phone/ring, its first 0.45 s: one ring (the library's trill cut short read 41 % 'a phone ringing', 37 % an alarm clock)",
+  "dur_s": 0.45
+ },
+ "pickup": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot switch/small: the phone grabbed and answered",
+  "dur_s": 0.36
+ },
+ "stomp_1": {
+  "source": "otm/step1 (as footsteps)",
+  "licence": "CC0",
+  "how": "One Too Many's step1, low-passed at 5.5 kHz, lowered 5 semitones (one heavy step)",
+  "dur_s": 0.227
+ },
+ "stomp_2": {
+  "source": "otm/step2 (as footsteps)",
+  "licence": "CC0",
+  "how": "One Too Many's step2, low-passed at 5.5 kHz, lowered 5 semitones (one heavy step)",
+  "dur_s": 0.269
+ },
+ "stomp_3": {
+  "source": "otm/step3 (as footsteps)",
+  "licence": "CC0",
+  "how": "One Too Many's step3, low-passed at 5.5 kHz, lowered 5 semitones (one heavy step)",
+  "dur_s": 0.276
+ },
+ "stomp_4": {
+  "source": "otm/step4 (as footsteps)",
+  "licence": "CC0",
+  "how": "One Too Many's step4, low-passed at 5.5 kHz, lowered 5 semitones (one heavy step)",
+  "dur_s": 0.227
+ },
+ "yawn": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot yawn/person (seed 11, take 2), 1.8 s",
+  "dur_s": 1.8
+ },
+ "drum_roll": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot drum/roll (a snare roll), 1.6 s",
+  "dur_s": 1.6
+ },
+ "throat_clear": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot cough/person (seed 11, take 2), 0.6 s, low-passed at 5 kHz: an \"ahem\" (take 1 read as a sneeze)",
+  "dur_s": 0.6
+ },
+ "chalk": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot pencil/write, 1.0 s: chalk writing on the board (a felt-tip read as a zipper last time)",
+  "dur_s": 1.0
+ },
+ "chalk_stroke": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot pencil/write, 0.2-0.55 s: one quick stroke",
+  "dur_s": 0.35
+ },
+ "chalk_x": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "two quick strokes of earshot pencil/write, 0.3 s apart: a chalk cross",
+  "dur_s": 0.7
+ },
+ "sad_note": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "harp C5 falling to G4 (earshot's real harp, VCSL CC0), 1.6 s",
+  "dur_s": 1.6
+ },
+ "tiny_cannon": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot cork/bottle (a hollow cork pop): the tiny cartoon war",
+  "dur_s": 0.772
+ },
+ "warm_chord": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "a harp strum of E-flat major (E-flat4 B-flat4 E-flat5 G5 B-flat5, 30 ms apart; earshot's real harp), 2.0 s",
+  "dur_s": 2.0
+ },
+ "mobile_ring": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "one burst of a synthesised mobile ringtone: a trill B-flat5/D6 (16 a second, odd harmonics) over the library's phone_buzz at -6 dB, 0.5 s, cut off as it is picked up",
+  "dur_s": 0.53
+ },
+ "mobile_ring_pickup": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "mobile_ring cut at 0.42 s by the pickup click (earshot switch/small, -3 dB)",
+  "dur_s": 0.8
+ },
+ "gavel_bang": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot knock/hollow (take 1) over earshot book/place low-passed at 1.5 kHz (-6 dB), with a short room tail (filtered noise, RT 0.35 s, -13 dB): one solid wooden bang",
+  "dur_s": 0.77
+ }
+}
