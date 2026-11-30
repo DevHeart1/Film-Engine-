@@ -4623,9 +4623,9 @@
     const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, L = sx + 16, cw = sw - 32;
     const gr = g.createLinearGradient(0, sy, 0, sy + sh); gr.addColorStop(0, '#2C6E7B'); gr.addColorStop(1, '#86C7C8'); g.fillStyle = gr; g.fillRect(sx, sy, sw, sh);
     statusBar(g, o, true);
-    g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = font(900, 130); g.fillText(o.time || '2:00', 0, sy + 222);
+    g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = font(900, 112); g.fillText(o.time || '2:00', 0, sy + 200);
     const items = o.items || FLOOD_DEFAULT, n = Math.max(0, o.n != null ? o.n : (o.t || 0) * (o.rate || 3)), arrived = Math.min(Math.ceil(n), 99);
-    const card = 212, gap = 14, y0 = sy + 254, full = 3, eNew = easeOutCubic(clamp(n - (arrived - 1)));
+    const card = 204, gap = 14, y0 = sy + 226, full = 3, eNew = easeOutCubic(clamp(n - (arrived - 1)));
     const extra = Math.max(0, arrived - full);
     // the pile under the four newest
     if (extra > 0) {
@@ -4634,7 +4634,7 @@
       const bw = ycMeasure(g, '+' + extra, 64, 900) + 52; rrP(g, sx + sw / 2 - bw / 2, py + 36, bw, 84, 42); paint(g, C.badgeRed, 3.5);
       g.fillStyle = '#FFFFFF'; g.font = font(900, 64); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('+' + extra, sx + sw / 2, py + 80);
     }
-    g.save(); rectP(g, sx, sy + 236, sw, sh); g.clip();
+    g.save(); rectP(g, sx, sy + 212, sw, sh); g.clip();
     for (let slot = Math.min(full, arrived) - 1; slot >= 0; slot--) {
       const idx = arrived - 1 - slot, it = items[idx % items.length], k = slot === 0 ? clamp(n - (arrived - 1)) : 1;
       const y = y0 + slot * (card + gap) - (1 - eNew) * (card + gap) - (slot === 0 ? (1 - eNew) * 60 : 0);
@@ -4642,8 +4642,8 @@
       rrP(g, L + 4, y + 8, cw, card, 30); g.fillStyle = 'rgba(30,40,40,0.2)'; g.fill();
       rrP(g, L, y, cw, card, 30); paint(g, 'rgba(255,252,246,0.98)', 3.5);
       floodIcon(g, it.icon || 'msg', L + 58, y + 58);
-      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; g.font = font(900, YPT.title); g.fillText(ycWrap(g, it.title || '', cw - 132, 1)[0] || '', L + 112, y + 56);
-      g.fillStyle = '#333333'; g.font = font(700, YPT.body); ycWrap(g, it.body || '', cw - 44, 2).forEach((l, j) => g.fillText(l, L + 24, y + 128 + j * 62));
+      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; g.font = font(900, YPT.title); g.fillText(ycWrap(g, it.title || '', cw - 132, 1)[0] || '', L + 112, y + 54);
+      g.fillStyle = '#333333'; g.font = font(700, YPT.body); ycWrap(g, it.body || '', cw - 44, 2).forEach((l, j) => g.fillText(l, L + 24, y + 120 + j * 60));
       g.restore();
     }
     g.restore();

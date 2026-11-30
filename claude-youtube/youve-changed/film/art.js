@@ -282,6 +282,11 @@
   ART.povHas = function (k) {
     const P = pov(); if (!P) return false;
     if (Array.isArray(P.FEATURES) && P.FEATURES.indexOf(k) >= 0) return true;
+    if (typeof P.supports === 'function') {   // the kit's own list (POV.FEATURES / POV.supports(kind, name))
+      const M = { silhouette: ['opt', 'silhouette'], alpha: ['opt', 'alpha'], sweat: ['opt', 'sweat'], glow: ['opt', 'phoneGlow'], folded: ['arms', 'folded'], back: ['view', 'back'] };
+      if (M[k]) return P.supports(M[k][0], M[k][1]);
+      if (P.supports('pose', k) || P.supports('holding', k) || P.supports('outfit', k)) return true;
+    }
     if (k === 'folded') return !!(P.ARMS && P.ARMS.folded);
     if (P.POSES && P.POSES[k]) return true; if (P.HOLD && P.HOLD[k]) return true; if (P.OUTFITS && (Array.isArray(P.OUTFITS) ? P.OUTFITS.includes(k) : P.OUTFITS[k])) return true;
     const re = OPT_SIGN[k]; return !!(re && re.test(ART._povSrc || (ART._povSrc = String(P.figure))));

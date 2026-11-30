@@ -76,7 +76,8 @@
   YC.sofa = function (c, so, fo, who) {
     so = Object.assign({ tod: 'day' }, so || {}); c.set('home', so);
     const a = c.anchor('home', (fo && fo.seat_at) || 'sofaM');
-    const base = { x: a.x, y: 990, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', expr: 'neutral' };
+    // the feet on the floor just behind the coffee table's front legs (y 948, short thighs), so the table drawn after him covers his shins
+    const base = { x: a.x, y: 948, s: a.s || 1, seatAt: { x: a.x, y: a.y }, thigh: 118, face: 1, pose: 'sit_sofa', expr: 'neutral' };
     const f = (who && who !== 'hero') ? c.fig(who, Object.assign(base, fo || {})) : YC.hero(c, Object.assign(base, fo || {}));
     if (!(fo && fo.noFront)) c.setFront('home', so);
     return f;
@@ -91,7 +92,9 @@
     const s = (o.s || 1) * (o.sit ? (up.s || 0.9) : (lie.s || 0.9)), bedY = (o.sit ? up.y : lie.y);
     g.save(); g.beginPath(); g.rect(-2000, -2000, 6000, bedY + 34 + 2000); g.clip();   // nothing of him below the mattress
     let f;
-    if (o.sit) {
+    if (o.sit && ART.povHas('sit_up_bed')) {
+      f = YC.hero(c, Object.assign({ old: o.old, x: up.x, y: up.y, s, face: 1, pose: 'sit_up_bed', shadow: false }, o.fig || {}));
+    } else if (o.sit) {
       f = YC.hero(c, Object.assign({ old: o.old, x: up.x, y: bedY + 240 * s, seatAt: { x: up.x, y: up.y }, s, face: 1, pose: 'sit', view: 'side', override: Object.assign({}, LEGS_ALONG, (o.fig && o.fig.override) || {}) }, o.fig || {}, { override: Object.assign({}, LEGS_ALONG, (o.fig && o.fig.override) || {}) }));
     } else if (ART.povHas('lie')) {
       f = YC.hero(c, Object.assign({ old: o.old, x: lie.x, y: lie.y, s, face: -1, pose: 'lie', expr: 'asleep', hold: null, shadow: false }, o.fig || {}));
@@ -101,9 +104,24 @@
       f = c.fig('hero', Object.assign({ x: pil.x + 700 * s, y: pil.y + 4 * s, s, rot: -Math.PI / 2, pose: 'stand', expr: 'serene', breath: 0.012, shadow: false }, o.fig || {}));
     }
     g.restore();
-    c.setFront('bedroom', Object.assign({}, so, { duvet: o.sit ? 0.55 : 1, hump: 1 }));
+    c.setFront('bedroom', Object.assign({}, so, o.sit ? { sitUp: true, duvet: 0.55 } : { duvet: 1, hump: 1 }));
     return f;
   };
+  // the YES button on his chest: lit green, or switched off: an opaque dark-grey panel with a little unplugged cable (never see-through)
+  YC.yesButton = function (g, x, y, s, on, press, t) {
+    s = s || 1; on = clamp(on, 0, 1); press = clamp(press || 0, 0, 1);
+    if (on > 0.5) { GFX.button(g, x, y, 280 * s, 120 * s, 'YES', { color: '#5FAF6E', lit: on, size: 68 * s, press }); return; }
+    g.save(); g.translate(x, y + 6 * press * s); g.scale(s, s);
+    rr(g, -140, -46, 280, 120, 38); inked(g, '#3E4249', LW()); rr(g, -140, -60, 280, 120, 38); inked(g, '#6B7078', LW());
+    text(g, 'YES', 0, 0, { size: 68, weight: 900, color: '#9AA0A8' });
+    // the unplugged cable: from the panel's corner, a plug dangling
+    g.beginPath(); g.moveTo(126, 40); g.bezierCurveTo(170, 60, 150, 120, 176 + 4 * Math.sin((t || 0) * 3), 150); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.lineWidth = 5; g.strokeStyle = '#3E4249'; g.stroke();
+    g.save(); g.translate(176 + 4 * Math.sin((t || 0) * 3), 160); rr(g, -14, -12, 28, 30, 6); inked(g, '#6B7078', 4); g.lineWidth = 4; g.strokeStyle = INK; g.beginPath(); g.moveTo(-6, 18); g.lineTo(-6, 30); g.moveTo(6, 18); g.lineTo(6, 30); g.stroke(); g.restore();
+    g.restore();
+  };
+  // eyelines on a split-screen call: the phone at the ear away from the other panel, the face and eyes turned toward it
+  YC.CALL_L = { face: -1, turn: -0.5, look: [-1, 0] };   // the person in the left panel, looking right
+  YC.CALL_R = { face: 1, turn: -0.5, look: [-1, 0] };    // the person in the right panel, looking left
   // the dream bubble: SETS.dreamBubble(g, x, y, r, {t grow 0..1, pop 0..1, from [x, y], time}) or the stand-in thought cloud
   YC.dream = function (c, x, y, r, o) {
     o = o || {}; const f = SK('dreamBubble');
@@ -717,9 +735,15 @@
   };
   // frost on a shoulder: an icy cap and a few sparkles
   YC.frost = function (g, x, y, s, k, t) {
-    if (k <= 0) return; s = s || 1; g.save(); g.translate(x, y); g.scale(s, s); g.globalAlpha *= clamp(k * 2, 0, 1);
-    g.beginPath(); g.moveTo(-80, 0); g.quadraticCurveTo(0, -46, 80, 0); for (let i = 0; i < 6; i++) g.lineTo(80 - i * 32, (i % 2 ? 8 : 34) * k); g.closePath(); inked(g, '#E6F6FF', 4);
-    GFX.sparkles(g, 0, -20, 90, t || 0, 5, '#9ED8F5'); g.restore();
+    if (k <= 0) return; s = s || 1; t = t || 0; g.save(); g.translate(x, y); g.scale(s, s); g.globalAlpha *= clamp(k * 2, 0, 1);
+    // a crust of pale ice along the shoulder with icicles under it
+    g.beginPath(); g.moveTo(-90, 6); g.quadraticCurveTo(0, -40, 90, 6); for (let i = 0; i <= 8; i++) { const xx = 90 - i * 22.5; g.lineTo(xx, 6 + (i % 2 ? 6 : 26 + 10 * (i % 3)) * k); } g.closePath(); inked(g, '#CFEFFF', 4);
+    // snowflake crystals
+    [[-50, -50, 20], [10, -72, 26], [64, -44, 18]].forEach(([cx, cy, r], i) => { const sp = 0.3 * Math.sin(t * 2 + i); g.save(); g.translate(cx, cy - 6 * k); g.rotate(sp); g.lineCap = 'round';
+      for (let a = 0; a < 6; a++) { g.save(); g.rotate(a * Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -r); g.moveTo(0, -r * 0.55); g.lineTo(-r * 0.3, -r * 0.8); g.moveTo(0, -r * 0.55); g.lineTo(r * 0.3, -r * 0.8); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); g.lineWidth = 4.5; g.strokeStyle = '#9ED8F5'; g.stroke(); g.restore(); } g.restore(); });
+    // a shiver: little arcs either side
+    g.lineWidth = 5; g.strokeStyle = INK; g.lineCap = 'round'; const sh = Math.floor(t * 10) % 2; for (const sd of [-1, 1]) { g.beginPath(); g.arc(sd * (120 + sh * 6), -10, 26, sd > 0 ? -0.6 : Math.PI - 0.6, sd > 0 ? 0.6 : Math.PI + 0.6); g.stroke(); }
+    g.restore();
   };
   // the tiny war (flags, a helmet, a cannon puff) and the poof that clears it (o.poof 0..1)
   YC.tinyWar = function (g, x, y, s, t, poof) {
