@@ -2327,11 +2327,11 @@
    "an error sound"
   ],
   "verdict": "strong",
-  "z": 4.21,
-  "forced_choice_pct": 33.0,
-  "best_alt_pct": 67.0,
-  "pass": false,
-  "summary": "boing.flac: 'a cartoon boing' -> strong (z +4.2; would rank #2 among 322 vocabulary descriptions; cosine 0.25). Forced choice vs your alternatives: 'a cartoon boing' 33%, 'a car horn' <1%, 'a dog barking' <1%, 'a gunshot' <1%, 'a doorbell' <1%, 'an error sound' 67%. It sounds most like: 'bubbles underwater' (z +3.7), 'a sub bass drop' (z +2.7), 'a success chime' (z +2.5), 'an error buzz' (z +2.4). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  "z": 4.36,
+  "forced_choice_pct": 76.0,
+  "best_alt_pct": 24.0,
+  "pass": true,
+  "summary": "boing.flac: 'a cartoon boing' -> strong (z +4.3; would rank #1 among 322 vocabulary descriptions; cosine 0.27). Forced choice vs your alternatives: 'a cartoon boing' 76%, 'a car horn' <1%, 'a dog barking' <1%, 'a gunshot' <1%, 'a doorbell' <1%, 'an error sound' 24%. It sounds most like: 'bubbles underwater' (z +3.0), 'a snare roll' (z +3.0), 'an error buzz' (z +2.4), 'a digital glitch' (z +2.1). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
  },
  "drawer_open": {
   "query": "a drawer sliding open",

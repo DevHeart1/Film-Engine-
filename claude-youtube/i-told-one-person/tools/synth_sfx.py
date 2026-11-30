@@ -150,7 +150,7 @@ tumbleweed      "you do not have a business yet": a lonely wind howling (earshot
 mirror_shimmer  the bathroom mirror: earshot shine/sweep, a shimmer sweeping across
 clock_spin      the wall clock's hands spinning from nine to six: earshot whoosh/spin, 1.4 s
 toy_horn        the PLAN scroll thumbing a ride: a small horn beeping twice (earshot car_horn/honk 7 semitones up)
-boing, drawer_open, drawer_close   for the Engine's names: a cartoon spring on B-flat3; earshot open/drawer, close/drawer
+boing, drawer_open, drawer_close   for the Engine's names: a jaw-harp boing on E-flat3; earshot open/drawer, close/drawer
 
 Every pick was ranked with earshot against its description and alternatives (audio/sfx/check.json; the variants that
 lost are listed in audio/README.md). The chosen Stable Audio takes (tools/sfx_gen.py, audio/gen_plan.json) are kept
@@ -886,10 +886,16 @@ def told(W):
     hn = varispeed(one('car_horn/honk'), 7); x = np.zeros(int(0.7 * SR)); place(x, hn[: int(0.13 * SR)], 0.0); place(x, hn[: int(0.18 * SR)], 0.22)
     W('toy_horn', fade(x, 0.002, 0.05), 'earshot car_horn/honk 7 semitones up, two short beeps (0.13 s, 0.18 s): a small horn', ES_SRC, ES_LIC)
     # ---- for the Engine's cue sheet ----
-    # boing: the supplier popping out of the parcel: a cartoon spring on B-flat3 (shout_no's boing alone, in the key)
-    t = T(0.6); f = 233.08 * (1 + 0.6 * np.exp(-t / 0.04)) * (1 + 0.25 * np.exp(-t / 0.25) * np.sin(2 * np.pi * 9 * t))
-    ph = 2 * np.pi * np.cumsum(f) / SR; y = (np.sin(ph) + 0.3 * np.sin(2 * ph)) * np.exp(-5.5 * t) * np.minimum(1, t / 0.006)
-    W('boing', fade(y, 0.001, 0.08), 'a cartoon spring: a tone settling on B-flat3 from 60 % above, with a 9 Hz wobble dying in 0.25 s, 0.6 s')
+    # boing: the supplier popping out of the parcel: a jaw-harp boing on E-flat3, a buzzy tone through a band-pass that
+    # sweeps down from 2.6 kHz and wobbles at 10 Hz (75 % 'a cartoon boing', z +4.3; a plain spring tone, as in shout_no,
+    # read 67 % as an error sound)
+    t = T(0.6); ph = 2 * np.pi * 155.56 * t * (1 + 0.03 * np.sin(2 * np.pi * 10 * t)); saw = sum(np.sin(k * ph) / k for k in range(1, 30))
+    fc = 400 + 2200 * np.exp(-t / 0.12) * (0.6 + 0.4 * np.sin(2 * np.pi * 10 * t)); y = np.zeros_like(saw); hop = 256
+    for s0 in range(0, len(saw), hop):
+        b_, a_ = signal.butter(2, [max(80, fc[s0] / 1.6), min(SR / 2.3, fc[s0] * 1.6)], 'bandpass', fs=SR)
+        seg = saw[max(0, s0 - 2048): s0 + hop]; y[s0:s0 + hop] = signal.lfilter(b_, a_, seg)[-len(saw[s0:s0 + hop]):]
+    W('boing', fade(y * np.exp(-4 * t) * np.minimum(1, t / 0.005), 0.001, 0.08),
+      'a jaw-harp boing: a buzzy E-flat3 (155.6 Hz, 29 harmonics, a 10 Hz wobble) through a band-pass sweeping down from 2.6 kHz, 0.6 s')
     W('drawer_open', fade(one('open/drawer'), 0.002, 0.08), 'earshot open/drawer (a wooden drawer slid open, its runners and a soft knock)', ES_SRC, ES_LIC)
     W('drawer_close', fade(one('close/drawer'), 0.002, 0.08), 'earshot close/drawer (a wooden drawer pushed shut and its knock)', ES_SRC, ES_LIC)
 

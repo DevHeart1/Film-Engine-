@@ -51,7 +51,7 @@ The register is the series' warm, playful Afro-pop: a clean highlife guitar, kal
 - E-flat needs at most 4 semitones for any take. B-flat major would also need at most 4, but it moves T1 by 5 and puts the library's tonal effects out of key (they have been in E-flat since Firstborn).
 - The shifts use rubberband at its quality setting, which keeps the tempo. Each take's measured tuning (−1.0 to +2.7 cents, with the ×1200/36 fix) is removed too.
 - Each bed's window is chosen so a downbeat lands on its turn.
-- The new tonal effects are in E-flat too: the tracking ding (E♭6 G6 B♭6), the tiptoe (C minor), the organ chord (E-flat major), the boing (B♭3).
+- The new tonal effects are in E-flat too: the tracking ding (E♭6 G6 B♭6), the tiptoe (C minor), the organ chord (E-flat major), the boing (E♭3).
 
 **Voices in two takes.** T2 has a voice-like passage at 26–42 s and 82–94 s, and T3 at 32–42 s. The evidence:
 
@@ -100,7 +100,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | `mirror_shimmer` | The bathroom mirror; the prayer's glow sweeping in | 99.5 %, z +4.2 |
 | `clock_spin` | The clock's hands racing from nine to six | 99.5 %, z +3.1 |
 | `toy_horn` | The PLAN scroll thumbing a ride: a small horn, twice | z +4.5 |
-| `boing` | The supplier popping out of the parcel | — |
+| `boing` | The supplier popping out of the parcel: a jaw-harp boing on E♭3 | 76 %, z +4.4 |
 
 **Ideas from the brief served by the library:**
 
@@ -128,6 +128,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | Accelerating clock ticks as the clock spinning | A drum roll; with a ding at the end, a doorbell |
 | Metal ticks as the scales | Coins dropping. The scales use `wobble` |
 | A metal tick with a sparkle as the PROMOTED badge | A doorbell |
+| A plain spring tone as the boing (shout_no's), a rising spring twang | An error sound (67 %, 52 %) |
 
 **Accepted fails** (`sfx/check.json`; the ear decides):
 
@@ -155,7 +156,7 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 | Measure | Value |
 |---|---|
 | Integrated loudness | **−14.0 LUFS** |
-| True peak | **−1.5 dBTP** (sample peak −1.5 dBFS) |
+| True peak | **−1.5 dBTP** (sample peak −1.5 dBFS); after an AAC 256 kbps encode, −14.0 LUFS and −1.2 dBTP |
 | Loudness range | 4.1 LU |
 | Voice | High-pass at 70 Hz, a gentle 2:1 compressor (at most 4.2 dB); −14.0 LUFS in the mix |
 | Master | +2.1 dB of gain; the true-peak limiter does at most 2.2 dB, on the loudest syllables. The stems take the same gain curve, so they sum to the mix |
@@ -174,7 +175,27 @@ Each effect is levelled from its loudest 100 ms relative to the narration. `repo
 - **Nudged, not lowered:** the CONTENTS CHANGED stamp moves 0.13 s and the villain sting 0.16 s off a stressed syllable.
 - **The quietest story sounds are soft on purpose:** the chain of four whispers (−17 to −19 dB, a gesture under the narrator) and the neighbours' chatter (−18 dB; voices under the voice).
 
-LISTEN_PLACEHOLDER
+**earshot on the mix** (`out/mix/listen.json`):
+
+- **The voice:** every story window and the three busiest 8 s windows (120.5, 11.5 and 79.5 s) read 95–100 % "a person talking over soft background music". "Loud sound effects drowning out a voice" is under 1 % everywhere; "music drowning out a voice" is 1–5 %, highest in the "Express." stop-down where the steady bed comes in.
+- **The beds** (on the music stem): `main_a` 87–99 %, `main_b` 99.5 %, `church` 92 % "warm, light church organ music", `end` 99.5 %, no singing or choir anywhere. The `steady` bed reads 20 % its description against 70 % "a pop song with vocals" on the stem. The take itself reads 95 % (1–42 s); its fuller section from about 31 s carries a soft beat that CLAP files under pop (on the raw take, "instrumental music" beats "a person singing" by more than 99 to 1). Its Demucs vocal stem sits 20–33 dB under: there is no voice in it.
+- **The end screen** reads 99.5 % "warm, playful music ending on a final chord".
+- **The key effects over the voice** (the effect against plain talking over music):
+
+  | Effect | Read |
+  |---|---|
+  | The bird; the tiptoe as the parcel sneaks off | 98 % |
+  | The vault dial spinning | 78–92 % |
+  | The van zooming off | 82 % |
+  | The tumbleweed's wind | 68 % |
+  | The drawer shut and locked | 61 % |
+  | The villain sting, the PROMOTED sting | 53 %, 49 % |
+  | The tracking ding | 2–50 % (50 % on stop 2, 16 % on NOTHING TO TRACK) |
+  | The vault door, the red stamp | 20 %, 22 % |
+  | The shop bell, the organ chords, the ka-ching | 7–14 % |
+  | The 100 % stamp, the street's windows | 1 % |
+
+  As in the last two videos, earshot does not pick short sounds out of continuous speech, though the impacts sit about 9 dB and the story effects about 14 dB under the voice as heard. The ear decides.
 
 ## For a human ear
 
@@ -183,5 +204,6 @@ LISTEN_PLACEHOLDER
 3. **The tracking ding,** six times. Is it pleasant every time, and loud enough to be the running gag without nagging?
 4. **The church colour** (63.0–79.5 s). Is it light enough, and does the organ under "Let us remember one of our daughters" stay warm rather than solemn?
 5. **The whisper swish** (0.25 s, 43.3 s, and the chain at 125.6 s). It is a breath, not a voice. Does it read as a whisper with the picture?
-6. **The scooter** (97 s), which earshot hears as more motorbike than moped, and **the shop bell** (188.5 s), which it hears as half doorbell.
-7. **The impacts over speech:** the vault door (33.9 s), the stamps (36.6 s, 116.2 s) and the villain sting (119.3 s).
+6. **The steady bed's fuller section** (about 175–184 s), which earshot files under pop; is it still the calm, kind bed?
+7. **The scooter** (97 s), which earshot hears as more motorbike than moped, and **the shop bell** (188.5 s), which it hears as half doorbell.
+8. **The impacts over speech:** the vault door (33.9 s), the stamps (36.6 s, 116.2 s) and the villain sting (119.3 s).
