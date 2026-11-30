@@ -21,7 +21,7 @@
       S.cue('whisper', T.told + 0.05, { x: 800 }); S.cue('pop', T.just + 0.05, { x: 760 });
       S.cue('clock_tick', T.nine, { x: 960 }); S.cue('clock_spin', T.by + 0.1, { x: 960 }); S.cue('dim', T.evening, { x: 960 });
       S.cue('door', T.uncle - 0.25, { x: 1500 }); S.cue('thumbs_up', T.ask + 0.05, { x: 1450 });
-      S.cue('frost', T.business + 0.1, { x: 820 }); S.cue('sign_drop', T.business2, { x: 960 }); S.cue('tumbleweed', T.yet, { x: 1500 }); S.cue('wind', T.yet - 0.2, { x: 960 });
+      S.cue('frost', T.business + 0.1, { x: 690 }); S.cue('ice_crack', T.business + 0.6, { x: 690 }); S.cue('sign_drop', T.business2, { x: 960 }); S.cue('tumbleweed', T.yet, { x: 1500 }); S.cue('wind', T.yet - 0.2, { x: 960 });
     },
     shots: [
       { at: 0, name: 'family room: you lean in and whisper to your best friend; "just one": one finger up to us', push: { from: 1.0, to: 1.06, x: 960, y: 560 },
@@ -55,10 +55,10 @@
       { at: T.and, name: '"And you do not have a business yet": you, blank, under a shop sign with an empty name; a tumbleweed rolls past', in: 'cut', push: { from: 1.0, to: 1.07, x: 960, y: 560 },
         draw(c) {
           const t = c.t; c.set('street', { t });
-          TOLD.you(c, { x: 900, y: 985, s: 0.84, face: 1, pose: 'stand', expr: 'deadpan', turn: 0.05, look: [0, t > T.business2 + 0.3 ? -0.6 : 0], blinks: [T.not + 0.2, T.yet + 0.5], nod: -0.1 });
+          TOLD.you(c, { x: 820, y: 975, s: 0.7, face: 1, pose: 'stand', expr: 'deadpan', turn: 0.05, look: [0, t > T.business2 + 0.3 ? -0.6 : 0], blinks: [T.not + 0.2, T.yet + 0.5], nod: -0.1 });
           const dy = FILM.slide(t, T.business2 - 0.05, -520, 0.5, 'outBack');
           // the sign with no name yet; on "yet" a tumbleweed rolls under it
-          TOLD.card(c, 'nameSign', { x: 900, y: 175 + dy, scale: 0.95, text: '', k: t > T.business2 - 0.05 ? 1 : 0, tumbleweed: seg(t, T.yet - 0.15, T.yet + 1.5), groundY: (975 - 175) / 0.95 });
+          TOLD.card(c, 'nameSign', { x: 820, y: 300 + dy, scale: 0.7, text: '', k: t > T.business2 - 0.05 ? 1 : 0, tumbleweed: seg(t, T.yet - 0.15, T.yet + 1.5), groundY: (975 - 300) / 0.7, time: t });
         } },
     ],
   });

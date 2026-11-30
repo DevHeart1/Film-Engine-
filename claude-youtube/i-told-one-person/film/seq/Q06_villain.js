@@ -25,7 +25,7 @@
     return FIVE.map((who, i) => { const sl = an['slot' + (i + 1)]; return TOLD.fig(c, who, Object.assign({ x: sl ? sl.x : XS[i], y: sl ? sl.y : 1000, s: sl ? sl.s * 0.85 : 0.68, face: 1, hold: 'number_board', number: i + 1, expr: 'neutral', turn: 0, look: [0, 0], blinks: [T.so + 0.4 + i * 0.3] }, o ? o(i) : {})); });
   };
   // the van's back opening in card space (the kit's: 120 x 290, the content point 55% of the way down): draw inside it only
-  const inDoor = (g, x, y, fn) => { g.save(); g.beginPath(); g.rect(x - 60, y - 0.55 * 290, 120, 290); g.clip(); fn(); g.restore(); };
+  const inDoor = (g, x, y, fn) => { g.save(); g.beginPath(); g.rect(x - 280, y - 0.55 * 290, 340, 290); g.clip(); fn(); g.restore(); };   // the opening, and the open air behind the van to its left (to lean out into)
   const NEIGHBOURS = ['fb_dad', 'fb_sister.grown', 'boss', 'fb_okafor_son', 'fb_brother.grown', 'coworker', 'fb_uncle2', 'fb_auntie3', 'stranger', 'fb_cousin1'];
 
   FILM.seq({
@@ -39,7 +39,7 @@
       [0, 1, 2, 3].forEach(i => { const d = (T.trick + 0.6 - T.everyone) / 4; S.cue('whisper', T.everyone + i * d, { x: 960 }); S.cue('hop', T.everyone + (i + 0.7) * d, { x: 1100 }); });
       FIVE.forEach((w, i) => S.cue('sign_pop', T.every + 0.1 + i * 0.5, { x: XS[i] + 120 }));
       S.cue('window_open', T.tells, { x: 600, n: 12, spread: T.businessEnd - T.tells }); S.cue('chatter', T.whole, { x: 960 });
-      S.cue('drum_roll', T.plot, { x: 960 }); S.cue('van_doors', T.shipped, { x: 900 }); S.cue('van_zoom', T.express, { x: 1400 });
+      S.cue('drum_roll', T.plot, { x: 960 }); S.cue('engine_idle', T.plot, { x: 1100 }); S.cue('hop', T.twist + 0.3, { x: 700 }); S.cue('wave', T.leak - 0.1, { x: 660 }); S.cue('van_door_slam', T.shipped + 0.14, { x: 700 }); S.cue('van_zoom', T.express, { x: 1400 });
     },
     shots: [
       { at: T.so, name: 'a line-up wall: the friend, the spouse, the sister, the pastor\'s wife and Mum, each holding a number; a camera flash', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 960, y: 540 },
@@ -90,19 +90,23 @@
           }
           TOLD.streetFront(c, { windows: op, t });
         } },
-      { at: T.plot, name: 'the plot twist: a van marked EXPRESS, the parcel standing proud in its open back doors', in: 'cut', push: { from: 1.0, to: 1.12, x: 760, y: 600 },
+      { at: T.plot, name: 'the plot twist: the EXPRESS van idling at the kerb, door open; the parcel hops in, then leans out of the door and waves ("did not leak")', in: 'cut', push: { from: 1.0, to: 1.3, x: 700, y: 720, d: 2.2 },
         draw(c) {
           const t = c.t; TOLD.street(c, { windows: 1, t }); TOLD.streetFront(c, { windows: 1, t });
-          c.reset(); const vx = 1100, vy = 1010, s = 1.0;
-          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, facing: 1, door: 1, time: t, content: (g, x, y, sc) => inDoor(g, x, y, () => TOLD.parcel(g, x, y + 120, 0.62, { expr: 'proud', grow: 1, t })) });
+          c.reset(); const vx = 1100, vy = 1010, s = 1.0, door = { x: vx - 404 * s, y: vy - 230 * s };
+          // the hop: across the pavement and up into the back opening, landing by "twist"
+          const hop = seg(t, T.plot + 0.1, T.twist + 0.5), inside = hop >= 1, lean = seg(t, T.your + 0.3, T.leak - 0.1, 'outBack');
+          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, facing: 1, door: 1, speed: 0.12, time: t, content: inside ? (g, x, y, sc) => inDoor(g, x, y, () => {
+            g.save(); g.translate(x - 30 * lean, y + 130); g.rotate(-0.28 * lean); TOLD.parcel(g, 0, 0, 0.8, { expr: lean > 0.5 ? 'happy' : 'proud', grow: 1, wave: lean > 0.5 ? (t * 2.2) % 1 : false, t }); g.restore(); }) : null });
+          if (!inside) { const wk = FILM.walk(t, T.plot + 0.1, T.plot + 0.1 + (T.twist + 0.5 - T.plot - 0.1) * 0.65, 260, door.x - 120, {}), up = seg(hop, 0.65, 1, 'outCubic');
+            TOLD.parcel(c.g, lerp(wk.x, door.x, up), lerp(1000, door.y + 100, up) - Math.sin(up * Math.PI) * 120, 0.8, { legs: true, phase: wk.walk / 2, expr: 'happy', grow: 1, t }); }
         } },
-      { at: T.it, name: '"It was shipped. Express.": the doors shut and the van zooms off, the parcel waving from the back', in: 'cut',
+      { at: T.it, name: '"It was shipped. Express.": the door slams with a thud, and on "Express" the van zooms off', in: 'cut',
         draw(c) {
           const t = c.t; TOLD.street(c, { windows: 1, t }); TOLD.streetFront(c, { windows: 1, t });
+          const slam = seg(t, T.shipped, T.shipped + 0.14, 'inCubic'); if (t > T.shipped + 0.14) c.impact(T.shipped + 0.14, 0.3, 10);
           c.reset(); const go = seg(t, T.express - 0.05, T.express + 0.9, 'inCubic'), vx = 1100 + go * 1700, vy = 1010, s = 1.0;
-          // the door swings almost shut on "shipped", the parcel still waving through the gap as it zooms off on "Express"
-          const door = 1 - 0.6 * seg(t, T.shipped - 0.1, T.shipped + 0.25);
-          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, facing: 1, door, speed: go > 0 ? 1 : 0, time: t, content: (g, x, y, sc) => inDoor(g, x, y, () => TOLD.parcel(g, x, y + 120, 0.62, { expr: go > 0 ? 'happy' : 'proud', grow: 1, t })) });
+          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, facing: 1, door: 1 - slam, speed: go > 0 ? 1 : 0.12, time: t, content: slam < 1 ? (g, x, y, sc) => inDoor(g, x, y, () => TOLD.parcel(g, x, y + 130, 0.8, { expr: 'happy', grow: 1, wave: (t * 2.2) % 1, t })) : null });
         } },
     ],
   });

@@ -30,6 +30,14 @@
     if (o.parcel) o.parcel(c, a1, a2);
     return { sp, fr, a1, a2 };
   }
+  // a cupped hand beside a mouth (the friend's skin), k 0..1 rising into place
+  function cuppedHand(g, x, y, s, k) {
+    g.save(); g.translate(x, y + (1 - k) * 60 * s); g.rotate(-0.5); g.scale(s, s); g.globalAlpha *= Math.min(1, k * 3);
+    g.beginPath(); g.ellipse(0, 0, 30, 40, 0, 0, Math.PI * 2); g.fillStyle = '#FCEBCB'; g.fill(); g.lineWidth = 5; g.strokeStyle = '#1c1c1c'; g.stroke();
+    for (const yy of [-14, 0, 14]) { g.beginPath(); g.moveTo(8, yy); g.lineTo(28, yy - 4); g.lineWidth = 3; g.stroke(); }
+    g.beginPath(); g.moveTo(-26, 30); g.lineTo(-40, 90); g.lineWidth = 34; g.strokeStyle = '#1c1c1c'; g.stroke(); g.lineWidth = 24; g.strokeStyle = '#D14A44'; g.stroke();
+    g.restore();
+  }
   // the whisper: small arcs from one mouth toward the other head
   function whisperArcs(g, from, to, t, k) {
     if (k <= 0 || !from || !to) return; const a = Math.atan2(to[1] - from[1], to[0] - from[0]);
@@ -60,23 +68,25 @@
           const t = c.t; c.camera({ x: 760, y: 480, zoom: 1.6 });
           const wide = t > T.dont, smug = t > T.repeatEnd + 0.2;
           const r = couple(c, NIGHT, {
-            spouse: { expr: smug ? 'smug' : wide ? 'surprised' : 'neutral', look: [0.4, 0.8], faceOver: wide && !smug ? { eyes: { pupil: 0.7 } } : null },
-            friend: { expr: 'sweet', look: [-0.3, -1], talk: [T.just, T.repeatEnd], nod: -0.2 },
-            parcel(cc, a1) { TOLD.parcel(cc.g, a1.x + 40, a1.y - 34, 0.5, { expr: 'sneaky', look: [0.6, -0.4], t }); },
+            spouse: { expr: smug ? 'smug' : wide ? 'surprised' : 'neutral', look: [-0.5, 0.9], dx: -18 * seg(t, T.just + 0.2, T.just + 0.6), dy: 14 * seg(t, T.just + 0.2, T.just + 0.6), faceOver: wide && !smug ? { eyes: { r: 1.2, pupil: 0.7 } } : null },
+            friend: { expr: 'sweet', look: [0.7, -0.9], talk: [T.just, T.repeatEnd], dx: 10 },
+            parcel(cc, a1) { TOLD.parcel(cc.g, a1.x + 190, a1.y - 40, 1.0, { expr: 'sneaky', look: [-0.8, -0.5], t }); },
           });
-          const hf = ART.head(null, r.fr), hs = ART.head(null, r.sp);
+          const hf = ART.head(null, r.fr), hs = ART.head(null, r.sp), wk = seg(t, T.just - 0.1, T.just + 0.15) * (1 - seg(t, T.repeatEnd + 0.1, T.repeatEnd + 0.4));
+          if (wk > 0) cuppedHand(c.g, hf.x + hf.r * 0.62, hf.y + hf.r * 0.22, hf.r / 100, wk);
           whisperArcs(c.g, [hf.x + hf.r * 0.5, hf.y - hf.r * 0.3], [hs.x, hs.y], t, seg(t, T.just, T.just + 0.2) * (1 - seg(t, T.repeatEnd, T.repeatEnd + 0.3)));
         } },
       { at: T.just2, name: '"that is how every secret leaves the building": the parcel tiptoes off the bed and out of the door with a little suitcase', in: 'cut', push: { from: 1.0, to: 1.05, x: 1200, y: 600 },
         draw(c) {
-          const t = c.t; c.camera({ x: 1150, y: 600, zoom: 1.15 });
+          const t = c.t, door0 = c.anchor('bedroom', 'door', [1705, 905, 0.92]), wk0 = FILM.walk(t, T.that, T.building + 0.2, 1000, door0.x - 30, {});
+          c.camera({ x: lerp(1000, door0.x - 200, seg(t, T.that, T.building + 0.2, 'inOutSine')), y: lerp(600, 680, seg(t, T.just2, T.building)), zoom: lerp(1.15, 1.55, seg(t, T.just2 + 0.3, T.building, 'inOutSine')) });
           const door = c.anchor('bedroom', 'door', [1705, 905, 0.92]);
           const hop = seg(t, T.just2 + 0.2, T.that + 0.2), wk = FILM.walk(t, T.that, T.building + 0.2, 1000, door.x - 30, { s: 0.6, stride: 130 });
           couple(c, NIGHT, { spouse: { expr: 'smug', look: [0.6, -0.4] }, friend: { expr: 'asleep', blink: 1 } });
           const gone = seg(t, T.building + 0.1, T.building + 0.5);
           // off the bed's foot onto the floor, then the tiptoe walk to the door, slipping out
-          if (gone < 1) { const x = t < T.that ? lerp(930, 1000, hop) : wk.x, y = t < T.that ? lerp(640, 975, ease.inQuad(hop)) - Math.sin(hop * Math.PI) * 80 : 975;
-            c.g.save(); c.g.globalAlpha = 1 - gone; TOLD.parcel(c.g, x, y, 0.85, { legs: true, tiptoe: true, phase: wk.walk / 2, suitcase: true, expr: 'sneaky', look: [1, 0], t }); c.g.restore(); }
+          if (gone < 1) { const x = t < T.that ? lerp(930, 1000, hop) : wk.x, y = t < T.that ? lerp(640, 975, ease.inQuad(hop)) - Math.sin(hop * Math.PI) * 80 : 975;   // off the bed, then the tiptoe to the door
+            c.g.save(); c.g.globalAlpha = 1 - gone; TOLD.parcel(c.g, x, y, 1.25, { legs: true, tiptoe: true, phase: wk.walk / 2, suitcase: true, expr: 'sneaky', look: [1, 0], t }); c.g.restore(); }
         } },
       { at: T.escape, name: 'the hallway: the parcel stops; on "promoted" a PROMOTED rosette pins on and it stands proud', in: { type: 'wipe', dir: 'right' }, push: { from: 1.02, to: 1.1, x: 960, y: 560 },
         draw(c) {

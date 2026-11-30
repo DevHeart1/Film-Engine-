@@ -13,7 +13,7 @@
     so: W('so here is how'), stop: W('stop it'), three: W('three steps'), steps: W('steps'), one: W('1'), tell: W('tell results'), plans: W('plans'),
     a: W('a plan is'), gossip: W('gossip'), waiting: W('waiting'), ride: W('ride'), result: W('a result'), news: W('news'), share: W('share'),
     two: W('2'), before: W('before you speak'), ask: W('ask yourself'), would: W('would i be okay'), reached: W('reached'), everyone: W('everyone by tonight'), tonight: W('tonight'), tonightEnd: Wend('tonight'),
-    if: W('if the answer'), know: W('know what'), keep: W('keep it'), keepEnd: Wend('keep it'), three2: W('3'), really: W('really must'), choose: W('choose'),
+    if: W('if the answer'), know: W('know what'), keep: W('keep it'), keepEnd: Wend('keep it'), three2: W('3'), really: W('really must'), someone: W('someone'), choose: W('choose'),
     gain: W('gain'), lose: W('lose'), careful: W('be careful'), too: W('too fast'), fast: W('fast'), fastEnd: Wend('too fast'),
     say: W('say it plainly'), plainly: W('plainly'), this: W('this stops'), stopsEnd: Wend('this stops with you'), then: W('then watch'), face: W('their face'), truth: W('truth'), mouth: W('mouth'), doesEnd: Wend('mouth does'), end: FILM.W('six months'),
   };
@@ -23,6 +23,7 @@
   const STEP = (c, n, title, x, y, sc, k, o) => YC.card(c, 'stepCard', Object.assign({ x, y, scale: sc, n, title, k, icon: ICONS[n - 1] }, o || {}));
   const TITLES = ['RESULTS, NOT PLANS', 'THE TONIGHT TEST', 'CHOOSE CAREFULLY'];
   const LISTENER = 'fb_sister.grown';   // a face from outside the chain
+  const veil = (c, a) => { const g = c.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(255,246,230,${a})`; g.fillRect(0, 0, 1920, 1080); g.restore(); };
 
   FILM.seq({
     id: 'Q07', title: 'Three steps', chapter: 'Three steps', from: T.so,
@@ -32,7 +33,7 @@
       S.cue('card_slide', T.one - 0.1, { x: 1150 }); S.cue('scooter_pass', T.ride - 0.2, { x: 960 }); S.cue('page_flip', T.result + 0.05, { x: 960 }); S.cue('ding', T.share, { x: 960 });
       S.cue('card_slide', T.two - 0.1, { x: 1150 }); S.cue('lights_on', T.reached, { x: 960, n: 10, spread: T.tonightEnd - T.reached });
       S.cue('drawer_set', T.keep - 0.25, { x: 1300 }); S.cue('drawer_close', T.keep + 0.05, { x: 1350 }); S.cue('lock', T.keepEnd + 0.15, { x: 1350 }); S.cue('key_turn', T.keepEnd + 0.45, { x: 1350 });
-      S.cue('card_slide', T.three2 - 0.1, { x: 1150 }); S.cue('scales_creak', T.choose + 0.2, { x: 960 }); S.cue('ding', T.lose + 0.2, { x: 960 });
+      S.cue('card_slide', T.three2 - 0.1, { x: 960 }); S.cue('scales_creak', T.choose + 0.2, { x: 960 }); S.cue('coin_drop', T.gain + 0.05, { x: 600 }); S.cue('coin_drop', T.lose + 0.05, { x: 1320 }); S.cue('ding', T.lose + 0.9, { x: 960 });
       S.cue('vault_spin', T.too - 0.05, { x: 1200 }); S.cue('vault_open', T.fast, { x: 1200 }); S.cue('papers', T.fast + 0.1, { x: 1200 });
       S.cue('warm_chord', T.this, { x: 760 }); S.cue('sparkle', T.truth, { x: 1000 }); S.cue('gulp', T.mouth, { x: 1000 });
     },
@@ -44,14 +45,14 @@
         } },
       { at: T.three - 0.15, name: 'three step cards pop in across the frame', in: 'cut', push: { from: 1.0, to: 1.04 },
         draw(c) {
-          const t = c.t; STAGE.blurHome(c, { tod: 'day', veil: 0.4 });
+          const t = c.t; c.set('home', { tod: 'day', t }); c.setFront('home', { tod: 'day' }); veil(c, 0.32);
           [T.three, T.three + 0.3, T.steps + 0.25].forEach((t0, i) => STEP(c, i + 1, TITLES[i], 390 + i * 570, 540 + 10 * Math.sin(t * 2 + i), 0.62, YC.k(t, t0 - 0.05, 0.4)));
         } },
-      { at: T.one, name: 'step 1: RESULTS, NOT PLANS', in: 'cut', push: { from: 1.0, to: 1.05, x: 1100, y: 540 },
+      { at: T.one, name: 'step 1: RESULTS, NOT PLANS, by the bus stop', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 900, y: 540 },
         draw(c) {
-          const t = c.t; STAGE.blurHome(c, { tod: 'day', veil: 0.35 });
-          TOLD.you(c, { x: 420, y: 1010, s: 0.95, face: 1, pose: 'explain', expr: 'happy', turn: 0.35, look: [1, -0.1], blinks: [T.tell + 0.6] });
-          STEP(c, 1, TITLES[0], 1200, 540, 0.95, YC.k(t, T.one - 0.05, 0.4), { lit: 1 });
+          const t = c.t; c.set('street', { t }); TOLD.card(c, 'busStop', { x: 620, y: 975, scale: 1.0, text: 'BUS STOP', time: t });
+          TOLD.you(c, { x: 360, y: 975, s: 0.95, face: 1, pose: t > T.plans - 0.1 ? 'polite_no' : 'explain', expr: 'happy', turn: 0.35, look: [1, -0.1], blinks: [T.tell + 0.6] });
+          STEP(c, 1, TITLES[0], 1290, 520, 0.9, YC.k(t, T.one - 0.05, 0.4), { lit: 1 });
         } },
       { at: T.a, name: '"A plan is gossip waiting for a ride": a little PLAN scroll at a bus stop, thumbing a ride', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.08, x: 900, y: 600 },
         draw(c) {
@@ -68,17 +69,17 @@
           const lift = FILM.slide(t, T.result, 500, 0.5, 'outBack');
           TOLD.card(c, 'newspaper', { x: 1260, y: 560 + lift, scale: 0.85, rot: 0.04 + 0.01 * Math.sin(t * 2), headline: 'NEW SHOP OPENS' });
         } },
-      { at: T.two, name: 'step 2: THE TONIGHT TEST', in: 'cut', push: { from: 1.0, to: 1.05, x: 1100, y: 540 },
+      { at: T.two, name: 'step 2: THE TONIGHT TEST, on the street at night, the windows still dark', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 900, y: 560 },
         draw(c) {
-          const t = c.t; STAGE.blurHome(c, { tod: 'evening', veil: 0.35 });
-          TOLD.you(c, { x: 420, y: 1010, s: 0.95, face: 1, pose: 'think', expr: 'neutral', turn: 0.35, look: [1, -0.3], blinks: [T.before + 0.5] });
-          STEP(c, 2, TITLES[1], 1200, 540, 0.95, YC.k(t, T.two - 0.05, 0.4), { lit: 1 });
+          const t = c.t; TOLD.street(c, { tod: 'night', lit: 0, windows: 0, t }); TOLD.streetFront(c, { tod: 'night', lit: 0, windows: 0, t });
+          TOLD.you(c, { x: 360, y: 1000, s: 0.9, face: 1, pose: t > T.ask ? 'think' : 'stand', expr: 'neutral', turn: 0.35, look: t > T.ask ? [0.6, -0.8] : [1, -0.2], blinks: [T.before + 0.5], tint: '#C9C4E4' });
+          STEP(c, 2, TITLES[1], 1290, 520, 0.9, YC.k(t, T.two - 0.05, 0.4), { lit: 1 });
         } },
       { at: T.would, name: '"would I be okay if this reached everyone by tonight?": the street at night, every window lighting up', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 960, y: 480 },
         draw(c) { const t = c.t, lit = seg(t, T.reached - 0.2, T.tonightEnd + 0.2); TOLD.street(c, { tod: 'night', lit, windows: 0, t }); TOLD.streetFront(c, { tod: 'night', lit, windows: 0, t }); } },
       { at: T.if, name: '"Keep it": you set the parcel down in the drawer with your hand, push it shut, and the padlock clicks', in: 'cut', push: { from: 1.0, to: 1.06, x: 1050, y: 560 },
         draw(c) {
-          const t = c.t; STAGE.blurHome(c, { tod: 'evening', veil: 0.3 });
+          const t = c.t; c.set('home', { tod: 'evening', t });
           // the drawer first (she stands in front of its left end and reaches in); its inside rect tells her hand where to go
           const place = seg(t, T.know - 0.1, T.keep - 0.2, 'inOutSine'), inside = place >= 1;
           const dt = 0.55 * seg(t, T.keep - 0.1, T.keep + 0.2) + 0.45 * seg(t, T.keepEnd, T.keepEnd + 0.55);
@@ -95,16 +96,25 @@
           // the parcel in her hand while she lowers it in
           if (!holding && !inside) { const hd = ART.hand('you', f); TOLD.parcel(c.g, hd.x, hd.y + 70, 0.85, { expr: 'shocked', look: [0, 1], t }); }
         } },
-      { at: T.three2, name: 'step 3: CHOOSE CAREFULLY', in: 'cut', push: { from: 1.0, to: 1.05, x: 1100, y: 540 },
+      { at: T.three2, name: 'step 3: CHOOSE CAREFULLY, in the living room, the listener waiting at the right', in: 'cut', push: { from: 1.0, to: 1.05, x: 960, y: 540 },
         draw(c) {
-          const t = c.t; STAGE.blurHome(c, { tod: 'day', veil: 0.35 });
-          TOLD.you(c, { x: 420, y: 1010, s: 0.95, face: 1, pose: 'explain', expr: 'neutral', turn: 0.35, look: [1, -0.1], blinks: [T.really + 0.4] });
-          STEP(c, 3, TITLES[2], 1200, 540, 0.95, YC.k(t, T.three2 - 0.05, 0.4), { lit: 1 });
+          const t = c.t; c.set('home', { tod: 'day', t }); c.setFront('home', { tod: 'day' });
+          TOLD.fig(c, LISTENER, { x: 1600, y: 1000, s: 0.95, face: -1, expr: 'happy', turn: 0.5, look: [1, 0], nod: FILM.nod(t, [T.someone]) * 0.4, blinks: [T.three2 + 0.8] });
+          TOLD.you(c, { x: 330, y: 1004, s: 0.95, face: 1, pose: t > T.really ? 'explain' : 'stand', expr: 'neutral', turn: 0.5, look: [1, 0], blinks: [T.really + 0.4] });
+          STEP(c, 3, TITLES[2], 960, 520, 0.82, YC.k(t, T.three2 - 0.05, 0.4), { lit: 1 });
         } },
       { at: T.choose, name: '"nothing to gain and nothing to lose": balanced scales at zero', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.06, x: 960, y: 500 },
         draw(c) {
-          const t = c.t; YC.ground(c, 'mint'); const wob = Math.sin((t - T.choose) * 6) * 0.12 * Math.exp(-(t - T.choose) * 1.6);
-          TOLD.card(c, 'scales', { x: 960, y: 560, scale: 0.95, tilt: wob, time: t, k: YC.k(t, T.choose - 0.05, 0.4) });
+          // the scales never still: unsettled with a coin in each pan; on "gain" the left coin flips off and the beam tips right; on
+          // "lose" the right coin flips off and the beam swings back and settles level (the dial at zero)
+          const t = c.t, g = c.g; c.set('home', { tod: 'day', t }); c.setFront('home', { tod: 'day' }); veil(c, 0.5);
+          const tipR = 0.6 * ease.outBack(seg(t, T.gain + 0.05, T.gain + 0.45), 1.4), lose = t - T.lose - 0.05;
+          const tilt = t < T.gain ? 0.3 * Math.sin((t - T.choose) * 4.5) : lose < 0 ? tipR : 0.6 * Math.exp(-lose * 2.4) * Math.cos(lose * 9);
+          const k = YC.k(t, T.choose - 0.05, 0.4), CX = 960, CY = 560, S = 0.95;
+          TOLD.card(c, 'scales', { x: CX, y: CY, scale: S, tilt, time: t, k });
+          if (k >= 1) { const a = clamp(tilt, -1, 1) * 0.22, pan = sd => ({ x: CX + S * Math.cos(a) * sd * 380, y: CY + S * (-270 + Math.sin(a) * sd * 380 + 250) - 14 });
+            [[-1, T.gain], [1, T.lose]].forEach(([sd, t0]) => { const p = pan(sd), u = t - t0; if (u < 0) GFX.coin(g, p.x, p.y, 1.1);
+              else if (u < 1.2) { g.save(); g.translate(p.x + sd * 260 * u, p.y - 300 * u + 900 * u * u); g.rotate(u * 9 * sd); GFX.coin(g, 0, 0, 1.1); g.restore(); } }); }
         } },
       { at: T.careful, name: 'your friend\'s "I am a vault", too fast: the vault door swings open by itself, papers flying', in: 'cut', push: { from: 1.0, to: 1.08, x: 900, y: 500 },
         draw(c) {

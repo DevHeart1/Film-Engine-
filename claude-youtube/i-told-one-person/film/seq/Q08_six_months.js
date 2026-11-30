@@ -37,7 +37,7 @@
     },
     shots: [
       { at: T.six, name: 'a calendar flips to month six', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05 },
-        draw(c) { const t = c.t; YC.ground(c, 'cream'); TOLD.card(c, 'calendar', { x: 960, y: 540, scale: 1.0, from: 1, to: 6, t: seg(t, T.six + 0.1, T.later + 0.6), unit: 'MONTH', k: YC.k(t, T.six - 0.05, 0.3) }); } },
+        draw(c) { const t = c.t; YC.ground(c, 'cream'); TOLD.card(c, 'calendar', { x: 960, y: 540, scale: 1.0, from: 1, to: 6, t: seg(t, T.six + 0.05, T.six + 0.55), unit: 'MONTH', k: YC.k(t, T.six - 0.05, 0.3) }); } },
       { at: T.you, name: 'your own little shop, its name on the board; you behind the counter', in: 'cut', push: { from: 1.0, to: 1.08, x: 1000, y: 520 },
         draw(c) { const t = c.t; c.camera({ x: 930, y: 470, zoom: 1.12 }); shopWith(c, {}, { expr: 'happy', turn: 0.1, look: [0, 0], blinks: [T.own + 0.4] }); } },
       { at: T.your, name: 'the door swings, the bell rings: your first customer walks in, smiling', in: 'cut', push: { from: 1.0, to: 1.04, x: 1100, y: 540 },

@@ -35,7 +35,7 @@
       S.cue('footsteps', T.the, { x: 700, n: 8 }); [1, 2, 3, 4].forEach(i => S.cue('grow', T.the + (T.travelsEnd + 0.8 - T.the) * (i + 0.15) / 5, { x: 600 + i * 260 }));
       S.cue('mobile_ring', T.your, { x: 960 }); S.cue('pickup', T.my - 0.2, { x: 960 });
       S.cue('flutter', T.a, { x: 700 }); S.cue('bird', T.a + 0.9, { x: 620 });
-      S.cue('track_slide', T.tracking, { x: 1260 }); S.cue('scooter', T.tracking + 0.3, { x: 430 }); S.cue('track_ding', T.out, { x: 1260 });
+      S.cue('track_slide', T.tracking, { x: 1260 }); S.cue('scooter', T.out - 0.45, { x: 200 }); S.cue('track_ding', T.out, { x: 1260 });
       S.cue('box_open', T.quit - 0.3, { x: 1200 }); S.cue('tick', T.quit, { x: 1200 }); S.cue('pop', T.shop, { x: 1200 }); S.cue('ring_sparkle', T.marrying + 0.1, { x: 1200 }); S.cue('boing', T.supplier + 0.1, { x: 1200 });
       S.cue('paper', T.wanted + 0.1, { x: 1100 });
       S.cue('grow', T.bedroom + 0.3, { x: 900 }); S.cue('grow', T.church + 0.3, { x: 1300 }); S.cue('pop', T.shop2, { x: 1300 }); S.cue('ring_sparkle', T.husband, { x: 1300 });
@@ -85,7 +85,9 @@
         draw(c) {
           const t = c.t;
           TOLD.track(c, { lit: 4, litAt: T.out, left(cc) {
-            TOLD.card(cc, 'scooter', { x: 360, y: 985, scale: 1.2, facing: 1, speed: 0.8, content: (g, x, y, s) => TOLD.parcel(g, x, y, 0.95 * s, { expr: 'happy', badge: 'PROMOTED', grow: GROW.box, t }) });
+            // the scooter drives in from the left on "out" and pulls up in the left third, clear of the card
+            const sx = lerp(-320, 330, seg(t, T.out - 0.45, T.out + 0.35, 'outCubic'));
+            TOLD.card(cc, 'scooter', { x: sx, y: 985, scale: 0.85, facing: 1, speed: 1 - seg(t, T.out + 0.2, T.out + 0.6) * 0.8, time: t, content: (g, x, y, s) => TOLD.parcel(g, x, y, 0.95 * s, { expr: 'happy', grow: GROW.box, t }) });
           } });
         } },
       { at: T.mother2, name: 'Mum on the phone, the parcel on her counter: on each clause one thing comes out of it, big and centred, the last one moving aside: a tick, a shop, a ring, the supplier with his crate', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 1150, y: 520 },

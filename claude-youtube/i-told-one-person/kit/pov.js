@@ -843,7 +843,7 @@
   };
   // phone arms by mode: ear (calls), front (reading it), show (held up beside the shoulder), out (held toward someone)
   function phoneArms(mode) {
-    if (mode === 'ear') return { head: { tilt: 0.07 }, armR: { ik: [70, -322], bend: 1, ul: 0.85, hand: 'hold', flip: -1, hrot: 0.2 }, prop: { k: 'phone', at: [80, -362], a: 0.25, s: 0.9 } };
+    if (mode === 'ear') return { head: { tilt: 0.07 }, armR: { hik: [101, 84], bend: 1, ul: 0.85, hand: 'hold', flip: -1, hang: PI - 0.24 }, prop: { k: 'phone', headAt: [108, 14], a: 0.22, s: 0.9, over: true } };   // the phone at the ear, the hand behind and below it: clear of the eye and the brow
     if (mode === 'show') return { armL: { a: -0.14, e: -2.72, hand: 'hold', flip: 1, hrot: 0.1 }, armR: STAND_ARMR, prop: { k: 'phone', hand: 'L', along: 40, off: [-6, 0], a: -0.22, s: 1.05, screen: 1, over: true } };
     if (mode === 'out') return { armR: { ik: [168, -180], bend: 1, ul: 0.95, hand: 'hold', flip: 1, hrot: -0.35 }, prop: { k: 'phone', hand: 'R', along: 40, off: [4, 0], a: 0.28, s: 1, screen: 1 } };
     return { head: { nod: 0.6 }, armR: { ik: [40, -132], bend: -1, fl: 0.62, hand: 'hold', flip: -1, hrot: 0.35 }, prop: { k: 'phone', hand: 'R', along: 54, off: [0, 0], a: -0.1, s: 0.95, screen: 1 } };
@@ -1040,6 +1040,7 @@
   function drawProp(F, pr, J) {
     const g = F.g; let at = pr.at;
     if (pr.hand) { const arm = pr.hand === 'L' ? J.armL : J.armR, d = dir(arm.ha), off = pr.off || [0, 0], k = pr.along != null ? pr.along : 30; at = [arm.Wr[0] + d[0] * k + off[0], arm.Wr[1] + d[1] * k + off[1]]; }
+    if (pr.headAt && F.headPt) { at = F.headPt(pr.headAt, pr.hface); pr = Object.assign({}, pr, { a: (pr.a || 0) + F.headRot }); }   // tied to the head
     if (!at) return;
     if (pr.k === 'baby') return drawBabyProp(F, pr, at);
     const o = Object.assign({ lw: F.lw * 0.9 }, pr, { s: pr.s || 1, tint: F.tint });
@@ -1122,14 +1123,29 @@
     const TX = { dx: q3 * 6, k: (1 - 0.12 * q3) * WK }, DX = { dx: q3 * 16, k: (1 - 0.22 * q3) / (1 - 0.12 * q3) }, headDX = q3 * 18;
     const torsoXf = () => { g.rotate(lean); g.translate(TX.dx, 0); g.scale(TX.k, 1); };
     const T = p => rot([p[0] * TX.k + TX.dx, p[1]], lean);
+    // head space (R = 100, the head's centre) -> pelvis space, after the lean, the tilt, the sink and the dip: arm targets (hik) and props
+    // (headAt) tied to the head, so a hand at the ear or the mouth stays there whatever the head does. fk: add the face's turn offset.
+    let headPtF = null;
+    const headPt = (p, fk) => {
+      if (!headPtF) {
+        const hcy = hr === 1 ? RIG.headDy : RIG.neckY - (8 + 100 * hr), dp = opts.dip != null ? opts.dip : (opts.silhouette ? Math.max(0, opts.nod || 0) : 0);
+        let tn = opts.turn != null ? opts.turn : (hd.turn || 0);
+        if (opts.lookAt && opts.turn == null) { const tp = normLook(opts.lookAt), hb = rot([headDX, hcy], lean), hx = (opts.x || 0) + facing * sc * kb * (pel[0] + hb[0]); tn = clamp((tp[0] - hx) * facing / (240 * sc), -1, 1) * 0.62; }
+        const tl = hd.tilt || 0, oy = hcy - RIG.neckY + (hd.sink || 0) + 16 * dp;
+        headPtF = (q, f2) => { const r1 = rot([(q[0] + (f2 ? clamp(tn, -1, 1) * 33 : 0)) * hr, oy + q[1] * hr], tl); return rot([headDX + r1[0], RIG.neckY + r1[1]], lean); };
+      }
+      return headPtF(p, fk);
+    };
+    F.headPt = headPt; F.headRot = lean + (hd.tilt || 0);
     const arms = {}, HK = AG ? AG.hand : 1;
     ['L', 'R'].forEach((side, i) => {
       const sp = pose['arm' + side] || (i ? STAND_ARMR : STAND_ARML), sg = i ? 1 : -1;
       const wkA = sp.wk ? WK : 1, S = T([sg * RIG.sh[0], RIG.sh[1] - shR]), L1 = RIG.upper * (sp.ul || 1), L2 = RIG.fore * (sp.fl || 1) * wkA;
       let E, Wr;
-      if (sp.ik) [E, Wr] = ik2(S, wkA !== 1 ? [sp.ik[0] * wkA, sp.ik[1]] : sp.ik, L1, L2, sp.bend || 1, false);
+      if (sp.hik) [E, Wr] = ik2(S, headPt(sp.hik, sp.hface), L1, L2, sp.bend || 1, false);
+      else if (sp.ik) [E, Wr] = ik2(S, wkA !== 1 ? [sp.ik[0] * wkA, sp.ik[1]] : sp.ik, L1, L2, sp.bend || 1, false);
       else { E = along(S, (sp.a || 0) + lean * 0, L1); Wr = along(E, (sp.a || 0) + (sp.e || 0), L2); }
-      arms[side] = { S, E, Wr, z: sp.z, hand: sp.hand || 'relax', flip: sp.flip || -sg, hrot: sp.hrot || 0, hs: (sp.hs || 1) * HK, sg, ha: angOf(E, Wr) + (sp.hrot || 0) };
+      arms[side] = { S, E, Wr, z: sp.z, hand: sp.hand || 'relax', flip: sp.flip || -sg, hrot: sp.hrot || 0, hs: (sp.hs || 1) * HK, sg, ha: sp.hang != null ? sp.hang - lean - (sp.hik ? (hd.tilt || 0) : 0) : angOf(E, Wr) + (sp.hrot || 0) };   // hang: the hand's angle in the head's frame (PI = fingers up)
     });
     const J = { armL: arms.L, armR: arms.R, legL: legs.L, legR: legs.R };
     const front = o => o.z !== 'back';
@@ -2904,7 +2920,7 @@
   const HOLD3 = {
     // the facing-side hand cupped beside the mouth, leaning in; o.oneFinger: the other hand holds up one finger
     whisper: (p, o) => Object.assign({ head: Object.assign({}, p.head, { tilt: 0.13, turn: 0.55 }), lean: Math.max(p.lean || 0, 0.06),
-      armR: { ik: [130, -274], bend: 1, ul: 0.9, fl: 0.86, hand: 'cup', flip: 1, hrot: -0.5, hs: 1.08 } },
+      armR: { hik: [60, 98], hface: true, bend: 1, ul: 0.9, fl: 0.86, hand: 'cup', flip: 1, hang: PI + 0.12, hs: 1.0 } },   // beside the mouth, the fingertips below the nose
       o && o.oneFinger ? { armL: { ik: [-128, -236], bend: -1, ul: 0.85, fl: 0.8, hand: 'point', flip: -1, hrot: 0 } } : {}),
     // shh: the index finger upright across the lips
     finger_lips: p => ({ head: Object.assign({}, p.head, { tilt: -0.02 }), armR: { ik: [-8, -253], bend: -1, ul: 0.62, fl: 0.92, hand: 'point', flip: 1, hrot: -0.45 } }),   // the fingertip on the middle of the lips

@@ -201,10 +201,27 @@
   };
   // frozen stiff: a pale ice block around a drawn figure f (c.fig's result), k 0..1 as it forms, a glint sliding across
   TOLD.iceBlock = function (g, f, k, t) {
-    if (k <= 0 || !f.A) return; const hd = { x: f.A.head[0], y: f.A.head[1], r: f.A.headR }, s = hd.r / 100, top = hd.y - hd.r - 40 * s, bot = f.y + 10 * s, w = 420 * s, x = (f.x || hd.x) + (f.dx || 0);
-    const h = (bot - top) * ease.outCubic(clamp(k, 0, 1)); g.save(); rr(g, x - w / 2, bot - h, w, h, 30 * s); g.fillStyle = 'rgba(190,230,255,0.38)'; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke();
-    g.clip(); g.fillStyle = 'rgba(255,255,255,0.55)'; const gx = x - w / 2 + ((t * 0.6) % 1.6) * w; g.beginPath(); g.moveTo(gx, top); g.lineTo(gx + 50 * s, top); g.lineTo(gx - 90 * s, bot); g.lineTo(gx - 140 * s, bot); g.closePath(); g.fill();
-    g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,0.8)'; g.beginPath(); g.moveTo(x - w / 2 + 24 * s, bot - h + 40 * s); g.lineTo(x - w / 2 + 24 * s, bot - h + 180 * s); g.stroke(); g.restore();
+    // frozen stiff: a pale-blue ice block forming round a drawn figure f (c.fig's result), k 0..1: a frosted rim, frost creeping in
+    // from the edges, two icicles on the top lip and a hard highlight; the figure shows through, tinted cold
+    if (k <= 0 || !f.A) return; const hd = { x: f.A.head[0], y: f.A.head[1], r: f.A.headR }, s = hd.r / 100, top = hd.y - hd.r - 60 * s, bot = f.y + 14 * s, w = 440 * s, x = (f.x || hd.x) + (f.dx || 0);
+    const u = ease.outCubic(clamp(k, 0, 1)), hgt = (bot - top), x0 = x - w / 2, R = 34 * s;
+    g.save(); g.globalAlpha *= clamp(k * 3, 0, 1);
+    // the block grows up from the floor (its top edge jagged with frost)
+    const yTop = bot - hgt * u, P = new Path2D(); P.moveTo(x0, bot); P.lineTo(x0, yTop + R);
+    for (let i = 0; i <= 8; i++) { const px = x0 + (w * i) / 8, py = yTop + (i % 2 ? 10 : -6) * s; P.lineTo(px, py); }
+    P.lineTo(x0 + w, bot); P.closePath(); g.save(); g.clip(P);
+    g.fillStyle = 'rgba(150,205,240,0.5)'; g.fillRect(x0, yTop - 20, w, hgt + 40);
+    const fr = g.createLinearGradient(x0, 0, x0 + w, 0); fr.addColorStop(0, 'rgba(255,255,255,0.75)'); fr.addColorStop(0.18, 'rgba(255,255,255,0)'); fr.addColorStop(0.82, 'rgba(255,255,255,0)'); fr.addColorStop(1, 'rgba(255,255,255,0.75)'); g.fillStyle = fr; g.fillRect(x0, yTop - 20, w, hgt + 40);
+    // the hard highlight: a bright diagonal band and a thin one beside it
+    g.fillStyle = 'rgba(255,255,255,0.7)'; g.beginPath(); g.moveTo(x0 + w * 0.18, yTop); g.lineTo(x0 + w * 0.34, yTop); g.lineTo(x0 + w * 0.08, bot); g.lineTo(x0 - w * 0.08, bot); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.45)'; g.beginPath(); g.moveTo(x0 + w * 0.42, yTop); g.lineTo(x0 + w * 0.47, yTop); g.lineTo(x0 + w * 0.21, bot); g.lineTo(x0 + w * 0.16, bot); g.closePath(); g.fill();
+    // frost flakes in the corners
+    g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 4 * s; g.lineCap = 'round'; const fl = (cx, cy, r) => { for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3; g.beginPath(); g.moveTo(cx - Math.cos(a) * r, cy - Math.sin(a) * r); g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); g.stroke(); } };
+    fl(x0 + 40 * s, bot - 60 * s, 18 * s); fl(x0 + w - 46 * s, yTop + 70 * s, 16 * s); fl(x0 + w - 60 * s, bot - 120 * s, 12 * s);
+    g.restore();
+    // the frosted rim inside the ink outline
+    g.save(); g.clip(P); g.lineWidth = 14 * s; g.strokeStyle = 'rgba(255,255,255,0.8)'; g.stroke(P); g.restore(); g.lineWidth = 6; g.strokeStyle = '#1c1c1c'; g.stroke(P);
+    g.restore();
   };
   TOLD.halo = function (g, x, y, r, k) { if (k <= 0) return; g.save(); g.globalAlpha *= clamp(k * 2, 0, 1); const sc = 0.4 + 0.6 * ease.outBack(clamp(k, 0, 1), 2); g.translate(x, y); g.scale(sc, sc); ell(g, 0, 0, r, r * 0.3); g.lineWidth = 18; g.strokeStyle = INK; g.stroke(); g.lineWidth = 10; g.strokeStyle = '#FFE38A'; g.stroke(); g.restore(); };
   // n ticks in a pill, ticked one by one as `count` passes each
