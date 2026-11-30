@@ -92,7 +92,7 @@
       { at: T.tracking, name: 'tracking update #3: DEPARTED; the parcel waves goodbye, suitcase in hand', in: 'cut', push: { from: 1.0, to: 1.04 },
         draw(c) {
           const t = c.t;
-          TOLD.track(c, { lit: 3, litAt: T.departed, left(cc) { TOLD.parcel(cc.g, 430, 960, 2.1, { legs: true, suitcase: true, badge: 'PROMOTED', wave: (t * 1.6) % 1, expr: 'happy', t, facing: 1 }); } });
+          TOLD.track(c, { lit: 3, litAt: T.departed, left(cc) { TOLD.parcel(cc.g, 430, 960, 2.1, { legs: true, suitcase: true, badge: 'PROMOTED', badgeSize: 26, wave: (t * 1.6) % 1, expr: 'happy', t, facing: 1 }); } });
         } },
     ],
   });

@@ -88,7 +88,7 @@
       { at: T.tracking, name: 'tracking update #2: BEDROOM, 10:40 PM; the parcel at the left, suitcase in hand, rosette on', in: 'cut', push: { from: 1.0, to: 1.04 },
         draw(c) {
           const t = c.t;
-          TOLD.track(c, { lit: 2, litAt: T.bedroom2, left(cc) { TOLD.parcel(cc.g, 430, 960, 2.1, { legs: true, suitcase: true, badge: 'PROMOTED', expr: 'proud', look: [0.6, 0], t, phase: 0 }); } });
+          TOLD.track(c, { lit: 2, litAt: T.bedroom2, left(cc) { TOLD.parcel(cc.g, 430, 960, 2.1, { legs: true, suitcase: true, badge: 'PROMOTED', badgeSize: 26, expr: 'proud', look: [0.6, 0], t, phase: 0 }); } });
         } },
     ],
   });

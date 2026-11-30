@@ -124,7 +124,7 @@
       { at: T.tracking2, name: 'tracking update #5: DELIVERED, a red CONTENTS CHANGED stamp; the parcel with all its pieces', in: 'cut', push: { from: 1.0, to: 1.05 },
         draw(c) {
           const t = c.t; if (t > T.changed + 0.05) c.impact(T.changed + 0.05, 0.3, 10);
-          TOLD.track(c, { lit: 5, litAt: T.delivered, stamp: 'CONTENTS\nCHANGED', stampAt: T.changed, left(cc) { TOLD.parcel(cc.g, 420, 940, 1.9, { expr: t > T.changed ? 'shocked' : 'proud', grow: 1, badge: 'PROMOTED', t }); } });
+          TOLD.track(c, { lit: 5, litAt: T.delivered, stamp: 'CONTENTS\nCHANGED', stampAt: T.changed, left(cc) { TOLD.parcel(cc.g, 420, 940, 1.9, { expr: t > T.changed ? 'shocked' : 'proud', grow: 1, badge: 'PROMOTED', badgeSize: 26, t }); } });
         } },
     ],
   });
