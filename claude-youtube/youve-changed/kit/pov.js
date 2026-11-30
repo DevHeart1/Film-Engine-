@@ -2233,15 +2233,16 @@
   }
   const HAIR_BACK = {
     short: (g, hr, F) => { backCap(g, F, hr, hr.top === 'high' ? CAP_HIGH : CAP_LOW); if (hr.top === 'high') { g.save(); g.strokeStyle = F.c(hr.hi || hr.c); g.lineWidth = F.ld * 0.85; [[-62, -122], [-22, -130], [20, -130], [60, -122]].forEach(([x, y]) => { const q = new Path2D(); q.arc(x, y + 8, 9, PI * 1.1, PI * 1.9); g.stroke(q); }); g.restore(); } },
-    side: (g, hr, F) => {   // bald on top: a horseshoe of hair round the back from ear to ear
-      const p = spl([[-92, 52, 1], [-102, 14], [-105, -22], [-101, -54, 1], [-78, -48], [-48, -26], [-20, -13], [0, -11], [20, -13], [48, -26], [78, -48], [101, -54, 1], [105, -22], [102, 14], [92, 52, 1], [62, 70], [0, 78], [-62, 70]], true, 0.9);
+    side: (g, hr, F) => {   // bald on top, short at the sides: from behind a low fringe hugging the nape, thin up past the ears
+      const p = spl([[-100, -40], [-104, -10], [-100, 24], [-90, 52], [-62, 70], [0, 78], [62, 70], [90, 52], [100, 24], [104, -10], [100, -40],
+        [93, -34], [90, 8], [70, 42], [34, 60], [0, 64], [-34, 60], [-70, 42], [-90, 8], [-93, -34]], true, 0.9);
       fs(g, p, F.c(hr.c), F.lw);
-      if (hr.hi) { g.save(); g.clip(p); g.strokeStyle = F.c(hr.hi); g.lineWidth = F.ld * 0.9; [[[-74, -26], [-50, -12], [-26, 0]], [[24, 2], [56, -14]], [[-50, 30], [-22, 40]], [[30, 36], [60, 26]]].forEach(q => g.stroke(spl(q, false))); g.restore(); }
+      if (hr.hi) { g.save(); g.clip(p); g.strokeStyle = F.c(hr.hi); g.lineWidth = F.ld * 0.9; [[[-96, 4], [-90, 22]], [[-40, 66], [-28, 72]], [[26, 68], [40, 72]], [[90, 18], [96, 34]]].forEach(q => g.stroke(P(q, false))); g.restore(); }
     },
-    boss: (g, hr, F) => {
-      const p = spl([[-92, 52, 1], [-103, 12], [-106, -24], [-102, -66, 1], [-74, -60], [-40, -42], [0, -34], [40, -42], [74, -60], [102, -66, 1], [106, -24], [103, 12], [92, 52, 1], [62, 70], [0, 78], [-62, 70]], true, 0.9);
-      fs(g, p, F.c(hr.c), F.lw); g.save(); g.clip(p); g.fillStyle = F.c(hr.sh || hr.c); g.fill(spl([[-110, 0], [0, 24], [110, 0], [110, 60], [-110, 60]], true));
-      g.strokeStyle = F.c(hr.hi || hr.c); g.lineWidth = F.ld; [[[-74, -50], [-30, -40], [8, -44]], [[30, -50], [70, -58]]].forEach(q => g.stroke(spl(q, false))); g.restore(); strokeP(g, p, F.lw);
+    boss: (g, hr, F) => {   // hair on top in front, so a full cover from behind, grey with its lighter streaks
+      const p = backCap(g, F, Object.assign({}, hr, { hi: null }), CAP_LOW);
+      g.save(); g.clip(p); g.strokeStyle = F.c(hr.hi || hr.c); g.lineWidth = F.ld; [[[-60, -84], [-20, -94], [16, -90]], [[30, -70], [64, -52]], [[-70, -20], [-44, 0]], [[40, 10], [64, 28]]].forEach(q => g.stroke(spl(q, false)));
+      g.fillStyle = F.c(hr.sh || hr.c); g.fill(spl([[-110, 40], [0, 58], [110, 40], [110, 90], [-110, 90]], true)); g.restore(); strokeP(g, p, F.lw);
     },
     bun: (g, hr, F) => backCap(g, F, hr, CAP_LOW),
     puffs: (g, hr, F) => backCap(g, F, hr, CAP_LOW),
@@ -2303,6 +2304,7 @@
   function drawHeadBack(g, ch, F, o) {   // head space, R = 100: the back of the head, no face
     g.save(); g.scale(-1, 1);
     const hr = ch.hair, k = hr && hr.k;
+    if (ch.beard) [-1, 1].forEach(s => fs(g, ell(s * 88, 50, 9, 19, s * 0.35), F.c(ch.beard), F.lw));   // a beard: a sliver at the jaw edges
     [-1, 1].forEach(s => fs(g, ell(s * 99, 12, 11, 20), F.skinC, F.lw));   // the ears stand out from behind
     fs(g, circ(0, 0, 100), F.skinC, F.lw);
     if (k && HAIR_BACK[k]) HAIR_BACK[k](g, hr, F, ch);

@@ -4435,8 +4435,8 @@
     statusBar(g, o, false);
     g.strokeStyle = X.teal; g.lineWidth = 7; g.beginPath(); g.moveTo(sx + 48, hy - 24); g.lineTo(sx + 28, hy); g.lineTo(sx + 48, hy + 24); g.stroke();
     avatar(sx + 114, hy);
-    g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; fitFont(g, title, 900, 56, sw - 200, 48); g.fillText(title, sx + 176, sub ? hy - 18 : hy + 2);
-    if (sub) { g.fillStyle = '#6f827d'; g.font = font(700, 40); g.fillText(sub, sx + 176, hy + 32); }
+    g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; g.font = font(900, 60); g.fillText(ycWrap(g, title, sw - 196, 1)[0] || '', sx + 176, sub ? hy - 18 : hy + 2);
+    if (sub) { g.fillStyle = '#4E5F5A'; g.font = font(800, 44); g.fillText(ycWrap(g, sub, sw - 196, 1)[0] || '', sx + 176, hy + 34); }
     return sy + headH;
   }
   function groupAvatar(g, x, y) {
@@ -4462,8 +4462,20 @@
     return inTop;
   }
   // bubbles laid out from the bottom of area up. m: {who, text, k, voice: '4:32', ticks: 1|2, read}; o: names, size, t, playing
+  // wrap text to maxW in the current font: long words are broken, and past maxLines the last line ends in an ellipsis (text never shrinks)
+  function ycWrap(g, text, maxW, maxLines) {
+    const out = [];
+    for (const l of wrap(g, String(text || ''), maxW)) {
+      if (g.measureText(l).width <= maxW) { out.push(l); continue; }
+      let cur = ''; for (const ch of l) { if (g.measureText(cur + ch).width > maxW && cur) { out.push(cur); cur = ch; } else cur += ch; } if (cur) out.push(cur);
+    }
+    if (maxLines && out.length > maxLines) { out.length = maxLines; let last = out[maxLines - 1]; while (last.length > 1 && g.measureText(last + '\u2026').width > maxW) last = last.slice(0, -1); out[maxLines - 1] = last.replace(/\s+$/, '') + '\u2026'; }
+    return out;
+  }
+  // phone text for this video: message and notification lines 64 px at scale 1 (letters ~45 px tall when the phone fills the frame height)
+  const YPT = { text: 64, name: 52, title: 64, body: 60, small: 44 };
   function ycBubbles(g, msgs, area, o) {
-    o = o || {}; const TS = o.size || 50, LH = Math.round(TS * 1.24), NS = 46, padX = 28, padY = 22, maxW = Math.round(area.w * 0.8);
+    o = o || {}; const TS = o.size || YPT.text, LH = Math.round(TS * 1.2), NS = YPT.name, padX = 26, padY = 20, maxW = Math.round(area.w * 0.88), maxLines = o.maxLines || 4;
     g.font = font(700, TS);
     const lay = msgs.map((m, idx) => {
       if (typeof m === 'string') m = { text: m }; else if (m && m.who == null && m.from != null) m = Object.assign({}, m, { who: m.from });
@@ -4471,9 +4483,9 @@
       const k = m.k == null ? 1 : clamp(m.k), me = m.who === 'me' || m.from === 'me', named = !me && o.names && m.who;
       const nameW = named ? ycMeasure(g, m.who, NS, 900) : 0, top = named ? NS + 14 : 0;
       if (m.typing) return { m, k, me, w: 150, h: 84, lines: [], top: 0, idx };
-      if (m.voice) return { m, k, me, w: Math.min(area.w * 0.86, 478), h: 146 + top, lines: [], top, nameW, idx };
-      g.font = font(700, TS); const lines = wrap(g, m.text || '', maxW - padX * 2 - (me ? 50 : 0));
-      const w = Math.max(nameW, ...lines.map(l => g.measureText(l).width)) + padX * 2 + (me ? 50 : 0);
+      if (m.voice) return { m, k, me, w: Math.min(area.w * 0.9, 500), h: 164 + top, lines: [], top, nameW, idx };
+      g.font = font(700, TS); const lines = ycWrap(g, m.text || '', maxW - padX * 2 - (me ? 46 : 0), maxLines);
+      const w = Math.min(area.w - 52, Math.max(nameW, ...lines.map(l => g.measureText(l).width)) + padX * 2 + (me ? 46 : 0));
       return { m, k, me, w, h: lines.length * LH + padY * 2 - 8 + top, lines, top, nameW, idx };
     });
     g.save(); rectP(g, area.x, area.y, area.w, area.h); g.clip();
@@ -4500,8 +4512,8 @@
         else { polyP(g, [pcx - 11, pcy - 18, pcx + 19, pcy, pcx - 11, pcy + 18]); paint(g, '#FFFFFF', 0); }
         const wx0 = bx + 118, wx1 = bx + L.w - 34, r = rng(31 + L.idx * 7), nb = Math.floor((wx1 - wx0) / 13);
         for (let b = 0; b < nb; b++) { const hgt = 10 + r() * 46 * (0.4 + 0.6 * Math.abs(Math.sin(b * 0.55 + L.idx))); rrP(g, wx0 + b * 13, pcy - hgt / 2, 7, hgt, 3.5); g.fillStyle = b / nb < played ? X.teal : '#B8C2C6'; g.fill(); }
-        g.fillStyle = '#5A6670'; g.font = font(900, 48); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(L.m.voice, wx0, cy0 + 118);
-        micGlyph(g, bx + L.w - 50, cy0 + 116, 1.1, C.bubGreen);
+        g.fillStyle = '#3F4A52'; g.font = font(900, 64); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(L.m.voice, wx0, cy0 + 126);
+        micGlyph(g, bx + L.w - 50, cy0 + 124, 1.2, C.bubGreen);
       } else {
         g.fillStyle = me ? '#FFFFFF' : '#1c1c1c'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = font(700, TS);
         L.lines.forEach((l, j) => g.fillText(l, bx + padX, cy0 + padY + TS * 0.78 + j * LH));
@@ -4519,11 +4531,11 @@
   function groupChatScreen(g, o) {
     const sx = PH.sx, sy = PH.sy, sw = PH.sw;
     g.fillStyle = '#FBF3E7'; g.fillRect(sx, sy, sw, PH.sh);
-    let top = ycHeader(g, o, o.group == null ? 'Family' : String(o.group), o.members || '', (x, y) => groupAvatar(g, x, y));
+    let top = ycHeader(g, o, o.group == null ? 'Family' : String(o.group), '', (x, y) => groupAvatar(g, x, y));
     if (o.topic) {
-      const th = 100; rectP(g, sx, top, sw, th); paint(g, '#FFF1C2', 0); line(g, sx, top + th, sx + sw, top + th, 3);
+      const th = 104; rectP(g, sx, top, sw, th); paint(g, '#FFF1C2', 0); line(g, sx, top + th, sx + sw, top + th, 3);
       g.save(); g.translate(sx + 50, top + th / 2); g.rotate(0.5); ellP(g, 0, -12, 13, 13); paint(g, C.badgeRed, 3); line(g, 0, 0, 0, 22, 4); g.restore();
-      g.fillStyle = '#1c1c1c'; g.textAlign = 'left'; g.textBaseline = 'middle'; fitFont(g, o.topic, 900, 54, sw - 110, 48); g.fillText(o.topic, sx + 86, top + th / 2 + 2);
+      g.fillStyle = '#1c1c1c'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = font(900, 64); g.fillText(ycWrap(g, o.topic, sw - 110, 1)[0] || '', sx + 86, top + th / 2 + 2);
       top += th;
     }
     const inTop = inputBar(g, o);
@@ -4533,7 +4545,7 @@
   function lastSeenScreen(g, o) {
     const sx = PH.sx, sy = PH.sy, sw = PH.sw, cx = 0;
     const ls = o.lastSeen == null ? 'last seen 2 weeks ago' : String(o.lastSeen);
-    g.font = font(800, 54); const rows = wrap(g, ls, sw - 70), headH = 520 + rows.length * 62;
+    g.font = font(800, 64); const rows = ycWrap(g, ls, sw - 60, 3), headH = 520 + rows.length * 72;
     g.fillStyle = '#FBF3E7'; g.fillRect(sx, sy, sw, PH.sh);
     rectP(g, sx, sy, sw, headH); paint(g, '#FFFFFF', 0); line(g, sx, sy + headH, sx + sw, sy + headH, 3);
     statusBar(g, o, false);
@@ -4547,8 +4559,8 @@
       for (const rr of [40, 78, 116]) { g.beginPath(); for (let i = 0; i < n; i++) { const px = wx + sp[i][0] * rr, py = wy + sp[i][1] * rr; if (!i) g.moveTo(px, py); else { const mx = wx + (sp[i][0] + sp[i - 1][0]) * rr * 0.4, my = wy + (sp[i][1] + sp[i - 1][1]) * rr * 0.4; g.quadraticCurveTo(mx, my, px, py); } } g.stroke(); }
       g.restore();
     }
-    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; fitFont(g, o.contact || '', 900, 72, sw - 60, 56); g.fillText(o.contact || '', cx, sy + 428);
-    g.font = font(800, 54); g.fillStyle = '#8A8580'; rows.forEach((l, i) => g.fillText(l, cx, sy + 500 + i * 62));
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; g.font = font(900, 76); g.fillText(ycWrap(g, o.contact || '', sw - 50, 1)[0] || '', cx, sy + 428);
+    g.font = font(800, 64); g.fillStyle = '#5E5A56'; rows.forEach((l, i) => g.fillText(l, cx, sy + 506 + i * 72));
     const msgs = (o.messages || []).map(m => Object.assign({ who: 'me', ticks: 1 }, typeof m === 'string' ? { text: m } : m));
     ycBubbles(g, msgs, { x: sx, y: sy + headH + 4, w: sw, h: PH.sh - headH - 24 }, { t: o.t });
   }
@@ -4560,12 +4572,13 @@
     // progress segments, the poster
     const segs = 3, pg = o.progress == null ? 0.6 : clamp(o.progress), sw2 = (sw - 60 - (segs - 1) * 10) / segs;
     for (let i = 0; i < segs; i++) { const x = sx + 30 + i * (sw2 + 10); rrP(g, x, sy + 84, sw2, 8, 4); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fill(); const f = i === 0 ? clamp(pg * 3) : clamp(pg * 3 - i); if (f > 0) { rrP(g, x, sy + 84, sw2 * f, 8, 4); g.fillStyle = '#FFFFFF'; g.fill(); } }
-    if (o.from) { letterAvatar(g, sx + 70, sy + 156, 38, o.from, o.avatarColor || '#E9A73F'); g.fillStyle = '#FFFFFF'; g.textAlign = 'left'; g.textBaseline = 'middle'; fitFont(g, o.from, 900, 48, sw - 260, 44); g.fillText(o.from, sx + 124, sy + 142); g.font = font(700, 36); g.fillStyle = 'rgba(255,255,255,0.75)'; g.fillText(o.when == null ? 'just now' : o.when, sx + 124, sy + 182); }
+    if (o.from) { letterAvatar(g, sx + 70, sy + 160, 42, o.from, o.avatarColor || '#E9A73F'); g.fillStyle = '#FFFFFF'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = font(900, 56); g.fillText(ycWrap(g, o.from, sw - 150, 1)[0] || '', sx + 126, sy + 140); g.font = font(800, 44); g.fillStyle = 'rgba(255,255,255,0.9)'; g.fillText(o.when == null ? 'just now' : o.when, sx + 126, sy + 190); }
     // the text: big, centred, the highlighted word in gold
     const text = String(o.text || ''), hl = o.highlight ? String(o.highlight).toLowerCase() : null;
     const areaT = sy + 250, areaB = sy + sh - (o.heart === false ? 170 : 300);
     let px = 84; g.font = font(1000, px); let rows = wrap(g, text, sw - 70);
-    while ((rows.length * px * 1.18 > areaB - areaT || rows.some(r => g.measureText(r).width > sw - 60)) && px > 60) { px -= 4; g.font = font(1000, px); rows = wrap(g, text, sw - 70); }
+    while ((rows.length * px * 1.18 > areaB - areaT || rows.some(r => g.measureText(r).width > sw - 60)) && px > 64) { px -= 4; g.font = font(1000, px); rows = wrap(g, text, sw - 70); }
+    rows = ycWrap(g, text, sw - 60, Math.max(1, Math.floor((areaB - areaT) / (px * 1.18))));
     const lh = px * 1.18, y0 = (areaT + areaB) / 2 - (rows.length - 1) * lh / 2;
     rows.forEach((row, i) => {
       const words = row.split(' '); let w = g.measureText(row).width, x = -w / 2; const y = y0 + i * lh;
@@ -4610,14 +4623,14 @@
     statusBar(g, o, true);
     g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = font(900, 130); g.fillText(o.time || '2:00', 0, sy + 222);
     const items = o.items || FLOOD_DEFAULT, n = Math.max(0, o.n != null ? o.n : (o.t || 0) * (o.rate || 3)), arrived = Math.min(Math.ceil(n), 99);
-    const card = 142, gap = 14, y0 = sy + 254, full = 4, eNew = easeOutCubic(clamp(n - (arrived - 1)));
+    const card = 212, gap = 14, y0 = sy + 254, full = 3, eNew = easeOutCubic(clamp(n - (arrived - 1)));
     const extra = Math.max(0, arrived - full);
     // the pile under the four newest
     if (extra > 0) {
       const py = y0 + full * (card + gap) - gap;
       for (let j = Math.min(3, extra); j >= 1; j--) { rrP(g, L + j * 16, py - card + j * 18, cw - j * 32, card, 30); paint(g, j === 1 ? '#EDE6DA' : '#DCD3C6', 3.5); }
-      const bw = ycMeasure(g, '+' + extra, 56, 900) + 48; rrP(g, sx + sw / 2 - bw / 2, py + 40, bw, 76, 38); paint(g, C.badgeRed, 3.5);
-      g.fillStyle = '#FFFFFF'; g.font = font(900, 56); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('+' + extra, sx + sw / 2, py + 80);
+      const bw = ycMeasure(g, '+' + extra, 64, 900) + 52; rrP(g, sx + sw / 2 - bw / 2, py + 36, bw, 84, 42); paint(g, C.badgeRed, 3.5);
+      g.fillStyle = '#FFFFFF'; g.font = font(900, 64); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('+' + extra, sx + sw / 2, py + 80);
     }
     g.save(); rectP(g, sx, sy + 236, sw, sh); g.clip();
     for (let slot = Math.min(full, arrived) - 1; slot >= 0; slot--) {
@@ -4626,9 +4639,9 @@
       g.save(); g.globalAlpha *= slot === 0 ? clamp(k * 3) : 1;
       rrP(g, L + 4, y + 8, cw, card, 30); g.fillStyle = 'rgba(30,40,40,0.2)'; g.fill();
       rrP(g, L, y, cw, card, 30); paint(g, 'rgba(255,252,246,0.98)', 3.5);
-      floodIcon(g, it.icon || 'msg', L + 62, y + card / 2);
-      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; fitFont(g, it.title || '', 900, 56, cw - 150, 48); g.fillText(it.title || '', L + 118, y + 46);
-      g.fillStyle = '#4A4A4A'; fitFont(g, it.body || '', 700, 48, cw - 150, 48); g.fillText(it.body || '', L + 118, y + 102);
+      floodIcon(g, it.icon || 'msg', L + 58, y + 58);
+      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; g.font = font(900, YPT.title); g.fillText(ycWrap(g, it.title || '', cw - 132, 1)[0] || '', L + 112, y + 56);
+      g.fillStyle = '#333333'; g.font = font(700, YPT.body); ycWrap(g, it.body || '', cw - 44, 2).forEach((l, j) => g.fillText(l, L + 24, y + 128 + j * 62));
       g.restore();
     }
     g.restore();
@@ -4657,11 +4670,11 @@
     g.fillStyle = '#FBF3E7'; g.fillRect(sx, PH.sy, sw, PH.sh);
     const top = ycHeader(g, o, o.from || '', '', (x, y) => { letterAvatar(g, x, y, 46, o.from, o.avatarColor || '#8085A7'); lockIcon(g, x + 36, y + 32, 0.62, '#F4BF54'); });
     // a 'private' chip under the header
-    g.font = font(900, 46); const cw2 = g.measureText('private').width + 110; rrP(g, -cw2 / 2, top + 26, cw2, 72, 36); paint(g, '#E9E2F2', 3);
-    lockIcon(g, -cw2 / 2 + 44, top + 64, 0.6, '#B7A9C9'); g.fillStyle = '#5B4880'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('private', -cw2 / 2 + 80, top + 63);
+    g.font = font(900, 52); const cw2 = g.measureText('private').width + 116; rrP(g, -cw2 / 2, top + 24, cw2, 78, 39); paint(g, '#E9E2F2', 3);
+    lockIcon(g, -cw2 / 2 + 46, top + 64, 0.66, '#B7A9C9'); g.fillStyle = '#4A3870'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('private', -cw2 / 2 + 84, top + 63);
     const inTop = inputBar(g, o);
     const msgs = (o.messages || []).slice(); if (o.text) msgs.push({ who: o.from || 'them', text: o.text, k: o.k == null ? 1 : o.k });
-    ycBubbles(g, msgs, { x: sx, y: top + 110, w: sw, h: inTop - top - 110 }, { size: 54, t: o.t });
+    ycBubbles(g, msgs, { x: sx, y: top + 114, w: sw, h: inTop - top - 114 }, { size: 68, t: o.t });
   }
   const YC_MODES = { lastSeen: lastSeenScreen, status: statusScreen, voiceNotes: voiceNotesScreen, flood: floodScreen, silent: silentScreen, dm: dmScreen };
   { const prevPhone2 = SETS.phoneScreen;
@@ -5187,12 +5200,14 @@
     }
     return cardDone(g, st, w, h);
   };
-  // ladder of nos: o.rungs [{label, who (a cast id: its portrait in the slot), cross 0..1 (red cross and strike), lit, k}] top to bottom
-  // (default MUM, BOSS crossed out, FRIEND, FREE SAMPLE lit at the bottom). Labels 60 px. Returns the rect and slots [{x, y, r}] (caller
+  // ladder of nos: o.rungs [{label, who (a cast id: its portrait in the slot), cross 0..1 (the label struck through and greyed, the portrait
+  // softly faded: never a mark on a face), tag (a soft pill after the label, e.g. 'LATER'), lit, k}] top to bottom (o.fromBottom: true lists
+  // them bottom up; o.hl: the index of the rung to light). Default MUM, BOSS struck through, FRIEND, FREE SAMPLE lit at the bottom. Labels 60 px. Returns the rect and slots [{x, y, r}] (caller
   // coordinates) so the Engine can draw its own faces (o.portraits false: the kit leaves the slots empty).
   SETS.noLadder = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const rungs = o.rungs || [{ label: 'MUM', who: 'fb_mum', cross: 1 }, { label: 'BOSS', who: 'boss', cross: 1 }, { label: 'FRIEND', who: 'friend' }, { label: 'FREE SAMPLE', who: 'stranger', lit: 1 }];
+    let rungs = (o.rungs || [{ label: 'MUM', who: 'fb_mum', cross: 1 }, { label: 'BOSS', who: 'boss', cross: 1 }, { label: 'FRIEND', who: 'friend' }, { label: 'FREE SAMPLE', who: 'stranger', lit: 1 }]).map((r, i) => (o.hl != null && o.hl === i) ? Object.assign({}, r, { lit: r.lit == null ? 1 : r.lit }) : r);
+    if (o.fromBottom) rungs = rungs.slice().reverse();
     const n = rungs.length, LF = 60, sp = 214, w = Math.max(980, ...rungs.map(r => ycMeasure(g, r.label || '', LF, 1000) + 470)), h = n * sp + 120;
     const M0 = g.getTransform ? g.getTransform() : null;
     const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 540, LF, 0); if (!st) return null;
@@ -5205,11 +5220,14 @@
       g.save(); g.globalAlpha *= clamp(k * 3); g.translate(0, (1 - easeOutBack(k)) * 30);
       if (r.lit) softEll(g, 0, ry, w * 0.55, 120, 'rgba(255,214,110,' + (0.7 * clamp(r.lit)).toFixed(3) + ')');
       shape(g, () => rrP(g, x0 + 30, ry - 36, w - 60, 72, 14), r.lit ? '#F4D58E' : '#E2B479', LW.big, r.lit ? '#E3BC6A' : '#C99A5E', () => rectP(g, x0 + 30, ry + 14, w - 60, 22));
+      const cr = clamp(r.cross || 0), lw3 = ycMeasure(g, r.label || '', LF, 1000);
       ellP(g, px, ry - 6, pr, pr); paint(g, '#FFF8EC', LW.frame);
-      if (r.who && o.portraits !== false) portrait(g, r.who, px, ry - 6, pr - 4, { fig: r.fig });
+      if (r.who && o.portraits !== false) { g.save(); g.globalAlpha *= 1 - 0.4 * cr; portrait(g, r.who, px, ry - 6, pr - 4, { fig: r.fig }); g.restore(); }
+      if (cr > 0) { ellP(g, px, ry - 6, pr - 2, pr - 2); g.fillStyle = 'rgba(236,232,226,' + (0.35 * cr).toFixed(3) + ')'; g.fill(); }
       ellP(g, px, ry - 6, pr, pr); paint(g, null, LW.frame);
-      ycText(g, r.label || '', x0 + 320, ry + 2, LF, 1000, INK, 'left');
-      if (r.cross) { crossMark(g, px, ry - 6, pr * 0.78, clamp(r.cross)); strikeLine(g, x0 + 312, x0 + 328 + ycMeasure(g, r.label || '', LF, 1000), ry + 2, clamp(r.cross * 1.4 - 0.4)); }
+      ycText(g, r.label || '', x0 + 320, ry + 2, LF, 1000, mix('#1c1c1c', '#6E6660', cr), 'left');
+      if (cr > 0) strikeLine(g, x0 + 312, x0 + 328 + lw3, ry + 2, cr);
+      if (r.tag) { const tg = String(r.tag), tw4 = ycMeasure(g, tg, 52, 1000) + 44, tx4 = Math.min(x0 + w - 70 - tw4, x0 + 360 + lw3); rrP(g, tx4, ry - 34, tw4, 68, 34); paint(g, '#F4EFE6', LW.small); ycText(g, tg, tx4 + tw4 / 2, ry + 2, 52, 1000, '#6E6660'); }
       g.restore();
     });
     return cardDone(g, st, w, h, { slots });
