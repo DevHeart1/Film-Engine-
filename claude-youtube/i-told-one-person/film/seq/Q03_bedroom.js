@@ -57,14 +57,15 @@
         } },
       { at: T.just, name: 'closer: he leans in and whispers "Just so you know, don\'t repeat it", the parcel on the duvet between them; her eyes go wide', in: 'cut', push: { from: 1.0, to: 1.08, x: 860, y: 460 },
         draw(c) {
-          const t = c.t; c.camera({ x: 760, y: 500, zoom: 1.75 });
+          const t = c.t; c.camera({ x: 760, y: 480, zoom: 1.6 });
           const wide = t > T.dont, smug = t > T.repeatEnd + 0.2;
           const r = couple(c, NIGHT, {
             spouse: { expr: smug ? 'smug' : wide ? 'surprised' : 'neutral', look: [0.4, 0.8], faceOver: wide && !smug ? { eyes: { pupil: 0.7 } } : null },
             friend: { expr: 'sweet', look: [-0.3, -1], talk: [T.just, T.repeatEnd], nod: -0.2 },
             parcel(cc, a1) { TOLD.parcel(cc.g, a1.x + 40, a1.y - 34, 0.5, { expr: 'sneaky', look: [0.6, -0.4], t }); },
           });
-          if (r.fr.A && r.sp.A) whisperArcs(c.g, r.fr.A.mouth, r.sp.A.head, t, seg(t, T.just, T.just + 0.2) * (1 - seg(t, T.repeatEnd, T.repeatEnd + 0.3)));
+          const hf = ART.head(null, r.fr), hs = ART.head(null, r.sp);
+          whisperArcs(c.g, [hf.x + hf.r * 0.5, hf.y - hf.r * 0.3], [hs.x, hs.y], t, seg(t, T.just, T.just + 0.2) * (1 - seg(t, T.repeatEnd, T.repeatEnd + 0.3)));
         } },
       { at: T.just2, name: '"that is how every secret leaves the building": the parcel tiptoes off the bed and out of the door with a little suitcase', in: 'cut', push: { from: 1.0, to: 1.05, x: 1200, y: 600 },
         draw(c) {
