@@ -2907,7 +2907,7 @@
       armR: { ik: [130, -274], bend: 1, ul: 0.9, fl: 0.86, hand: 'cup', flip: 1, hrot: -0.5, hs: 1.08 } },
       o && o.oneFinger ? { armL: { ik: [-128, -236], bend: -1, ul: 0.85, fl: 0.8, hand: 'point', flip: -1, hrot: 0 } } : {}),
     // shh: the index finger upright across the lips
-    finger_lips: p => ({ head: Object.assign({}, p.head, { tilt: -0.02 }), armR: { ik: [-8, -262], bend: -1, ul: 0.62, fl: 0.92, hand: 'point', flip: 1, hrot: -0.45 } }),
+    finger_lips: p => ({ head: Object.assign({}, p.head, { tilt: -0.02 }), armR: { ik: [-8, -253], bend: -1, ul: 0.62, fl: 0.92, hand: 'point', flip: 1, hrot: -0.45 } }),   // the fingertip on the middle of the lips
     // the arm out toward the road, thumb up; the other hand on the hip
     thumb_ride: (p, o) => ({ head: Object.assign({}, p.head, { turn: 0.55, tilt: 0.05 }), armR: { a: 1.42 + 0.05 * sinA(TAU * ((o && o.phase) || 0)), e: 0.2, hand: 'thumb', flip: -1 },
       armL: { ik: [-84, -32], bend: 1, fl: 0.82, hand: 'fist', flip: 1, hrot: -0.9 } }),
