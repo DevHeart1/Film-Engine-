@@ -63,7 +63,7 @@
      mapRoute  o.t (the hand-drawn map unrolls), o.stops [{label}] (5; YOU FRIEND BEDROOM SISTER CHURCH), o.route 0..1 (the dotted route; pins
                pop as it arrives), o.arrows 0..1 (arrows to everywhere from the last pin), o.hl, o.time. Anchors pin1..pin5, center; S.pins,
                S.at(u) -> {x, y, a} (walk the parcel along the route), S.stopU.
-     bedroom   (You've Changed) o.two: true adds a second sleeper: anchors.lie2 (behind and above anchors.lie, facing -1, pose 'lie'; draw
+     bedroom   (You've Changed) o.clock: false hides the wall clock, o.clockX moves it (set px; default 1262). o.two: true adds a second sleeper: anchors.lie2 (behind and above anchors.lie, facing -1, pose 'lie'; draw
                the far sleeper first) and pillow2; bedroomFront with o.two covers both from the chest down.
    Cards (SETS.<card>(g, x, y, scale, o); titles >= 64 px, lines >= 48 px on screen, the card grows instead of shrinking):
      tracking  {lit 0..5 (the newest pulses with o.time), stops [{label, time}], title, stamp ('CONTENTS\nCHANGED'), stampK, seal (true =
@@ -3919,7 +3919,7 @@
     clipDo(g, () => rectP(g, 240, 248, 126, 96), () => { g.fillStyle = '#FFF1D2'; g.fillRect(240, 248, 126, 96); ellP(g, 330, 280, 16, 16); g.fillStyle = '#F4BF54'; g.fill(); ellP(g, 270, 366, 90, 50); g.fillStyle = '#9DCFC6'; g.fill(); ellP(g, 360, 372, 70, 50); g.fillStyle = '#7FC4C9'; g.fill(); });
     rectP(g, 240, 248, 126, 96); paint(g, null, LW.detail);
     // the wall clock (hands are live)
-    const [cx, cy, cr] = P.clock; clockFaceRim(g, cx, cy, cr, '#C98A3E', mix(P.wall, P.wallSh, 0.85));
+    const [cx0, cy, cr] = P.clock, cx = o.clockX != null ? o.clockX : cx0; if (o.clock !== false) clockFaceRim(g, cx, cy, cr, '#C98A3E', mix(P.wall, P.wallSh, 0.85));
     // the door (right)
     shape(g, () => rectP(g, 1580, 196, 250, FY - 196 + 2), P.doorFrame, LW.big, dark(P.doorFrame, 0.86), () => rectP(g, 1580, 196, 250, 18));
     shape(g, () => rectP(g, 1602, 216, 206, FY - 216 + 2), P.door, LW.small, P.doorSh, () => rectP(g, 1770, 216, 38, FY - 214));
@@ -3951,7 +3951,7 @@
       phone: { x: px, y: py, s: 1 }, lamp: { x: 268, y: 500, s: 1 }, clock: { x: cx, y: cy, s: 1, r: cr }, window: { x: 940, y: 305, s: 1 },
       left: { x: 330, y: 985, s: 1 }, center: { x: 1000, y: 985, s: 1 }, right: { x: 1500, y: 985, s: 1 } };
   }
-  function bedroomKey(o) { return 'bedroom|' + (o.tod === 'day' ? 'day' : 'night') + '|' + (o.lamp ? 1 : 0) + '|' + (o.phone == null ? 'table' : o.phone || 'none'); }
+  function bedroomKey(o) { return 'bedroom|' + (o.tod === 'day' ? 'day' : 'night') + '|' + (o.lamp ? 1 : 0) + '|' + (o.phone == null ? 'table' : o.phone || 'none') + (o.clock === false ? '|noclock' : o.clockX != null ? '|cx' + o.clockX : ''); }
   // the second sleeper (o.two): lies behind the first, further up the frame; its pillow peeks over the first pillow
   const LIE2 = { dx: 100, dy: -122, s: 0.88 };
   function bedPillow(g, dx, dy) {
@@ -3965,7 +3965,7 @@
     blit(g, xf, layer(bedroomKey(o), devRes(g, xf), (lg) => bedroomStatic(lg, o)));
     if (o.two) live(g, xf, (g2) => { for (const [dx, dy] of [[LIE2.dx, LIE2.dy], [0, 0]]) { const path = bedPillow(g2, dx, dy); if (!day) { g2.save(); path(); g2.clip(); bedroomGrade(g2, o); g2.restore(); path(); paint(g2, null, LW.big); } } });
     live(g, xf, (g2) => {
-      const [cx, cy, cr] = YB.clock; clockHands(g2, cx, cy, cr, o.clock != null ? o.clock : (day ? 7.5 : 23));
+      const [cx0, cy, cr] = YB.clock, cx = o.clockX != null ? o.clockX : cx0; if (o.clock !== false) clockHands(g2, cx, cy, cr, o.clock != null ? o.clock : (day ? 7.5 : 23));
       const glow = clamp(o.phoneGlow || 0), ph = o.phone == null ? 'table' : o.phone;
       if (glow > 0 && ph === 'table') {
         const [px, py] = YB.phone, p = 0.85 + 0.15 * Math.sin((o.t || 0) * TAU * 1.6);
@@ -3974,7 +3974,9 @@
         softEll(g2, px + 10, py - 150, 80 * glow, 120 * glow, 'rgba(200,236,255,' + (0.26 * glow * p).toFixed(3) + ')');
       }
     });
-    return result(xf, bedroomAnchors(), 985, YB.FY, { tint: day ? null : (o.lamp ? '#C3B2C6' : '#9C98C4') });
+    const R = result(xf, bedroomAnchors(), 985, YB.FY, { tint: day ? null : (o.lamp ? '#C3B2C6' : '#9C98C4') });
+    if (o.clock === false) delete R.anchors.clock; else if (o.clockX != null) R.anchors.clock.x = o.clockX * xf.z + xf.ox;
+    return R;
   };
   // the duvet: from its head-end edge to the foot, a lump where the body lies, a turned-down sheet band, the hem hanging over the side
   // heights above the mattress's front edge, fitted to the Characters kit's pose 'lie' at anchors.lie and to a figure sitting up at anchors.sitUp

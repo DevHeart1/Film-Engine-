@@ -167,7 +167,7 @@
   // POV.CAST has. 'mum' never resolves to POV.CAST.mum (that is Seven Days' mum, not this family's).
   // ---- I TOLD ONE PERSON: "you" is a role. The author is choosing between the series hero and a woman counterpart (the kit's
   // 'heroine', with hair variants as dot tokens, e.g. 'heroine.braids'). Swap this one line; every shot draws "you" through it.
-  ART.YOU = 'hero';
+  ART.YOU = 'heroine';   // the author's choice (2026-11-30): the woman "you", hair 'puffs' (her default)
   ART.ROLES = {
     you: null,   // resolved from ART.YOU in ART.resolve (the hero stands in while the kit lacks the chosen id)
     hero: ['hero'],

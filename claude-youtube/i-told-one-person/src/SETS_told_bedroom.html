@@ -7,7 +7,7 @@
    node tools/shoot.js src/SETS_told_bedroom.html frames/SET_told_bedroom.png 1920 1080 300
    Query: ?o={...} set options (JSON; default {"tod":"night","two":true,"lamp":true}) · &fig=0 no figures · &front=0 no duvet · &anchors=1 mark the anchors */
 function draw(g, o, q) {
-  o = Object.assign({ tod: 'night', two: true, lamp: true, clock: '10:40', phoneGlow: 0 }, o);
+  o = Object.assign({ tod: "night", two: true, lamp: true, clock: "10:40", phoneGlow: 0 }, o);
   const S = SETS.bedroom(g, o), A = S.anchors;
   const fig = (who, a, extra) => { if (q.get('fig') === '0') return; g.save(); try { POV.figure(g, who, Object.assign({ x: a.x, y: a.y, scale: a.s, facing: a.facing, pose: 'lie', shadow: false, tint: S.tint }, extra)); } catch (e) { console.log(e.message); } g.restore(); };
   if (o.two) fig('fb_auntie2', A.lie2, { expr: 'surprised' });

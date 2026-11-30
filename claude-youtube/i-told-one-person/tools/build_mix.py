@@ -2,14 +2,16 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy", "scipy", "soundfile", "pyloudnorm"]
 # ///
-"""Mix You've Changed's soundtrack: the author's narration, the music beds and the effects, mastered for YouTube.
-(Firstborn's build_mix.py, itself adapted from Seven Days of No's: the music follows a timeline of spoken words in the
-sound map, effect beds are placed from the cue sheet's beds, and every effect's level as heard is reported. New here:
-a timeline segment's gain_db inside one variation, such as the bed softening under "Yes, lately, I sleep", is eased in
-place over 1 s instead of being dropped when the segments join.)
+"""Mix I Told One Person's soundtrack: the author's narration, the music beds and the effects, mastered for YouTube.
+(You've Changed's build_mix.py, itself Firstborn's and Seven Days of No's: the music follows a timeline of spoken words in
+the sound map, effect beds are placed from the cue sheet's beds, and every effect's level as heard is reported. New here:
+a music bed with "cover": "timeline" plays wherever the timeline says, whatever stretches of the cue sheet carry a music
+bed (the Engine's sheet has none under Q02 and a 0.2 s gap at the end screen); a stepped cue's p.spread (seconds from
+its first step to its last) sets the gap between its p.n steps, so the street's twelve windows fill the span the picture
+gives them; the output is out/mix/told_mix.wav.)
 
-  /home/user/leonxlnx/earshot/.venv/bin/python tools/build_mix.py [--sheet audio/cues_draft.json]   (or: uv run tools/build_mix.py)
-      -> out/mix/youve_changed_mix.wav (48 kHz stereo, 24-bit), out/mix/stems/{voice,music,fx}.flac, out/mix/report.json
+  uv run tools/build_mix.py [--sheet audio/cues_draft.json]
+      -> out/mix/told_mix.wav (48 kHz stereo, 24-bit), out/mix/stems/{voice,music,fx}.flac, out/mix/report.json
 
 Reads the cue sheet the engine writes (out/cuesheet.json: named beds and cues on the clock), or audio/cues_draft.json
 (tools/cues_draft.py, drafted from design/SEQUENCES.md) until it exists; audio/score_plan.json (which take and window each
@@ -244,14 +246,14 @@ def music_spans(cs, M, T, missing, report):
     comes back after a short gap (a freeze) resumes where it stopped. Fades: a crossfade centred on the turn where one
     variation meets another, inside the span at a gap (a stop-down or a freeze), none at the video's end (the closing
     take ends on its own chord)."""
-    MX = M['mix']; xf = MX['crossfade_s']; segs = []; ignored = []; cover = []; timeline = None
+    MX = M['mix']; xf = MX['crossfade_s']; segs = []; ignored = []; cover = []; timeline = None; full = False
     for b in sorted(cs['beds'], key=lambda b: b['t0']):
         m = bed_entry(M, b['name'])
         if m == 'missing': missing.add('bed ' + b['name']); continue
         if m is None: continue
         if isinstance(m, dict) and 'file' in m: continue                      # an effect bed (placed with the effects)
         if isinstance(m, dict) and 'timeline' in m:                           # the music follows the spoken timeline
-            timeline = m['timeline']; cover.append((b['t0'], b['t1'])); continue
+            timeline = m['timeline']; cover.append((b['t0'], b['t1'])); full = m.get('cover') == 'timeline'; continue
         spec = m if isinstance(m, str) else m['by_seq'].get(b['seq'], m.get('default'))
         parts = [{'var': spec}] if (spec is None or isinstance(spec, str)) else spec
         if b['p'].get('fadeOut'): ignored.append(f"{b['name']}@{b['seq']} fadeOut {b['p']['fadeOut']} (the closing take ends on its own chord)")
@@ -267,6 +269,8 @@ def music_spans(cs, M, T, missing, report):
             if cov and a <= cov[-1][1] + 0.05: cov[-1][1] = max(cov[-1][1], z)
             else: cov.append([a, z])
         report['music_cover'] = [[round(a, 2), round(z, 2)] for a, z in cov]
+        if full:                                                              # the timeline alone decides where music plays
+            report['music_cover_used'] = 'timeline (the whole video)'; cov = [[0.0, T]]
         tl = []
         for k, seg in enumerate(timeline):
             a, z = anchor_t(seg.get('from'), T), anchor_t(seg.get('until', 'END'), T)
@@ -485,8 +489,10 @@ def main():
             if (var.get('if_kind') and p.get('kind') == var['if_kind']) or (var.get('if_word') and re.match(var['if_word'], wd)):
                 e = dict(e, **{kk: vv for kk, vv in var.items() if not kk.startswith('if_')}); e.pop('cycle', None) if 'file' in var else None; break
         if e.get('mute'): dropped.append([c['name'], c['t'], 'muted by a variant']); continue
-        if 'steps' in e:                                                        # n steps at the cue's own gap
-            nst, gap = int(p.get('n', e['n'])), float(p.get('gap', e['gap'])); parts = []
+        if 'steps' in e:                                                        # n steps at the cue's own gap (or spread over p.spread s)
+            nst = int(p.get('n', e['n'])); gap = float(p.get('gap', e['gap']))
+            if p.get('spread') and nst > 1 and 'gap' not in p: gap = float(p['spread']) / (nst - 1)
+            parts = []
             for j in range(nst):
                 r = snd(e['steps'][j % len(e['steps'])])
                 if r: parts.append((j * gap, r[0] * (1.0 if j % 2 else 0.85)))
@@ -555,7 +561,7 @@ def main():
         g_total = tp_limiter_gain(mix * undb(gain_db), MX['true_peak_ceiling_dbtp'])
     final = mix * (undb(gain_db) * g_total)[:, None]
     for k in stems: stems[k] = stems[k] * (undb(gain_db) * g_total)[:, None]
-    out_wav = os.path.join(OUT, 'youve_changed_mix.wav')
+    out_wav = os.path.join(OUT, 'told_mix.wav')
     sf.write(out_wav, final.astype(np.float32), SR, subtype='PCM_24')
     for k, x in stems.items(): sf.write(os.path.join(OUT, 'stems', k + '.flac'), x.astype(np.float32), SR, subtype='PCM_24', format='FLAC')
     # measure: ffmpeg's ebur128 (integrated, LRA, true peak), the limiter's work, the music under the voice
@@ -602,7 +608,7 @@ def main():
           f"end screen {meas['end_screen_music_lufs']} LUFS; voice in mix {meas['voice_lufs_in_mix']} LUFS")
     if missing: print('MISSING:', ', '.join(sorted(missing)))
     print('effects as heard re voice: ' + ', '.join(f"{k} median {v['median']} dB ({v['min']} to {v['max']}, n {v['n']})" for k, v in heard_sum.items()))
-    print('wrote out/mix/youve_changed_mix.wav, out/mix/stems/{voice,music,fx}.flac, out/mix/report.json')
+    print('wrote out/mix/told_mix.wav, out/mix/stems/{voice,music,fx}.flac, out/mix/report.json')
 
 
 if __name__ == '__main__':
