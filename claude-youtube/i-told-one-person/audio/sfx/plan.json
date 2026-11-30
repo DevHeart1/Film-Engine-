@@ -982,5 +982,29 @@
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
   "how": "earshot wings/flap (take 1 of 3), 0.1-0.7 s at its own pitch, low-passed at 2.5 kHz: a light flutter",
   "dur_s": 0.6
+ },
+ "vault_swing": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "vault_clunk, its first 0.5 s: the heavy door swinging (earshot whoosh/heavy)",
+  "dur_s": 0.5
+ },
+ "vault_slam": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "vault_clunk from 0.415 s: the slam 5 semitones down, the low boom and the bolt",
+  "dur_s": 1.585
+ },
+ "bird_tweet": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "three short innocent tweets (4.2 -> 3.0, 4.4 -> 3.2 and 4.3 -> 3.6 kHz, 50-70 ms, 90 ms apart): the bird landing on the sill",
+  "dur_s": 0.35
+ },
+ "key_turn": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot lock/key (a key turned in a lock): the drawer locked on \"Keep it\"",
+  "dur_s": 0.829
  }
 }

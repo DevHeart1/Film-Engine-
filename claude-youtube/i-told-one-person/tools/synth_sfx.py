@@ -141,7 +141,7 @@ paper_flurry    papers flying out: earshot cloth/flag 4 semitones up (fluttering
 tiptoe          the parcel tiptoeing out: staccato pizzicato G3 C4 G3 D4 G3 E-flat4 D4 C4, 0.18 s apart
 organ_chord     the prayer group: a soft organ chord of E-flat major (E-flat3 B-flat3 E-flat4 G4 B-flat4) in a small hall
 bird_flutter    "Nobody. A bird.": a light wing flutter (earshot wings/flap at its own pitch) and three short innocent tweets
-wing_flutter    the flutter alone
+wing_flutter, bird_tweet   the flutter alone (the bird flying in), the tweets alone (it lands)
 scooter         the parcel on the delivery scooter: earshot motorcycle/pass 2 semitones up, 2.8 s around its pass
 van_zoom        the EXPRESS van zooming off: the second half of earshot pass/car, 3 semitones up, 2 s
 window_open, door_pop, street_open   the street's windows and doors popping open (earshot window/open, door/opening)
@@ -151,7 +151,8 @@ tumbleweed      "you do not have a business yet": a lonely wind howling (earshot
 mirror_shimmer  the bathroom mirror: earshot shine/sweep, a shimmer sweeping across
 clock_spin      the wall clock's hands spinning from nine to six: earshot whoosh/spin, 1.4 s
 toy_horn        the PLAN scroll thumbing a ride: a small horn beeping twice (earshot car_horn/honk 7 semitones up)
-boing, drawer_open, drawer_close   for the Engine's names: a jaw-harp boing on E-flat3; earshot open/drawer, close/drawer
+boing, drawer_open, drawer_close, key_turn   for the Engine's names: a jaw-harp boing on E-flat3; earshot open/drawer, close/drawer, lock/key
+vault_swing, vault_slam   vault_clunk in two parts: the whoosh, then the slam, boom and bolt
 
 Every pick was ranked with earshot against its description and alternatives (audio/sfx/check.json; the variants that
 lost are listed in audio/README.md). The chosen Stable Audio takes (tools/sfx_gen.py, audio/gen_plan.json) are kept
@@ -821,6 +822,10 @@ def told(W):
     place(x, norm(varispeed(one('lock/latch'), -7)) * 0.6, 0.8)
     W('vault_clunk', fade(x, 0.01, 0.4), 'earshot whoosh/heavy (-6 dB), door/slam 5 semitones down at 0.42 s with boom/heavy low-passed at 300 Hz '
       '(-6 dB), lock/latch 7 semitones down at 0.8 s (-4.4 dB): a heavy vault door swung shut and bolted', ES_SRC, ES_LIC)
+    # the same door in two parts, for the Engine's swing (on "vault") and shut (half a second later): the whoosh alone, and
+    # the slam, boom and bolt from the slam's onset
+    W('vault_swing', fade(x[: int(0.5 * SR)], 0.01, 0.12), 'vault_clunk, its first 0.5 s: the heavy door swinging (earshot whoosh/heavy)', ES_SRC, ES_LIC)
+    W('vault_slam', fade(x[int(0.415 * SR):], 0.002, 0.4), 'vault_clunk from 0.415 s: the slam 5 semitones down, the low boom and the bolt', ES_SRC, ES_LIC)
     # the over-easy spin: a free-spinning dial (100 % 'a metal dial spinning fast, clicking', z +4.4; a ratchet read as a rattlesnake)
     W('vault_spin', fade(varispeed(one('bicycle/freewheel'), 3)[: int(1.4 * SR)], 0.01, 0.2),
       'earshot bicycle/freewheel 3 semitones up by varispeed, 1.4 s: the vault dial spinning far too freely', ES_SRC, ES_LIC)
@@ -855,6 +860,8 @@ def told(W):
     W('wing_flutter', fl, 'earshot wings/flap (take 1 of 3), 0.1-0.7 s at its own pitch, low-passed at 2.5 kHz: a light flutter', ES_SRC, ES_LIC)
     tw = np.zeros(int(0.35 * SR)); place(tw, tweet(4200, 3000, 0.05), 0.0); place(tw, tweet(4400, 3200, 0.05), 0.09); place(tw, tweet(4300, 3600, 0.07), 0.18)
     x = np.zeros(int(1.0 * SR)); place(x, norm(fl) * 0.8, 0.0); place(x, norm(tw) * 0.63, 0.3)
+    W('bird_tweet', fade(norm(tw), 0.001, 0.05), 'three short innocent tweets (4.2 -> 3.0, 4.4 -> 3.2 and 4.3 -> 3.6 kHz, 50-70 ms, 90 ms apart): '
+      'the bird landing on the sill')
     W('bird_flutter', fade(x, 0.003, 0.1), "wing_flutter, then three short tweets at 0.3 s (sines with a little octave, 4.2 -> 3.0 kHz, "
       "4.4 -> 3.2 kHz and 4.3 -> 3.6 kHz, 50-70 ms, 90 ms apart, -4 dB): the bird flying through", ES_SRC, ES_LIC)
     # the scooter: a small motorbike puttering past (56 % 'a small motorbike driving past'; the bike as rendered, or 5
@@ -908,6 +915,7 @@ def told(W):
       'a jaw-harp boing: a buzzy E-flat3 (155.6 Hz, 29 harmonics, a 10 Hz wobble) through a band-pass sweeping down from 2.6 kHz, 0.6 s')
     W('drawer_open', fade(one('open/drawer'), 0.002, 0.08), 'earshot open/drawer (a wooden drawer slid open, its runners and a soft knock)', ES_SRC, ES_LIC)
     W('drawer_close', fade(one('close/drawer'), 0.002, 0.08), 'earshot close/drawer (a wooden drawer pushed shut and its knock)', ES_SRC, ES_LIC)
+    W('key_turn', fade(one('lock/key'), 0.002, 0.06), 'earshot lock/key (a key turned in a lock): the drawer locked on "Keep it"', ES_SRC, ES_LIC)
 
 
 if __name__ == '__main__':

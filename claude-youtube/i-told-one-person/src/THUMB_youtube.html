@@ -97,7 +97,10 @@ window.addEventListener('load', async () => {
     const VX = D('vx', 1430), VY = D('vy', 660), VS = D('vs', 1.02);
     SETS.vault(g, VX, VY, VS, { t: D('vt', 0.55), prop: true });
     // the secret, tiptoeing out over the lip with its little suitcase, glancing at you
-    const pk = POV.parcel(g, D('px', 1390), D('py', VY + 330 * VS), D('ps', 1.75), { expr: 'sly', facing: -1, legs: { mode: 'tiptoe', phase: D('pph', 0.2) }, suitcase: true,
+    const PX = D('px', 1390), PY = D('py', VY + 330 * VS), PS = D('ps', 1.75);
+    // tiptoe marks trailing behind it
+    [[0, 0], [24, 46], [8, 92]].forEach(([dx, dy], i) => { const x0 = PX + 175 * PS / 1.75 + dx, y0 = PY - 250 + dy; line([[x0, y0], [x0 + 64 - i * 8, y0 - 6]], 15, INK); line([[x0, y0], [x0 + 64 - i * 8, y0 - 6]], 7, '#FFFFFF'); });
+    const pk = POV.parcel(g, PX, PY, PS, { expr: 'sly', facing: -1, legs: { mode: 'tiptoe', phase: D('pph', 0.2) }, suitcase: true,
       look: [D('plx', 0.1), D('ply', 0.25)], shadow: 'rgba(0,0,0,0.25)', lw: FLW });
 
     // "you", small at the left edge, walking off relieved, not looking back
@@ -129,9 +132,9 @@ window.addEventListener('load', async () => {
     const mo = { x: MX, y: MY, scale: MS, facing: 1, pose: 'stand', holding: 'phone_ear', lw: FLW, look: [0.6, -0.1], turn: 0.18,
       expr: { brows: { lift: 0.1, tilt: 0.02, arch: 0.36 }, eyes: { k: 'happy' }, mouth: { k: 'grin', w: 0.34 }, cheeks: 1 } };
     const m0 = POV.figure(dry, 'fb_mum', mo);
-    mo.override = { armL: { ik: ikW(MX, MY, MS, 1, m0.head[0] - m0.headR * D('mcx', 0.72), m0.head[1] + m0.headR * D('mcy', 0.62)), bend: D('mbd', -1), ul: 1, fl: 1, hand: 'flat', flip: D('mfl', -1), hrot: D('mhr', 0.5) } };
+    mo.override = { armL: { ik: ikW(MX, MY, MS, 1, m0.head[0] - m0.headR * D('mcx', 0.7), m0.head[1] + m0.headR * D('mcy', 0.45)), bend: D('mbd', -1), ul: 1, fl: 1, hand: 'flat', flip: D('mfl', -1), hrot: D('mhr', 0.9) } };
     const M = POV.figure(g, 'fb_mum', mo);
-    POV.bird(g, M.head[0] - M.headR * D('bdx', 1.05), M.head[1] + M.headR * D('bdy', 1.38), D('bds', 1.15), { expr: 'innocent', whistle: 0.4, facing: -1, lw: 6 });
+    POV.bird(g, M.head[0] - M.headR * D('bdx', 1.4), M.head[1] + M.headR * D('bdy', 1.85), D('bds', 1.0), { expr: 'innocent', whistle: 0.4, facing: -1, lw: 6 });
 
     // the parcel, burst open
     const pkOpts = { expr: 'shocked', open: 1, lw: FLW, shadow: 'rgba(20,70,60,0.25)' };
@@ -165,7 +168,7 @@ window.addEventListener('load', async () => {
     ticks(Y.head[0], Y.head[1], [[PI * 1.15, Y.headR + 24, Y.headR + 62], [PI * 1.0, Y.headR + 26, Y.headR + 66], [PI * 1.85, Y.headR + 26, Y.headR + 66], [PI * 2.0, Y.headR + 24, Y.headR + 62]], 9);
 
     // title: CONTENTS, then CHANGED in the tracking card's red stamp
-    const ts = D('ts', 146), L = hookLine([['CONTENTS ', '#FFFFFF'], ['CHANGED', '#FF5E52']], 960, D('ty', 196), ts);
+    const ts = D('ts', 158), L = hookLine([['CONTENTS ', '#FFFFFF'], ['CHANGED', '#FF5E52']], 960, D('ty', 196), ts);
     if (D('stamp', 1)) stampFrame(L.spans[1][0] - 26, L.spans[1][1] + 6, D('ty', 196) - ts * 0.84, D('ty', 196) + ts * 0.2, D('str', -0.035));
   }
   // a coil spring from a (inside the box) to b (under what popped out): a wobbling zigzag with an ink edge
@@ -223,7 +226,8 @@ window.addEventListener('load', async () => {
   function drawC() {
     burst(D('bx', 1100), D('by', 560), '#86C5E0', '#9DD3EA', 30, 0.03);
     glow(1100, 400, 800, '#F4FCFF', 0.55);
-    const so = { tod: 'day', windows: 1 };
+    const so = { tod: 'day', windows: 1 }, cz = D('cz', 1);
+    g.save(); g.translate(D('czx', 960), D('czy', 850)); g.scale(cz, cz); g.translate(-D('czx', 960), -D('czy', 850));   // the street a little closer
     g.save(); g.clip(houseClip()); const S = SETS.street(g, so); g.restore();
     // a neighbour in every window and door, all thrilled
     const WHO = { win1: 'fb_uncle1', win2: 'fb_auntie3', win3: 'friend', win4: 'fb_cousin1', win5: 'fb_auntie2', win6: 'coworker', win7: 'fb_mum',
@@ -232,25 +236,28 @@ window.addEventListener('load', async () => {
     S.windows.concat(S.doors).forEach((a, i) => {
       const who = WHO[a.name]; if (!who) return;
       g.save(); g.beginPath(); g.rect(a.clip.x, a.clip.y, a.clip.w, a.clip.h); g.clip();
-      const o = { x: a.x, y: a.y, scale: a.s, facing: a.x < D('yx', 1120) ? 1 : -1, shadow: false, lw: 5, turn: 0.3, look: [0.7, 0.1], expr: EX[who] || (i % 3 ? 'surprised' : 'happy') };
+      const o = { x: a.x, y: a.y, scale: a.s, facing: a.x < D('yx', 1130) ? 1 : -1, shadow: false, lw: 5, turn: 0.3, look: [0.7, 0.1], expr: EX[who] || (i % 3 ? 'surprised' : 'happy') };
       if (who === 'fb_mum' || who === 'fb_cousin2') o.holding = 'phone_ear';
       POV.figure(g, who, o);
       g.restore();
     });
     SETS.streetFront(g, so);
+    // a light haze over the houses pushes them back behind the van and you
+    g.save(); g.clip(houseClip()); g.fillStyle = rgba('#FFF8EC', D('haze', 0.26)); g.fillRect(0, 0, W, 850); g.restore();
+    g.restore();
 
     // the van, speeding off the left edge, the parcel waving from the back
-    const VX = D('vx', 330), VY = D('vy', 1062), VS = D('vs', 0.94);
+    const VX = D('vx', 330), VY = D('vy', 1064), VS = D('vs', 1.0);
     const van = SETS.van(g, VX, VY, VS, { facing: -1, speed: 1, door: 1, time: D('vt', 0.42), prop: true });
     // the parcel leaning out of the back door, waving back at you
     POV.parcel(g, van.door.x + D('pcx', 20), van.door.y + D('pcy', -10), D('pcs', 1.0), { anchor: 'center', expr: 'happy', wave: D('pw', 0.3), facing: 1, rot: D('pcr', 0.12), lw: FLW * 0.9 });
 
     // "you" in the road: arms out, jaw dropped, in its dust
-    const YX = D('yx', 1120), YY = D('yy', 1066), YS = D('ys', 0.9);
+    const YX = D('yx', 1130), YY = D('yy', 1078), YS = D('ys', 0.98);
     dust(YX - D('d1x', 230), YY - 4, D('d1w', 300), D('d1r', 46), 6, 11);
     const Y = POV.figure(g, 'heroine', { x: YX, y: YY, scale: YS, facing: -1, pose: 'stand', lw: FLW, look: [0.85, -0.05], turn: 0.25,
       expr: { brows: { lift: 0.22, tilt: 0.06, arch: 0.38 }, eyes: { r: 1.26, pupil: 0.58 }, mouth: { k: 'o', w: 0.15, h: 0.25 } },
-      override: { armL: { a: D('al', -1.25), e: D('el', -0.35), hand: 'open', flip: -1, hrot: -0.2 }, armR: { a: D('ar', 1.25), e: D('er', 0.35), hand: 'open', flip: 1, hrot: 0.2 } } });
+      override: { armL: { a: D('al', -0.95), e: D('el', -0.65), hand: 'open', flip: D('hfl', -1), hrot: D('hl', -1.0) }, armR: { a: D('ar', 0.95), e: D('er', 0.65), hand: 'open', flip: -D('hfl', -1), hrot: D('hr', 1.0) } } });
     dust(YX + D('d2x', 10), YY + 12, D('d2w', 300), D('d2r', 40), 6, 5);
     ticks(Y.head[0], Y.head[1], [[PI * 1.15, Y.headR + 22, Y.headR + 58], [PI * 1.0, Y.headR + 24, Y.headR + 62], [PI * 1.85, Y.headR + 24, Y.headR + 62], [PI * 2.0, Y.headR + 22, Y.headR + 58]], 8);
 

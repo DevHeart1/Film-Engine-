@@ -1024,7 +1024,19 @@
    "file": "whisper"
   },
   "vault_shut": {
-   "rel_db": -7.5,
+   "rel_db": -9.5,
+   "align": "start",
+   "class": "impact",
+   "file": "vault_slam"
+  },
+  "vault_swing": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "vault_swing"
+  },
+  "vault_clunk": {
+   "rel_db": -8.5,
    "align": "start",
    "class": "impact",
    "file": "vault_clunk"
@@ -1063,7 +1075,16 @@
    "rel_db": -14,
    "align": "start",
    "class": "story",
-   "file": "organ_chord"
+   "file": "organ_chord",
+   "variants": [
+    {
+     "if_word": "^pray",
+     "file": "whoosh_2",
+     "rel_db": -24,
+     "class": "pop",
+     "align": "peak"
+    }
+   ]
   },
   "amen_murmur": {
    "rel_db": -16.5,
@@ -1072,6 +1093,13 @@
    "file": "organ_chord"
   },
   "bird": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "bird_tweet",
+   "after_speech": 0.8
+  },
+  "bird_flutter": {
    "rel_db": -12,
    "align": "start",
    "class": "story",
@@ -1079,9 +1107,9 @@
    "after_speech": 0.8
   },
   "flutter": {
-   "rel_db": -22,
+   "rel_db": -17,
    "align": "start",
-   "class": "pop",
+   "class": "story",
    "file": "wing_flutter"
   },
   "scooter": {
@@ -1126,6 +1154,18 @@
    "class": "story",
    "file": "drawer_close"
   },
+  "drawer_set": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "thud"
+  },
+  "key_turn": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "key_turn"
+  },
   "drawer_lock": {
    "rel_db": -13,
    "align": "start",
@@ -1156,7 +1196,15 @@
    "rel_db": -14,
    "align": "start",
    "class": "story",
-   "file": "mirror_shimmer"
+   "file": "mirror_shimmer",
+   "variants": [
+    {
+     "if_word": "^travel",
+     "file": "pop_3",
+     "rel_db": -24,
+     "class": "pop"
+    }
+   ]
   },
   "beam": {
    "rel_db": -13,
@@ -1398,8 +1446,11 @@
   "wind": "Silent on purpose, merged: the Engine cues 'wind' 0.2 s before 'tumbleweed', and the tumbleweed's sound is that wind (a lonely howl with a dry rustle rolling through), so the one action plays once",
   "track_ding": "the running gag: a pleasant FM-bell arpeggio (E-flat6 G6 B-flat6) each time the tracking card lights its next stop, six times, about 13 dB under the voice as heard so it carries on a phone",
   "stamp": "the 100% seal (stop 1) is the friendlier YES stamp; CONTENTS CHANGED is the red NO stamp, an impact",
-  "bird": "the punchline lands in the stop-down after \"A bird.\": a light wing flutter and three short innocent tweets (moved into the pause after the word)",
-  "flutter": "the bird flying through Mum's panel on \"bird\": the light flutter alone, soft (wings at their own pitch: raised, they read as a record scratch)",
+  "flutter, bird": "the punchline: on \"A bird.\" the bird flutters in (wings at their own pitch, light: raised, they read as a record scratch), and as it lands on Mum's sill, in the stop-down, three short innocent tweets",
+  "vault_swing, vault_shut": "the vault door in two parts: its heavy swing on \"vault\", then the slam, boom and bolt",
+  "drawer_set, drawer_close, lock, key_turn": "the parcel set in the drawer, the drawer shut, latched and locked with a key on \"Keep it\"",
+  "hands_raise": "the pastor's wife raises her arms: a soft organ chord; raised again on \"Pray for her\", a soft swish, as the group's amen_murmur is the second chord",
+  "peek": "the bathroom mirror's shimmer; at the end, the parcel peeking in, a tiny pop",
   "van_zoom": "after \"Express.\" in the third stop-down (moved into the pause after the word)",
   "hands_raise / amen_murmur": "the pastor's wife raises her arms and the group prays harder: two soft organ chords of E-flat major in a small hall (voices would read as chanting, and church bells as a gong)",
   "beam, peek": "the prayer's glow sweeping in through the window; the bathroom mirror: earshot's shimmer",
@@ -1576,7 +1627,6 @@
   "card_in": "track_slide",
   "vault": "vault_shut",
   "vault_door": "vault_shut",
-  "vault_clunk": "vault_shut",
   "vault_close": "vault_shut",
   "over_easy": "vault_spin",
   "papers_fly": "papers",
