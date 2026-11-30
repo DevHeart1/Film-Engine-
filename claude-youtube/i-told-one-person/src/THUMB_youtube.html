@@ -200,11 +200,11 @@ window.addEventListener('load', async () => {
     txt('QUIT JOB', 0, 4, D('nfs', 54), INK, { sp: 1 });
     g.restore();
   }
-  // a rubber-stamp frame around a word: a thick red rounded rect and a thin inner rule, outlined in ink so it reads on the burst
+  // a rubber-stamp frame around a word: a thick red rounded rect, outlined in ink so it reads on the burst
   function stampFrame(x0, x1, y0, y1, rot) {
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = x1 - x0, h = y1 - y0;
     g.save(); g.translate(cx, cy); g.rotate(rot || 0);
-    const outer = rr(-w / 2, -h / 2, w, h, 22), inner = rr(-w / 2 + 20, -h / 2 + 20, w - 40, h - 40, 12);
+    const outer = rr(-w / 2, -h / 2, w, h, 22);
     g.lineWidth = 30; g.strokeStyle = INK; g.stroke(outer); g.lineWidth = 18; g.strokeStyle = '#FF5E52'; g.stroke(outer);
     g.restore();
   }
