@@ -437,7 +437,7 @@
   // ================================================================ the running gag: every tracking update the same shot
   // A hard cut to the sky ground with a faint dotted route, the card sliding up from below (0.5 s) at the right, the newest stop lighting
   // at litAt (the ding: S.cue('track_ding', litAt)), o.left(c) the handler or the parcel at the left.
-  TOLD.TRACK_X = 1220; TOLD.TRACK_S = 0.86;   // the wide card (constant width when the stamp lands), its right edge inside the frame
+  TOLD.TRACK_X = 1255; TOLD.TRACK_S = 0.86;   // the wide card (constant width when the stamp lands), its right edge inside the frame
   TOLD.track = function (c, o) {
     const t = c.t, t0 = c.shot.at; YC.ground(c, o.ground || 'sky');
     const g = c.g; g.save(); g.setLineDash([22, 26]); g.lineDashOffset = -t * 60; line(g, -40, 900, 760, 900, 8, 'rgba(58,133,148,0.35)'); g.restore();

@@ -61,8 +61,8 @@
         draw(c) {
           const t = c.t;
           TOLD.track(c, { empty: true, emptyAt: T.nothing, left(cc) {
-            TOLD.card(cc, 'drawer', { x: 430, y: 700, scale: 0.6, t: 1, prop: true });
-            const Z = global_zzz(); if (Z) Z(cc.g, 560, 420, t, { s: 1.1 });
+            TOLD.card(cc, 'drawer', { x: 340, y: 700, scale: 0.55, t: 1, prop: true });
+            const Z = global_zzz(); if (Z) Z(cc.g, 470, 440, t, { s: 1.1 });
           } });
         } },
       { at: T.so, name: 'a comment bubble types itself in: a sample answer', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05, x: 960, y: 500 },

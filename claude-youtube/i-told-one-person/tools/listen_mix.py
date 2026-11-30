@@ -1,11 +1,11 @@
 """Listen to the finished mix with earshot: the music beds (on the music stem), the story's windows and the busiest
-narration windows (on the mix), the key effects over the voice, and the end screen. (Firstborn's tool, re-written for
-You've Changed.)
+narration windows (on the mix), the key effects over the voice, and the end screen. (You've Changed's tool, re-written
+for I Told One Person.)
 
   python3 tools/listen_mix.py          -> out/mix/listen.json   (one earshot process via tools/ears.py)
 
 Beds: each music span in out/mix/report.json is matched (on stems/music.flac, past its fades) against what it must be
-(warm, playful Afro-pop / gentle and steady / a closing that ends on a chord) and what it must not be (a song with
+(warm, playful Afro-pop / a light church colour / gentle and steady / a closing that ends on a chord) and what it must not be (a song with
 vocals, someone singing, chanting, a heavy drum beat, dark music). Narration: the three 8 s windows with the most effect
 cues, plus the windows the story leans on, each matched on the mix against 'a person talking over soft background music'
 with the ways it can fail as alternatives. Key effects: for each, a window around where report.json says it was placed,
@@ -21,25 +21,29 @@ MIX = os.path.join(ROOT, 'out', 'mix')
 EARSHOT_PY = os.environ.get('EARSHOT_PY', '/home/user/leonxlnx/earshot/.venv/bin/python')
 AFRO = 'warm, playful African highlife background music with a bright clean guitar, kalimba, marimba and a shaker'
 BED_WANT = {'main_a': AFRO, 'main_b': AFRO,
+            'church': 'warm, light church organ music with a gentle guitar and a tambourine, sweet and uplifting',
             'steady': 'gentle, warm, steady fingerpicked acoustic guitar and kalimba, calm and reassuring',
             'end': 'warm, playful African highlife music with guitar and kalimba that ends on a final chord'}
-BED_NOT = ['a pop song with vocals', 'a person singing', 'people chanting', 'a heavy drum beat', 'dark, tense suspense music']
+BED_NOT = ['a pop song with vocals', 'a person singing', 'people chanting', 'a choir singing', 'a heavy drum beat', 'dark, tense suspense music']
 VOICE_Q = 'a person talking over soft background music'
 VOICE_ALTS = ['background music drowning out a voice', 'loud sound effects drowning out a voice', 'a person talking with no music',
               'people chanting']
-STORY = [('cold open: the cameos pop in, the bubbles flip', 2.5, 9.5), ('the first ring, the bedroom at eleven', 27.5, 35.5),
-         ('the dream, the jolt, the call', 33.0, 41.0), ('the big problem moves in', 43.0, 48.5),
-         ('"Sorry." Silence. crickets, curtains, drum roll (stop-down)', 57.5, 66.0), ('stage 1: shock, the hack, the feature', 64.0, 74.5),
-         ('stage 2: guilt, the aunty, the memory search', 74.5, 91.0), ('stage 3: the committee', 91.0, 105.0),
-         ('stage 4: the verdict, the flashbacks', 105.0, 122.7), ('"The ATM went offline." (stop-down)', 121.5, 128.0),
-         ('what it means (steady bed)', 128.0, 156.7), ('the four groups', 156.7, 195.3), ('yes, you changed', 195.3, 207.2),
-         ('three steps (steady bed)', 207.2, 250.8), ('one boundary', 250.8, 270.6)]
+STORY = [('cold open: the whisper, the clock, the uncle', 0.0, 9.5), ('"a business yet", the tumbleweed (stop-down)', 9.5, 16.0),
+         ('the map, the mirror, the heavy parcel', 13.4, 24.5), ('the call and the vault, tracking update 1', 24.5, 38.3),
+         ('the bedroom: five little words, the tiptoe, PROMOTED', 38.3, 56.8), ('the sister\'s call', 56.8, 63.0),
+         ('the prayer group (church colour)', 63.0, 79.5), ('the secret changes, Mum calls', 79.5, 94.3),
+         ('"Nobody. A bird." (stop-down), out for delivery', 93.5, 100.0), ('the shop and the husband, CONTENTS CHANGED', 100.0, 118.2),
+         ('who is the villain: the line-up, the halos', 118.2, 129.5), ('the street opens up, the drum roll', 129.5, 142.0),
+         ('"Express." (stop-down), the van, the steady bed', 141.5, 147.5), ('three steps (steady bed)', 147.5, 184.5),
+         ('six months later: the shop, the bell, nothing to track', 184.5, 197.7), ('the comments, the parcel sneaks off', 197.7, 206.5)]
 # key effects over the voice: (cue names in the cue sheet, what it is, seconds before and after where it was placed)
-KEY_FX = [(('ring', 'ring_pickup'), 'a mobile phone ringtone ringing', 0.05, 0.6), (('crickets',), 'crickets chirping', 0.1, 1.1), (('bubble_pop', 'dream_pop'), 'a balloon popping', 0.2, 0.8),
-          (('stamp',), 'a rubber stamp thumping on paper', 0.3, 1.0), (('gavel',), 'a single wooden gavel bang', 0.2, 1.0),
-          (('atm_offline', 'power_down'), 'an electronic machine powering down', 0.1, 1.4), (('crowd_groan', 'groan'), 'a sad descending pizzicato sting', 0.1, 1.4),
-          (('paper_tear',), 'paper tearing', 0.2, 1.2), (('zip',), 'a zipper', 0.2, 1.2), (('chalk_cross', 'cross'), 'chalk scratching on a board', 0.2, 0.9),
-          (('switch_silent', 'silent_click'), 'a switch clicking', 0.2, 0.6), (('content_sigh', 'sigh'), 'a person sighing', 0.1, 1.8)]
+KEY_FX = [(('track_ding',), 'a pleasant notification ding', 0.05, 1.0), (('vault_shut',), 'a heavy metal vault door slamming shut', 0.1, 1.6),
+          (('tumbleweed',), 'a lonely wind howling', 0.1, 2.0), (('bird',), 'a small bird chirping and fluttering', 0.05, 1.3),
+          (('stamp',), 'a rubber stamp thumping on paper', 0.3, 1.0), (('van_zoom',), 'a car zooming away', 0.05, 1.8),
+          (('tiptoe',), 'a sneaky tiptoeing pizzicato tune', 0.05, 1.4), (('window_open',), 'windows and doors opening one after another', 0.0, 4.0),
+          (('shop_bell',), 'a small shop door bell jingling', 0.05, 1.5), (('hands_raise', 'amen_murmur'), 'a soft church organ chord', 0.1, 2.0),
+          (('drawer_close', 'lock'), 'a drawer shut and locked', 0.1, 0.8), (('vault_spin',), 'a metal dial spinning fast', 0.05, 1.2),
+          (('sting_1', 'fanfare_small'), 'a short comedic musical sting', 0.1, 0.9), (('ka_ching',), 'a cash register ka-ching', 0.05, 1.2)]
 
 
 def summary_pct(s):
@@ -49,7 +53,7 @@ def summary_pct(s):
 
 def main():
     rep = json.load(open(os.path.join(MIX, 'report.json')))
-    mix, music = os.path.join(MIX, 'youve_changed_mix.wav'), os.path.join(MIX, 'stems', 'music.flac')
+    mix, music = os.path.join(MIX, 'told_mix.wav'), os.path.join(MIX, 'stems', 'music.flac')
     jobs = []
     for sp in rep['music']:
         a, b = sp['t0'] + 2.0, sp['t1'] - 2.0

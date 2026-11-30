@@ -83,7 +83,7 @@
         draw(c) {
           const t = c.t;
           TOLD.track(c, { lit: 4, litAt: T.out, left(cc) {
-            TOLD.card(cc, 'scooter', { x: 440, y: 985, scale: 1.3, facing: 1, speed: 0.8, content: (g, x, y, s) => TOLD.parcel(g, x, y, 0.95 * s, { expr: 'happy', badge: 'PROMOTED', grow: GROW.box, t }) });
+            TOLD.card(cc, 'scooter', { x: 360, y: 985, scale: 1.2, facing: 1, speed: 0.8, content: (g, x, y, s) => TOLD.parcel(g, x, y, 0.95 * s, { expr: 'happy', badge: 'PROMOTED', grow: GROW.box, t }) });
           } });
         } },
       { at: T.mother2, name: 'Mum on the phone, the parcel on her counter: on each clause one thing comes out of it, big and centred, the last one moving aside: a tick, a shop, a ring, the supplier with his crate', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 1150, y: 520 },
@@ -124,7 +124,7 @@
       { at: T.tracking2, name: 'tracking update #5: DELIVERED, a red CONTENTS CHANGED stamp; the parcel with all its pieces', in: 'cut', push: { from: 1.0, to: 1.05 },
         draw(c) {
           const t = c.t; if (t > T.changed + 0.05) c.impact(T.changed + 0.05, 0.3, 10);
-          TOLD.track(c, { lit: 5, litAt: T.delivered, stamp: 'CONTENTS\nCHANGED', stampAt: T.changed, left(cc) { TOLD.parcel(cc.g, 420, 940, 1.9, { expr: t > T.changed ? 'shocked' : 'proud', grow: 1, badge: 'PROMOTED', badgeSize: 26, t }); } });
+          TOLD.track(c, { lit: 5, litAt: T.delivered, stamp: 'CONTENTS\nCHANGED', stampAt: T.changed, left(cc) { TOLD.parcel(cc.g, 330, 940, 1.9, { expr: t > T.changed ? 'shocked' : 'proud', grow: 1, badge: 'PROMOTED', badgeSize: 26, t }); } });
         } },
     ],
   });

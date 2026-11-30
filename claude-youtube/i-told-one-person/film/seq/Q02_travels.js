@@ -85,8 +85,8 @@
           const t = c.t;
           TOLD.track(c, { lit: 1, litAt: T.accepted, seal: '100%', sealAt: T.pct, left(cc) {
             const u = seg(t, T.package - 0.1, T.package + 0.45, 'inOutSine'), caught = u >= 1;
-            TOLD.fig(cc, 'friend', { x: 430, y: 1000, s: 0.95, face: 1, pose: caught ? 'stand' : 'catch', hold: caught ? 'parcel' : null, expr: caught ? 'proud' : 'happy', turn: 0.3, look: caught ? [0.2, 0.3] : [-0.4, -0.6], parcel: { expr: 'happy', look: [0.5, -0.3] } });
-            if (!caught && u > 0) TOLD.parcel(cc.g, lerp(-120, 440, u), lerp(260, 700, u) - Math.sin(u * Math.PI) * 220, 0.75, { expr: 'surprised', t, wave: 1 });
+            TOLD.fig(cc, 'friend', { x: 360, y: 1000, s: 0.95, face: 1, pose: caught ? 'stand' : 'catch', hold: caught ? 'parcel' : null, expr: caught ? 'proud' : 'happy', turn: 0.3, look: caught ? [0.2, 0.3] : [-0.4, -0.6], parcel: { expr: 'happy', look: [0.5, -0.3] } });
+            if (!caught && u > 0) TOLD.parcel(cc.g, lerp(-120, 370, u), lerp(260, 700, u) - Math.sin(u * Math.PI) * 220, 0.75, { expr: 'surprised', t, wave: 1 });
           } });
         } },
     ],
