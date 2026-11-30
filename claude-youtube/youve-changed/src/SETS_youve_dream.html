@@ -1,17 +1,16 @@
 <!doctype html><meta charset="utf-8"><title>SETS · You've Changed · Dream bubble</title>
 <script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
 <script>
-/* YOU'VE CHANGED · Sets kit test page: Dream bubble. Over the bedroom: the beach, the hero in the deckchair (the Engine draws him inside the clip); ?o={"t":0.5}, {"pop":0.6}.
+/* YOU'VE CHANGED · Sets kit test page: Dream bubble. Over the bedroom: the beach, the hero in the deckchair (the Engine draws him inside the clip); ?o={"grow":0.5}, {"pop":0.6}.
    node tools/shoot.js src/SETS_youve_dream.html frames/SET_youve_dream.png 1920 1080 300
    Query: ?o={...} options (JSON) · &fig=0 no figures · &anchors=1 mark the anchors · &bench=1 time 48 frames */
 function draw(g, o, q) {
   const fig = (who, opts) => { if (q.get('fig') === '0') return null; g.save(); let a = null; try { a = POV.figure(g, who, opts); } catch (e) { console.log(e.message); } g.restore(); return a; };
-  SETS.bedroom(g, { tod: "night", clock: "11:00" });
   const A = SETS.bedroom(g, { tod: "night", clock: "11:00" }).anchors;
   fig("hero", { x: A.lie.x, y: A.lie.y, scale: A.lie.s, facing: -1, pose: "lie", shadow: false, tint: "#B9B4D6" });
   SETS.bedroomFront(g, {});
-  const B = SETS.dreamBubble(g, 1240, 330, 290, Object.assign({ t: 1, from: [640, 470], time: 1.2 }, o));
-  if (B.anchors.chair) { g.save(); B.clip(g); const c = B.anchors.chair; fig("hero", { x: c.x + 10, y: c.y + 4, scale: c.s * 1.05, facing: 1, pose: "lie", hands: "head", shadow: false }); g.restore(); B.outline(g); }
+  const B = SETS.dreamBubble(g, 1260, 300, 260, Object.assign({ from: [690, 400], time: 1.2 }, o, { t: o.grow == null ? 1 : o.grow }));
+  if (B.anchors.chair) { const c = B.anchors.chair; g.save(); B.clip(g); g.translate(c.x, c.y); g.rotate(c.rot); fig("hero", { x: 0, y: 0, scale: c.s, facing: c.facing, pose: "lie", hands: "head", shadow: false }); g.restore(); B.outline(g); }
   return null;
 }
 window.addEventListener('load', async () => {

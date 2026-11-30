@@ -130,6 +130,18 @@ CHECKS = {
     'notif_flood': ('a phone flooded with notifications', ['a doorbell', 'a bird chirping', 'a phone ringing', 'glass breaking', 'an alarm', 'a slot machine']),
     'silent_click': ('a switch toggled off', ['a gunshot', 'a door knock', 'a bell', 'a bird chirping']),
     'sofa_sit': ('someone sinking into a sofa', ['a door creaking', 'a whoosh', 'footsteps', 'a gunshot']),
+    'ring_once': ('a phone ringing', ['an alarm clock', 'a doorbell', 'a bicycle bell', 'a bird chirping']),
+    'pickup': ('a small switch click', ['a gunshot', 'a door knock', 'a bell', 'a bird chirping']),
+    'stomp_1': ('a heavy footstep', ['a gunshot', 'a door knock', 'a drum hit', 'a heartbeat']),
+    'yawn': ('a person yawning', ['a cough', 'wind blowing', 'a dog barking', 'a person snoring', 'a whoosh']),
+    'drum_roll': ('a snare drum roll', ['rain', 'applause', 'a helicopter', 'a motorbike', 'typing on a keyboard']),
+    'throat_clear': ('a person clearing their throat', ['a dog barking', 'a sneeze', 'a gunshot', 'a door knock', 'a laugh']),
+    'chalk': ('writing on a board with chalk', ['a zipper', 'paper tearing', 'rain', 'a whoosh', 'a snake hissing']),
+    'chalk_stroke': ('a quick stroke of chalk on a board', ['a zipper', 'paper tearing', 'a whoosh', 'a gunshot', 'a door knock']),
+    'chalk_x': ('two quick strokes of chalk on a board', ['a zipper', 'paper tearing', 'a whoosh', 'footsteps', 'a door knock']),
+    'sad_note': ('a sad note', ['a doorbell', 'a success chime', 'a phone ringing', 'a happy chime']),
+    'tiny_cannon': ('a tiny toy cannon firing', ['a gunshot', 'a door knock', 'a water drop', 'a balloon popping']),
+    'warm_chord': ('a warm strummed harp chord', ['a doorbell', 'an error sound', 'a phone ringing', 'glass breaking']),
 }
 
 

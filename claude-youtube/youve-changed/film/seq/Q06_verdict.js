@@ -86,7 +86,7 @@
         draw(c) { const t = c.t; c.camera({ x: 420, y: 470, zoom: 2.0 }); court(c, { scroll: true, heroExpr: 'neutral', heroNod: FILM.nod(t, [T.change + 0.1]) * 0.5, heroBlinks: [T.didNot + 0.9] }); } },
       { at: T.atm, name: 'the ATM: no face, its screen flips from CASH to OUT OF SERVICE; the family queue groans and slumps', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.06, x: 1000, y: 560 },
         draw(c) {
-          const t = c.t, off = seg(t, T.offline, T.offline + 0.3), slump = seg(t, T.offEnd, T.offEnd + 0.4);
+          const t = c.t, off = seg(t, T.offline - 0.12, T.offline + 0.12), slump = ease.outCubic(seg(t, T.offline + 0.2, T.offline + 0.65));
           c.set('atm', { t, from: 'cash', screen: 'out', flip: off, cash: t < T.offline ? 0.6 + 0.2 * Math.sin(t * 5) : 0 });
           [['mum', 'queue1'], ['uncle', 'queue2'], ['auntie', 'queue3'], ['asker', 'queue4'], ['sulker', 'queue5']].forEach(([who, q], i) => {
             const a = c.anchor('atm', q, [1080 - i * 210, 990, 1]);

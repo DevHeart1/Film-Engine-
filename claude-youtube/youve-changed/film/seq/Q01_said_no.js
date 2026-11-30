@@ -37,7 +37,7 @@
           const t = c.t; c.set('home', { tod: 'day', t });
           const ask = t > T.politely - 0.2;
           c.fig('asker', { x: 1290, y: 990, s: 1, face: -1, pose: 'hold_box', expr: t > T.no + 0.3 ? 'surprised' : 'sweet', turn: 0.5, look: [1, 0.05], blinks: [1.2, 2.9] });
-          YC.hero(c, { x: 720, y: 990, s: 1, face: 1, pose: t > T.no - 0.05 ? 'polite_no' : 'stand', expr: 'neutral', turn: 0.55, look: [1, 0], blinks: [0.6, 2.6], nod: t > T.politely ? 0.15 * Math.sin((t - T.politely) * 5) * (1 - seg(t, T.politely + 0.8, T.politely + 1.2)) : 0 });
+          YC.hero(c, { x: 720, y: 990, s: 1, face: 1, pose: t > T.no - 0.05 ? 'polite_no' : 'stand', expr: 'polite', turn: 0.55, look: [1, 0], blinks: [0.6, 2.6], nod: t > T.politely ? 0.15 * Math.sin((t - T.politely) * 5) * (1 - seg(t, T.politely + 0.8, T.politely + 1.2)) : 0 });
           c.setFront('home', { tod: 'day' });
         } },
       { at: T.and, name: 'wide: the cameos pop in around him one by one, each with a typing bubble; "You\'ve changed." every bubble flips to it; he blinks', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 960, y: 560 },
@@ -66,7 +66,7 @@
         } },
       { at: T.willSee, name: 'close on his chest: a lit YES button flickers on "stop" and goes dark on "yes"', in: 'cut', push: { from: 1.0, to: 1.08, x: 960, y: 600 },
         draw(c) {
-          const t = c.t; c.camera({ x: 960, y: 470, zoom: 1.65 }); c.set('home', { tod: 'day', t });
+          const t = c.t; c.camera({ x: 960, y: 440, zoom: 1.65 }); c.set('home', { tod: 'day', t });
           const h = YC.hero(c, { x: 960, y: 990, s: 1, face: 1, expr: t > T.yesEnd + 0.2 ? 'happy' : 'neutral', turn: 0.08 * Math.sin(t * 0.8), look: t > T.stop ? [0, 0.7] : [0.2, 0], nod: t > T.stop ? 0.35 : 0, blinks: [T.willSee + 0.8, T.yesEnd + 0.4] });
           const hd = ART.head('hero', h), x = hd.x + 6, y = hd.y + hd.r * 2.75;
           const off = seg(t, T.yesEnd - 0.05, T.yesEnd + 0.1), flick = t > T.stop && t < T.yesEnd ? (Math.floor(t * 9) % 3 === 0 ? 0.7 : 0) : 0;

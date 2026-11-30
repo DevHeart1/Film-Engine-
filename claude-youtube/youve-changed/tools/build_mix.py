@@ -506,9 +506,10 @@ def main():
         g = undb(Lv + e['rel_db'] + float(p.get('gain_db', 0) or 0) + float(p.get('level', 0) or 0) - ly)
         m = uniform_filter1d(y ** 2, size=int(0.002 * SR)); pk = int(np.argmax(m))
         t_at = c['t']
-        if e.get('after_speech'):                                               # into the pause after the current word
+        asp = p.get('after_speech', e.get('after_speech'))                     # the cue's own (a draft cue's) or the sound's
+        if asp:                                                                 # into the pause after the current word
             i = int(t_at * 100)
-            while i < len(talking) and talking[i] and (i - int(t_at * 100)) < e['after_speech'] * 100: i += 1
+            while i < len(talking) and talking[i] and (i - int(t_at * 100)) < float(asp) * 100: i += 1
             if i < len(talking) and not talking[i]: t_at = i / 100
         t_at += float(e.get('offset_s', 0.0))
         s = int(round(t_at * SR)) - (pk if e.get('align', 'start') == 'peak' else 0)

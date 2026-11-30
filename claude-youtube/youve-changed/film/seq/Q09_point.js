@@ -30,15 +30,15 @@
       { at: T.when, name: 'Old You bent under a pile: a sofa, the SMALL box, bills, a phone, cash', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.06, x: 900, y: 500 },
         draw(c) {
           const t = c.t; c.set('street', { t });
-          const f = YC.hero(c, { old: true, x: 900, y: 975, s: 0.95, face: 1, pose: PILE_POSE, hold: null, glow: 0, phase: t * 0.6, expr: 'tired', tremble: 1.5 });
-          const hd = ART.head('hero', f); YC.pile(c.g, hd.x, hd.y - hd.r + 10, 0.95, t, 0);
+          const f = YC.hero(c, { old: true, x: 900, y: 990, s: 0.74, face: 1, pose: PILE_POSE, hold: null, glow: 0, phase: t * 0.6, expr: 'tired', tremble: 1.5 });
+          const hd = ART.head('hero', f); YC.pile(c.g, hd.x, hd.y - hd.r + 8, 0.74, t, 0);
         } },
       { at: T.growth, name: '"growth looks like betrayal": the pile falls away, he stands up straight; the cameos gasp', in: 'cut', push: { from: 1.0, to: 1.05, x: 960, y: 520 },
         draw(c) {
           const t = c.t, fall = seg(t, T.growth + 0.05, T.growth + 0.8), up = t > T.growth + 0.2; c.set('street', { t });
-          [['asker', 260, 1], ['guilt', 1430, -1], ['mum', 1700, -1]].forEach(([who, x, f], i) => c.fig(who, { x, y: 975, s: 0.9, face: f, pose: t > T.betrayal ? 'hand_mouth' : 'stand', expr: t > T.betrayal - 0.1 ? 'surprised' : 'neutral', turn: 0.5, look: [1, -0.2] }));
-          const f = YC.hero(c, up ? { x: 900, y: 975, s: 0.95 + 0.04 * ease.outBack(seg(t, T.growth + 0.2, T.growth + 0.6)), face: 1, expr: 'happy', turn: 0.1, look: [0, -0.1] } : { old: true, x: 900, y: 975, s: 0.95, face: 1, pose: PILE_POSE, hold: null, glow: 0, phase: t * 0.6 });
-          const hd = ART.head('hero', f); YC.pile(c.g, 900, up ? hd.y - hd.r - 40 : hd.y - hd.r + 10, 0.95, t, fall);
+          [['asker', 380, 1], ['guilt', 1390, -1], ['mum', 1620, -1]].forEach(([who, x, f], i) => c.fig(who, { x, y: 990, s: 0.74, face: f, pose: t > T.betrayal ? 'hand_mouth' : 'stand', expr: t > T.betrayal - 0.1 ? 'surprised' : 'neutral', turn: 0.5, look: [1, -0.2] }));
+          const f = YC.hero(c, up ? { x: 900, y: 990, s: 0.74 + 0.04 * ease.outBack(seg(t, T.growth + 0.2, T.growth + 0.6)), face: 1, expr: 'happy', turn: 0.1, look: [0, -0.1] } : { old: true, x: 900, y: 990, s: 0.74, face: 1, pose: PILE_POSE, hold: null, glow: 0, phase: t * 0.6 });
+          const hd = ART.head('hero', f); YC.pile(c.g, 900, up ? hd.y - hd.r - 30 : hd.y - hd.r + 8, 0.74, t, fall);
           if (fall > 0.6 && fall < 1) GFX.sparkles(c.g, 900, 400, 300, t * 2, 8, '#FFE38A');
         } },
       { at: T.anyone, name: 'a contract, THE OLD DEAL, tears in two', in: 'cut', push: { from: 1.0, to: 1.05 },
@@ -49,8 +49,8 @@
           YC.hero(c, { x: 400, y: 990, s: 1, face: 1, expr: 'neutral', faceOver: { mouth: { k: 'smile', w: 0.26, c: 0.1 } }, turn: 0.5, look: [1, -0.2], blinks: [T.update + 0.6, T.restart + 0.8] });
           c.setFront('home', { tod: 'day' });
           const tryK = seg(t, T.restart, T.restart + 0.9);
-          YC.card(c, 'updateWindow', { x: 1210, y: 450, scale: 0.88, title: 'YOU v2.0', installed: seg(t, T.update + 0.1, T.installed + 0.4), tryRestart: tryK > 0 && tryK < 1 ? tryK : 0, k: YC.k(t, T.update - 0.05, 0.4) });
-          const tx = 1210 + 0.88 * (550 - 250), ty = 450 + 0.88 * (300 - 110);
+          const r = YC.card(c, 'updateWindow', { x: 1210, y: 450, scale: 0.88, title: 'YOU v2.0', installed: seg(t, T.update + 0.1, T.installed + 0.4), tryRestart: tryK > 0 && tryK < 1 ? tryK : 0, k: YC.k(t, T.update - 0.05, 0.4) });
+          const tx = r ? r.x + r.w * 0.5 : 1210 + 0.88 * 300, ty = r ? r.y + r.h * 0.84 : 450 + 0.88 * 190;
           const mk = ease.inOutCubic(seg(t, T.please, T.restart)); cursor(c.g, lerp(1700, tx, mk), lerp(1000, ty, mk), t > T.restart && t < T.restart + 0.15 ? 1 : 0);
         } },
     ],

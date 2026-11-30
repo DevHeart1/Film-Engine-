@@ -24,11 +24,11 @@
       S.cue('wave_whoosh', T.see, { x: 960 });
     },
     shots: [
-      { at: T.start, name: 'one line drawn on the floor in front of the hero', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 960, y: 560 },
+      { at: T.start, name: 'one line drawn on the floor in front of the hero', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 960, y: 700 },
         draw(c) {
-          const t = c.t; c.set('home', ROOM); c.setFront('home', ROOM);
-          YC.card(c, 'boundaryLine', { x0: 380, x1: 1540, y: 1032, draw: seg(t, T.boundary - 0.1, T.boundary + 0.7), k: 1 });
-          YC.hero(c, { x: 960, y: 985, s: 0.98, face: 1, pose: 'stand', arms: 'folded', expr: 'neutral', faceOver: { mouth: { k: 'smile', w: 0.24, c: 0.09 } }, turn: 0.1 * Math.sin(t * 0.8), look: [0, 0.6 * (1 - seg(t, T.boundary + 0.8, T.everyone))], blinks: [T.start + 0.6] });
+          const t = c.t; c.camera({ x: 960, y: 650, zoom: 1.1 }); c.set('home', ROOM); c.setFront('home', ROOM);
+          YC.card(c, 'boundaryLine', { x0: 480, x1: 1440, y: 1030, draw: seg(t, T.boundary - 0.1, T.boundary + 0.7), k: 1 });
+          YC.hero(c, { x: 960, y: 972, s: 0.96, face: 1, pose: 'stand', arms: 'folded', expr: 'neutral', faceOver: { mouth: { k: 'smile', w: 0.24, c: 0.09 } }, turn: 0.1 * Math.sin(t * 0.8), look: [0, 0.6 * (1 - seg(t, T.boundary + 0.8, T.everyone))], blinks: [T.start + 0.6] });
         } },
       { at: T.everyone, name: 'a curtain call: the cameos in a row on the stage, each mouthing "you\'ve changed"', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 500 },
         draw(c) {

@@ -57,8 +57,8 @@
       { at: T.rulesShot, name: 'the rules board changes (ALWAYS YES struck, SOMETIMES NO); a MEMO envelope stuck in the hero\'s OUTBOX', in: 'cut', push: { from: 1.0, to: 1.05 },
         draw(c) {
           const t = c.t; YC.ground(c, 'mint');
-          STAGE.rulesBoard(c, 640, 520, 0.8, { title: 'THE RULES', rules: [{ text: 'ALWAYS YES', k: 1, strike: seg(t, T.changed, T.changed + 0.35) }, { text: 'SOMETIMES NO', k: YC.k(t, T.rules, 0.4) }], k: 1 });
-          YC.card(c, 'memo', { x: 1440, y: 560, scale: 0.95, stuck: t > T.memo, k: YC.k(t, T.memo - 0.35, 0.4) });
+          const mk = ease.inOutCubic(seg(t, T.memo - 0.6, T.memo - 0.1)); STAGE.rulesBoard(c, lerp(960, 520, mk), 540, lerp(0.9, 0.74, mk), { title: 'THE RULES', rules: [{ text: 'ALWAYS YES', k: 1, strike: seg(t, T.changed, T.changed + 0.35) }, { text: 'SOMETIMES NO', k: YC.k(t, T.rules, 0.4) }], k: 1 });
+          YC.card(c, 'memo', { x: 1400, y: 600, scale: 0.6, stuck: t > T.memo, k: YC.k(t, T.memo - 0.35, 0.4) });
         } },
       { at: T.they, name: '"They get a kind explanation": the hero explains gently, an open hand; the cousin nods', in: { type: 'wipe', dir: 'right', color: '#9DCFC6' }, push: { from: 1.0, to: 1.06, x: 960, y: 520 },
         draw(c) {
@@ -70,7 +70,7 @@
       { at: T.everyone, name: '"Everyone else gets a kind no": on the street, smiling, he shakes his head at a little queue', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 520 },
         draw(c) {
           const t = c.t; c.set('street', { t }); const shake = t > T.no - 0.3 ? 0.4 * Math.sin((t - T.no + 0.3) * 14) * Math.exp(-(t - T.no) * 1.5) : 0;
-          YC.hero(c, { x: 560, y: 975, s: 1, face: 1, pose: t > T.no - 0.3 ? 'polite_no' : 'stand', expr: 'happy', turn: 0.5 + shake, look: [1, 0], blinks: [T.everyone + 0.5] });
+          YC.hero(c, { x: 560, y: 975, s: 1, face: 1, pose: t > T.no - 0.3 ? 'polite_no' : 'stand', expr: t > T.no - 0.3 ? 'polite' : 'happy', turn: 0.5 + shake, look: [1, 0], blinks: [T.everyone + 0.5] });
           [['asker', 1060], ['guilt', 1350], ['sulker', 1640]].forEach(([who, x], i) => c.fig(who, { x, y: 975, s: 0.92, face: -1, hold: who === 'asker' ? 'box' : null, expr: t > T.no + 0.2 ? 'surprised' : 'sweet', turn: 0.5, look: [1, 0] }));
         } },
     ],

@@ -65,7 +65,7 @@
         } },
       { at: T.yeah, name: 'close: phone at his ear, a weak smile ("Yeah, I can tell")', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 420 },
         draw(c) {
-          const t = c.t; c.camera({ x: 900, y: 420, zoom: 2.0 }); c.set('office', { clock: '5:48', t });
+          const t = c.t; c.camera({ x: 900, y: 400, zoom: 1.9 }); c.set('office', { clock: '5:48', t });
           YC.hero(c, { old: true, x: 900, y: 962, s: 1, face: 1, hold: 'phone_ear', glow: 0.6, expr: 'tired', faceOver: { sweat: 1, mouth: { k: 'smile', w: 0.2, c: 0.05 } }, turn: 0.15, look: [0.2, 0.1], nod: 0.1 * Math.sin(t * 2), blinks: [T.yeah + 0.4, T.yeah + 1.5] });
         } },
       { at: T.eleven, name: 'the bedroom at night, the clock at 11:00; asleep; the phone buzzing on the nightstand', in: { type: 'wipe', dir: 'right', color: '#7B7AA6' }, push: { from: 1.0, to: 1.1, x: 900, y: 420 },

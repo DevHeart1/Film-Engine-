@@ -95,7 +95,7 @@ ring_pickup     the first-ring pickup: 0.32 s of phone_ring cut off by a small s
 dream_in        the dream bubble appearing: a harp glissando rising E-flat5 -> B-flat6 (earshot's real harp) over a soft shimmer
 dream_waves     the beach in the dream: 2 s of earshot waves/sand, soft fades
 dream_pop       the dream popping when he jolts awake: earshot balloon/burst, its first 0.4 s
-crickets        "Silence.": 2.6 s of earshot night/crickets with soft fades (crickets_loop: 6 s of it for a bed)
+crickets        "Silence.": 2.0 s of earshot night/crickets with soft fades (crickets_loop: 6 s of it for a bed)
 curtains        "Now the show begins": earshot curtain/draw (take 2), 1.8 s
 stage_1..4      the stage meter: one glockenspiel ding per stage climbing E-flat6, G6, B-flat6, E-flat7; stage 4 rings twice
 glitch          "Did someone hack your phone?": earshot glitch/stutter
@@ -124,6 +124,9 @@ crumple         the apology scroll crumpled: earshot paper/ball, 1.3 s
 notif_flood     the phone flooded: buzzes, pings and pops piling up faster and faster, 2.4 s
 silent_click    the phone flipped to silent: earshot toggle/rocker_off
 sofa_sit        leaning back on the sofa: earshot sofa/sit (take 2), 1.3 s
+For the Engine's names: ring_once (earshot phone/ring, 0.45 s), pickup (earshot switch/small), stomp_1..4 (single heavy
+steps), yawn, drum_roll (earshot drum/roll), throat_clear (an "ahem", earshot cough/person), chalk, chalk_stroke, chalk_x
+(earshot pencil/write), sad_note (harp C5 -> G4), tiny_cannon (earshot cork/bottle), warm_chord (a harp strum of E-flat major).
 
 Every pick was ranked with earshot against its description and alternatives (audio/sfx/check.json; the variants that
 lost are listed in audio/README.md). The chosen Stable Audio takes (tools/sfx_gen.py, audio/gen_plan.json) are kept
@@ -644,7 +647,7 @@ def youve_changed(W):
     W('dream_pop', fade(one('balloon/burst')[: int(0.4 * SR)], 0.0005, 0.12), 'earshot balloon/burst, its first 0.4 s', ES_SRC, ES_LIC)
     # the silence: crickets
     ck = es('night/crickets', 1, 2)
-    W('crickets', fade(ck[: int(2.6 * SR)], 0.3, 0.4), 'earshot night/crickets (seed 11, take 1 of 2), 2.6 s, 0.3 s in, 0.4 s out', ES_SRC, ES_LIC)
+    W('crickets', fade(ck[: int(2.0 * SR)], 0.15, 0.6), 'earshot night/crickets (seed 11, take 1 of 2), 2.0 s, 0.15 s in, 0.6 s out', ES_SRC, ES_LIC)
     W('crickets_loop', ck[: int(6.0 * SR)], 'earshot night/crickets (seed 11, take 1 of 2), 6 s, for a looped bed', ES_SRC, ES_LIC)
     # the show: curtains, the stage meter
     W('curtains', fade(es('curtain/draw', 2)[: int(1.8 * SR)], 0.01, 0.3), 'earshot curtain/draw (seed 11, take 2), 1.8 s', ES_SRC, ES_LIC)
@@ -707,6 +710,28 @@ def youve_changed(W):
     # one boundary
     W('silent_click', one('toggle/rocker_off'), 'earshot toggle/rocker_off (a rocker switch flipped off)', ES_SRC, ES_LIC)
     W('sofa_sit', fade(es('sofa/sit', 2)[: int(1.3 * SR)], 0.005, 0.25), 'earshot sofa/sit (seed 11, take 2), 1.3 s', ES_SRC, ES_LIC)
+
+    # ---- for the Engine's cue sheet (its names map here through audio/sound_map.json aliases) ----
+    pr = one('phone/ring')[: int(0.45 * SR)]
+    W('ring_once', fade(pr, 0.001, 0.04), "earshot phone/ring, its first 0.45 s: one ring (the library's trill cut short read 41 % 'a phone ringing', 37 % an alarm clock)",
+      ES_SRC, ES_LIC)
+    W('pickup', one('switch/small'), 'earshot switch/small: the phone grabbed and answered', ES_SRC, ES_LIC)
+    for i in (1, 2, 3, 4):
+        W(f'stomp_{i}', varispeed(lp(otm(f'step{i}'), 5500), -5), f"One Too Many's step{i}, low-passed at 5.5 kHz, lowered 5 semitones (one heavy step)",
+          'otm/step%d (as footsteps)' % i, 'CC0')
+    W('yawn', fade(es('yawn/person', 2)[: int(1.8 * SR)], 0.02, 0.3), 'earshot yawn/person (seed 11, take 2), 1.8 s', ES_SRC, ES_LIC)
+    W('drum_roll', fade(one('drum/roll')[: int(1.6 * SR)], 0.01, 0.3), 'earshot drum/roll (a snare roll), 1.6 s', ES_SRC, ES_LIC)
+    W('throat_clear', fade(lp(es('cough/person', 2)[: int(0.6 * SR)], 5000), 0.005, 0.1),
+      'earshot cough/person (seed 11, take 2), 0.6 s, low-passed at 5 kHz: an "ahem" (take 1 read as a sneeze)', ES_SRC, ES_LIC)
+    pw = one('pencil/write')
+    W('chalk', fade(pw[: int(1.0 * SR)], 0.01, 0.15), 'earshot pencil/write, 1.0 s: chalk writing on the board (a felt-tip read as a zipper last time)', ES_SRC, ES_LIC)
+    W('chalk_stroke', fade(pw[int(0.2 * SR): int(0.55 * SR)], 0.005, 0.06), 'earshot pencil/write, 0.2-0.55 s: one quick stroke', ES_SRC, ES_LIC)
+    x = np.zeros(int(0.7 * SR)); place(x, fade(pw[int(0.2 * SR): int(0.45 * SR)], 0.005, 0.04), 0.0); place(x, fade(pw[int(0.6 * SR): int(0.85 * SR)], 0.005, 0.04), 0.3)
+    W('chalk_x', x, 'two quick strokes of earshot pencil/write, 0.3 s apart: a chalk cross', ES_SRC, ES_LIC)
+    W('sad_note', ring_to(played('harp', [(0, 'C5', 0.7), (0.3, 'G4', 0.8)], vel=0.45), 1.6), "harp C5 falling to G4 (earshot's real harp, VCSL CC0), 1.6 s", ES_SRC, ES_LIC)
+    W('tiny_cannon', one('cork/bottle'), 'earshot cork/bottle (a hollow cork pop): the tiny cartoon war', ES_SRC, ES_LIC)
+    W('warm_chord', ring_to(played('harp', [(0, 'Eb4', 0.6), (0.03, 'Bb4', 0.65), (0.06, 'Eb5', 0.7), (0.09, 'G5', 0.75), (0.12, 'Bb5', 0.7)], vel=0.45), 2.0),
+      "a harp strum of E-flat major (E-flat4 B-flat4 E-flat5 G5 B-flat5, 30 ms apart; earshot's real harp), 2.0 s", ES_SRC, ES_LIC)
 
 
 if __name__ == '__main__':

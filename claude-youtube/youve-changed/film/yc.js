@@ -107,7 +107,10 @@
   // the dream bubble: SETS.dreamBubble(g, x, y, r, {t grow 0..1, pop 0..1, from [x, y], time}) or the stand-in thought cloud
   YC.dream = function (c, x, y, r, o) {
     o = o || {}; const f = SK('dreamBubble');
-    if (f) { try { return f(c.g, x, y, r, { t: o.grow == null ? 1 : o.grow, pop: o.pop || 0, from: o.from, time: c.t }); } catch (e) { FILM.warn('SETS.dreamBubble: ' + e.message); } }
+    if (f) { try { const B = f(c.g, x, y, r, { t: o.grow == null ? 1 : o.grow, pop: o.pop || 0, from: o.from, time: c.t });
+      // him on the beach: lying back in the deckchair, hands behind his head, inside the cloud, its edge re-inked over him
+      const ch = B && !B.popped && B.anchors && B.anchors.chair; if (ch && o.hero !== false && ART.povHas('lie')) { const g = c.g; g.save(); B.clip(g); c.fig('hero', { x: ch.x, y: ch.y, s: ch.s * (o.heroS || 1.15), face: -1, pose: 'lie', hands: 'head', expr: 'serene', shadow: false, breath: false }); g.restore(); if (B.outline) B.outline(g); }
+      return B; } catch (e) { FILM.warn('SETS.dreamBubble: ' + e.message); } }
     ART.placeholders.set['card dreamBubble'] = 1; const k = o.grow == null ? 1 : o.grow; if (o.pop >= 0.25) return null;
     F.dreamBubble(c.g, { x, y, scale: r / 380, k: k * (1 - clamp((o.pop || 0) * 4, 0, 1)), t: c.t, tailTo: o.from ? [(o.from[0] - x) / (r / 380), (o.from[1] - y) / (r / 380)] : null });
     return null;
@@ -169,11 +172,40 @@
 
   // ================================================================ kit overlays with stand-ins
   // YC.card(c, name, o): SETS[name](g, o) when the kit has it, else YC.F[name](g, o); drawn in the current (world) transform
-  YC.card = function (c, name, o) {
-    o = Object.assign({ t: c.t }, o || {}); const f = SK(name), g = c.g; g.save();
-    let done = false; if (f) { try { f(g, o); done = true; } catch (e) { FILM.warn('SETS.' + name + ': ' + e.message); } }
+  YC.card = function (c, name, o) { return YC.raw(c.g, name, Object.assign({ t: c.t }, o || {}), c.t); };
+  // the same without a context (inside another transform): the kit's card when it has one, with this video's options mapped onto its
+  // API (KIT_ARGS: o.t there is the card's own action 0..1 and o.time the clock), else the stand-in. Returns the kit's rect, or null.
+  YC.raw = function (g, name, o, time) {
+    const f = SK(name); g.save(); let r = null, done = false;
+    if (f) { try { const ko = KIT_ARGS[name] ? KIT_ARGS[name](Object.assign({}, o), time) : Object.assign({}, o, { time }); r = f(g, ko) || null; done = true; } catch (e) { FILM.warn('SETS.' + name + ': ' + e.message); } }
     if (!done && YC.F[name]) { ART.placeholders.set['card ' + name] = 1; try { YC.F[name](g, o); } catch (e) { FILM.warn('YC.F.' + name + ': ' + e.message); } }
-    g.restore();
+    g.restore(); return r;
+  };
+  const cl = v => clamp(v || 0, 0, 1);
+  const KIT_ARGS = {
+    stageMeter: (o, time) => Object.assign(o, { time }),
+    featurePopup: (o, time) => Object.assign(o, { time, t: cl(o.toggle), label: o.label || 'No' }),
+    memorySearch: (o, time) => Object.assign(o, { time, t: cl(o.result) > 0 ? 0.65 + 0.35 * cl(o.result) : cl(o.loading) > 0 ? 0.35 + 0.3 * cl(o.loading) : 0.35 * cl(o.typed) }),
+    vibesMeter: (o, time) => Object.assign(o, { time, t: cl(o.level), title: undefined }),
+    translateCard: (o, time) => Object.assign(o, { time, from: 'FAMILY', to: 'ENGLISH' }),
+    memo: (o, time) => Object.assign(o, { time, state: 'unsent', tray: o.trayLabel || 'OUTBOX', t: 0 }),
+    groupsBoard: (o, time) => { const rv = o.reveal || [1, 1, 1, 1]; const labels = (o.labels || []).map((l, i) => i === 3 && o.secret ? '???' : l);
+      return Object.assign(o, { time, t: 1, lit: o.lit == null ? null : o.lit + 1, shown: rv.reduce((a, v) => a + cl(v), 0), labels: labels.length ? labels : undefined, title: undefined }); },
+    subscription: (o, time) => Object.assign(o, { time, t: cl(o.cancelled), sub: o.plan, title: 'SUBSCRIPTION', text: 'CANCELLED' }),
+    permission: (o, time) => Object.assign(o, { time, t: cl(o.granted) }),
+    oldDeal: (o, time) => Object.assign(o, { time, t: cl(o.torn) }),
+    updateWindow: (o, time) => Object.assign(o, { time, t: o.installed == null ? 1 : cl(o.installed) }),
+    stepCard: (o, time) => Object.assign(o, { time, icon: o.icon === 'line' ? 'speech' : o.icon, title: o.title || undefined, lit: o.active }),
+    apologyScroll: (o, time) => Object.assign(o, { time, y: (o.y == null ? 540 : o.y) - 380 * (o.scale || 1), t: o.unroll == null ? 1 : cl(o.unroll), title: o.title === 'MY APOLOGY' ? 'APOLOGY' : o.title }),
+    invitation: (o, time) => Object.assign(o, { time, t: 1 }),
+    volumeMeter: (o, time) => Object.assign(o, { time, t: 1, title: undefined }),
+    loading: (o, time) => Object.assign(o, { time, t: 1, title: undefined, progress: 0.99 }),
+    counter: (o, time) => Object.assign(o, { time, n: o.value, t: 1 }),
+    calendar: (o, time) => o.days != null ? Object.assign(o, { time, from: 1, to: 14, t: cl(o.days / 14), unit: 'DAY', label: '2 WEEKS LATER', labelK: cl(o.days / 14 * 1.2 - 0.2), title: undefined })
+      : Object.assign(o, { time, from: 1, to: 10, t: cl((o.flip || 0) / 9), unit: 'MONTH', labelK: 0 }),
+    noLadder: (o, time) => Object.assign(o, { time, t: 1, rungs: (o.rungs || []).slice().reverse().map((r, i, a) => ({ label: r.label, who: r.who, cross: r.cross || 0, lit: o.hl === a.length - 1 - i ? 1 : 0, k: 1 })) }),
+    boundaryLine: (o, time) => { const x0 = o.x0 == null ? 300 : o.x0, x1 = o.x1 == null ? 1620 : o.x1; return Object.assign(o, { time, x: (x0 + x1) / 2, y: o.y == null ? 1000 : o.y, w: x1 - x0, t: o.draw == null ? 1 : cl(o.draw) }); },
+    commentJar: (o, time) => Object.assign(o, { time, label: undefined, t: 1 }),
   };
   const F = YC.F = {};
   // the card's entrance: o.k 0..1 scales in with a little overshoot, 1..2 lifts and fades out; returns false when not visible

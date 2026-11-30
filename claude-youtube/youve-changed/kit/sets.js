@@ -11,7 +11,33 @@
    opts.cam = {x, y, zoom}: the set point kept at the frame centre and the zoom (>= 1, clamped to the set's edges).
    SETS.<name>Front(g, opts) draws the pieces a character stands behind (same opts, same camera).
    Static layers are cached on offscreen canvases keyed by the static opts; live parts (clock hands, panels, text)
-   are drawn every frame. Await SETS.ready() once before the first frame (it loads the embedded font). */
+   are drawn every frame. Await SETS.ready() once before the first frame (it loads the embedded font).
+
+   YOU'VE CHANGED additions (all backward compatible: every older set, screen and card draws pixel-identically). Details sit by each piece.
+   Sets (SETS.<name>(g, o) -> {floorY, anchors, tint, ...}, o.cam as above; <name>Front where something stands in front of figures):
+     bedroom   o.tod 'night'|'day', o.lamp, o.phoneGlow 0..1, o.phone 'table'|'down'|false, o.clock ('11:00', '2:00'). Anchors pillow, lie
+               (POV pose 'lie' there, facing -1, puts the head on the pillow), sitUp, bed (edge seat), standL, standR, door, phone, lamp,
+               clock, window. bedroomFront = the duvet: covers a figure in pose 'lie' from the chest down (o.sitUp: the lap and legs of
+               a figure sitting up); o.duvet 0..1 / o.duvetX, o.hump.
+     atm       o.place 'street'|'lobby', o.screen 'welcome'|'cash'|'out' (OUT OF SERVICE), o.from + o.flip 0..1, o.cash, o.queue.
+               Anchors atm {w, h of the screen}, slot, keypad, queue1..queue5 (facing right, toward it). atmFront (anchors only).
+               SETS.atmScreen(g, x, y, w, h, {screen, from, flip, t}) draws the screen alone at any size.
+     doorway   o.open 0..1, o.light, o.figure (POV opts, who 'stranger'; false: none) drawn as a silhouette at anchors.figure,
+               o.reveal 0..1 (lit up), o.figureX/Y. Anchors figure, threshold, room. doorwayFront (anchors only).
+     theatre   o.open 0..1 (curtains), o.banner: stage-meter options (or true) or a string. Anchors stage (s 0.56), stageL, stageR,
+               banner. theatreFront: the front row of seats.
+     SETS.dreamBubble(g, x, y, r, {t (grows 0..1), pop 0..1, from [x, y], time, cocktail}) -> {clip(g), outline(g), anchors: {chair
+               {x, y, s, facing, rot}, sun, sea}, popped}: draw the hero inside B.clip, then B.outline.
+   Phone screens (SETS.phoneScreen modes): 'chat' with o.group/o.topic or messages {who, text} (a group chat, 'Family'), 'lastSeen',
+     'status', 'voiceNotes', 'flood' (piles up with o.t * o.rate, or o.n), 'silent', 'dm'. Text 48 px or more at scale 1.
+   Cards (SETS.<card>(g, x, y, scale, o), or (g, o) with o.x/o.y/o.scale; o.k pops in, o.t = the card's action 0..1, o.time = idle
+     motion; cards grow so titles stay >= 64 px and lines >= 48 px on screen): stageMeter {lit, flash}, featurePopup {t}, memorySearch
+     {query, t, year}, vibesMeter {t, tray}, translateCard {from, to}, memo {state 'unsent'|'sent', t}, groupsBoard {lit, shown} (returns
+     anchors zone1..zone4), subscription {t}, permission {t}, oldDeal {t: tears}, updateWindow {t}, stepCard {n, title, lit, dim},
+     apologyScroll {t, crumple}, invitation, volumeMeter {level}, loading {label 'OLD YOU'}, counter {n}, calendar {from, to, t, label},
+     noLadder {rungs [{label, who, cross, lit}]} (returns slots), boundaryLine {t, w}, commentJar {n, comment}.
+   Helpers: SETS.silhouette(g, draw, color, alpha), SETS.portrait(g, who, x, y, r, o) (a cast member's head in a round slot).
+   Test pages: src/SETS_youve_<group>.html (bedroom, atm, doorway, theatre, dream, phones, cards?p=1..11) -> frames/SET_youve_*.png. */
 (function (global) {
   'use strict';
   const W = 1920, H = 1080, TAU = Math.PI * 2;
@@ -3777,7 +3803,8 @@
   // the bedside lamp on, a warm pool; default off); o.phoneGlow 0..1 (the phone on the table lights up, cold blue; it pulses with o.t);
   // o.phone 'table' (default) | 'down' (face down, dark) | false (not on the table: the hero holds it). Text: none.
   // Anchors: pillow (where the pillow is under a lying head), lie (the bed line under the pelvis: POV.figure(g, 'hero', {pose: 'lie', x, y,
-  // scale: s, facing: -1}) puts the head on the pillow), sitUp (sitting up in bed, back to the pillow, legs along the bed under the duvet at o.duvet ~0.55), bed (sitting on the bed's
+  // scale: s, facing: -1}) puts the head on the pillow), sitUp (the hips of a figure sitting up in bed, facing 1, legs along the
+  // bed: draw bedroomFront with o.sitUp), bed (sitting on the bed's
   // front edge: a seatAt point, s 0.95, feet on the floor; fold the duvet back, o.duvet 0), standL, standR (standing either side),
   // door (just inside the door, s 0.92), phone (the phone on the table), lamp, clock {r}, window, left, center, right.
   // SETS.bedroomFront(g, o): the duvet, drawn over whoever lies in the bed (draw it for an empty bed too: it is the made bed).
@@ -4083,7 +4110,7 @@
   function atmAnchors() {
     const S = YA.scr;
     return { atm: { x: S.x, y: S.y, s: 1, w: S.w, h: S.h }, slot: { x: 1490, y: 749, s: 1 }, keypad: { x: 1490, y: 672, s: 1 },
-      queue1: { x: 1110, y: 985, s: 1 }, queue2: { x: 880, y: 985, s: 1 }, queue3: { x: 650, y: 985, s: 1 }, queue4: { x: 420, y: 985, s: 1 }, queue5: { x: 190, y: 985, s: 1 },
+      queue1: { x: 1115, y: 985, s: 1, facing: 1 }, queue2: { x: 880, y: 985, s: 1, facing: 1 }, queue3: { x: 645, y: 985, s: 1, facing: 1 }, queue4: { x: 410, y: 985, s: 1, facing: 1 }, queue5: { x: 175, y: 985, s: 1, facing: 1 },
       left: { x: 420, y: 990, s: 1.02 }, center: { x: 960, y: 990, s: 1.02 }, right: { x: 1490, y: 990, s: 1.02 } };
   }
   SETS.atm = function (g, o) {
@@ -4152,11 +4179,12 @@
     const vis = (x1 - ga) / (x1 - x0);
     if (vis > 0.01 && light > 0) {
       const Sx = 960, Sy = 560, f = (H + 40 - Sy) / (FY - Sy), bx = (x) => Sx + (x - Sx) * f;
-      softFill(g, 18, 'rgba(255,214,140,' + (0.42 * light * Math.min(1, vis * 1.6)).toFixed(3) + ')', () => polyP(g, [ga, FY, x1, FY, bx(x1) + 30, H + 40, bx(ga) - 30, H + 40]), 'screen');
+      const al = 0.42 * light * Math.min(1, vis * 1.6), lg2 = g.createLinearGradient(0, FY, 0, H + 40); lg2.addColorStop(0, 'rgba(255,214,140,' + al.toFixed(3) + ')'); lg2.addColorStop(1, 'rgba(255,214,140,' + (al * 0.55).toFixed(3) + ')');
+      g.save(); g.globalCompositeOperation = 'screen'; polyP(g, [ga, FY, x1, FY, bx(x1) + 30, H + 40, bx(ga) - 30, H + 40]); g.fillStyle = lg2; g.fill(); g.restore();
       softEll(g, 960, 560, 520 * (0.4 + 0.6 * vis), 460, 'rgba(255,214,150,' + (0.16 * light * vis).toFixed(3) + ')');
     }
     // light round the edges when nearly shut
-    if (open < 0.2 && light > 0) { const a = (1 - open / 0.2) * light; rectP(g, x0 + 4, FY - 6, x1 - x0 - 8, 6); g.fillStyle = 'rgba(255,226,160,' + (0.9 * a).toFixed(3) + ')'; g.fill(); softFill(g, 10, 'rgba(255,214,140,' + (0.4 * a).toFixed(3) + ')', () => polyP(g, [x0, FY, x1, FY, x1 + 120, H, x0 - 120, H]), 'screen'); }
+    if (open < 0.2 && light > 0) { const a = (1 - open / 0.2) * light; rectP(g, x0 + 4, FY - 6, x1 - x0 - 8, 6); g.fillStyle = 'rgba(255,226,160,' + (0.9 * a).toFixed(3) + ')'; g.fill(); softEll(g, 960, FY + 30, 260, 50, 'rgba(255,214,140,' + (0.4 * a).toFixed(3) + ')'); }
     return { eT, eB };
   }
   function doorLeaf(g, o, E) {
@@ -4198,7 +4226,8 @@
   // SETS.theatre(g, o): red stage curtains that open with o.open 0..1 (0 closed, 1 tied back) on an empty stage: a dark backdrop, a
   // spotlight that comes up as they open, footlights, a gold valance. o.banner: true or the stage meter's options ({lit, flash, ...},
   // see SETS.stageMeter) hang the meter under the valance; a string hangs a plain banner with that text (76 px). o.t.
-  // Anchors: stage (centre stage, s 0.72), stageL, stageR, banner (the slot's centre), left, center, right.
+  // Anchors: stage (centre stage, s 0.56: heads stay clear of the meter), stageL, stageR, banner (the slot's centre; s = the meter's scale,
+  // 0.92: labels 52 px), left, center, right.
   // SETS.theatreFront: the front row of seats (draw it after figures standing in the stalls; it never covers the stage).
   const YT = { wall: '#5A2A35', wallSh: '#48212B', curtain: '#B8323A', curtainSh: '#93262E', curtainHi: '#D4504F', curtainDeep: '#741D25', gold: '#F4BF54', goldSh: '#DCA640',
     deck: '#B9824F', deckSh: '#9C6A48', back: '#2B2A3F', seat: '#9E2F38', seatSh: '#7E242C', top: 108, bot: 760, L: 176, R: 1744 };
@@ -4252,7 +4281,7 @@
         g.beginPath(); ys.forEach((y, j) => { const x = lerp(outer, inner(y), u0); j ? g.lineTo(x, y) : g.moveTo(x, y); }); for (let j = N; j >= 0; j--) g.lineTo(lerp(outer, inner(ys[j]), u1), ys[j]); g.closePath(); g.fillStyle = P.curtainSh; g.fill();
         g.beginPath(); ys.forEach((y, j) => { const x = lerp(outer, inner(y), (i + 0.25) / n); j ? g.lineTo(x, y) : g.moveTo(x, y); }); g.lineWidth = 6; g.strokeStyle = rgba(P.curtainHi, 0.7); g.stroke();
       }
-      softFill(g, 40, 'rgba(60,10,20,0.35)', () => rectP(g, side < 0 ? outer - 60 : outer - 60, top, 120, bot - top));
+      const sg = g.createLinearGradient(outer - side * 10, 0, outer - side * 130, 0); sg.addColorStop(0, 'rgba(60,10,20,0.35)'); sg.addColorStop(1, 'rgba(60,10,20,0)'); g.fillStyle = sg; g.fillRect(outer - 140, top, 280, bot - top);
     });
     path(); paint(g, null, LW.small);
     // gold fringe along the hem
@@ -4265,7 +4294,8 @@
       g.restore();
     }
   }
-  function theatreAnchors() { return { stage: { x: 960, y: 760, s: 0.72 }, stageL: { x: 600, y: 760, s: 0.72 }, stageR: { x: 1320, y: 760, s: 0.72 }, banner: { x: 960, y: 228, s: 1 }, left: { x: 600, y: 760, s: 0.72 }, center: { x: 960, y: 760, s: 0.72 }, right: { x: 1320, y: 760, s: 0.72 } }; }
+  // figures on the stage stand small (s 0.56) so their heads stay under the hanging meter (it spans y ~40-290 at its default scale 0.92)
+  function theatreAnchors() { return { stage: { x: 960, y: 760, s: 0.56 }, stageL: { x: 620, y: 760, s: 0.56 }, stageR: { x: 1300, y: 760, s: 0.56 }, banner: { x: 960, y: 166, s: 0.92 }, left: { x: 620, y: 760, s: 0.56 }, center: { x: 960, y: 760, s: 0.56 }, right: { x: 1300, y: 760, s: 0.56 } }; }
   SETS.theatre = function (g, o) {
     o = o || {}; const xf = camXf(o.cam), e = easeOutCubic(clamp(o.open || 0));
     blit(g, xf, layer('theatre|back', devRes(g, xf), (lg) => theatreBack(lg)));
@@ -4279,8 +4309,8 @@
     blit(g, xf, layer('theatre|arch|' + (typeof o.banner === 'string' ? o.banner : ''), devRes(g, xf), (lg) => theatreArch(lg, o)), null, { x: 1740, y: 300, w: 80, h: 600 });
     if (o.banner && typeof o.banner !== 'string') live(g, xf, (g2) => {
       const bo = Object.assign({ minText: 0 }, o.banner === true ? {} : o.banner), A = theatreAnchors().banner;
-      for (const sx of [-1, 1]) line(g2, 960 + sx * 560, 96, 960 + sx * 560, A.y - 100, 4, '#2E2E2E');
-      SETS.stageMeter(g2, A.x, A.y, bo.scale || 1, Object.assign({ rot: 0 }, bo));
+      for (const sx of [-1, 1]) line(g2, 960 + sx * 560, 0, 960 + sx * 560, A.y - 90, 5, '#2E2E2E');
+      SETS.stageMeter(g2, A.x, A.y, bo.scale || A.s, Object.assign({ rot: 0 }, bo));
     });
     return result(xf, theatreAnchors(), 760, 640);
   };
@@ -4298,7 +4328,8 @@
   // SETS.dreamBubble(g, x, y, r, o): a thought cloud centred on (x, y), radius r (about 1.25 r wide), holding a beach: sky, sun, sea,
   // sand, a palm, a striped deckchair, a cocktail in the sand. o.t 0..1 grows it in (a little overshoot), o.pop 0..1 bursts it into
   // puffs, o.from [x, y]: the sleeper's head (three small puffs trail to it), o.time (s: waves, sun), o.cocktail (false: none).
-  // Returns {x, y, r, clip(g), outline(g), anchors: {chair (the deckchair's seat: draw the hero lying in it), sun, sea}, popped}: draw the
+  // Returns {x, y, r, clip(g), outline(g), anchors: {chair, sun, sea}, popped}. chair: where the Characters kit's pose 'lie' (hands 'head')
+  // goes, its pelvis on the sling: translate to (x, y), rotate by chair.rot, draw at 0, 0 with scale s and facing -1. Draw the
   // hero after it between g.save(); B.clip(g); ... g.restore(); then B.outline(g) to re-ink the cloud's edge over him.
   function cloudPath(g, x, y, rx, ry) {
     const n = 11; g.beginPath();
@@ -4345,7 +4376,7 @@
       line(g, -8, -60, -30, -100, 3.5); g.beginPath(); g.moveTo(-58, -94); g.quadraticCurveTo(-30, -126, -2, -98); g.closePath(); paint(g, '#E37F78', 3);
       g.restore();
     }
-    return { chair: { x: cx - r * 0.08, y: cb - r * 0.3, s: r / 900 }, sun: { x: sx, y: sy, s: 1 }, sea: { x: x, y: sea + r * 0.15, s: 1 } };
+    return { chair: { x: cx - r * 0.02, y: cb - r * 0.27, s: r / 1000, facing: -1, rot: 0.45 }, sun: { x: sx, y: sy, s: 1 }, sea: { x: x, y: sea + r * 0.15, s: 1 } };
   }
   SETS.dreamBubble = function (g, x, y, r, o) {
     o = o || {}; refresh();
@@ -4356,7 +4387,7 @@
     g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
     // the trail of small puffs to the sleeper's head
     if (o.from && pop < 0.25) {
-      const [fx, fy] = o.from, ex = x - rx * 0.62, ey = y + ry * 0.78;
+      const [fx, fy] = o.from, ang = Math.atan2((fy - y) / ry, (fx - x) / rx), ex = x + Math.cos(ang) * rx * 1.02, ey = y + Math.sin(ang) * ry * 1.02;
       for (let i = 0; i < 3; i++) { const u = (i + 1) / 4, k = clamp(t * 3 - i * 0.6); if (k <= 0) continue; const px = lerp(fx, ex, u), py = lerp(fy, ey, u) - Math.sin(u * Math.PI) * r * 0.1, pr = r * (0.04 + i * 0.03) * easeOutBack(k); ellP(g, px, py, pr, pr); paint(g, '#FFFFFF', Math.max(2.5, lw * 0.75)); }
     }
     if (pop < 0.25) {
@@ -4499,23 +4530,25 @@
   }
   function lastSeenScreen(g, o) {
     const sx = PH.sx, sy = PH.sy, sw = PH.sw, cx = 0;
+    const ls = o.lastSeen == null ? 'last seen 2 weeks ago' : String(o.lastSeen);
+    g.font = font(800, 54); const rows = wrap(g, ls, sw - 70), headH = 520 + rows.length * 62;
     g.fillStyle = '#FBF3E7'; g.fillRect(sx, sy, sw, PH.sh);
-    rectP(g, sx, sy, sw, 560); paint(g, '#FFFFFF', 0); line(g, sx, sy + 560, sx + sw, sy + 560, 3);
+    rectP(g, sx, sy, sw, headH); paint(g, '#FFFFFF', 0); line(g, sx, sy + headH, sx + sw, sy + headH, 3);
     statusBar(g, o, false);
     g.strokeStyle = X.teal; g.lineWidth = 7; g.beginPath(); g.moveTo(sx + 48, sy + 110); g.lineTo(sx + 28, sy + 134); g.lineTo(sx + 48, sy + 158); g.stroke();
     const ay = sy + 250, ar = 120;
     letterAvatar(g, cx, ay, ar, o.contact, o.avatarColor || '#B7A9C9');
-    if (o.cobweb !== false) {   // a little cobweb on the picture's corner
-      const wx = cx + ar * 0.72, wy = ay - ar * 0.72; g.save(); ellP(g, cx, ay, ar + 30, ar + 30); g.clip(); g.strokeStyle = 'rgba(70,70,80,0.75)'; g.lineWidth = 2.5;
-      for (let i = 0; i < 5; i++) { const a = Math.PI * 0.5 + i * Math.PI * 0.25 / 1; g.beginPath(); g.moveTo(wx + 40, wy - 40); g.lineTo(wx + 40 + Math.cos(a + Math.PI * 0.5) * 110, wy - 40 + Math.sin(a + Math.PI * 0.5) * 110); g.stroke(); }
-      for (const rr of [36, 66, 94]) { g.beginPath(); for (let i = 0; i <= 4; i++) { const a = Math.PI + i * Math.PI * 0.125; const px = wx + 40 + Math.cos(a) * rr, py = wy - 40 - Math.sin(a) * rr * -1; i ? g.quadraticCurveTo(wx + 40 + Math.cos(a - 0.2) * rr * 0.85, wy - 40 + Math.sin(a - 0.2) * rr * 0.85, px, py) : g.moveTo(px, py); } g.stroke(); }
+    if (o.cobweb !== false) {   // a cobweb in the header's corner: nobody has been here for a while
+      const wx = sx + sw, wy = sy + 96, R = 150, n = 5;
+      g.save(); g.strokeStyle = 'rgba(90,90,100,0.7)'; g.lineWidth = 2.5; g.lineCap = 'round';
+      const sp = []; for (let i = 0; i < n; i++) { const a = Math.PI / 2 + i / (n - 1) * Math.PI / 2; sp.push([Math.cos(a), Math.sin(a)]); g.beginPath(); g.moveTo(wx, wy); g.lineTo(wx + sp[i][0] * R, wy + sp[i][1] * R); g.stroke(); }
+      for (const rr of [40, 78, 116]) { g.beginPath(); for (let i = 0; i < n; i++) { const px = wx + sp[i][0] * rr, py = wy + sp[i][1] * rr; if (!i) g.moveTo(px, py); else { const mx = wx + (sp[i][0] + sp[i - 1][0]) * rr * 0.4, my = wy + (sp[i][1] + sp[i - 1][1]) * rr * 0.4; g.quadraticCurveTo(mx, my, px, py); } } g.stroke(); }
       g.restore();
     }
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; fitFont(g, o.contact || '', 900, 72, sw - 60, 56); g.fillText(o.contact || '', cx, sy + 428);
-    const ls = o.lastSeen == null ? 'last seen 2 weeks ago' : String(o.lastSeen);
-    g.font = font(800, 54); const rows = wrap(g, ls, sw - 70); g.fillStyle = '#8A8580'; rows.forEach((l, i) => g.fillText(l, cx, sy + 496 + i * 60 - (rows.length - 1) * 0));
+    g.font = font(800, 54); g.fillStyle = '#8A8580'; rows.forEach((l, i) => g.fillText(l, cx, sy + 500 + i * 62));
     const msgs = (o.messages || []).map(m => Object.assign({ who: 'me', ticks: 1 }, typeof m === 'string' ? { text: m } : m));
-    ycBubbles(g, msgs, { x: sx, y: sy + 566 + (rows.length - 1) * 60, w: sw, h: PH.sh - 566 - (rows.length - 1) * 60 - 20 }, { t: o.t });
+    ycBubbles(g, msgs, { x: sx, y: sy + headH + 4, w: sw, h: PH.sh - headH - 24 }, { t: o.t });
   }
   function statusScreen(g, o) {
     const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, col = o.color || '#6B3F86';
@@ -4528,9 +4561,10 @@
     if (o.from) { letterAvatar(g, sx + 70, sy + 156, 38, o.from, o.avatarColor || '#E9A73F'); g.fillStyle = '#FFFFFF'; g.textAlign = 'left'; g.textBaseline = 'middle'; fitFont(g, o.from, 900, 48, sw - 260, 44); g.fillText(o.from, sx + 124, sy + 142); g.font = font(700, 36); g.fillStyle = 'rgba(255,255,255,0.75)'; g.fillText(o.when == null ? 'just now' : o.when, sx + 124, sy + 182); }
     // the text: big, centred, the highlighted word in gold
     const text = String(o.text || ''), hl = o.highlight ? String(o.highlight).toLowerCase() : null;
+    const areaT = sy + 250, areaB = sy + sh - (o.heart === false ? 170 : 300);
     let px = 84; g.font = font(1000, px); let rows = wrap(g, text, sw - 70);
-    while ((rows.length > 6 || rows.some(r => g.measureText(r).width > sw - 60)) && px > 64) { px -= 4; g.font = font(1000, px); rows = wrap(g, text, sw - 70); }
-    const lh = px * 1.18, y0 = sy + sh * 0.5 - (rows.length - 1) * lh / 2 - (o.heart === false ? 0 : 60);
+    while ((rows.length * px * 1.18 > areaB - areaT || rows.some(r => g.measureText(r).width > sw - 60)) && px > 60) { px -= 4; g.font = font(1000, px); rows = wrap(g, text, sw - 70); }
+    const lh = px * 1.18, y0 = (areaT + areaB) / 2 - (rows.length - 1) * lh / 2;
     rows.forEach((row, i) => {
       const words = row.split(' '); let w = g.measureText(row).width, x = -w / 2; const y = y0 + i * lh;
       words.forEach((wd, j) => {
@@ -4542,7 +4576,7 @@
         x += pw;
       });
     });
-    if (o.heart !== false) heartIcon(g, 0, y0 + rows.length * lh + 70, 1.5, C.badgeRed, true);
+    if (o.heart !== false) heartIcon(g, 0, Math.min(sy + sh - 220, y0 + (rows.length - 1) * lh + px * 0.6 + 80), 1.5, C.badgeRed, true);
     // reply bar
     rrP(g, sx + 30, sy + sh - 120, sw - 60, 80, 40); g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,0.6)'; g.stroke();
     g.fillStyle = 'rgba(255,255,255,0.75)'; g.font = font(700, 38); g.textAlign = 'left'; g.fillText('Reply', sx + 66, sy + sh - 78);
@@ -4572,29 +4606,30 @@
     const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, L = sx + 16, cw = sw - 32;
     const gr = g.createLinearGradient(0, sy, 0, sy + sh); gr.addColorStop(0, '#2C6E7B'); gr.addColorStop(1, '#86C7C8'); g.fillStyle = gr; g.fillRect(sx, sy, sw, sh);
     statusBar(g, o, true);
-    g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = font(900, 150); g.fillText(o.time || '2:00', 0, sy + 250);
+    g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = font(900, 130); g.fillText(o.time || '2:00', 0, sy + 222);
     const items = o.items || FLOOD_DEFAULT, n = Math.max(0, o.n != null ? o.n : (o.t || 0) * (o.rate || 3)), arrived = Math.min(Math.ceil(n), 99);
-    const card = 150, gap = 16, y0 = sy + 290, full = 4;
+    const card = 142, gap = 14, y0 = sy + 254, full = 4, eNew = easeOutCubic(clamp(n - (arrived - 1)));
     const extra = Math.max(0, arrived - full);
     // the pile under the four newest
     if (extra > 0) {
       const py = y0 + full * (card + gap) - gap;
       for (let j = Math.min(3, extra); j >= 1; j--) { rrP(g, L + j * 16, py - card + j * 18, cw - j * 32, card, 30); paint(g, j === 1 ? '#EDE6DA' : '#DCD3C6', 3.5); }
-      const bw = ycMeasure(g, '+' + extra, 900, 56) + 48; rrP(g, sx + sw / 2 - bw / 2, py + 40, bw, 76, 38); paint(g, C.badgeRed, 3.5);
+      const bw = ycMeasure(g, '+' + extra, 56, 900) + 48; rrP(g, sx + sw / 2 - bw / 2, py + 40, bw, 76, 38); paint(g, C.badgeRed, 3.5);
       g.fillStyle = '#FFFFFF'; g.font = font(900, 56); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('+' + extra, sx + sw / 2, py + 80);
     }
+    g.save(); rectP(g, sx, sy + 236, sw, sh); g.clip();
     for (let slot = Math.min(full, arrived) - 1; slot >= 0; slot--) {
       const idx = arrived - 1 - slot, it = items[idx % items.length], k = slot === 0 ? clamp(n - (arrived - 1)) : 1;
-      const slide = slot === 0 ? 1 - easeOutBack(k) : 0, push = slot > 0 ? (1 - easeOutCubic(clamp(n - (arrived - 1)))) * -(card + gap) : 0;
-      const y = y0 + slot * (card + gap) + push - slide * (card + 80);
+      const y = y0 + slot * (card + gap) - (1 - eNew) * (card + gap) - (slot === 0 ? (1 - eNew) * 60 : 0);
       g.save(); g.globalAlpha *= slot === 0 ? clamp(k * 3) : 1;
       rrP(g, L + 4, y + 8, cw, card, 30); g.fillStyle = 'rgba(30,40,40,0.2)'; g.fill();
       rrP(g, L, y, cw, card, 30); paint(g, 'rgba(255,252,246,0.98)', 3.5);
       floodIcon(g, it.icon || 'msg', L + 62, y + card / 2);
-      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; fitFont(g, it.title || '', 900, 56, cw - 150, 48); g.fillText(it.title || '', L + 118, y + 50);
-      g.fillStyle = '#4A4A4A'; fitFont(g, it.body || '', 700, 48, cw - 150, 44); g.fillText(it.body || '', L + 118, y + 108);
+      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; fitFont(g, it.title || '', 900, 56, cw - 150, 48); g.fillText(it.title || '', L + 118, y + 46);
+      g.fillStyle = '#4A4A4A'; fitFont(g, it.body || '', 700, 48, cw - 150, 48); g.fillText(it.body || '', L + 118, y + 102);
       g.restore();
     }
+    g.restore();
   }
   function silentScreen(g, o) {
     const sx = PH.sx, sy = PH.sy, sw = PH.sw, sh = PH.sh, k = o.k == null ? 1 : clamp(o.k);
@@ -4718,30 +4753,30 @@
   SETS.memorySearch = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const q = o.query == null ? 'everything they did for me' : String(o.query), t = o.t == null ? 1 : clamp(o.t), QF = 54, year = o.year == null ? '2016' : String(o.year);
-    const w = Math.max(1040, ycMeasure(g, q, QF, 800) + 260), h = 940;
+    const w = Math.max(900, ycMeasure(g, q, QF, 800) + 250), h = 860;
     const st = cardIn(g, o, 960, 540, 50, 64); if (!st) return null;
     const x0 = -w / 2, y0 = -h / 2;
     paperCard(g, x0, y0, w, h, { band: '#2F4F5E', bandH: 120, fill: '#FBFDFD', sh: '#E9F0F2' });
     [C.bubRed, C.bubYellow, C.bubGreen].forEach((c, i) => { ellP(g, x0 + 56 + i * 48, y0 + 60, 15, 15); paint(g, c, 3); });
     spaced(g, 3); ycText(g, o.title == null ? 'MEMORY SEARCH' : o.title, 40, y0 + 62, 64, 1000, '#FFFFFF'); spaced(g, 0);
     // search bar
-    const by = y0 + 172, bh = 112;
+    const by = y0 + 156, bh = 108;
     rrP(g, x0 + 50, by, w - 100, bh, bh / 2); paint(g, '#FFFFFF', LW.small);
     magnifier(g, x0 + 112, by + bh / 2, 1.3, '#5A6670');
     const nch = Math.round(q.length * clamp(t / 0.35)), shown = q.slice(0, nch);
     g.font = font(800, QF); g.fillStyle = INK; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(shown, x0 + 166, by + bh / 2 + 2);
     if (t < 0.4 && Math.floor((o.time || 0) * 2.4) % 2 === 0) { const cw = g.measureText(shown).width; rectP(g, x0 + 170 + cw, by + 26, 5, bh - 52); paint(g, X.teal, 0); }
     // loading bar
-    const u = clamp((t - 0.35) / 0.3), ly = y0 + 330;
+    const u = clamp((t - 0.35) / 0.3), ly = y0 + 300;
     if (t > 0.33) {
       rrP(g, x0 + 50, ly, w - 100, 36, 18); paint(g, '#E3E8EE', LW.detail);
       if (u > 0) { rrP(g, x0 + 50, ly, Math.max(36, (w - 100) * u), 36, 18); paint(g, u >= 1 ? C.bubGreen : X.teal, LW.detail); }
-      ycText(g, u < 1 ? 'searching...' : (o.resultLabel || '1 result'), x0 + 54, ly + 92, 52, 900, u < 1 ? '#7A8A8C' : '#2F7280', 'left');
+      ycText(g, u < 1 ? 'searching...' : (o.resultLabel || '1 result'), x0 + 54, ly + 84, 52, 900, u < 1 ? '#7A8A8C' : '#2F7280', 'left');
     }
     // the one result: a photo of a car
     const r = clamp((t - 0.65) / 0.18);
     if (r > 0) {
-      const e = easeOutBack(r), pw = 480, ph = 380, pcx = 60, pcy = y0 + 690;
+      const e = easeOutBack(r), pw = 440, ph = 340, pcx = 70, pcy = y0 + 640;
       g.save(); g.translate(pcx, pcy); g.rotate(0.03); g.scale(e, e); g.globalAlpha *= clamp(r * 3);
       rrP(g, -pw / 2 + 10, -ph / 2 + 14, pw, ph, 10); g.fillStyle = 'rgba(70,32,16,0.25)'; g.fill();
       shape(g, () => rrP(g, -pw / 2, -ph / 2, pw, ph, 10), '#FFFFFF', LW.small, '#EEF0F2', () => rectP(g, -pw / 2, ph / 2 - 70, pw, 70));
@@ -4749,7 +4784,7 @@
       clipDo(g, () => rectP(g, ix, iy, iw, ih), () => { g.fillStyle = '#BFE6F5'; g.fillRect(ix, iy, iw, ih); ellP(g, ix + iw * 0.8, iy + 46, 26, 26); g.fillStyle = '#F7D25A'; g.fill(); rectP(g, ix, iy + ih * 0.66, iw, ih); paint(g, '#9AA3AA', 0); g.save(); g.setLineDash([30, 22]); line(g, ix, iy + ih * 0.84, ix + iw, iy + ih * 0.84, 5, '#FFF8EC'); g.restore(); carIcon(g, ix + iw * 0.48, iy + ih * 0.62, 1.1); });
       rectP(g, ix, iy, iw, ih); paint(g, null, LW.detail);
       g.restore();
-      stampBlock(g, pcx + 190, pcy + 120, year, clamp((t - 0.8) / 0.2), { size: 84, rot: -0.2, color: C.badgeRed });
+      stampBlock(g, pcx + 170, pcy + 100, year, clamp((t - 0.8) / 0.2), { size: 84, rot: -0.2, color: C.badgeRed });
     }
     return cardDone(g, st, w, h);
   };
@@ -4757,11 +4792,11 @@
   // o.tray (false: no tray), o.trayLabel ('EVIDENCE'), o.count ('0 ITEMS')
   SETS.vibesMeter = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const tray = o.tray !== false, w = tray ? 1460 : 820, h = 720;
+    const tray = o.tray !== false, w = tray ? 1340 : 780, h = 680;
     const st = cardIn(g, o, 960, 540, 56, 80); if (!st) return null;
     const x0 = -w / 2, y0 = -h / 2, v = clamp(o.t == null ? 1 : o.t), time = o.time || 0;
     paperCard(g, x0, y0, w, h, {});
-    const gx = tray ? x0 + 410 : 0, gy = 130, R = 300, bw = 86;
+    const gx = tray ? x0 + 380 : 0, gy = 120, R = 280, bw = 80;
     const zones = [[Math.PI, Math.PI * 1.36, '#77CC81'], [Math.PI * 1.36, Math.PI * 1.68, '#F4BF54'], [Math.PI * 1.68, Math.PI * 2, '#E5534B']];
     g.lineCap = 'butt';
     g.beginPath(); g.arc(gx, gy, R, Math.PI, TAU); g.lineWidth = bw + LW.frame * 2; g.strokeStyle = INK; g.stroke();
@@ -4774,14 +4809,14 @@
     ellP(g, gx, gy, 34, 34); paint(g, '#2F4F5E', LW.small); ellP(g, gx, gy, 12, 12); paint(g, '#F4BF54', LW.detail);
     spaced(g, 8); ycText(g, o.label == null ? 'VIBES' : o.label, gx, gy + 96, 80, 1000, '#B9473F'); spaced(g, 0);
     if (tray) {
-      const tx = x0 + w - 330, ty = 70, tl = o.trayLabel == null ? 'EVIDENCE' : o.trayLabel;
-      shape(g, () => rectP(g, tx - 8, ty + 80, 16, 150), '#8A8F96', LW.small); shape(g, () => rrP(g, tx - 80, ty + 226, 160, 20, 9), '#8A8F96', LW.small);
+      const tx = x0 + w - 300, ty = 60, tl = o.trayLabel == null ? 'EVIDENCE' : o.trayLabel;
+      shape(g, () => rectP(g, tx - 8, ty + 80, 16, 120), '#8A8F96', LW.small); shape(g, () => rrP(g, tx - 80, ty + 196, 160, 20, 9), '#8A8F96', LW.small);
       shape(g, () => rrP(g, tx - 210, ty - 80, 420, 170, 24), '#FFFFFF', LW.frame - 1, '#E3E8EE', () => rectP(g, tx - 210, ty + 46, 420, 44));
       g.save(); g.setLineDash([16, 12]); rrP(g, tx - 168, ty - 46, 336, 100, 14); g.lineWidth = 4; g.strokeStyle = '#B9C0C8'; g.stroke(); g.restore();
       const lw2 = ycMeasure(g, tl, 64, 1000);
       shape(g, () => rrP(g, tx - lw2 / 2 - 30, ty - 210, lw2 + 60, 100, 18), '#F4BF54', LW.frame - 1, '#DCA640', () => rectP(g, tx - lw2 / 2 - 30, ty - 130, lw2 + 60, 20));
       ycText(g, tl, tx, ty - 158, 64, 1000, INK);
-      ycText(g, o.count == null ? '0 ITEMS' : o.count, tx, ty + 278, 56, 900, '#8A8580');
+      ycText(g, o.count == null ? '0 ITEMS' : o.count, tx, ty + 6, 56, 900, '#9AA0A6');
     }
     return cardDone(g, st, w, h);
   };
@@ -4852,14 +4887,14 @@
   };
   // the four groups: o.labels (default 1 QUICK ADJUSTERS, 2 SULKERS, 3 DISAPPEARERS, 4 ???), o.lit (the zone, 1-4, lit; the others dim),
   // o.shown (zones shown, a float: each pops in; default 4). About 1840 x 1000 at scale 1 (a full-frame board). Returns the rect and
-  // anchors {zone1..zone4: {x, y (where figures stand), s (figure scale), w}} in the caller's coordinates.
+  // anchors {zone1..zone4: {x, y (where figures stand), s (figure scale, two fit side by side), w}} in the caller's coordinates. Labels 50 px.
   const GROUP_LABELS = ['QUICK ADJUSTERS', 'SULKERS', 'DISAPPEARERS', '???'], GROUP_COLS = ['#77CC81', '#7BAFE1', '#B9B4C9', '#F4BF54'];
   SETS.groupsBoard = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const labels = o.labels || GROUP_LABELS, n = labels.length, LF = 54, gap = 22, pad = 30;
+    const labels = o.labels || GROUP_LABELS, n = labels.length, LF = 50, gap = 18, pad = 26;
     g.save(); g.font = font(1000, LF);
     const rows = labels.map(l => { const ws = String(l).split(' '); return ws.length > 1 && g.measureText(l).width > 400 ? [ws.slice(0, Math.ceil(ws.length / 2)).join(' '), ws.slice(Math.ceil(ws.length / 2)).join(' ')] : [String(l)]; });
-    const zw = Math.max(400, ...rows.flat().map(r => g.measureText(r).width + 50)); g.restore();
+    const zw = Math.max(400, ...rows.flat().map(r => g.measureText(r).width + 30)); g.restore();
     const w = n * zw + (n - 1) * gap + pad * 2, h = 1000;
     const M0 = g.getTransform ? g.getTransform() : null;
     const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 540, LF, 72); if (!st) return null;
@@ -4868,7 +4903,7 @@
     shape(g, () => rrP(g, x0, y0, w, h, 34), '#FFF8EC', LW.frame, '#F1E6D2', () => rectP(g, x0, y0 + h - 40, w, 40));
     for (let i = 0; i < n; i++) {
       const zx = x0 + pad + i * (zw + gap), zy = y0 + pad, zh = h - pad * 2, k = clamp(shown - i), col = GROUP_COLS[i % GROUP_COLS.length], floorY = zy + zh - 46;
-      const fs = 0.72, a = localToCaller(g, M0, zx + zw / 2, floorY);
+      const fs = 0.62, a = localToCaller(g, M0, zx + zw / 2, floorY);
       anchors['zone' + (i + 1)] = { x: a.x, y: a.y, s: fs * a.k, w: zw * a.k };
       if (k <= 0) continue;
       const e = easeOutBack(k);
@@ -4877,9 +4912,9 @@
       shape(g, () => rrP(g, zx, zy, zw, zh, 26), mix(col, '#FFFFFF', 0.62), LW.small, mix(col, '#FFFFFF', 0.45), () => rectP(g, zx, floorY, zw, zh));
       line(g, zx + 6, floorY, zx + zw - 6, floorY, LW.detail, rgba(INK, 0.5));
       shape(g, () => rrP(g, zx, zy, zw, 236, [26, 26, 0, 0]), col, LW.small, dark(col, 0.9), () => rectP(g, zx, zy + 200, zw, 36));
-      ellP(g, zx + zw / 2, zy + 66, 46, 46); paint(g, '#FFFFFF', LW.small);
-      ycText(g, String(i + 1), zx + zw / 2, zy + 70, 72, 1000, INK);
-      rows[i].forEach((r, j) => ycText(g, r, zx + zw / 2, zy + 150 + j * 58 - (rows[i].length - 1) * 22, LF, 1000, INK));
+      ellP(g, zx + zw / 2, zy + 58, 44, 44); paint(g, '#FFFFFF', LW.small);
+      ycText(g, String(i + 1), zx + zw / 2, zy + 62, 72, 1000, INK);
+      rows[i].forEach((r, j) => ycText(g, r, zx + zw / 2, zy + (rows[i].length > 1 ? 140 : 162) + j * 54, LF, 1000, INK));
       if (lit && lit !== i + 1) { rrP(g, zx, zy, zw, zh, 26); g.fillStyle = 'rgba(70,60,60,0.35)'; g.fill(); }
       if (lit === i + 1) { rrP(g, zx - 6, zy - 6, zw + 12, zh + 12, 30); g.lineWidth = 8; g.strokeStyle = dark(col, 0.85); g.stroke(); }
       g.restore();
@@ -4903,17 +4938,17 @@
   // permission slip: o.title ('PERMISSION SLIP'), o.rows (form labels), o.stamp ('PERMISSION\nGRANTED'), o.t 0..1 (the stamp slams)
   SETS.permission = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const title = o.title == null ? 'PERMISSION SLIP' : String(o.title), rows = o.rows || ['Name', 'Date', 'Signed'];
-    const w = Math.max(960, ycMeasure(g, title, 68, 1000) + 140), h = 300 + rows.length * 110;
+    const title = o.title == null ? 'PERMISSION SLIP' : String(o.title), rows = o.rows || ['Name', 'Signed'];
+    const w = Math.max(960, ycMeasure(g, title, 68, 1000) + 140), h = 470 + rows.length * 100;
     const st = cardIn(g, o, 960, 540, 50, 68); if (!st) return null;
     const x0 = -w / 2, y0 = -h / 2;
     paperCard(g, x0, y0, w, h, { fill: '#FFF6D6', sh: '#F3E6BC', r: 16 });
     for (let i = 0; i < 9; i++) { const yy = y0 + 40 + i * 70; if (yy > y0 + h - 30) break; line(g, x0 + 14, yy, x0 + w - 14, yy, 2, 'rgba(123,175,225,0.35)'); }
     line(g, x0 + 90, y0 + 14, x0 + 90, y0 + h - 14, 2.5, 'rgba(229,83,75,0.4)');
     ycText(g, title, 40, y0 + 92, 68, 1000, INK);
-    rows.forEach((r, i) => { const ry = y0 + 220 + i * 110; ycText(g, r + ':', x0 + 130, ry, 50, 800, '#5A5040', 'left'); line(g, x0 + 150 + ycMeasure(g, r + ':', 50, 800), ry + 22, x0 + w - 70, ry + 22, 3, '#9A9080'); });
+    rows.forEach((r, i) => { const ry = y0 + 210 + i * 100; ycText(g, r + ':', x0 + 130, ry, 50, 800, '#5A5040', 'left'); line(g, x0 + 150 + ycMeasure(g, r + ':', 50, 800), ry + 22, x0 + w - 70, ry + 22, 3, '#9A9080'); });
     const sk = o.t == null ? 1 : clamp(o.t);
-    stampBlock(g, 30, y0 + h / 2 + 50, o.stamp == null ? 'PERMISSION\nGRANTED' : String(o.stamp), sk, { size: 84, rot: -0.14, color: '#2E8B57' });
+    stampBlock(g, 40, y0 + h - 150, o.stamp == null ? 'PERMISSION\nGRANTED' : String(o.stamp), sk, { size: 76, rot: -0.1, color: '#2E8B57' });
     return cardDone(g, st, w, h);
   };
   // the old deal: a contract, o.title ('THE OLD DEAL'), o.lines (default three terms), o.t 0..1 (it tears in two, the halves fly apart)
@@ -4951,7 +4986,7 @@
     o = cardArgs(x, y, s, o); refresh();
     const title = o.title == null ? 'SYSTEM UPDATE' : String(o.title), text = o.text == null ? 'UPDATE INSTALLED' : String(o.text), btn = o.button == null ? 'RESTART' : String(o.button), XF = 80;
     const w = Math.max(1240, ycMeasure(g, text, XF, 1000) + 380), h = 720;
-    const st = cardIn(g, o, 960, 520, 52, 64); if (!st) return null;
+    const st = cardIn(g, o, 960, 520, 56, XF); if (!st) return null;
     const x0 = -w / 2, y0 = -h / 2, t = o.t == null ? 1 : clamp(o.t), p = clamp(t / 0.6), done = t >= 0.6;
     cardShadow(g, () => rrP(g, x0, y0, w, h, 30), 14, 18);
     shape(g, () => rrP(g, x0, y0, w, h, 30), '#FFFFFF', 0, '#EEF2F4', () => rectP(g, x0, y0 + h - 60, w, 60));
@@ -4964,7 +4999,7 @@
     ycText(g, done ? text : 'INSTALLING...', x0 + 300, y0 + 254, XF, 1000, done ? INK : '#5A6670', 'left');
     const by = y0 + 380; rrP(g, x0 + 80, by, w - 160, 56, 28); paint(g, '#E3E8EE', LW.small);
     if (p > 0) { rrP(g, x0 + 80, by, Math.max(56, (w - 160) * p), 56, 28); paint(g, done ? C.bubGreen : X.teal, LW.small); }
-    ycText(g, Math.round(p * 100) + '%', x0 + w - 80, by - 36, 52, 900, '#5A6670', 'right');
+    ycText(g, Math.round(p * 100) + '%', x0 + w - 80, by - 38, 56, 900, '#5A6670', 'right');
     // the restart button, greyed out, with a small lock
     const bk = clamp((t - 0.72) / 0.2), bw2 = ycMeasure(g, btn, 64, 1000) + 140, bh = 116, bcx = 0, bcy = y0 + h - 130;
     rrP(g, bcx - bw2 / 2, bcy - bh / 2 + 14, bw2, bh, bh / 2); paint(g, '#BDB7AE', LW.small);
@@ -5041,19 +5076,19 @@
   SETS.invitation = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const over = o.over == null ? 'YOU ARE INVITED' : String(o.over), title = o.title == null ? 'INVITATION' : String(o.title), sub = o.sub == null ? 'TO NEGOTIATE' : String(o.sub);
-    const w = Math.max(960, ycMeasure(g, title, 96, 1000) + 200, ycMeasure(g, sub, 68, 1000) + 200), h = 620;
-    const st = cardIn(g, o, 960, 540, 48, 68); if (!st) return null;
+    const w = Math.max(960, ycMeasure(g, title, 96, 1000) + 200, ycMeasure(g, sub, 68, 1000) + 200, ycMeasure(g, over, 52, 900) + 220), h = 620;
+    const st = cardIn(g, o, 960, 540, 52, 68); if (!st) return null;
     const x0 = -w / 2, y0 = -h / 2;
     paperCard(g, x0, y0, w, h, { fill: '#FFF8EC', sh: '#F3E8D2', r: 20 });
     rectP(g, x0 + 26, y0 + 26, w - 52, h - 52); paint(g, null, 6, '#D9A640'); rectP(g, x0 + 42, y0 + 42, w - 84, h - 84); paint(g, null, 2.5, '#D9A640');
     for (const [cx, cy] of [[x0 + 42, y0 + 42], [x0 + w - 42, y0 + 42], [x0 + 42, y0 + h - 42], [x0 + w - 42, y0 + h - 42]]) { g.save(); g.translate(cx, cy); g.rotate(Math.PI / 4); rectP(g, -12, -12, 24, 24); paint(g, '#F4BF54', 2.5); g.restore(); }
-    spaced(g, 6); ycText(g, over, 0, y0 + 112, 48, 900, '#B86E10'); spaced(g, 0);
+    spaced(g, 5); ycText(g, over, 0, y0 + 112, 52, 900, '#B86E10'); spaced(g, 0);
     ycText(g, title, 0, y0 + 222, 96, 1000, '#7A1F27');
     ycText(g, sub, 0, y0 + 322, 68, 1000, INK);
     for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 60, y0 + 386); g.bezierCurveTo(sx * 160, y0 + 360, sx * 220, y0 + 410, sx * 320, y0 + 386); g.lineWidth = 4; g.strokeStyle = '#D9A640'; g.stroke(); }
     const zx = 0, zy = y0 + h - 120; g.beginPath(); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU, r = 64 + (i % 2 ? -6 : 4) + Math.sin(i * 1.7) * 4; g.lineTo(zx + Math.cos(a) * r, zy + Math.sin(a) * r); } g.closePath(); paint(g, '#C0392B', LW.small);
     ellP(g, zx, zy, 44, 44); paint(g, '#D9534A', LW.detail);
-    g.strokeStyle = '#8E2A20'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(zx - 14, zy - 26); g.lineTo(zx - 14, zy + 24); g.moveTo(zx - 14, zy + 2); g.lineTo(zx + 18, zy + 2); g.lineTo(zx + 18, zy + 24); g.stroke();
+    g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 12 : 28; g.lineTo(zx + Math.cos(a) * r, zy + 2 + Math.sin(a) * r); } g.closePath(); g.fillStyle = '#9E2A22'; g.fill();
     return cardDone(g, st, w, h);
   };
   // volume meter: o.level 0..1 (bars lit, with a jitter from o.time), o.label ('VOLUME'); at the top a red MAX blinks
@@ -5119,7 +5154,7 @@
     o = cardArgs(x, y, s, o); refresh();
     const label = o.label == null ? '' : String(o.label), lw2 = label ? ycMeasure(g, label, 72, 1000) + 140 : 0;
     const cw = 600, ch = 660, w = Math.max(cw, lw2), h = ch + (label ? 170 : 0);
-    const st = cardIn(g, o, 960, 520, 64, 72); if (!st) return null;
+    const st = cardIn(g, o, 960, 520, 52, label ? 72 : 0); if (!st) return null;
     const from = o.from == null ? 1 : o.from, to = o.to == null ? 14 : o.to, t = o.t == null ? 1 : clamp(o.t), cur = from + (to - from) * t, idx = Math.min(to, Math.floor(cur)), frac = idx >= to ? 0 : cur - idx;
     const x0 = -cw / 2, y0 = -h / 2;
     cardShadow(g, () => rrP(g, x0, y0, cw, ch, 26), 14, 18);
@@ -5155,7 +5190,7 @@
     const rungs = o.rungs || [{ label: 'MUM', who: 'fb_mum', cross: 1 }, { label: 'BOSS', who: 'boss', cross: 1 }, { label: 'FRIEND', who: 'friend' }, { label: 'FREE SAMPLE', who: 'stranger', lit: 1 }];
     const n = rungs.length, LF = 60, sp = 214, w = Math.max(980, ...rungs.map(r => ycMeasure(g, r.label || '', LF, 1000) + 470)), h = n * sp + 120;
     const M0 = g.getTransform ? g.getTransform() : null;
-    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 540, LF, LF); if (!st) return null;
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 540, LF, 0); if (!st) return null;
     const x0 = -w / 2, y0 = -h / 2, slots = [];
     for (const sx of [-1, 1]) shape(g, () => rrP(g, sx * (w / 2 - 50) - 24, y0, 48, h, 14), '#B07446', LW.big, '#965E35', () => rectP(g, sx * (w / 2 - 50) + 8, y0, 20, h));
     rungs.forEach((r, i) => {
@@ -5219,8 +5254,9 @@
     shape(g, () => rrP(g, jx - JW / 2 + 26, top + 10, JW - 52, 40, 14), '#C9CED3', LW.frame, '#A9B0B8', () => rectP(g, jx - JW / 2 + 26, top + 34, JW - 52, 16));
     // the label
     const rows = label.split('\n'), lwid = Math.max(...rows.map(l => ycMeasure(g, l, 56, 1000))) + 60, lh = rows.length * 64 + 40;
-    shape(g, () => rrP(g, jx - lwid / 2, jy - lh / 2 + 40, lwid, lh, 12), '#FFF8EC', LW.small, '#EFE2CC', () => rectP(g, jx - lwid / 2, jy + lh / 2 + 20, lwid, 20));
-    rows.forEach((l, i) => ycText(g, l, jx, jy + 40 + (i - (rows.length - 1) / 2) * 64 + 2, 56, 1000, '#B9473F'));
+    const ly = jy - 90;
+    shape(g, () => rrP(g, jx - lwid / 2, ly - lh / 2, lwid, lh, 12), '#FFF8EC', LW.small, '#EFE2CC', () => rectP(g, jx - lwid / 2, ly + lh / 2 - 20, lwid, 20));
+    rows.forEach((l, i) => ycText(g, l, jx, ly + (i - (rows.length - 1) / 2) * 64 + 2, 56, 1000, '#B9473F'));
     if (o.comment) {   // a sample comment card beside the jar
       const cx0 = -w / 2, cy0 = -h / 2 + 40, chh = 150 + cl.length * 64;
       cardShadow(g, () => rrP(g, cx0, cy0, cmW, chh, 30), 12, 16);

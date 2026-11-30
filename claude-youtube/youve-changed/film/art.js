@@ -278,7 +278,7 @@
   ART.FOLDED = FOLDED;
   // does the Characters kit draw this option itself? (POV.FEATURES when it lists them; else its pose, holding or outfit tables; else
   // the option's name in POV.figure's source). Until it does, the adapter draws a stand-in (a silhouette, folded arms, a back view).
-  const OPT_SIGN = { silhouette: /\.silhouette\b/, back: /view\s*===?\s*['"]back['"]/, folded: /['"]folded['"]/, sweat: /\.sweat\b/, glow: /phoneGlow/ };
+  const OPT_SIGN = { silhouette: /\.silhouette\b/, back: /view\s*===?\s*['"]back['"]/, folded: /['"]folded['"]/, sweat: /\.sweat\b/, glow: /phoneGlow/, alpha: /opts\.alpha\b/ };
   ART.povHas = function (k) {
     const P = pov(); if (!P) return false;
     if (Array.isArray(P.FEATURES) && P.FEATURES.indexOf(k) >= 0) return true;
@@ -327,7 +327,9 @@
     const drawS = op.s * sScale;
     g.save();
     const toWorld = g.getTransform().inverse();
-    if (op.alpha != null) g.globalAlpha *= FILM.clamp(op.alpha, 0, 1);
+    // a fade: the kit draws the figure on its own layer (opts.alpha, no see-through overlaps) when it can, else a plain globalAlpha
+    const kitAlpha = op.alpha != null && !!P && ART.povHas('alpha');
+    if (op.alpha != null && !kitAlpha) g.globalAlpha *= FILM.clamp(op.alpha, 0, 1);
     let dx = op.dx || 0, dy = op.dy || 0;
     if (op.tremble) { const tr = FILM.tremble(t, op.tremble, SEED[who] || 3); dx += tr.dx; dy += tr.dy; }
     if (dx || dy) g.translate(dx, dy);
@@ -347,6 +349,7 @@
         turn: op.turn, nod: op.nod, holding: op.hold, tint: op.tint || null, shadow: op.shadow === false ? null : (op.shadow || (op.y < H + 40 ? 'rgba(140,70,20,0.18)' : null)),
         marks: op.marks, override: op.override, prop: op.prop, drawProp: op.drawProp, face: op.faceOver, mode: op.mode, seat: op.seat, view: op.view, stride: op.stride, lw: op.lw,
         seatAt: op.seatAt, thigh: op.thigh, q: op.q, t };
+      if (kitAlpha) po.alpha = FILM.clamp(op.alpha, 0, 1);
       if (age && kitAge) po.age = age;
       if (vr && age && kitAge && P.buildWho) { po.age = age; }
       for (const k in op) if (!OWN.has(k) && !(k in po)) po[k] = op[k];

@@ -736,5 +736,95 @@
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
   "how": "earshot sofa/sit (seed 11, take 2), 1.3 s",
   "dur_s": 1.3
+ },
+ "ring_once": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot phone/ring, its first 0.45 s: one ring (the library's trill cut short read 41 % 'a phone ringing', 37 % an alarm clock)",
+  "dur_s": 0.45
+ },
+ "pickup": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot switch/small: the phone grabbed and answered",
+  "dur_s": 0.36
+ },
+ "stomp_1": {
+  "source": "otm/step1 (as footsteps)",
+  "licence": "CC0",
+  "how": "One Too Many's step1, low-passed at 5.5 kHz, lowered 5 semitones (one heavy step)",
+  "dur_s": 0.227
+ },
+ "stomp_2": {
+  "source": "otm/step2 (as footsteps)",
+  "licence": "CC0",
+  "how": "One Too Many's step2, low-passed at 5.5 kHz, lowered 5 semitones (one heavy step)",
+  "dur_s": 0.269
+ },
+ "stomp_3": {
+  "source": "otm/step3 (as footsteps)",
+  "licence": "CC0",
+  "how": "One Too Many's step3, low-passed at 5.5 kHz, lowered 5 semitones (one heavy step)",
+  "dur_s": 0.276
+ },
+ "stomp_4": {
+  "source": "otm/step4 (as footsteps)",
+  "licence": "CC0",
+  "how": "One Too Many's step4, low-passed at 5.5 kHz, lowered 5 semitones (one heavy step)",
+  "dur_s": 0.227
+ },
+ "yawn": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot yawn/person (seed 11, take 2), 1.8 s",
+  "dur_s": 1.8
+ },
+ "drum_roll": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot drum/roll (a snare roll), 1.6 s",
+  "dur_s": 1.6
+ },
+ "throat_clear": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot cough/person (seed 11, take 2), 0.6 s, low-passed at 5 kHz: an \"ahem\" (take 1 read as a sneeze)",
+  "dur_s": 0.6
+ },
+ "chalk": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot pencil/write, 1.0 s: chalk writing on the board (a felt-tip read as a zipper last time)",
+  "dur_s": 1.0
+ },
+ "chalk_stroke": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot pencil/write, 0.2-0.55 s: one quick stroke",
+  "dur_s": 0.35
+ },
+ "chalk_x": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "two quick strokes of earshot pencil/write, 0.3 s apart: a chalk cross",
+  "dur_s": 0.7
+ },
+ "sad_note": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "harp C5 falling to G4 (earshot's real harp, VCSL CC0), 1.6 s",
+  "dur_s": 1.6
+ },
+ "tiny_cannon": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot cork/bottle (a hollow cork pop): the tiny cartoon war",
+  "dur_s": 0.772
+ },
+ "warm_chord": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "a harp strum of E-flat major (E-flat4 B-flat4 E-flat5 G5 B-flat5, 30 ms apart; earshot's real harp), 2.0 s",
+  "dur_s": 2.0
  }
 }

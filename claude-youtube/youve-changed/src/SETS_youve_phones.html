@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>SETS · You've Changed · Phone screens</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* YOU'VE CHANGED · Sets kit test page: the phone screens this video adds, three to a frame at scale 1 (the size they play at).
+   node tools/shoot.js src/SETS_youve_phones.html frames/SET_youve_phones.png 1920 1080 300      (group chat, last seen, status)
+   ?set=2 → frames/SET_youve_phones2.png (voice notes, flood, silent) · ?set=3 → frames/SET_youve_phones3.png (dm, flood early, silent off)
+   Query: ?o={...} merged into every phone · &bench=1 time 48 frames */
+function draw(g, o, q) {
+  const set = q.get('set') || '1', X = [330, 960, 1590];
+  const sets = {
+    1: [{ mode: 'chat', group: 'Family', topic: 'Topic: you', time: '9:14', messages: [{ who: 'Auntie', text: 'Has anybody called him?' }, { who: 'Uncle', text: 'He has changed o' }, { who: 'Mum', text: 'We are just worried' }, { who: 'Cousin', text: 'Who offended him?' }] },
+        { mode: 'lastSeen', contact: 'Cousin Tunde', lastSeen: 'last seen 2 weeks ago', messages: [{ text: 'Hey, you good?' }] },
+        { mode: 'status', from: 'Uncle', when: '2 min ago', text: 'Some people forget LOYALTY when they climb', highlight: 'loyalty', progress: 0.4 }],
+    2: [{ mode: 'voiceNotes', contact: 'Auntie', n: 3.6, playing: 0, t: 1.3 },
+        { mode: 'flood', time: '2:00', n: 9.5, buzz: 0.6, t: 0.31 },
+        { mode: 'silent', time: '10:30', k: 1 }],
+    3: [{ mode: 'dm', from: 'Kemi', text: 'I wish I could do that.', k: 1 },
+        { mode: 'flood', time: '2:00', n: 2.4 },
+        { mode: 'silent', time: '10:30', k: 0.35 }],
+  };
+  (sets[set] || sets[1]).forEach((p, i) => SETS.phoneScreen(g, Object.assign({ x: X[i], y: 540, bg: i === 0 ? undefined : false }, p, o)));
+  return null;
+}
+window.addEventListener('load', async () => {
+  const q = new URLSearchParams(location.search);
+  const g = POV.stage('#000'); await SETS.ready();
+  const o = Object.assign({ t: 0.3 }, JSON.parse(q.get('o') || '{}'));
+  if (q.get('bench')) {
+    const t0 = performance.now(); draw(g, o, q); const first = performance.now() - t0; const ms = [];
+    for (let i = 0; i < 48; i++) { g.setTransform(1, 0, 0, 1, 0, 0); const a = performance.now(); draw(g, Object.assign({}, o, { t: i / 24 }), q); g.getImageData(0, 0, 1, 1); ms.push(performance.now() - a); }
+    g.getImageData(0, 0, 1, 1);
+    window.BENCH = { first: +first.toFixed(1), mean: +(ms.reduce((s, v) => s + v, 0) / ms.length).toFixed(2), max: +Math.max(...ms).toFixed(2) };
+    window.FRAME_READY = true; return;
+  }
+  const S = draw(g, o, q);
+  if (S && S.anchors && q.get('anchors')) for (const k in S.anchors) { const a = S.anchors[k]; g.save(); g.fillStyle = '#E5534B'; g.beginPath(); g.arc(a.x, a.y, 8, 0, 6.283); g.fill(); g.font = '700 22px sans-serif'; g.fillStyle = '#1c1c1c'; g.fillText(k, a.x + 12, a.y - 6); g.restore(); }
+  window.FRAME_READY = true;
+});
+</script>

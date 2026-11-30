@@ -19,7 +19,7 @@
   };
   T.liked2 = T.liked - 0.3;
   const LABELS = ['QUICK ADJUSTERS', 'SULKERS', 'DISAPPEARERS', 'SECRET GROUP'];
-  const board = (c, lit, secret, reveal) => { YC.ground(c, 'sand'); YC.card(c, 'groupsBoard', { x: 960, y: 560, scale: 1.0, title: 'FOUR GROUPS', labels: LABELS, lit, secret, reveal: reveal || [1, 1, 1, 1], k: 1 }); };
+  const board = (c, lit, secret, reveal) => { YC.ground(c, 'sand'); YC.card(c, 'groupsBoard', { x: 960, y: 548, scale: 0.92, title: 'FOUR GROUPS', labels: LABELS, lit, secret, reveal: reveal || [1, 1, 1, 1], k: 1 }); };
   const ROOM = { tod: 'day' };
 
   FILM.seq({
@@ -62,7 +62,7 @@
           const t = c.t; c.set('street', { t }); const w = FILM.walk(t, T.andThen, T.three + 0.3, 760, 1900, { stride: 150 });
           YC.hero(c, { x: 330, y: 975, s: 1, face: 1, pose: 'shrug', expr: 'neutral', turn: 0.5, look: [1, 0], blinks: [T.andThen + 0.7] });
           const arms = { armR: { ik: [70, -160], bend: -1, ul: 0.9, hand: 'hold', flip: -1, hrot: 1.1 }, armL: { ik: [40, -150], bend: 1, ul: 0.9, hand: 'flat', flip: -1, hrot: 0.4 }, prop: null };
-          c.fig('neighbour', { x: w.x - 270, y: 975, s: 0.95, face: 1, pose: 'walk', walk: w.walk, override: arms, expr: 'neutral' });
+          c.fig('dad', { x: w.x - 270, y: 975, s: 0.95, face: 1, pose: 'walk', walk: w.walk, override: arms, expr: 'neutral' });
           c.fig('sulker', { x: w.x + 270, y: 975, s: 0.95, face: 1, pose: 'walk', walk: w.walk + 0.5, override: arms, expr: 'rude' });
           YC.sofaProp(c.g, w.x, 975 - 400, 0.95, 0.03 * Math.sin(t * 6));
         } },
@@ -97,7 +97,7 @@
       { at: T.secret, name: 'a silhouette in a warm doorway gives a small nod', in: { type: 'wipe', dir: 'right', color: '#FFD27A' }, push: { from: 1.0, to: 1.08, x: 960, y: 560 },
         draw(c) { const t = c.t; YC.doorway(c, { open: seg(t, T.secret, T.secret + 0.6), figure: { who: 'stranger', nod: FILM.nod(t, [T.group + 0.3], 0.6) * 0.8 } }); c.setFront('doorway', {}); } },
       { at: T.text, name: 'a private message: "I wish I could do that."', in: 'pop',
-        draw(c) { const t = c.t; YC.phone(c, 'dm', { from: 'Kemi', text: 'I wish I could do that.', k: YC.k(t, T.wish - 0.1, 0.35), messages: [{ who: 'Kemi', text: 'Saw how you said no.', k: YC.k(t, T.text + 0.3, 0.35) }] }); } },
+        draw(c) { const t = c.t; YC.phone(c, 'dm', { from: 'Kemi', text: 'I wish I could do that.', k: YC.k(t, T.wish - 0.1, 0.35), buzz: t > T.wish - 0.1 && t < T.wish + 0.4 ? 0.6 : 0 }); } },
       { at: T.your, name: 'the silhouette steps into the light: PERMISSION GRANTED', in: { type: 'wipe', dir: 'left', color: '#FFD27A' }, push: { from: 1.0, to: 1.08, x: 960, y: 520 },
         draw(c) {
           const t = c.t, rv = ease.inOutSine(seg(t, T.your + 0.3, T.permission + 0.2));

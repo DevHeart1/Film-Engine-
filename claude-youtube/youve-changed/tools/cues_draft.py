@@ -9,7 +9,7 @@ cues:[{seq,name,t,x,word,p}], silences:[{seq,t0,t1}], ducks:[{seq,t0,t1,level}]}
 the frame (0 left, 0.5 centre, 1 right). tools/build_mix.py reads out/cuesheet.json when it exists and this draft
 otherwise. Every time below is a phrase looked up in words.json near the time SEQUENCES.md gives (so a re-timed take
 re-times the draft), plus an offset in seconds. Whisper's word starts are good and its word ends run late, so the story's
-sounds that land in a pause carry after_speech in the sound map, which finds the pause in the narration itself. The
+sounds that land in a pause carry p.after_speech (build_mix.py moves them to the narration's own pause after the word). The
 music's variations and stop-downs are the sound map's timeline, not this file: here the music is one bed per chapter.
 """
 import json, os, re, subprocess
@@ -77,7 +77,7 @@ def main():
     add('stage_4', at('four gets everyone', 20.8))                               # stage 4 flashes red
 
     # Q02 the old you
-    add('ring_pickup', last_word('pick up on the first ring', 28.6), 0.6)        # one ring, answered at once
+    add('ring_pickup', last_word('pick up on the first ring', 28.6), 0.6, after_speech=0.6)        # one ring, answered at once
     add('clock_tick', at('Eleven at night', 31.9), 0.75)                         # the bedroom clock at 11:00
     add('dream_in', at('Were you sleeping', 33.5, 0.3), 0.6)                     # asleep, a dream bubble
     add('dream_waves', at('beach', 36.3), 0.62)                                  # the beach in the dream
@@ -92,41 +92,41 @@ def main():
     add('deflate', at('tired', 54.2), 0.5)                                       # he slumps
     add('tick_count', last_word('Seven words', 56.2, 0.45), 0.5, n=7, gap=0.13)  # seven small ticks
     add('sparkle', at("I can't do that", 57.9, -0.15), 0.5)                      # New You: upright, the sweat gone
-    add('freeze', at('Sorry', 59.46, 0.5))                                       # everything freezes
-    add('crickets', at('Sorry', 59.46, 0.55))                                    # crickets in the silence
+    add('freeze', at('Sorry', 59.46, 0.5))                                       # everything freezes after "Sorry."
+    add('crickets', at('Silence', 61.2, 0.15))                                   # "Silence." ... crickets
     add('curtains', at('show begins', 62.6, -0.1))                               # the theatre curtains open
 
     # Q03 stage 1: shock
-    add('stage_1', last_word('Stage 1', 64.1))                                   # the meter lights 1
-    add('gasp', last_word('Shock', 65.06), 0.7)                                  # the asker, jaw dropped
+    add('stage_1', last_word('Stage 1', 64.1), after_speech=0.6)                                   # the meter lights 1
+    add('gasp', last_word('Shock', 65.06), 0.7, after_speech=0.5)                                  # the asker, jaw dropped
     add('glitch', at('hack', 67.6), 0.35)                                        # a hacker skull over his phone
-    add('feature_chime', last_word('seen this feature', 72.6), 0.45)             # the NEW FEATURE pop-up
+    add('feature_chime', last_word('seen this feature', 72.6), 0.45, after_speech=0.6)             # the NEW FEATURE pop-up
     add('toggle_on', last_word('seen this feature', 72.6, 0.55), 0.45)           # the No toggle switches on
 
     # Q04 stage 2: guilt
-    add('stage_2', last_word('Stage two', 74.5))
+    add('stage_2', last_word('Stage two', 74.5), after_speech=0.6)
     add('spotlight', at('After everything', 76.3, -0.2), 0.62)                   # a spotlight on the guilt aunty
     add('swoon', at('chai', 78.7), 0.62)                                         # she sways, about to faint
     add('typing', at('search your memory', 82.2), 0.5, n=8)                      # the search bar typing
     add('loading', last_word('search your memory', 82.2, 0.3), 0.5)              # a loading bar
     add('found', at('one lift', 83.7), 0.5)                                      # one result
-    add('stamp', last_word('in 2016', 84.3), 0.55)                               # stamped 2016
+    add('stamp', last_word('in 2016', 84.3), 0.55, after_speech=0.6)                               # stamped 2016
     add('shrink', at('still feel guilty', 86.8), 0.5)                            # he shrinks anyway
     add('vibes', at('vibes', 89.1), 0.65)                                        # the VIBES meter in the red
     add('tray', at('not evidence', 89.6, 0.3), 0.35)                             # the empty evidence tray
 
     # Q05 stage 3: the committee
-    add('stage_3', last_word('Stage three', 91.3))
+    add('stage_3', last_word('Stage three', 91.3), after_speech=0.6)
     add('chat_flurry', at('group chat', 93.4), 0.5)                              # the family group chat, messages flying
     add('chairs', at('We are just worried', 96.2, -0.3), 0.4)                    # the committee at the table
     for k, x in enumerate((0.3, 0.5, 0.7)): add('glasses', at('counselor', 99.3, 0.2 * k), x)   # glasses on
     add('clipboard', at('counselor', 99.3, 0.7), 0.5)                            # clipboards up
-    add('snore', last_word('I sleep', 103.4), 0.5)                               # asleep, peaceful, a soft z
+    add('snore', last_word('I sleep', 103.4), 0.5, after_speech=0.8)                               # asleep, peaceful, a soft z
 
     # Q06 stage 4: the verdict
-    add('stage_4', last_word('stage four', 105.5))
+    add('stage_4', last_word('stage four', 105.5), after_speech=0.6)
     add('whoosh', at('The verdict', 106.6))                                      # the courtroom
-    add('gavel', last_word("You've changed", 108.1), 0.5)                        # the gavel
+    add('gavel', last_word("You've changed", 108.1), 0.5, after_speech=0.6)                        # the gavel
     add('unroll', at('reading your sentence', 110.4), 0.5)                       # a scroll unrolls
     add('freeze', at('But notice something', 112.2))                             # freeze, pull back
     add('rewind', at('Nobody said that', 113.8, -0.2))                           # the flashbacks
@@ -134,30 +134,30 @@ def main():
     add('phone_ring', at('answering calls', 117.3), 0.6)                         # calls at two in the morning
     add('whoosh_2', at('Only when you said no', 119.7, -0.1))                    # back to New You
     add('atm_beep', at('The ATM', 123.24, 0.1), 0.6)                             # the ATM's screen
-    add('power_down', last_word('went offline', 123.96), 0.6)                    # OUT OF SERVICE
+    add('power_down', last_word('went offline', 123.96), 0.6, after_speech=0.8)                    # OUT OF SERVICE
     add('groan', last_word('went offline', 123.96, 0.75), 0.45)                  # the family queue groans and slumps
 
     # Q07 what it means
     add('card_land', at('Let me translate', 127.9, 0.3), 0.5)                    # the TRANSLATE card
     for ph, nr in (('means', 130.3), ('means', 135.0), ('Means', 139.3)): add('flip', at(ph, nr), 0.6)   # each bubble flips to its meaning
     add('flip', at('changed the rules', 149.8, 0.4), 0.4)                        # the RULES board changes
-    add('memo', last_word('sent no memo', 151.0), 0.7)                           # the MEMO envelope in his outbox
+    add('memo', last_word('sent no memo', 151.0), 0.7, after_speech=0.6)                           # the MEMO envelope in his outbox
 
     # Q08 the four groups
     add('page_flip', at('Two weeks later', 156.7))                               # the calendar card
     for k, x in enumerate((0.2, 0.4, 0.6, 0.8)): add('card_land', at('four groups', 159.3, 0.22 * k), x)   # the board's four zones
     add('thumbs_up', last_word('the quick adjusters', 161.7, 0.3), 0.4)          # thumbs up
-    add('huff', last_word('the Sulkers', 166.3), 0.6)                            # back turned, arms folded
+    add('huff', last_word('the Sulkers', 166.3), 0.6, after_speech=0.6)                            # back turned, arms folded
     add('frost', at('Cold shoulder', 167.3, 0.3), 0.6)                           # frost on his shoulder
     add('notify', at('dramatic status', 168.6, 0.4), 0.5)                        # the status screen
-    add('sofa_scrape', last_word('move that sofa', 172.3), 0.6)                  # the sofa carried away
+    add('sofa_scrape', last_word('move that sofa', 172.3), 0.6, after_speech=0.6)                  # the sofa carried away
     add('fade_shimmer', at('the disappearers', 174.3), 0.4)                      # the cousin fading out
     add('last_seen', at('It stings', 175.8, -0.2), 0.6)                          # a "last seen" screen
     add('strings', at('attached', 179.1), 0.5)                                   # strings tied to the favours
-    add('stamp', last_word('you finally canceled', 184.2), 0.5)                  # SUBSCRIPTION CANCELLED
+    add('stamp', last_word('you finally canceled', 184.2), 0.5, after_speech=0.8)                  # SUBSCRIPTION CANCELLED
     add('door_creak', at('the secret group', 187.2), 0.7)                        # the doorway silhouette
     add('message', at('text you privately', 188.8), 0.6)                         # a private message
-    add('stamp_yes', last_word('gave somebody permission', 192.9), 0.5)          # PERMISSION GRANTED
+    add('stamp_yes', last_word('gave somebody permission', 192.9), 0.5, after_speech=0.8)          # PERMISSION GRANTED
     add('sparkle', last_word('gave somebody permission', 192.9, 0.9), 0.7)       # the silhouette steps into the light
 
     # Q09 yes, you changed
@@ -165,33 +165,33 @@ def main():
     add('strain', at('carry everything', 199.0), 0.4)                            # Old You bent under the pile
     add('pile_topple', at('growth looks like', 200.8), 0.4)                      # the pile falls away
     add('gasp', last_word('looks like betrayal', 201.4, 0.3), 0.65)              # the cameos gasp
-    add('paper_tear', last_word('the old deal', 203.1), 0.5)                     # THE OLD DEAL torn
+    add('paper_tear', last_word('the old deal', 203.1), 0.5, after_speech=0.6)                     # THE OLD DEAL torn
     add('update_chime', at('Update installed', 204.1, 0.4), 0.5)                 # UPDATE INSTALLED
-    add('lock', last_word('do not restart me', 206.0), 0.6)                      # the restart button locked
+    add('lock', last_word('do not restart me', 206.0), 0.6, after_speech=0.6)                      # the restart button locked
 
     # Q10 three steps
-    add('cloud', last_word('starting a war', 209.5), 0.5)                        # the tiny war puffed away
+    add('cloud', last_word('starting a war', 209.5), 0.5, after_speech=0.6)                        # the tiny war puffed away
     for k, x in enumerate((0.3, 0.5, 0.7)): add('card_land', at('Three steps', 210.6, 0.3 + 0.25 * k), x)
     for ph, nr in (('One. Start kind', 211.9), ('Two. Say the line', 215.1), ('Three, stop talking', 218.6)): add('whoosh_2', at(ph, nr))
     add('pop', at("I can't do that", 217.0), 0.55)                               # the speech bubble with the line
-    add('zip', last_word('stop talking', 219.6), 0.5)                            # he zips his mouth
+    add('zip', last_word('stop talking', 219.6), 0.5, after_speech=0.6)                            # he zips his mouth
     add('unroll', at('No essay', 222.1, 0.6), 0.5)                               # the apology scroll unrolls off the frame
-    add('crumple', last_word('paragraph apology', 223.8), 0.5)                   # and is crumpled
+    add('crumple', last_word('paragraph apology', 223.8), 0.5, after_speech=0.6)                   # and is crumpled
     add('pop', at('extra sentence', 225.5), 0.4); add('pop', at('invitation', 226.7), 0.6)   # bubbles become INVITATION cards
-    add('chairs', last_word('to negotiate', 227.4), 0.7)                         # the asker pulls up a negotiating chair
+    add('chairs', last_word('to negotiate', 227.4), 0.7, after_speech=0.6)                         # the asker pulls up a negotiating chair
     add('swell', at('gets louder', 230.2), 0.5)                                  # the volume meter rising
     add('button_mash', at('try it harder', 235.0), 0.65, n=5, gap=0.16)          # pressing the button harder and harder
     add('notif_flood', at('More calls', 236.2), 0.5)                             # calls, guilt and voice notes flood in
     add('loading', at('struggling to load', 242.1), 0.5)                         # the spinner stuck on OLD YOU
-    add('cross', last_word('Not your mother', 245.7), 0.4)                       # Mum crossed out
-    add('cross', last_word('Not your boss', 246.6), 0.6)                         # the boss crossed out
+    add('cross', last_word('Not your mother', 245.7), 0.4, after_speech=0.6)                       # Mum crossed out
+    add('cross', last_word('Not your boss', 246.6), 0.6, after_speech=0.6)                         # the boss crossed out
     add('pop', at('safest no', 248.3), 0.5)                                      # declining a free sample
 
     # Q11 one boundary
     add('line_draw', at('one boundary', 251.7, 0.3), 0.5)                        # one line on the ground
-    add('silent_click', last_word('on silent', 257.16), 0.5)                     # the phone flips to silent
+    add('silent_click', last_word('on silent', 257.16), 0.5, after_speech=0.6)                     # the phone flips to silent
     add('sofa_sit', last_word('on silent', 257.16, 0.75), 0.45)                  # he leans back on the sofa
-    add('sigh', last_word('say finally', 258.42), 0.45)                          # a contented sigh
+    add('sigh', last_word('say finally', 258.42), 0.45, after_speech=1.2)                          # a contented sigh
     add('pop', at('what is the funniest', 262.0), 0.6)                           # the comment bubble
     for k in range(3): add('jar', at('I am collecting them', 267.4, 0.35 * k), 0.6)   # comment cards into a jar
     add('pop', at('See you in the next one', 269.5, 0.4), 0.45, gain_db=-2)      # a wave

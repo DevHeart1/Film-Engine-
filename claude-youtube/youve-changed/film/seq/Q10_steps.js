@@ -68,14 +68,15 @@
       { at: T.every, name: 'each extra bubble flips into an INVITATION card; the asker pulls up a chair to negotiate', in: 'cut', push: { from: 1.0, to: 1.05, x: 1000, y: 520 },
         draw(c) {
           const t = c.t; c.set('home', ROOM);
-          YC.hero(c, { x: 430, y: 990, s: 1, face: 1, pose: 'explain', expr: 'worried', turn: 0.45, look: [1, -0.2], talk: [T.every, Wend('negotiate')], blinks: [T.every + 1.0] });
-          const ck = ease.outCubic(seg(t, T.invitation - 0.3, T.invitation + 0.4)), sit = t > T.negotiate - 0.1, cx = lerp(2100, 1460, ck);
-          YC.chair(c.g, cx + 30, 990, 1.0, -1);
-          c.fig('asker', sit ? { x: 1460, y: 990, seatAt: { x: 1440, y: 760 }, s: 1, face: -1, pose: 'sit', view: 'side', expr: 'smug', turn: 0.45, look: [1, 0] } : { x: cx + 140, y: 990, s: 1, face: -1, pose: 'walk', walk: ck * 3, expr: 'smug', turn: 0.4 });
+          YC.hero(c, { x: 330, y: 990, s: 0.95, face: 1, pose: 'explain', expr: 'worried', turn: 0.45, look: [1, -0.2], talk: [T.every, Wend('negotiate')], blinks: [T.every + 1.0] });
+          const ck = ease.outCubic(seg(t, T.invitation - 0.3, T.invitation + 0.4)), sit = t > T.negotiate - 0.1, cx = lerp(2160, 1640, ck);
+          YC.chair(c.g, cx + 30, 990, 0.95, -1);
+          c.fig('asker', sit ? { x: 1640, y: 990, seatAt: { x: 1620, y: 770 }, s: 0.95, face: -1, pose: 'sit', view: 'side', expr: 'smug', turn: 0.45, look: [1, 0] } : { x: cx + 140, y: 990, s: 0.95, face: -1, pose: 'walk', walk: ck * 3, expr: 'smug', turn: 0.4 });
           c.setFront('home', ROOM);
-          ['But...', 'And also...', "I'm so sorry..."].forEach((txt, i) => { const t0 = T.every + 0.3 + i * 0.6, tf = t0 + 0.6, x = 780 + i * 270, y = 200 + (i % 2) * 40;
+          // each extra sentence: a bubble in the space between them that flips into an INVITATION card, landing on the pile
+          ['But...', 'And also...', "I'm so sorry..."].forEach((txt, i) => { const t0 = T.every + 0.3 + i * 0.6, tf = t0 + 0.6, x = 960 + (i - 1) * 46, y = 400 + (i - 1) * 24, rot = (i - 1) * 0.07;
             const st = FILM.pop(t, t0, 0.28); if (!st.on) return; const k = seg(t, tf, tf + 0.3), sx = Math.max(0.03, Math.abs(Math.cos(k * Math.PI)));
-            GFX.at(c.g, x, y, { sx: st.sx * sx, sy: st.sy, a: st.a }, g => { if (k < 0.5) { GFX.bubble(g, 0, 0, 300, 140, { tail: [-60 - i * 60, 120] }); YC.lines(g, txt, 0, 0, 260, 48); } else YC.F.invitation(g, { x: 0, y: 0, scale: 0.55, k: 1 }); }); });
+            GFX.at(c.g, x, y, { sx: st.sx * sx, sy: st.sy, a: st.a, rot }, g => { if (k < 0.5) { GFX.bubble(g, 0, 0, 420, 170, { tail: [-260, 200] }); YC.lines(g, txt, 0, 0, 380, 56); } else YC.raw(g, 'invitation', { x: 0, y: 0, scale: 0.5, k: 1 }, t); }); });
         } },
       { at: T.warning, name: 'a volume meter rises, then falls on "quieter"', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05 },
         draw(c) { const t = c.t; YC.ground(c, 'peach'); const lv = ease.inOutSine(seg(t, T.warning + 0.2, T.louder + 0.6)) - 0.75 * ease.inOutSine(seg(t, T.quieter - 0.1, T.quieter + 0.7)); YC.card(c, 'volumeMeter', { x: 960, y: 560, scale: 1.1, level: lv + 0.04 * Math.sin(t * 20) * (lv > 0.5 ? 1 : 0), k: YC.k(t, T.warning, 0.4) }); } },
@@ -87,7 +88,7 @@
           const h = YC.hero(c, { x: 820, y: 990, s: 1, face: 1, expr: 'neutral', faceOver: { mouth: { k: 'smile', w: 0.2, c: 0.06 } }, turn: 0.4, look: [1, 0.1], blinks: [T.when + 0.6, T.harder + 0.4] });
           const hd = ART.head('hero', h), bx = hd.x + 10, by = hd.y + hd.r * 2.75;
           GFX.button(c.g, bx, by, 240, 104, 'YES', { color: '#5FAF6E', dim: 1, size: 60, press });
-          c.fig('asker', { x: 1110, y: 990, s: 1, face: -1, pose: 'point', expr: t > T.people ? 'angry' : 'sweet', turn: 0.3, look: [1, 0.3], dx: -26 * press, override: { armR: { ik: [205 + 30 * press, -232], bend: 1, ul: 1, fl: 1, hand: 'point', flip: -1 } } });
+          c.fig('asker', { x: 1110, y: 990, s: 1, face: -1, pose: 'point', expr: t > T.people ? 'angry' : 'sweet', turn: 0.3, look: [1, 0.3], dx: -26 * press, override: { armR: { ik: [150 + 34 * press, -80], bend: 1, ul: 1, fl: 1, hand: 'point', flip: -1 } } });
           c.setFront('home', ROOM);
         } },
       { at: T.more, name: 'the phone floods: calls, guilt, voice notes', in: 'pop',
@@ -104,10 +105,10 @@
       { at: T.small, name: 'a ladder of nos: YOUR MOTHER and YOUR BOSS crossed out, the bottom rung lit', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05 },
         draw(c) {
           const t = c.t; YC.ground(c, 'mint');
-          const rungs = [{ label: 'A FREE SAMPLE' }, { label: "A FRIEND'S FAVOUR" }, { label: 'YOUR BOSS', cross: seg(t, T.boss, T.boss + 0.35) }, { label: 'YOUR MOTHER', cross: seg(t, T.mother, T.mother + 0.35) }];
+          const rungs = [{ label: 'A FREE SAMPLE', who: 'stranger' }, { label: "A FRIEND'S FAVOUR", who: 'friend' }, { label: 'YOUR BOSS', who: 'boss', cross: seg(t, T.boss, T.boss + 0.35) }, { label: 'YOUR MOTHER', who: ART.resolve('mum') || 'fb_mum', cross: seg(t, T.mother, T.mother + 0.35) }];
           YC.card(c, 'noLadder', { x: 960, y: 550, scale: 1.0, rungs, hl: t > T.smallest ? 0 : null, k: YC.k(t, T.small, 0.4) });
-          // the faces beside their rungs (Mum, the Seven Days boss)
-          [['mum', 3], ['boss', 2]].forEach(([who, i]) => { const y = 550 + (820 / 2 - 80 - i * (700 / 4)) - 30; GFX.portrait(c, who, 960 + 430, y, 62, { expr: 'stern', bg: '#FFF1DC' }); });
+          // the faces beside their rungs (Mum, the Seven Days boss) when the stand-in ladder has no portrait slots
+          if (!YC.SK('noLadder')) [['mum', 3], ['boss', 2]].forEach(([who, i]) => { const y = 550 + (820 / 2 - 80 - i * (700 / 4)) - 30; GFX.portrait(c, who, 960 + 430, y, 62, { expr: 'stern', bg: '#FFF1DC' }); });
         } },
       { at: T.safest, name: 'the bottom rung: the stranger offers a free sample; the hero smiles and politely declines', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 520 },
         draw(c) {
