@@ -1,0 +1,118 @@
+"""Check every finished effect in audio/sfx/ with earshot: a forced choice against what it must be and what it could be
+mistaken for, plus its z against earshot's own 322 descriptions. One earshot process (tools/ears.py), models load once.
+
+  python3 tools/sfx_check.py      -> audio/sfx/check.json
+
+Pass rule (sound.md §4): the description beats every alternative and z >= 3, or holds >= 60 % of the choice and twice
+the best alternative. A fail is evidence, not a veto: the ear decides (see audio/README.md for the accepted ones).
+"""
+import json, os, re, subprocess, tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EARSHOT_PY = os.environ.get('EARSHOT_PY', '/home/user/leonxlnx/earshot/.venv/bin/python')
+CHECKS = {
+    'phone_buzz': ('a phone vibrating', ['an electric shaver', 'a bee buzzing', 'a car engine idling', 'a doorbell']),
+    'notify': ('a notification chime', ['a doorbell', 'glass breaking', 'a bird chirping', 'a gunshot']),
+    'pop': ('a bubble pop', ['a gunshot', 'a door knock', 'a water drop', 'a mouse click']),
+    'pop_2': ('a bubble pop', ['a gunshot', 'a door knock', 'a water drop', 'a mouse click']),
+    'pop_3': ('a bubble pop', ['a gunshot', 'a door knock', 'a water drop', 'a mouse click']),
+    'stamp': ('a heavy thud', ['a kick drum', 'a gunshot', 'glass breaking', 'a bell']),
+    'camera_shutter': ('a camera shutter', ['a gunshot', 'a stapler', 'typing on a keyboard', 'a door closing']),
+    'typing': ('typing on a phone', ['a clock ticking', 'typing on a keyboard', 'rain', 'footsteps']),
+    'send': ('a message sent sound', ['a whoosh', 'a snare hit', 'a laser zap', 'a door closing']),
+    'receive': ('a message received chime', ['a doorbell', 'glass breaking', 'a bird chirping', 'a phone ringing']),
+    'ding': ('a bell ding', ['a gong', 'glass breaking', 'a phone ringing', 'a car horn']),
+    'bulb': ('a magic sparkle chime', ['a doorbell', 'glass breaking', 'a wind chime', 'a phone ringing']),
+    'cloud': ('a soft whoosh', ['an explosion', 'a gunshot', 'a cough', 'a door closing']),
+    'whoosh': ('a whoosh', ['wind blowing', 'a car passing', 'an explosion', 'a sigh']),
+    'whoosh_2': ('a whoosh', ['wind blowing', 'a car passing', 'an explosion', 'a sigh']),
+    'footsteps': ('footsteps', ['a door knock', 'a clock ticking', 'a heartbeat', 'clapping']),
+    'run': ('a person running', ['a person walking', 'a horse galloping', 'a drum roll', 'clapping']),
+    'door': ('a door closing', ['a door knock', 'a gunshot', 'a drum hit', 'footsteps']),
+    'wrong': ('an error sound', ['a doorbell', 'a success chime', 'a car horn', 'a dog barking']),
+    'clang': ('a metal pan clang', ['a church bell', 'glass breaking', 'a gunshot', 'a door knock']),
+    'stomach_drop': ('a descending slide whistle', ['a rising tone', 'a car horn', 'a siren', 'a bird chirping']),
+    'wobble': ('a wobbly cartoon sound', ['a car engine', 'a siren', 'a dog growling', 'a phone ringing']),
+    'bird': ('a bird chirping', ['a phone ringing', 'a whistle', 'a squeaky door', 'a mouse squeaking']),
+    'battery_low': ('a low battery warning beep', ['a doorbell', 'a success chime', 'a car horn', 'a microwave beep']),
+    'swell': ('a rising whoosh', ['a falling whoosh', 'an explosion', 'wind blowing', 'a car passing']),
+    'rain': ('light rain', ['frying bacon', 'applause', 'a stream of water', 'static noise']),
+    'grow': ('a happy ascending chime', ['a descending tone', 'an error sound', 'a doorbell', 'a gong']),
+    'click': ('a button click', ['a gunshot', 'a door knock', 'a water drop', 'a bell']),
+    'dim': ('a descending blip', ['a rising blip', 'a doorbell', 'a gunshot', 'a bird chirping']),
+    'plate_slide': ('something sliding across a table', ['a door closing', 'footsteps', 'paper tearing', 'a whoosh']),
+    'pile_topple': ('a stack of papers falling over', ['an explosion', 'applause', 'a door closing', 'rain']),
+    'stamp_yes': ('a rubber stamp', ['a gunshot', 'a kick drum', 'a bell', 'a door knock']),
+    'card_land_1': ('a playing card slapped on a table', ['a gunshot', 'a hand clap', 'a door knock', 'a whip']),
+    'shout_no': ('a cartoon boing', ['an explosion', 'a gunshot', 'a car horn', 'a dog barking']),
+    # new for Firstborn
+    'baby_cry': ('a baby crying', ['a cat meowing', 'a baby laughing', 'a person screaming', 'a squeaky toy']),
+    'baby_cry_2': ('a baby crying', ['a cat meowing', 'a baby laughing', 'a person screaming', 'a squeaky toy']),
+    'sneeze': ('a person sneezing', ['a cough', 'a gunshot', 'a dog barking', 'a laugh']),
+    'phone_ring': ('a phone ringing', ['an alarm clock', 'a doorbell', 'a bicycle bell', 'a bird chirping']),
+    'ka_ching': ('a cash register ka-ching', ['a doorbell', 'a bicycle bell', 'a phone ringing', 'glass breaking']),
+    'credit_alert': ('a payment received notification chime', ['a doorbell', 'a phone ringing', 'an error sound', 'a gong']),
+    'gavel': ('a wooden gavel tapped on a table', ['a gunshot', 'a door knock', 'a hand clap', 'a drum hit']),
+    'gavel_1': ('a wooden gavel tapped on a table', ['a gunshot', 'a door knock', 'a hand clap', 'a drum hit']),
+    'coins': ('coins jingling', ['keys jingling', 'glass breaking', 'a bell', 'rain']),
+    'party_murmur': ('a crowd of people murmuring softly in a hall', ['people chanting', 'applause', 'rain', 'a crowd cheering', 'wind']),
+    'swoon': ('a dreamy descending harp glissando', ['a doorbell', 'a wind chime', 'glass breaking', 'an error sound']),
+    'sting_1': ('a short comedic musical sting', ['a doorbell', 'an error sound', 'a phone ringing', 'a success chime']),
+    'sting_2': ('a short comedic musical sting', ['a doorbell', 'an error sound', 'a phone ringing', 'a success chime']),
+    'siren': ('a toy siren', ['a doorbell', 'a phone ringing', 'a car horn', 'an alarm clock']),
+    'page_flip': ('a page turning', ['a whoosh', 'paper tearing', 'footsteps', 'wind blowing']),
+    'clap': ('a hand clap', ['a gunshot', 'a door knock', 'a snare hit', 'a book dropped']),
+    'applause': ('a small audience applauding', ['rain', 'frying bacon', 'static noise', 'a waterfall']),
+    'bank_bell': ('a desk bell ding', ['a doorbell', 'a phone ringing', 'a gong', 'glass breaking']),
+    'pot_lid': ('a metal pot lid clanking', ['a church bell', 'glass breaking', 'a gunshot', 'a door knock']),
+    'stir': ('a spoon stirring in a pot', ['a clock ticking', 'footsteps', 'typing on a keyboard', 'coins jingling']),
+    'thud': ('a book put down on a table', ['a gunshot', 'a kick drum', 'a door knock', 'a hand clap']),
+    'clock_tick': ('a clock ticking', ['footsteps', 'a door knock', 'typing on a keyboard', 'a heartbeat']),
+    'heartbeat': ('a heartbeat', ['a kick drum', 'footsteps', 'a door knock', 'a clock ticking']),
+    'receipt': ('paper tearing', ['a whoosh', 'a zipper', 'a gunshot', 'cloth tearing']),
+    'clink': ('a glass clink', ['a bell', 'a phone ringing', 'a doorbell', 'glass breaking']),
+    'crunch': ('a crunchy bite of a biscuit', ['footsteps on gravel', 'paper crumpling', 'a gunshot', 'rain']),
+    'snore': ('a person snoring', ['a dog growling', 'a pig grunting', 'a car engine', 'a cough']),
+    'snore_2': ('a person snoring', ['a dog growling', 'a pig grunting', 'a car engine', 'a cough']),
+    'gulp': ('a cartoon gulp swallow', ['a water drop', 'a bubble pop', 'a gunshot', 'a door knock']),
+    'water_slosh': ('water sloshing in a bucket', ['rain', 'a toilet flushing', 'footsteps', 'applause']),
+    'chatter': ('people chattering quietly', ['wind blowing', 'rain', 'applause', 'people chanting']),
+    'moth': ('small wings fluttering', ['a helicopter', 'a fan', 'applause', 'paper rustling']),
+    'sniff': ('a person sniffing', ['a sneeze', 'a cough', 'a gasp', 'wind blowing']),
+    'huff': ('a person huffing out a breath', ['wind blowing', 'a cough', 'a sneeze', 'a whoosh']),
+    'sigh': ('a person sighing', ['wind blowing', 'a cough', 'a person snoring', 'a whoosh']),
+    'strain': ('wood creaking under weight', ['a door creaking', 'a cat meowing', 'a violin', 'a squeaky toy']),
+    'lid_creak': ('a door creaking', ['a cat meowing', 'a violin', 'a squeaky toy', 'a bird chirping']),
+    'chairs': ('a chair dragged across the floor', ['a door creaking', 'an engine', 'a whoosh', 'thunder']),
+    'laugh': ('a person laughing', ['a baby crying', 'a dog barking', 'a crowd cheering', 'a person coughing']),
+    'baby_hmm': ('a baby', ['a squeaky toy', 'a cat meowing', 'a bird chirping', 'a dog whining']),
+    'lab_beep': ('an electronic beep', ['a doorbell', 'a success chime', 'a bird chirping', 'a phone ringing']),
+    'door_slam': ('a door slamming shut', ['a gunshot', 'a drum hit', 'a book dropped', 'a hand clap']),
+    'door_slam_2': ('a door slamming shut', ['a gunshot', 'a drum hit', 'a book dropped', 'a hand clap']),
+    'meter_1': ('a plucked string note', ['a doorbell', 'a phone ringing', 'a gunshot', 'a car horn']),
+    'meter_2': ('a plucked string note', ['a doorbell', 'a phone ringing', 'a gunshot', 'a car horn']),
+    'meter_3': ('a plucked string note', ['a doorbell', 'a phone ringing', 'a gunshot', 'a car horn']),
+}
+
+
+def main():
+    jobs = [{'key': k, 'op': 'match', 'path': os.path.join(ROOT, 'audio', 'sfx', k + '.flac'), 'query': q, 'alts': a}
+            for k, (q, a) in CHECKS.items() if os.path.exists(os.path.join(ROOT, 'audio', 'sfx', k + '.flac'))]
+    jf = tempfile.mktemp(suffix='.json'); rf = jf + '.out'; json.dump(jobs, open(jf, 'w'))
+    subprocess.run([EARSHOT_PY, os.path.join(ROOT, 'tools', 'ears.py'), jf, rf, '--threads', os.environ.get('EARSHOT_THREADS', '3')], check=True, capture_output=True)
+    res = json.load(open(rf)); os.remove(jf); os.remove(rf); out = {}
+    for k, r in res.items():
+        s = r.get('summary', ''); q, alts = CHECKS[k]
+        fc = dict((m.group(1), float(m.group(2).replace('<1', '0.5').replace('>99', '99.5'))) for m in
+                  re.finditer(r"'([^']+)' ([<>]?\d+)%", s[s.find('Forced choice'):s.find('It sounds')] if 'Forced choice' in s else ''))
+        mine = fc.get(q, 0.0); best_alt = max([v for kk, v in fc.items() if kk != q] or [0.0])
+        z = r.get('z') if r.get('z') is not None else float((re.search(r'z ([+-]?\d+\.\d)', s) or [0, 0])[1])
+        ok = (mine > best_alt and z >= 3) or (mine >= 60 and mine >= 2 * best_alt)
+        out[k] = {'query': q, 'alts': alts, 'verdict': r.get('verdict'), 'z': z, 'forced_choice_pct': mine, 'best_alt_pct': best_alt,
+                  'pass': bool(ok), 'summary': s}
+        print(f"{k:15s} {'PASS' if ok else 'fail'}  z {z:+.1f}  {mine:5.1f}% vs {best_alt:5.1f}%  ({q})")
+    json.dump(out, open(os.path.join(ROOT, 'audio', 'sfx', 'check.json'), 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()
