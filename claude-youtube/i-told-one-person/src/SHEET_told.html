@@ -1,0 +1,138 @@
+<!doctype html><meta charset="utf-8"><title>I Told One Person · kit additions</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* I TOLD ONE PERSON · CHARACTER KIT ADDITIONS (reference, not part of the video; labels allowed). 1920 x 6560.
+   Every addition on the cast member who uses it: the secret (POV.parcel: expressions, legs, suitcase, badge, grow, label, wave, thumb, open),
+   the bird (POV.bird), the ring (POV.ring), the crate, whisper, finger_lips, the line-up boards, the parcel carried (light and heavy),
+   thumb_ride, and the friend with fb_auntie2 in bed side by side (pose 'lie' and 'sit_up_bed' in the Sets kit's bedroom).
+   Rendered with: node tools/shoot.js src/SHEET_told.html frames/SHEET_told.png 1920 6560 900 */
+window.addEventListener('load', async () => {
+  const W = 1920, H = 6560;
+  document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const INK = '#1c1c1c', SH = '#E6E1D8', F = '"Inter", "Helvetica Neue", Arial, sans-serif';
+  const label = (txt, x, y, sub) => { g.fillStyle = INK; g.font = `800 ${txt.length > 15 ? 21 : 25}px ${F}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(txt, x, y);
+    if (sub) { g.fillStyle = '#6B6B6B'; g.font = `600 18px ${F}`; g.fillText(sub, x, y + 24); } };
+  const band = (y0, h, col, title) => { g.fillStyle = col; g.fillRect(0, y0, W, h); g.fillStyle = 'rgba(28,28,28,0.55)'; g.font = `800 22px ${F}`; g.textAlign = 'left'; g.fillText(title, 28, y0 + 38); };
+  const fig = (who, o) => POV.figure(g, who, Object.assign({ scale: 0.5, shadow: SH }, o));
+  const rect = (x, y, w, h, fill, lw) => { g.fillStyle = fill; g.fillRect(x, y, w, h); g.lineWidth = lw || 3.4; g.strokeStyle = INK; g.strokeRect(x, y, w, h); };
+
+  // ---- band 1: the secret's faces
+  let y0 = 0, base = 520;
+  band(y0, 620, '#FFFFFF', "THE SECRET: POV.parcel(g, x, y, scale, {expr}) · neutral, worried, sly, proud, shocked, happy (scale 1.5; (x, y) = the ground under it)");
+  ['neutral', 'worried', 'sly', 'proud', 'shocked', 'happy'].forEach((e, i) => { const x = 170 + i * 310; POV.parcel(g, x, base, 1.5, { expr: e, legs: true, shadow: SH }); label(e.toUpperCase(), x, base + 50, "expr '" + e + "'"); });
+
+  // ---- band 2: on the move
+  y0 = 620; base = y0 + 500;
+  band(y0, 620, '#F4EFE6', "LEGS: legs {phase, mode 'walk' | 'tiptoe' | 'stand' | 'sit'} (opts.phase drives them too) · facing -1 · suitcase (the back hand) · blink, look, mouth");
+  [0, 0.25, 0.5, 0.75].forEach((ph, i) => { const x = 110 + i * 175; POV.parcel(g, x, base, 1, { expr: 'neutral', legs: { phase: ph }, shadow: SH, look: [0.8, 0] }); label('WALK', x, base + 50, 'phase ' + ph); });
+  [0, 0.25, 0.5, 0.75].forEach((ph, i) => { const x = 850 + i * 200; POV.parcel(g, x, base, 1, { expr: 'sly', legs: { phase: ph, mode: 'tiptoe' }, suitcase: true, shadow: SH }); label('TIPTOE', x, base + 50, 'suitcase, phase ' + ph); });
+  { const x = 1690; POV.parcel(g, x, base, 1, { expr: 'happy', legs: { phase: 0.3 }, facing: -1, wave: 0.2, shadow: SH }); label('FACING -1', x, base + 50, 'walk + wave'); }
+  { const x = 1830; g.fillStyle = '#C98E5A'; g.fillRect(x - 70, base - 46, 140, 20); POV.parcel(g, x, base - 46, 0.8, { expr: 'sly', legs: { mode: 'sit' } }); label('SIT', x, base + 50, "mode 'sit'"); }
+
+  // ---- band 3: what it wears and carries
+  y0 = 1240; base = y0 + 500;
+  band(y0, 620, '#FFFFFF', "BADGE (a PROMOTED rosette, or badge: 'WORD') · LABEL (true or a short word) · WAVE (true / phase) · THUMB (thumbing a ride) · OPEN 0..1 · SQUASH -1..1 · BLINK");
+  POV.parcel(g, 150, base, 1.3, { expr: 'proud', legs: true, badge: true, shadow: SH }); label('PROMOTED', 150, base + 50, "badge: true, expr 'proud'");
+  POV.parcel(g, 430, base, 1.3, { expr: 'sly', legs: true, label: true, shadow: SH }); label('LABEL', 430, base + 50, 'label: true');
+  POV.parcel(g, 700, base, 1.3, { expr: 'neutral', legs: true, label: 'SECRET', shadow: SH }); label('LABEL', 700, base + 50, "label: 'SECRET'");
+  [0, 0.25].forEach((ph, i) => { const x = 950 + i * 210; POV.parcel(g, x, base, 1.1, { expr: 'happy', legs: true, wave: ph, shadow: SH }); label('WAVE', x, base + 50, 'wave: ' + ph); });
+  POV.parcel(g, 1390, base, 1.1, { expr: 'sly', legs: true, thumb: true, shadow: SH, look: [1, 0] }); label('THUMB', 1390, base + 50, 'thumb: true');
+  [0.5, 1].forEach((op, i) => { const x = 1590 + i * 190; POV.parcel(g, x, base, 1, { expr: 'shocked', open: op, shadow: SH, squash: i ? -0.4 : 0 }); label('OPEN', x, base + 50, 'open ' + op + (i ? ', squash -0.4' : '')); });
+
+  // ---- band 4: the secret changes in transit
+  y0 = 1860; base = y0 + 520;
+  band(y0, 640, '#F4EFE6', "GROW 0..1: the bits stuck on in transit, in order: a bow, a second box taped on, a tiny shop roof (shopText), a ring box · bits: ['bow','box','shop','ring'] picks them");
+  g.save(); g.setLineDash([2, 22]); g.lineWidth = 10; g.strokeStyle = '#C0504D'; g.beginPath(); g.moveTo(60, base - 20); g.lineTo(1880, base - 20); g.stroke(); g.restore();
+  [0, 0.2, 0.42, 0.66, 1].forEach((gr, i) => { const x = 150 + i * 330; POV.parcel(g, x, base, 1.25, { expr: ['neutral', 'sly', 'sly', 'proud', 'happy'][i], legs: { phase: i * 0.2 }, grow: gr, shopText: gr > 0.6 ? 'SHOP' : null, shadow: SH }); label('GROW ' + gr, x, base + 50, ['as sent', 'a bow', 'a second box', 'a shop roof', 'a ring box too'][i]); });
+  POV.parcel(g, 1810, base, 1.0, { expr: 'shocked', bits: ['ring'] }); label('BITS', 1810, base + 50, "bits: ['ring']");
+
+  // ---- band 5: the bird
+  y0 = 2500; base = y0 + 520;
+  band(y0, 640, '#FFFFFF', "THE BIRD: POV.bird(g, x, y, scale, {phase, flying, look, expr, blink, mouth, whistle, hop}) · \"Nobody. A bird.\"");
+  POV.bird(g, 120, base, 1.6, { shadow: SH }); label('INNOCENT', 120, base + 50, 'standing, scale 1.6');
+  POV.bird(g, 330, base, 1.6, { whistle: 0.45, shadow: SH }); label('WHISTLING', 330, base + 50, 'whistle: 0.45');
+  POV.bird(g, 540, base, 1.6, { expr: 'happy', mouth: 0.8, shadow: SH }); label('CHIRP', 540, base + 50, "expr 'happy', mouth 0.8");
+  POV.bird(g, 750, base, 1.6, { expr: 'surprised', look: [-0.8, 0], shadow: SH }); label('SURPRISED', 750, base + 50, 'look [-0.8, 0]');
+  [0, 0.25, 0.5, 0.75].forEach((ph, i) => { const x = 960 + i * 190; POV.bird(g, x, base, 1.5, { flying: true, phase: ph, shadow: SH }); label('FLAP', x, base + 50, 'flying, phase ' + ph); });
+  POV.bird(g, 1780, base, 1.5, { flying: true, phase: 0.1, facing: -1, whistle: 0.3, shadow: SH }); label('FLYING LEFT', 1780, base + 50, 'facing -1');
+
+  // ---- band 6: the ring, the crate, the supplier
+  y0 = 3140; base = y0 + 560;
+  band(y0, 680, '#F4EFE6', "POV.ring(g, x, y, s, {box, sparkle}) · holding 'crate' (a supplier's wooden crate; contents 'none') on fb_cousin1 · the ring and the shop popping out of the parcel");
+  POV.ring(g, 130, base - 160, 2.2, {}); label('RING', 130, base + 50, 'POV.ring, s 2.2');
+  POV.ring(g, 360, base - 150, 2.0, { box: true, sparkle: 0.5 }); label('RING BOX', 360, base + 50, 'box: true');
+  fig('fb_cousin1', { x: 640, y: base, holding: 'crate', expr: 'happy' }); label('THE SUPPLIER', 640, base + 50, "fb_cousin1, holding 'crate'");
+  fig('fb_cousin1', { x: 880, y: base, holding: 'crate', contents: 'none', expr: 'proud', facing: -1 }); label('EMPTY CRATE', 880, base + 50, "contents 'none', facing -1");
+  { const x = 1250; POV.parcel(g, x, base, 1.5, { expr: 'shocked', open: 1, shadow: SH });
+    POV.house(g, x + 20, base - 240, { s: 0.42, a: -0.08 }); POV.ring(g, x + 150, base - 300, 1.2, { box: true });
+    label('"AND YOU BOUGHT A SHOP"', x, base + 50, 'open: 1 + POV.house + POV.ring over it'); }
+  fig('fb_cousin1', { x: 1640, y: base, holding: 'crate', expr: 'sweet', pose: 'walk', phase: 0.2 }); label('WALKING IN', 1640, base + 50, 'walk + crate');
+
+  // ---- band 7: whisper, shh
+  y0 = 3820; base = y0 + 600;
+  band(y0, 720, '#FFFFFF', "WHISPER: pose 'whisper' (hand cupped by the mouth, leaning in; oneFinger) or holding 'whisper' over any pose · FINGER_LIPS: shh (pose or holding)");
+  fig('hero', { x: 160, y: base, pose: 'whisper', oneFinger: true, mouth: 0.35 }); fig('friend', { x: 380, y: base, facing: -1, expr: 'surprised', lookAt: [180, base - 300] });
+  label('"YOU TOLD ONE PERSON"', 270, base + 50, "hero: whisper, oneFinger · friend listening");
+  fig('friend', { x: 600, y: base, pose: 'whisper', expr: 'smug', mouth: 0.3 }); fig('fb_auntie2', { x: 810, y: base, facing: -1, expr: 'surprised', lookAt: [600, base - 300] });
+  label('"JUST SO YOU KNOW..."', 705, base + 50, 'friend: whisper · fb_auntie2');
+  fig('fb_auntie2', { x: 1010, y: base, pose: 'whisper', expr: 'smug' }); label('FB_AUNTIE2', 1010, base + 50, "whisper, expr 'smug'");
+  fig('hero', { x: 1220, y: base, pose: 'finger_lips' }); label('SHH', 1220, base + 50, "hero, pose 'finger_lips'");
+  { const mx = 1540, my = base - 470; rect(mx - 110, my - 30, 220, 300, '#CFE8F2', 6); g.save(); g.beginPath(); g.rect(mx - 107, my - 27, 214, 294); g.clip();
+    POV.figure(g, 'hero', { x: mx, y: base + 120, scale: 0.62, pose: 'finger_lips', facing: -1 }); g.restore();
+    g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.moveTo(mx - 90, my); g.lineTo(mx - 50, my); g.lineTo(mx - 100, my + 80); g.closePath(); g.fill();
+    label('THE MIRROR', mx, base + 50, 'finger_lips, facing -1, clipped'); }
+  fig('fb_cousin2', { x: 1800, y: base, pose: 'finger_lips', expr: 'gossip' }); label('FB_COUSIN2', 1800, base + 50, "finger_lips + expr 'gossip'");
+
+  // ---- band 8: the line-up
+  y0 = 4540; base = y0 + 640;
+  band(y0, 780, '#F4EFE6', "LINE-UP: holding 'number_board' with opts.number (boardText, boardScale) · expr 'innocent' · the board reads the right way round facing either way");
+  { const x0 = 140, x1 = 1780; g.fillStyle = '#E4E6EA'; g.fillRect(x0 - 60, y0 + 60, x1 - x0 + 120, base - y0 - 60);
+    for (let i = 0; i <= 8; i++) { const yy = base - i * 60; g.fillStyle = '#9AA1A8'; g.fillRect(x0 - 60, yy - 2, x1 - x0 + 120, 3); if (i) { g.fillStyle = '#6B7178'; g.font = `700 20px ${F}`; g.textAlign = 'left'; g.fillText(String(i), x0 - 52, yy - 8); } } }
+  [['friend', 1, 'innocent'], ['fb_auntie2', 2, 'innocent'], ['fb_cousin2', 3, 'worried'], ['fb_auntie', 4, 'innocent'], ['fb_mum', 5, 'sweet']].forEach(([who, n, e], i) => {
+    const x = 300 + i * 330; fig(who, { x, y: base, holding: 'number_board', number: n, expr: e, scale: 0.55, facing: i === 4 ? -1 : 1 }); label(who.toUpperCase(), x, base + 50, 'number ' + n + ", '" + e + "'" + (i === 4 ? ', facing -1' : ''));
+  });
+
+  // ---- band 9: carrying the secret, hitchhiking
+  y0 = 5320; base = y0 + 600;
+  band(y0, 700, '#FFFFFF', "HOLDING 'parcel': the secret in both arms (opts.parcel: its own options, parcelExpr) · heavy (true or 0..1) · walking with it · THUMB_RIDE: pose (phase bobs the arm)");
+  fig('hero', { x: 150, y: base, holding: 'parcel', heavy: true }); label('"IT IS HEAVY"', 150, base + 50, 'hero, heavy: true');
+  fig('hero', { x: 380, y: base, holding: 'parcel', heavy: 0.5, expr: 'worried', parcel: { expr: 'worried' } }); label('HEAVY 0.5', 380, base + 50, "expr 'worried', parcel worried");
+  fig('friend', { x: 610, y: base, holding: 'parcel', expr: 'proud', parcelExpr: 'sly' }); label('THE FRIEND', 610, base + 50, "light, parcelExpr 'sly'");
+  fig('fb_auntie2', { x: 830, y: base, holding: 'parcel', expr: 'smug', parcel: { expr: 'sly', badge: true } }); label('FB_AUNTIE2', 830, base + 50, 'parcel: {badge: true}');
+  fig('hero', { x: 1070, y: base, pose: 'walk', phase: 0.15, holding: 'parcel', expr: 'worried' }); label('WALKING', 1070, base + 50, 'walk + parcel');
+  fig('fb_mum', { x: 1300, y: base, holding: 'parcel', expr: 'happy', parcel: { grow: 1, expr: 'happy' }, facing: -1 }); label('DELIVERED', 1300, base + 50, 'parcel: {grow: 1}, facing -1');
+  fig('hero', { x: 1560, y: base, pose: 'thumb_ride' }); label('THUMB RIDE', 1560, base + 50, "hero, pose 'thumb_ride'");
+  fig('stranger', { x: 1800, y: base, pose: 'thumb_ride', facing: -1, phase: 0.25 }); label('THUMB RIDE', 1800, base + 50, 'stranger, facing -1');
+
+  // ---- band 10: two in bed, in the Sets kit's bedroom (half size)
+  y0 = 6020;
+  band(y0, 540, '#2A2633', '');
+  g.fillStyle = 'rgba(255,255,255,0.8)'; g.font = `800 22px ${F}`; g.textAlign = 'left'; g.fillText("TWO IN BED (kit/sets.js bedroom, half size): pose 'lie' side by side (the far one higher, a shifted copy of the duvet over her) · 'sit_up_bed', he whispers from behind (holding 'whisper'), the parcel on the duvet", 28, y0 + 38);
+  if (typeof SETS !== 'undefined' && SETS.bedroom) {
+    if (SETS.ready) await SETS.ready();
+    const tint = '#B9B4D6';
+    [[0, 'lie'], [960, 'up']].forEach(([dx, mode]) => {
+      g.save(); g.translate(dx, y0 + 52); g.scale(0.5, 0.5); g.beginPath(); g.rect(0, 0, 1920, 1080); g.clip();
+      const o = { tod: 'night', clock: '10:40', t: 0.3, phone: false }, A = SETS.bedroom(g, o).anchors;
+      // the far one is drawn first, higher (further back on the bed), with a copy of the duvet shifted up to cover her; then the near one and the duvet
+      const farDuvet = (dx, dy, extra) => { g.save(); g.beginPath(); g.rect(0, 0, 1345, 1080); g.clip(); g.translate(dx, dy); SETS.bedroomFront(g, Object.assign({ duvet: 1 }, o, extra)); g.restore(); };
+      if (mode === 'lie') {
+        POV.figure(g, 'fb_auntie2', { x: A.lie.x + 90, y: A.lie.y - 150, scale: A.lie.s * 0.96, facing: -1, pose: 'lie', expr: 'neutral', look: [-0.4, 0.5], tint });
+        farDuvet(130, -150, {});
+        POV.figure(g, 'friend', { x: A.lie.x, y: A.lie.y, scale: A.lie.s, facing: -1, pose: 'lie', expr: 'asleep', tint });
+        SETS.bedroomFront(g, Object.assign({ duvet: 1, hump: 0.8 }, o));
+      } else {   // he sits up behind her and leans in to whisper; the parcel on the duvet
+        POV.figure(g, 'friend', { x: A.sitUp.x - 70, y: A.sitUp.y - 84, scale: A.sitUp.s * 0.97, facing: 1, pose: 'sit_up_bed', holding: 'whisper', expr: 'smug', mouth: 0.3, tint });
+        farDuvet(-50, -84, { sitUp: true });
+        POV.figure(g, 'fb_auntie2', { x: A.sitUp.x + 140, y: A.sitUp.y, scale: A.sitUp.s, facing: 1, pose: 'sit_up_bed', expr: 'surprised', lookAt: [A.sitUp.x - 20, A.sitUp.y - 380], tint });
+        SETS.bedroomFront(g, Object.assign({ duvet: 1, sitUp: true }, o));
+        POV.parcel(g, A.sitUp.x + 400, A.sitUp.y - 26, 0.62, { expr: 'sly', tint, look: [-0.8, -0.3] });
+      }
+      g.restore();
+    });
+  }
+  window.FRAME_READY = true;
+});
+</script>

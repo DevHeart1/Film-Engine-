@@ -1,0 +1,104 @@
+/* Q06 · WHO IS THE VILLAIN? ("So who is the villain here?" to "So here is how to stop it")
+   A line-up wall: the friend, the spouse, the sister, the pastor's wife and Mum, each holding a number (a camera flash). "Nobody?":
+   each shrugs, innocent. A slow pan along the five, a halo popping over each in turn ("Nobody lied"). "Everyone just told one
+   person": the five in a row, each turning to whisper to the next, the parcel hopping along above them. "Every person believes they
+   are the last stop": each beside a little LAST STOP sign, quite sure. The street of houses: shutters and doors pop open one by one,
+   neighbours peeking out. The plot twist: a van marked EXPRESS, the parcel standing in its back doors; the doors shut and it zooms off,
+   the parcel waving from the back. */
+(function () {
+  'use strict';
+  const { W, Wend } = FILM.from(FILM.W('so who is the villain'));
+  const { seg, ease, lerp, clamp } = FILM;
+  const T = {
+    so: W('so who'), villain: W('villain'), here: W('here'), look: W('look at it'), lied: W('nobody lied'), said: W('nobody said'), spread: W('spread'), spreadEnd: Wend('spread this'),
+    everyone: W('everyone just told'), person: W('one person'), and: W('and that is the trick'), trick: W('trick'), every: W('every person'), believes: W('believes'), last: W('last stop'), stopEnd: Wend('last stop'),
+    but: W('but one person'), tells: W('tells'), five: W('five stops'), later: W('later'), whole: W('the whole street'), street: W('street'), knows: W('knows'), business: W('business'), businessEnd: Wend('business'),
+    plot: W('and the plot'), twist: W('twist'), your: W('your secret did'), leak: W('leak'), it: W('it was shipped'), shipped: W('shipped'), express: W('express'), end: FILM.W('so here is how'),
+  };
+  T.nobody = W('nobody', { after: T.here });
+  // the five who passed it on, left to right, in the order they told
+  const FIVE = ['friend', 'auntie2', 'cousin2', 'auntie', 'mum'];
+  const XS = [330, 645, 960, 1275, 1590];
+  const ground = (c, col, floor) => { YC.ground(c, col); const g = c.g; g.fillStyle = floor; g.fillRect(0, 900, 1920, 180); g.beginPath(); g.moveTo(0, 900); g.lineTo(1920, 900); g.lineWidth = 4; g.strokeStyle = '#1c1c1c'; g.stroke(); };
+  const lineup = (c, o) => {
+    const t = c.t; TOLD.card(c, 'lineup', {});
+    return FIVE.map((who, i) => TOLD.fig(c, who, Object.assign({ x: XS[i], y: 1000, s: 0.68, face: 1, hold: 'number_board', number: i + 1, expr: 'neutral', turn: 0, look: [0, 0], blinks: [T.so + 0.4 + i * 0.3] }, o ? o(i) : {})));
+  };
+  const NEIGHBOURS = ['fb_dad', 'fb_sister.grown', 'boss', 'fb_okafor_son', 'fb_brother.grown', 'coworker', 'fb_uncle2', 'fb_auntie3', 'stranger', 'fb_cousin1'];
+
+  FILM.seq({
+    id: 'Q06', title: 'Who is the villain?', chapter: 'Who is the villain?', from: T.so,
+    sound(S) {
+      S.bed('music', T.so, T.but, { mood: 'a mock-detective sting into the sly bed, then gentle and innocent for the halos' });
+      S.bed('music', T.but, T.end, { mood: 'the sly bed building: the whole street, then a cheeky drum roll and a zip-off' });
+      S.cue('camera_shutter', T.so + 0.05, { x: 960 }); S.cue('sting_1', T.villain, { x: 960 });
+      FIVE.forEach((w, i) => S.cue('shrug', T.nobody + i * 0.12, { x: XS[i] }));
+      FIVE.forEach((w, i) => S.cue('halo_ting', T.lied + 0.2 + i * 0.6, { x: XS[i] }));
+      [0, 1, 2, 3].forEach(i => S.cue('whisper', T.everyone + i * (T.trick + 0.5 - T.everyone) / 4, { x: XS[i] + 150 }));
+      FIVE.forEach((w, i) => S.cue('pop', T.every + 0.1 + i * 0.22, { x: XS[i] + 120 }));
+      S.cue('window_open', T.tells, { x: 600, n: 12, spread: T.businessEnd - T.tells }); S.cue('chatter', T.whole, { x: 960 });
+      S.cue('drum_roll', T.plot, { x: 960 }); S.cue('van_doors', T.shipped, { x: 900 }); S.cue('van_zoom', T.express, { x: 1400 });
+    },
+    shots: [
+      { at: T.so, name: 'a line-up wall: the friend, the spouse, the sister, the pastor\'s wife and Mum, each holding a number; a camera flash', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.05, x: 960, y: 540 },
+        draw(c) { const t = c.t; c.flash(FILM.flash(t, T.so + 0.05, 0.4) * 0.7); lineup(c, i => ({ expr: t > T.villain ? 'neutral' : 'surprised' })); } },
+      { at: T.nobody, name: '"Nobody? Look at it.": each one shrugs, innocent', in: 'cut', push: { from: 1.08, to: 1.14, x: 960, y: 520 },
+        draw(c) {
+          const t = c.t; lineup(c, i => { const k = t > T.nobody + i * 0.12; return k ? { hold: null, pose: 'shrug', expr: 'innocent', look: [0.4 * (i % 2 ? 1 : -1), -0.7] } : {}; });
+        } },
+      { at: T.lied, name: 'a slow pan along the five, a halo popping over each in turn ("Nobody lied")', in: 'cut',
+        draw(c) {
+          const t = c.t, u = seg(t, T.lied, T.spreadEnd + 0.4, 'inOutSine'); c.camera({ x: lerp(420, 1500, u), y: 520, zoom: 1.7 });
+          const figs = lineup(c, i => ({ expr: 'happy', blinks: [T.lied + 0.4 + i * 0.6] }));
+          figs.forEach((f, i) => { const hd = ART.head(null, f); TOLD.halo(c.g, hd.x, hd.y - hd.r - 34, hd.r * 0.75, seg(t, T.lied + 0.2 + i * 0.6, T.lied + 0.55 + i * 0.6)); });
+        } },
+      { at: T.everyone, name: '"Everyone just told one person": the five in a row, each turning to whisper to the next; the parcel hops along above them', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05, x: 960, y: 560 },
+        draw(c) {
+          const t = c.t; ground(c, 'peach', '#E8A06E'); const u = 4 * seg(t, T.everyone, T.trick + 0.5), k = Math.min(3, Math.floor(u));
+          const figs = FIVE.map((who, i) => { const tell = i === k && u < 4, hear = i === k + 1 && u < 4;
+            return TOLD.fig(c, who, { x: XS[i], y: 960, s: 0.66, face: 1, pose: tell ? 'whisper' : 'stand', expr: hear ? 'surprised' : tell ? 'smug' : i <= k ? 'happy' : 'neutral', turn: tell ? 0.6 : hear ? -0.4 : 0.2, look: tell ? [1, 0] : hear ? [-1, 0] : [0.3, 0], dx: tell ? 26 : 0 }); });
+          // the parcel hopping from head to head
+          const f = u - Math.floor(u), a = figs[Math.min(4, Math.floor(u))], b = figs[Math.min(4, Math.floor(u) + 1)];
+          if (a && a.A) { const ha = ART.head(null, a), hb = ART.head(null, b); const x = lerp(ha.x, hb.x, ease.inOutSine(f)), y = lerp(ha.y, hb.y, f) - ha.r - 40 - Math.sin(f * Math.PI) * 110;
+            TOLD.parcel(c.g, x, y, 0.55, { expr: 'happy', grow: 0.46, t }); }
+        } },
+      { at: T.every, name: '"Every person believes they are the last stop": each stands beside a little LAST STOP sign, quite sure', in: 'cut', push: { from: 1.02, to: 1.08, x: 960, y: 540 },
+        draw(c) {
+          const t = c.t; ground(c, 'sky', '#D9C9A6');
+          FIVE.forEach((who, i) => { const k = seg(t, T.every + 0.1 + i * 0.22, T.every + 0.45 + i * 0.22);
+            TOLD.card(c, 'busStop', { x: XS[i] + 125, y: 985, scale: 0.8, label: 'LAST STOP', k });
+            TOLD.fig(c, who, { x: XS[i] - 70, y: 990, s: 0.58, face: 1, pose: t > T.believes ? 'arms_folded' : 'stand', expr: t > T.last ? 'proud' : 'neutral', turn: 0.2, look: [0.6, -0.2], nod: t > T.last ? 0.12 : 0 }); });
+        } },
+      { at: T.but, name: 'the street of houses: shutters and doors pop open one by one, neighbours peeking out', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 960, y: 500 },
+        draw(c) {
+          const t = c.t, g = c.g, op = seg(t, T.tells - 0.2, T.businessEnd, 'inOutSine');
+          const r = TOLD.street(c, { windows: op, t });
+          let n = 0; for (const key of Object.keys(r.anchors || {}).filter(k => /^(win|door)\d/.test(k))) {
+            const a = r.anchors[key]; if (!a || !a.clip || !(a.k > 0.05)) { n++; continue; } const who = NEIGHBOURS[n++ % NEIGHBOURS.length];
+            g.save(); g.beginPath(); g.rect(a.clip.x, a.clip.y, a.clip.w, a.clip.h); g.clip();
+            c.fig(who, { x: a.x, y: a.y + (1 - a.k) * 60 * a.s, s: a.s, face: a.x < 960 ? 1 : -1, expr: n % 3 ? 'surprised' : 'smug', turn: 0.4, look: [1, 0.1], shadow: false, blinks: [t + 10] });
+            g.restore();
+          }
+          TOLD.streetFront(c, { windows: op, t });
+        } },
+      { at: T.plot, name: 'the plot twist: a van marked EXPRESS, the parcel standing proud in its open back doors', in: 'cut', push: { from: 1.0, to: 1.12, x: 760, y: 600 },
+        draw(c) {
+          const t = c.t; TOLD.street(c, { windows: 1, t }); TOLD.streetFront(c, { windows: 1, t });
+          c.reset(); const vx = 1100, vy = 1010, s = 1.0;
+          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, face: 1, doors: 1, spin: 0, label: 'EXPRESS' });
+          TOLD.parcel(c.g, vx - 470 * s, vy - 92 * s, 0.95, { expr: 'proud', grow: 1, badge: 'PROMOTED', wave: t > T.your ? (t * 1.6) % 1 : false, t });
+        } },
+      { at: T.it, name: '"It was shipped. Express.": the doors shut and the van zooms off, the parcel waving from the back', in: 'cut',
+        draw(c) {
+          const t = c.t; TOLD.street(c, { windows: 1, t }); TOLD.streetFront(c, { windows: 1, t });
+          c.reset(); const go = seg(t, T.express - 0.05, T.express + 0.9, 'inCubic'), vx = 1100 + go * 1700, vy = 1010, s = 1.0;
+          const doors = 1 - seg(t, T.shipped - 0.1, T.shipped + 0.25);
+          if (go > 0) GFX.speed(c.g, vx - 520, vy - 40, 360, 1, t);
+          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, face: 1, doors, spin: go * 40, label: 'EXPRESS' });
+          if (doors > 0.1) TOLD.parcel(c.g, vx - 470 * s, vy - 92 * s, 0.95, { expr: 'proud', grow: 1, badge: 'PROMOTED', t });
+          else TOLD.parcel(c.g, vx - 330 * s, vy - 400 * s, 0.7, { expr: 'happy', grow: 1, wave: (t * 2) % 1, t });
+          if (go > 0) { const g = c.g; g.save(); g.globalAlpha = 0.5 * (1 - go); for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(vx - 560 - i * 60, vy - 30 - i * 10, 30 + i * 12, 0, Math.PI * 2); g.fillStyle = '#E8DCC4'; g.fill(); } g.restore(); }
+        } },
+    ],
+  });
+})();

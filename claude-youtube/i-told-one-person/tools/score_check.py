@@ -2,7 +2,7 @@
 
   /home/user/leonxlnx/earshot/.venv/bin/python tools/score_check.py [T1 T3 ...]     -> audio/score/check.json
 
-You've Changed's copy of Firstborn's (from claude-film/long-distance/tools/score_check.py, with Seven Days of No's tuning fix). Per take (audio/score/T*.mp3): duration; tuning offset from
+I Told One Person's copy of You've Changed's (Firstborn's, from claude-film/long-distance/tools/score_check.py, with Seven Days of No's tuning fix; a church role added for the prayer group). Per take (audio/score/T*.mp3): duration; tuning offset from
 A440 in cents (librosa; tools/build_mix.py removes it via the bed's tune_cents); the strongest pitch class and a
 Krumhansl key estimate (the beds are moved into one key centre to crossfade cleanly; audio/score_plan.json key_centre); tempo; earshot's description and
 AudioSet tags (singing, speech, a choir or a drum kit would rule a take out); a forced choice against what the take's
@@ -21,6 +21,7 @@ WANT = {
     'main': 'warm, playful African highlife background music with a bright clean guitar, kalimba, marimba and a shaker',
     'steady': 'gentle, warm, steady fingerpicked acoustic guitar and kalimba, calm and reassuring',
     'end': 'warm, playful African highlife music with guitar and kalimba that ends on a final chord',
+    'church': 'warm, light church organ music with a gentle guitar and a tambourine, sweet and uplifting',
 }
 NOT = ['a pop song with vocals', 'a person singing', 'people chanting', 'a heavy drum beat', 'a choir singing',
        'an epic orchestral piece', 'dark, tense suspense music', 'electronic dance music']

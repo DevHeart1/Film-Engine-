@@ -1,0 +1,126 @@
+/* Q05 · THE SECRET CHANGES ("Destination everywhere" to "So who is the villain here?")
+   The map: from the church pin, arrows shoot out everywhere. A warning sign swings in. Back on the map the parcel walks the route,
+   and at every pin something sticks to it (a bow, a second box, a shop roof, a ring). Your phone rings: Mum. The split call: Mum,
+   sweet and probing, "My dear, I heard something"; you, "Mom, who told you?"; "Nobody. A bird.": a bird flutters across her panel,
+   innocent. Tracking update #4: OUT FOR DELIVERY, the parcel on a delivery scooter. Mum in her kitchen, the parcel on her counter:
+   "quit your job" a tick, "bought a shop" a shop pops out of the parcel, "marrying the supplier" a ring and then the supplier himself
+   with his crate. You, holding a tiny note: QUIT JOB. The map again, bedroom to church, the pieces landing. Tracking update #5:
+   DELIVERED, a red CONTENTS CHANGED stamp. */
+(function () {
+  'use strict';
+  const { W, Wend } = FILM.from(FILM.W('destination'));
+  const { seg, ease, lerp, clamp } = FILM;
+  const T = {
+    dest: W('destination'), everywhere: W('everywhere'), now: W('now here is'), part: W('part'), nobody: W('nobody warns'), warns: W('warns'),
+    the: W('the secret changes'), changes: W('changes'), travels: W('travels'), travelsEnd: Wend('travels'), your: W('your phone rings'), rings: W('rings'), mother: W('mother'),
+    my: W('my dear'), heard: W('heard something'), is: W('is it true'), trueEnd: Wend('is it true'), mom: W('mom'), toldEnd: Wend('who told you'),
+    tracking: W('tracking update'), out: W('out for delivery'), mother2: W('your mother continues'), iheard: W('i heard you quit'), quit: W('quit'), bought: W('bought'), shop: W('shop'),
+    marrying: W('marrying'), supplier: W('supplier'), supplierEnd: Wend('supplier'), wanted: W('you wanted'), plan: W('plan'), planEnd: Wend('plan'), somewhere: W('somewhere'),
+    bedroom: W('bedroom'), church: W('church'), husband: W('husband'), delivered: W('delivered'), contents: W('contents'), end: FILM.W('so who is the villain'),
+  };
+  T.nobody2 = W('nobody', { after: T.mom }); T.bird = W('bird', { after: T.mom }); T.birdEnd = Wend('bird', { after: T.mom }); T.a = W('a bird');
+  T.shop2 = W('shop', { after: T.somewhere }); T.tracking2 = W('tracking update', { after: T.husband }); T.changed = W('changed', { after: T.contents });
+  // the parcel's pieces as the story adds them (the kit's grow 0..1: bow 0.1, box 0.34, shop 0.58, ring 0.82)
+  const GROW = { bow: 0.22, box: 0.46, shop: 0.7, ring: 0.95 };
+  const mumOnPhone = (cc, o) => TOLD.fig(cc, 'mum', Object.assign({ x: 760, y: 985, s: 1, hold: 'phone_ear', expr: 'sweet' }, TOLD.CALL_L, o || {}));
+  const youOnPhone = (cc, o) => TOLD.you(cc, Object.assign({ x: 820, y: 990, s: 1, hold: 'phone_ear', expr: 'worried' }, TOLD.CALL_R, o || {}));
+
+  FILM.seq({
+    id: 'Q05', title: 'The secret changes', chapter: 'The secret changes', from: T.dest,
+    sound(S) {
+      S.bed('music', T.dest, T.wanted, { mood: 'the sly bed with a wobble: things going sideways' });
+      S.bed('music', T.wanted, T.end, { mood: 'the sly bed, a beat of deadpan under the note, then a build to the stamp' });
+      S.cue('whoosh', T.dest + 0.15, { x: 1450 }); S.cue('arrows_scatter', T.everywhere, { x: 1450 });
+      S.cue('sign_swing', T.now + 0.05, { x: 960 }); S.cue('alarm_soft', T.warns, { x: 960 });
+      S.cue('footsteps', T.the, { x: 700, n: 8 }); [1, 2, 3, 4].forEach(i => S.cue('grow', T.the + (T.travelsEnd + 0.8 - T.the) * (i + 0.15) / 5, { x: 600 + i * 260 }));
+      S.cue('mobile_ring', T.your, { x: 960 }); S.cue('pickup', T.my - 0.2, { x: 960 });
+      S.cue('bird', T.a + 0.05, { x: 700 }); S.cue('flutter', T.bird, { x: 500 });
+      S.cue('track_slide', T.tracking, { x: 1260 }); S.cue('scooter', T.tracking + 0.3, { x: 430 }); S.cue('track_ding', T.out, { x: 1260 });
+      S.cue('tick', T.quit, { x: 1000 }); S.cue('box_open', T.bought - 0.15, { x: 1300 }); S.cue('pop', T.shop, { x: 1150 }); S.cue('ring_sparkle', T.marrying + 0.1, { x: 1460 }); S.cue('boing', T.supplier + 0.1, { x: 1300 });
+      S.cue('paper', T.wanted + 0.1, { x: 1100 });
+      S.cue('grow', T.bedroom + 0.3, { x: 900 }); S.cue('grow', T.church + 0.3, { x: 1300 }); S.cue('pop', T.shop2, { x: 1300 }); S.cue('ring_sparkle', T.husband, { x: 1300 });
+      S.cue('track_slide', T.tracking2, { x: 1260 }); S.cue('track_ding', T.delivered, { x: 1260 }); S.cue('stamp', T.changed + 0.05, { x: 1280 });
+    },
+    shots: [
+      { at: T.dest, name: 'the map: from the church pin, arrows shoot out everywhere', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 1300, y: 640 },
+        draw(c) {
+          const t = c.t, m = TOLD.map(c, { t: 1, route: 1, arrows: seg(t, T.dest + 0.1, T.everywhere + 1.1), hl: 4, time: t });
+          const p = m.pins[4]; TOLD.parcel(c.g, p.x + 100, p.y + 10, 0.6 * m.zoom, { expr: 'happy', wave: (t * 1.6) % 1, grow: 0, t });
+        } },
+      { at: T.now, name: 'a warning sign swings in: the part nobody warns you about', in: 'cut', push: { from: 1.0, to: 1.06 },
+        draw(c) {
+          const t = c.t; YC.ground(c, 'sand'); const dy = FILM.slide(t, T.now, -900, 0.55, 'outBack');
+          TOLD.card(c, 'warningSign', { x: 960, y: 420 + dy, scale: 1.05, swing: 1, k: 1 });
+        } },
+      { at: T.the, name: 'the map: the parcel walks the route and at every pin something sticks to it', in: 'cut',
+        draw(c) {
+          const t = c.t, k = 4 * seg(t, T.the + 0.1, T.travelsEnd + 0.8), q = TOLD.mapAt(k);
+          const m = TOLD.map(c, { t: 1, route: 1, hl: Math.round(k), time: t, cam: { x: q.x, y: q.y - 80, zoom: 1.45 } }), p = m.walk(k);
+          const gr = k < 0.95 ? 0 : k < 1.95 ? GROW.bow : k < 2.95 ? GROW.box : k < 3.95 ? GROW.shop : GROW.ring;
+          TOLD.parcel(c.g, p.x, p.y + 10, 0.6 * m.zoom, { legs: true, phase: k * 4, expr: k > 2.95 ? 'worried' : 'happy', grow: gr, look: [1, 0], t });
+        } },
+      { at: T.your, name: 'your phone rings: Mum', in: 'cut',
+        draw(c) {
+          const t = c.t; c.impact(T.rings, 0.6, 6);
+          STAGE.phone(c, { mode: 'call', contact: 'Mum', status: 'incoming call', avatarColor: '#E2A33B', y: YC.phoneY(c), time: '7:12', t });
+        } },
+      { at: T.my, name: 'the split call: Mum, sweet and probing, "My dear, I heard something. Is it true?"; you, worried', in: 'cut',
+        draw(c) {
+          const t = c.t;
+          TOLD.call(c, (cc, r) => { STAGE.fit(cc, r, { x: 760, y: 560, zoom: 1.35 }); cc.set('mumKitchen', { t }); mumOnPhone(cc, { talk: [T.my, T.trueEnd], nod: FILM.nod(t, [T.heard, T.is]) * 0.4 }); },
+            (cc, r) => { STAGE.fit(cc, r, { x: 820, y: 560, zoom: 1.35 }); cc.set('home', { tod: 'evening', t }); youOnPhone(cc, { expr: t > T.is ? 'scared' : 'worried' }); },
+            { k: seg(t, T.my - 0.25, T.my + 0.35) });
+        } },
+      { at: T.mom, name: 'closer: "Mom, who told you?" "Nobody. A bird.": a bird flutters across her panel; Mum, innocent', in: 'cut',
+        draw(c) {
+          const t = c.t;
+          TOLD.call(c, (cc, r) => { STAGE.fit(cc, r, { x: 760, y: 440, zoom: 1.9 }); cc.set('mumKitchen', { t }); const inn = t > T.nobody2 - 0.1;
+            mumOnPhone(cc, { talk: [T.nobody2, T.birdEnd], expr: inn ? 'innocent' : 'sweet', look: inn ? [0.5, -0.8] : [-1, 0] });
+            const u = seg(t, T.a - 0.1, T.a + 1.5); if (u > 0 && u < 1) TOLD.bird(cc.g, lerp(1250, 250, u), 150 - Math.sin(u * Math.PI * 3) * 30, 1.1, { flying: true, phase: t * 5, face: -1, expr: 'innocent', look: [1, 0] }); },
+            (cc, r) => { STAGE.fit(cc, r, { x: 820, y: 440, zoom: 1.9 }); cc.set('home', { tod: 'evening', t }); youOnPhone(cc, { talk: [T.mom, T.toldEnd], expr: t > T.bird ? 'deadpan' : 'worried' }); });
+        } },
+      { at: T.tracking, name: 'tracking update #4: OUT FOR DELIVERY; the parcel rides a delivery scooter', in: 'cut', push: { from: 1.0, to: 1.04 },
+        draw(c) {
+          const t = c.t;
+          TOLD.track(c, { lit: 4, litAt: T.out, left(cc) {
+            const bob = Math.sin(t * 18) * 3, sc = TOLD.card(cc, 'scooter', { x: 440, y: 980 + bob, scale: 1.35, face: 1, spin: t * 14 }) || {};
+            const seat = sc.seat || [440 - 80, 980 - 236]; TOLD.parcel(cc.g, seat[0] + 10, seat[1] + bob, 1.3, { expr: 'happy', badge: 'PROMOTED', grow: GROW.box, t });
+            GFX.speed(cc.g, 110, 930, 360, 1, t);
+          } });
+        } },
+      { at: T.mother2, name: 'Mum in her kitchen, the parcel on her counter: "quit your job" a tick, "bought a shop" a shop pops out, "marrying the supplier" a ring, then the supplier', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.14, x: 1250, y: 480 },
+        draw(c) {
+          const t = c.t, g = c.g; c.set('mumKitchen', { t });
+          TOLD.fig(c, 'mum', { x: 480, y: 985, s: 1, face: 1, hold: 'phone_ear', expr: 'happy', turn: 0.4, look: [1, -0.1], talk: [T.iheard, T.supplierEnd], nod: FILM.nod(t, [T.quit, T.shop, T.supplier]) * 0.5 });
+          const px = 1300, py = 640, open = seg(t, T.bought - 0.25, T.bought + 0.05);
+          // the supplier rising out of the open parcel with his crate (clipped at the box's top edge), behind its front
+          const su = seg(t, T.supplier - 0.05, T.supplier + 0.45, 'outBack');
+          if (su > 0) { g.save(); g.beginPath(); g.rect(0, 0, 1920, py - 100); g.clip(); TOLD.fig(c, 'cousin', { x: px + 20, y: py + 520 - 540 * su, s: 0.7, face: -1, hold: 'crate', expr: 'happy', turn: 0.3, look: [1, 0] }); g.restore(); }
+          TOLD.parcel(g, px, py, 1.5, { expr: t > T.supplier ? 'shocked' : t > T.bought ? 'worried' : 'happy', open, look: [-1, -0.3], t });
+          const tick = FILM.pop(t, T.quit, 0.35); GFX.at(g, 1000, 300, tick, q => { q.beginPath(); q.arc(0, 0, 70, 0, Math.PI * 2); GFX.inked(q, '#5FAF6E', 6); q.lineCap = 'round'; q.lineJoin = 'round'; q.lineWidth = 18; q.strokeStyle = '#FFFFFF'; q.beginPath(); q.moveTo(-32, 0); q.lineTo(-8, 26); q.lineTo(34, -26); q.stroke(); });
+          const sh = seg(t, T.shop - 0.15, T.shop + 0.35, 'outBack'); if (sh > 0) TOLD.shopIcon(g, lerp(px, 1150, sh), lerp(py - 60, 470, sh), 0.25 + 0.45 * sh);
+          const rg = seg(t, T.marrying - 0.1, T.marrying + 0.35, 'outBack'); if (rg > 0) TOLD.ring(g, lerp(px, 1520, rg), lerp(py - 60, 300, rg), 0.3 + 0.6 * rg, { t, box: true });
+        } },
+      { at: T.wanted, name: 'you, holding a tiny note: QUIT JOB ("that was the whole plan")', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 460 },
+        draw(c) {
+          const t = c.t; c.camera({ x: 960, y: 470, zoom: 1.6 }); c.set('home', { tod: 'evening', t });
+          const shrug = t > T.plan - 0.2 && t < T.planEnd + 0.6;
+          const f = TOLD.you(c, { x: 860, y: 1000, s: 1, face: 1, pose: shrug ? 'shrug' : 'explain', expr: shrug ? 'deadpan' : 'flat', turn: 0.15, look: [0.2, 0.1], blinks: [T.wanted + 1.0, T.planEnd + 0.3] });
+          const hand = ART.hand('you', f), st = FILM.pop(t, T.wanted + 0.1, 0.35);
+          GFX.at(c.g, shrug ? 1240 : hand.x + 120, shrug ? 470 : hand.y - 150, st, q => TOLD.note(q, 0, 0, 0.8, 'QUIT JOB'));
+        } },
+      { at: T.somewhere, name: 'the map again: bedroom to church, the parcel picking up a shop and then a husband on the way', in: { type: 'wipe', dir: 'left' },
+        draw(c) {
+          const t = c.t, k = lerp(2, 4, seg(t, T.bedroom - 0.1, T.church + 0.6));
+          const m = TOLD.map(c, { t: 1, route: 1, hl: t > T.church ? 4 : t > T.bedroom ? 2 : null, time: t, cam: { x: lerp(1000, 1300, seg(t, T.somewhere, T.husband + 0.8)), y: 600, zoom: 1.4 } }), p = m.walk(k);
+          const gr = t > T.husband ? GROW.ring : t > T.shop2 - 0.05 ? GROW.shop : GROW.box;
+          TOLD.parcel(c.g, p.x, p.y + 10, 0.85 * m.zoom, { legs: true, phase: u * 3, expr: t > T.husband ? 'shocked' : 'worried', grow: gr, look: [1, -0.2], t });
+        } },
+      { at: T.tracking2, name: 'tracking update #5: DELIVERED, a red CONTENTS CHANGED stamp; the parcel with all its pieces', in: 'cut', push: { from: 1.0, to: 1.05 },
+        draw(c) {
+          const t = c.t; if (t > T.changed + 0.05) c.impact(T.changed + 0.05, 0.3, 10);
+          TOLD.track(c, { lit: 5, litAt: T.delivered, stamp: 'CONTENTS CHANGED', stampAt: T.changed, left(cc) { TOLD.parcel(cc.g, 420, 940, 1.9, { expr: t > T.changed ? 'shocked' : 'proud', grow: 1, badge: 'PROMOTED', t }); } });
+        } },
+    ],
+  });
+})();

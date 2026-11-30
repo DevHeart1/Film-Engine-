@@ -1,6 +1,6 @@
 """Build the captions and the chapter list from the narration's word times.
 
-  python3 tools/make_captions.py           -> publish/youve_changed.en.srt, publish/youve_changed.en.vtt,
+  python3 tools/make_captions.py           -> publish/i_told_one_person.en.srt, publish/i_told_one_person.en.vtt,
                                               publish/chapters.txt (and the chapter lines in publish/description.md)
   python3 tools/make_captions.py --check   -> the same checks, nothing written
 
@@ -10,8 +10,8 @@ then this.
 
 Whisper's artefacts are cleaned before matching: a word repeated where its windows overlapped (same word,
 starting before the previous one ends) is dropped, a split hyphenated word is joined, FIXES rewrites single
-words to the captions' spelling, and SPOKEN corrects what it misheard or wrote as figures (each checked by ear:
-Whisper medium.en and large-v3-turbo on the whole narration and on the spot). A SPOKEN entry whose heard words
+words to the captions' spelling, and SPOKEN corrects what it misheard or wrote as figures (each checked on the
+spot: Whisper medium.en and large-v3-turbo on clips, and a phoneme recogniser; see SPOKEN). A SPOKEN entry whose heard words
 are no longer in words.json (because vo_edit.py was fixed) is skipped with a note; one found more than once
 stops the tool.
 
@@ -33,7 +33,7 @@ WORDS = os.path.join(ROOT, 'audio', 'vo', 'words.json')
 NARRATION = os.path.join(ROOT, 'out', 'vo', 'narration.wav')
 PUB = os.path.join(ROOT, 'publish')
 TEXT = os.path.join(PUB, 'captions.txt')
-BASE = os.path.join(PUB, 'youve_changed.en')
+BASE = os.path.join(PUB, 'i_told_one_person.en')
 
 MIN_DUR = 1.2          # s, shortest caption
 MAX_LINE = 42          # characters per line
@@ -47,38 +47,45 @@ SNAP_LATER = 0.6       # s, the most it moves later (Whisper's starts run up to 
 END_HOLD = 0.4         # s, a caption stays this long after its last word when the next one is not due
 SILENT_DB, VOICE_DB = -50.0, -45.0   # dBFS per 10 ms; the take's floor is about -62, speech -10 to -30
 
-FIXES = [(r'^counselor', 'counsellor'),   # single words: British (Nigerian) spelling, as in captions.txt
-         (r'^canceled', 'cancelled')]
+FIXES = [(r'^traveled', 'travelled')]   # single words: British (Nigerian) spelling, as the series' captions
 
 # (what words.json has, what is said, times for the said words or None, how we know). With None, the times
 # carry over word for word when the counts match, else the heard span is shared out by length. The heard
-# words must occur exactly once.
+# words must occur exactly once. Checked on clips with Whisper medium.en and large-v3-turbo, scored against
+# candidate wordings (each model's log-probability of the text given the clip), and with a phoneme recogniser
+# (wav2vec2-lv-60-espeak-cv-ft): frame posteriors, and CTC scores of candidate phoneme strings.
 SPOKEN = [
-    ('Now, wahala, respect.', 'No wahala, respect.', None,
-     'small.en, medium.en and large-v3-turbo all write "Now," on the whole take; on the clip, offered both spellings '
-     'in the prompt, medium.en and large-v3-turbo both choose "No wahala" (Pidgin: no problem), as DECISIONS notes'),
-    ('Set like a judge', 'Said like a judge', None,
-     'all three models write "Set", even when offered "Said" (the final d is unreleased); the line is "Said like a '
-     'judge reading your sentence", as DECISIONS notes'),
-    ('Stage 1. Shock.', 'Stage one. Shock.', None, 'style: "Stage one", as "Stage two" and the rest'),
-    ('10 paragraph', 'ten-paragraph', None,
-     'style: numbers to ten in words (request number 17 and 2016 stay figures)'),
+    ('I wanna tell', 'I want to tell', None,
+     'phonemes "aɪ w ʌ n t ə": the t is spoken, so "want to", not "wanna"'),
+    ('so it is knockout.', 'so it does not go out.', None,
+     'small.en and medium.en write "so it is knockout" on the take, and both medium.en and large-v3-turbo write '
+     '"so it does knock out" on the clip 58.3-63.1. The phonemes are "s oʊ ɪ ɾ ɪ z n ɑː k aʊ t": a short "not" vowel, '
+     'a closure, then a k release (0.97) straight into "out". The narrator says "not" before a vowel six other times '
+     '("not even" x3, "not escape", "not leak") and always releases a t or a flap; the k here is the t of "not" '
+     'swallowed into the g of a clipped "go", and the flap after "it" carries the d of "does". "does not go out" also '
+     'outscores "doesn\'t go out" and "not out" with both Whisper models. The line is the spouse asking her sister to '
+     'keep it, as the friend asked: TO CONFIRM by ear with the author'),
+    ('1040 p .m.', '10:40 p.m.', None, 'figures: the time on the tracking card, as DECISIONS notes'),
+    ('Mom, who told you?', 'Mum, who told you?', None,
+     'Whisper spells it "Mom" (its prior: "Mom" outscores "Mum" in both models), but the vowel is the narrator\'s '
+     '"mother" vowel (ʌ 0.46, a 0.29, ɑː 0.07), not the ɑː of his "not" (0.64): he says "Mum"'),
+    ('steps. 1. Tell', 'steps. One. Tell', None, 'style: the steps in words, "One. Two. Three." (100% stays)'),
+    ('2. Before', 'Two. Before', None, 'style: as "One."'),
+    ('it. 3. If', 'it. Three. If', None, 'style: as "One."'),
 ]
 
 # (title, words the chapter starts on; searched after the previous chapter's start). First is always 0:00.
 # Titles from design/SEQUENCES.md; each starts on the floor of the second its first word's voice begins, so no
-# word is missed.
-CHAPTERS = [('You said no', None),
-            ('The old you', 'First meet the old you'),
-            ('Stage 1: shock', 'Stage one Shock'),
-            ('Stage 2: guilt', 'Stage two guilt'),
-            ('Stage 3: the committee', 'Stage three the committee'),
-            ('Stage 4: the verdict', 'And now stage four The verdict'),
-            ('What "you\'ve changed" means', 'So what does you\'ve changed really mean'),
-            ('The four groups', 'Two weeks later'),
-            ('Yes, you changed', 'So yes you changed'),
-            ('Three steps', 'Now how do you do it without starting a war'),
-            ('One boundary', 'So one boundary')]
+# word is missed. "The secret changes" starts on "Now here is the part" (81.5 s): "Destination everywhere"
+# (79.5 s) closes the church's tracking update, so it stays in the chapter before.
+CHAPTERS = [('Just one person', None),
+            ('How a secret travels', 'Let me show you how a secret travels'),
+            ('The bedroom', 'That night your friend is in the bedroom'),
+            ('The sister and the church', 'The spouse calls her sister'),
+            ('The secret changes', 'Now here is the part nobody warns you about'),
+            ('Who is the villain?', 'So who is the villain here'),
+            ('Three steps', 'So here is how to stop it'),
+            ('Six months later', 'Six months later')]
 
 
 def norm(s):

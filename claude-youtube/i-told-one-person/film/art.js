@@ -157,13 +157,19 @@
   const SEED = { hero: 1, boss: 2, friend: 3, mum: 4, coworker: 5, stranger: 6, dad: 7, sister: 8, brother: 10, auntie: 11, auntie2: 12, auntie3: 13, uncle: 14, uncle2: 15, cousin: 16, cousin2: 17, neighbour: 18,
     fb_mum: 4, fb_dad: 7, fb_sister: 8, fb_brother: 10, fb_auntie: 11, fb_auntie2: 12, fb_auntie3: 13, fb_uncle1: 14, fb_uncle2: 15, fb_cousin1: 16, fb_cousin2: 17, fb_okafor_son: 18,
     // You've Changed's roles
-    asker: 3, guilt: 13, adjuster: 5, adjuster2: 17, sulker: 15, disappearer: 16, secret: 6 };
+    asker: 3, guilt: 13, adjuster: 5, adjuster2: 17, sulker: 15, disappearer: 16, secret: 6,
+    // I Told One Person: "you" blinks as the hero does, whoever plays the role
+    you: 1, heroine: 1 };
   // a seed for any other id (dot-suffixed ids share their base's)
   const seedOf = who => SEED[who] || SEED[String(who).split('.')[0]] || (9 + (FILM.hashStr(String(who)) % 40));
   const EXPR_ALIAS = { beaming: 'happy', calm: 'neutral', honest: 'happy' };
   // the roles the sequences use -> the kit's ids: POV.ROLES[role] when the kit exports that map, else the first candidate that
   // POV.CAST has. 'mum' never resolves to POV.CAST.mum (that is Seven Days' mum, not this family's).
+  // ---- I TOLD ONE PERSON: "you" is a role. The author is choosing between the series hero and a woman counterpart (the kit's
+  // 'heroine', with hair variants as dot tokens, e.g. 'heroine.braids'). Swap this one line; every shot draws "you" through it.
+  ART.YOU = 'hero';
   ART.ROLES = {
+    you: null,   // resolved from ART.YOU in ART.resolve (the hero stands in while the kit lacks the chosen id)
     hero: ['hero'],
     mum: ['fb_mum', 'mama', 'mother'], dad: ['fb_dad', 'dad', 'papa'],
     sister: ['fb_sister', 'sister'], brother: ['fb_brother', 'brother'],
@@ -182,6 +188,11 @@
   const castHas = id => { const P = pov(); return !!(P && P.CAST && P.CAST[String(id).split('.')[0]]); };
   ART.resolve = function (role) {
     const P = pov(); if (!P) return null;
+    if (role === 'you' || String(role).startsWith('you.')) {
+      const rest = String(role).slice(3), want = String(ART.YOU || 'hero');
+      if (castHas(want)) return want + rest;
+      ART.placeholders.fig[want + ' (the hero stands in)'] = 1; return 'hero' + rest;
+    }
     if (String(role).includes('.')) { const [b, ...rest] = String(role).split('.'); const id = ART.resolve(b); return id ? [id].concat(rest).join('.') : null; }
     const R = P.ROLES || P.FAMILY; if (R && R[role] && castHas(R[role])) return R[role];
     const list = ART.ROLES[role]; if (!list) return castHas(role) && role !== 'mum' ? role : null;

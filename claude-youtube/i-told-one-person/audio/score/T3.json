@@ -1,0 +1,8 @@
+{
+ "id": "T3",
+ "role": "church",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental background music for a light, warm, funny scene at a small Sunday church meeting in a narrated video, about 75 seconds. A soft warm electric organ holding gentle, hymn-like chords, a bright clean highlife guitar picking lightly over it, a round bass, a soft shaker and a tambourine tapped gently on the off-beats; no drum kit. Around 92 BPM, warm, sweet and uplifting with a little knowing smile. Soft and steady, leaving room for a voice speaking over it: no lead melody, no big build. Purely instrumental: no vocals, no singing, no humming, no choir, no clapping. In E-flat major, in tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]\n[[B3]]\n[[D4]]"
+}

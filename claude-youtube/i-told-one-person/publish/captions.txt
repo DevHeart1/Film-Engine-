@@ -1,0 +1,99 @@
+# Caption text for i_told_one_person.en.srt and .vtt. Rebuild with: python3 tools/make_captions.py
+#
+# One caption per line, in spoken order; " / " forces the line break (otherwise lines over 42 characters
+# are broken automatically). The words must match the narration's words (audio/vo/words.json, after the
+# tool applies FIXES and SPOKEN, its list of corrections), ignoring case and punctuation: the tool takes each
+# caption's times from its words, so a re-timed narration re-times them. Changed words stop the tool with the
+# place to fix here.
+#
+# Style: one voice speaks everything, so there are no speaker names. The lines the narrator voices for a
+# character are in quotation marks: the uncle, "you", the friend, the spouse, the pastor's wife, Mum, and the
+# questions you ask yourself in the steps. The tracking updates are read like the card on screen, with a colon
+# after "Tracking update" and its field names. Typographic quotes and apostrophes are applied on output.
+# British (Nigerian) spelling, as the series: "travelled", "Mum". The steps are "One." "Two." "Three." in
+# words; "100%" and "10:40 p.m." stay figures.
+#
+# Corrected by ear (Whisper small.en heard otherwise; checked on clips with medium.en and large-v3-turbo and a
+# phoneme recogniser, see SPOKEN in the tool): "I want to tell" (not "wanna"), "so it does not go out" (not
+# "so it is knockout"; to confirm with the author), "10:40 p.m." (not "1040 p .m."), "Mum" (not "Mom").
+# "but but" at 73 s was a window-seam duplicate and is dropped in tools/vo_edit.py.
+
+You told only one person, / just one.
+It is nine in the morning.
+By six this evening, / your uncle will ask you,
+"So how's the business going?"
+And you do not have a business yet.
+Let me show you how a secret travels.
+You are thinking of quitting your job / to start something of your own.
+Nobody knows.
+You have not even told your mirror.
+But it is heavy, / so you call your best friend.
+"I want to tell you something. / Swear it stays with you."
+Your friend says, / "Are you even asking? I am a vault."
+Tracking update: package accepted. / Handler swears 100%.
+That night, your friend is in the bedroom / with their spouse,
+and they say five little words:
+"Just so you know, don't repeat it."
+"Just so you know." That is how / every secret leaves the building.
+It does not escape. It is promoted.
+Tracking update. / Transit hub: bedroom, 10:40 p.m.
+The spouse calls her sister.
+"I am only telling you / because you are my sister,
+so it does not go out."
+Her sister is in a prayer group.
+On Sunday, after service, / the pastor's wife says,
+"Let us remember one of our daughters.
+She is leaving her job. / Pray for her."
+You are not even there, / but you are being prayed for.
+Tracking update: departed / after church fellowship.
+Destination: everywhere.
+Now here is the part / nobody warns you about.
+The secret changes while it travels.
+Your phone rings. It is your mother.
+"My dear, I heard something. / Is it true?"
+"Mum, who told you?"
+"Nobody. A bird."
+Tracking update: out for delivery.
+Your mother continues, / "I heard you quit your job,
+and you bought a shop, / and you're marrying the supplier."
+You wanted to quit your job. / That was the whole plan.
+Somewhere between the bedroom / and the church,
+you got a shop and a husband.
+Tracking update: delivered.
+Contents changed in transit.
+So who is the villain here?
+Nobody? Look at it.
+Nobody lied.
+Nobody said, "Let me spread this."
+Everyone just told one person.
+And that is the trick.
+Every person believes / they are the last stop.
+But one person tells one person,
+and five stops later, / the whole street knows your business.
+And the plot twist.
+Your secret did not leak.
+It was shipped. Express.
+So here is how to stop it. Three steps.
+One. Tell results, not plans.
+A plan is gossip waiting for a ride.
+A result is news, / and news is yours to share.
+Two. Before you speak, ask yourself,
+"Would I be okay if this reached / everyone by tonight?"
+If the answer is no, / you already know what to do.
+Keep it.
+Three. If you really must tell someone,
+choose a person who has nothing to gain / and nothing to lose from it.
+And be careful with the one who says, / "I am a vault" too fast.
+Say it plainly: / "This stops with you."
+Then watch their face.
+Their face will tell you the truth / before their mouth does.
+Six months later, you are standing / at your own little shop.
+Your first customer walks in.
+You are calm.
+Nobody knew until you were ready.
+Tracking update. Status?
+Nothing to track.
+So tell me in the comments,
+what is the fastest your secret / has ever travelled?
+Mine did not even make it / to the end of this video.
+See you in the next one.

@@ -1,0 +1,43 @@
+{
+ "note": "I Told One Person's music (draft: takes only; beds are filled in after listening).",
+ "budget_requests": 8,
+ "key_centre": "E-flat major (C minor) at A = 440",
+ "takes": [
+  {
+   "id": "T1",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a warm, funny narrated video about a secret travelling from one person to the next, about 90 seconds. Light Afro-pop and West African highlife colour: a marimba playing a sly, sneaky, tiptoeing staccato figure, a plucked round bass walking softly under it, a bright clean electric guitar adding little cheeky highlife licks between its phrases, kalimba sparkles, a gentle shaker and a soft talking drum tapping lightly; no drum kit. Around 100 BPM, playful, sly and warm, a little mischievous, like someone sneaking past on tiptoe with a grin. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+   "why": "the secret's journey: the cold open, the friend and the vault, the bedroom (Q01-Q03)"
+  },
+  {
+   "id": "T2",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a cheeky, comic narrated video about news spreading through a family and a whole street, about 90 seconds. A bright clean electric guitar picking a bouncy, cheeky highlife pattern, a kalimba answering in short playful phrases, soft marimba, a round warm bass, a gentle shaker and a soft talking drum tapping lightly; no drum kit. Around 104 BPM, playful, knowing and warm, gently comic and a little sly, like a story passed from house to house with raised eyebrows. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+   "why": "a second sly bed in the same palette, so the journey does not loop one take: the secret changes, Mum's call and who is the villain (Q05-Q06)"
+  },
+  {
+   "id": "T3",
+   "role": "church",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a light, warm, funny scene at a small Sunday church meeting in a narrated video, about 75 seconds. A soft warm electric organ holding gentle, hymn-like chords, a bright clean highlife guitar picking lightly over it, a round bass, a soft shaker and a tambourine tapped gently on the off-beats; no drum kit. Around 92 BPM, warm, sweet and uplifting with a little knowing smile. Soft and steady, leaving room for a voice speaking over it: no lead melody, no big build. Purely instrumental: no vocals, no singing, no humming, no choir, no clapping. In E-flat major, in tune at A = 440.",
+   "why": "the prayer group (Q04, from \"Her sister is in a prayer group\" to \"Destination everywhere\"): a lighter church colour, no voices"
+  },
+  {
+   "id": "T4",
+   "role": "steady",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for the calm, kind, practical advice part of a narrated video, about 90 seconds. A gentle fingerpicked acoustic guitar with a warm West African lilt playing a steady, even pattern, a soft kalimba playing a simple warm melody, a few soft marimba notes, warm low bass notes, and a very soft shaker keeping a steady pulse. Around 86 BPM. Calm, warm, steady and reassuring, wise and hopeful, not sad, not dramatic. Soft and even all the way through, leaving room for a voice speaking over it: no build, no drop. Purely instrumental: no vocals, no singing, no humming, no choir, no drum kit. In E-flat major, in tune at A = 440.",
+   "why": "the three steps (Q07, 144.4-184.5 s): steadier, the same colour"
+  },
+  {
+   "id": "T5",
+   "role": "end",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental closing music for the end of a warm, funny narrated video, about 60 seconds. Light Afro-pop and highlife colour: a bright clean electric guitar picking a sweet pattern, kalimba and marimba, a round bass, a gentle shaker and a soft talking drum; no drum kit. Around 100 BPM, warm, satisfied and content, like opening your own little shop on a sunny morning. It grooves gently, then winds down and ends cleanly on a final held major chord that rings out and stops. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+   "why": "six months later (Q08) into the 8 s end screen: ends on its own final chord, ringing out by 214.5 s"
+  }
+ ],
+ "beds": {}
+}

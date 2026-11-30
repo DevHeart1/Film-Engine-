@@ -72,6 +72,38 @@
    Lying anchors add pillow (where the pillow goes under the head), pillowW, chest (a blanket's top edge), bed (the bed line), toes.
    carry_pile with the default pile adds pileTop. Props: POV.zzz(g, x, y, t, {s, dir, n, period, fill}) rising Zs (t in seconds),
    POV.pile(g, x, y, {w, phase}), POV.cash(g, x, y, {a, n, s}), POV.pen. Mouth kind 'sob' (a sorrowful O that still talks; 'wounded' uses it).
+
+   I TOLD ONE PERSON additions (all backward compatible; old sheets render pixel-identically; see src/SHEET_told.html, src/SHEET_heroine.html):
+   who: heroine (a woman "you", the hero's counterpart: the same head, face, line, proportions, teal zip hoodie, white trousers and teal
+     trainers; her own hair, lashes, small gold studs; every hero pose, holding, expression, the back view, lie, sit_up_bed, sweat, slouch).
+     Look variants by dot token or opts.variant: 'heroine.puffs' (two high puffs, the default), 'heroine.twists' (twists in a bun),
+     'heroine.wrap' (a mustard headwrap knotted at the side), 'heroine.cream' (the hero's skin tone); ages 'heroine.kid' / '.teen'.
+     Any CAST entry may carry variants: {token: partial character}. Character key added: studs (small ear studs).
+   POV.parcel(g, x, y, scale, opts) (or (g, x, y, {s, ...})): the secret, a cardboard parcel with a face (You've Changed's SMALL box made
+     cute). (x, y) = the ground under it (the box's bottom centre without legs; anchor:'center' = the box's middle). s = 1: the front is
+     160 x 134 px. opts: expr neutral | worried | sly | proud | shocked | happy (POV.PARCEL_EXPR; opts.face overrides parts), look [x, y],
+     blink, mouth (0..1 talks), facing 1|-1, legs (true | {phase, mode 'walk'|'tiptoe'|'stand'|'sit'}; opts.phase also drives them),
+     suitcase (in the back hand), badge (true = a PROMOTED rosette, or the rosette's word), label (true = a tracking sticker, or a short
+     word on it), wave (true or a phase: a little arm waving), thumb (a little arm thumbing a ride), grow 0..1 (bits stuck on in transit,
+     popping in order: bow 0.1, a second box taped on 0.34, a tiny shop roof 0.58 (shopText: its sign), a ring box 0.82), bits (['bow',
+     'box','shop','ring'] or {bow: 0..1, ...} instead of grow), open 0..1 (the flaps lift), squash -1..1, rot, shadow, tint, lw.
+     Returns canvas-space anchors: center, top, face, mouth, bottom, feet, handL, handR, w, bits.
+   POV.bird(g, x, y, scale, {phase (flap), flying, look, facing, blink, expr 'innocent'|'happy'|'surprised', mouth (the beak opens),
+     whistle (true or a phase: a note drifts up), hop, shadow, tint}): a small round songbird, "Nobody. A bird." (x, y) = the ground
+     under it, standing or flying; s = 1 is about 130 px long. Returns {body, head, beak, eye, feet}.
+   POV.ring(g, x, y, s, {box (in an open ring box), sparkle (a phase), a, tint}); (x, y) = the middle of the band.
+   Props: POV.numberBoard(g, x, y, {number, text, s}) (a line-up board; reads the right way round mirrored), POV.crate(g, x, y, {contents:
+     'produce' | 'none', s}) (a supplier's wooden crate). PROPS.parcel / bird / ring take the props' (g, x, y, opts) form too.
+   poses: whisper (the facing-side hand cupped beside the mouth, leaning in; opts.oneFinger: the other hand holds up one finger),
+     finger_lips (shh: the index finger upright across the lips; expr 'shh'), thumb_ride (thumbing a ride: the arm out toward the road,
+     thumb up, the other hand on the hip; phase bobs the arm; expr 'hopeful').
+   holding: whisper, finger_lips, thumb_ride (the arms of those poses over any pose: sit_up_bed + 'whisper' whispers in bed),
+     number_board (opts.number, boardText, boardScale: the board at the chest in both hands), parcel (the secret in both arms through
+     POV.parcel: opts.parcel = its own options, parcelExpr; opts.heavy true or 0..1: lower, knees giving, leaning back, strained face and
+     sweat unless expr is given; works walking too), crate (opts.contents).
+   expr: shh, hopeful, innocent ('who, me?': brows up, eyes up and away), gossip (eyes sparkling, a smirk).   hand shape: cup.
+   Two in bed: pose 'lie' works for any pair (friend + fb_auntie2 at the bedroom's anchors.lie: the far one drawn first, 90 px toward
+     the foot and 150 px higher, under a copy of the duvet shifted (130, -150)); 'sit_up_bed' + holding 'whisper' from behind. SHEET_told, last band.
    POV.FEATURES lists what the kit supports (who, poses, holdings, arms, views, expressions, hands, props, anchors, opts); POV.supports(kind, name). */
 (function (global) {
   'use strict';
@@ -477,6 +509,7 @@
     if (ch.hat) hat(g, ch, F);
     if (ch.earrings) earrings(g, ch.earrings, F);
     if (ch.hoops) hoops(g, ch.hoops, F);
+    if (ch.studs) studs(g, ch.studs, F);
     brows(g, 100, o, F, E, G);
     if (ch.glasses === 'cat') catGlasses(g, F, G, ch.glassesC); else if (ch.glasses) glasses(g, F, G);
     if (o.headset) headset(g, F, G);
@@ -1335,14 +1368,16 @@
   function buildWho(who, opts) {
     if (typeof who !== 'string') return { ch: who || CAST.hero, AG: null };
     const parts = who.split('.'), base = CAST[WHO_ALIAS[parts[0]] || parts[0]] || CAST.hero;
-    let age = null, outfit = null, bag = null, young = false, headset = false;
-    parts.slice(1).forEach(tk => { if (AGE_KIND[tk] || (base.ages && base.ages[tk])) age = tk; else if (OUTFITS[tk]) outfit = tk; else if (tk === 'bag' || tk === 'schoolbag') bag = 'school'; else if (tk === 'young') young = true; else if (tk === 'headset') headset = true; });
+    let age = null, outfit = null, bag = null, young = false, headset = false; const vars = [];
+    parts.slice(1).forEach(tk => { if (AGE_KIND[tk] || (base.ages && base.ages[tk])) age = tk; else if (OUTFITS[tk]) outfit = tk; else if (tk === 'bag' || tk === 'schoolbag') bag = 'school'; else if (tk === 'young') young = true; else if (tk === 'headset') headset = true; else if (base.variants && base.variants[tk]) vars.push(tk); });
+    if (opts.variant && base.variants) [].concat(opts.variant).forEach(v => { if (base.variants[v]) vars.push(v); });   // a look variant (the heroine's hair: 'heroine.twists' or opts.variant)
     age = opts.age || age || base.age || 'adult'; outfit = opts.outfit || outfit; bag = opts.bag || bag; young = opts.young != null ? !!opts.young : young;
     let entry = base.ages && base.ages[age], kind = entry && entry.kind;
     if (!entry && base.ages) { const syn = AGE_SYN[AGE_KIND[age]] || []; for (const k of syn) if (base.ages[k]) { entry = base.ages[k]; break; } }
     kind = (entry && entry.kind) || AGE_KIND[age] || 'adult';
     let ch = base;
     if (entry && Object.keys(entry).some(k => k !== 'kind')) { ch = Object.assign({}, base, entry); delete ch.kind; }
+    if (vars.length) ch = Object.assign({}, ch, ...vars.map(v => base.variants[v]));
     if (young && base.young) ch = Object.assign({}, ch, base.young, { young: true });   // the parents as they were (the flashback)
     if (outfit && OUTFITS[outfit]) ch = OUTFITS[outfit](ch);
     const AG = AGES[kind] || null;
@@ -2312,6 +2347,7 @@
     if (ch.hat) hat(g, ch, F);
     if (ch.earrings) earrings(g, ch.earrings, F);
     if (ch.hoops) hoops(g, ch.hoops, F);
+    if (ch.studs) studs(g, ch.studs, F);
     if (k && HAIR_BACK_OVER[k]) HAIR_BACK_OVER[k](g, hr, F, ch);
     if (o.headset) { const band = quadPts([-106, -8], [0, -158], [106, -8], 16); strokeP(g, P(band, false), 13 + F.lw * 2); strokeP(g, P(band, false), 13, F.c(C.headset)); [-1, 1].forEach(s => fs(g, rrect(s * 104 - 15, -16, 30, 50, 12), F.c(C.headsetCup), F.lw)); }
     if (o.sweat > 0) sweatDrops(g, F, { fx: 0 }, o.sweat, o.sweatPhase, 3);
@@ -2515,11 +2551,467 @@
       armR: { ik: [104, -196], bend: 1, ul: 0.95, fl: 0.85, hand: 'stop', flip: -1 } }, STAND_LEGS),
   });
 
+  // ================================================================ I TOLD ONE PERSON additions (2026-11): the secret (a parcel with a face), the bird,
+  // the ring, whisper / shh / line-up / hitchhiking, the parcel and the crate carried, and 'heroine' (a woman "you", the hero's counterpart).
+  // Old ids, poses, options and props draw exactly as before.
+  Object.assign(C, {
+    parcelLeg: '#7A5C43', parcelShoe: '#3D3F48', parcelIn: '#7E5638', parcelBlush: '#E58E73',
+    suitcase: '#7B5EA7', suitcaseSh: '#664D8C', suitcaseBand: '#F4BF54', rosette: '#3E78C4', rosetteSh: '#2F62A6', ribbon: '#E5534B', ribbonSh: '#C0423B',
+    awningW: '#FFF8EC', ringBox: '#8E3B5E', ringBoxSh: '#74304C', ringBoxIn: '#F3DDE6', gem: '#DDF5FF', gemSh: '#9FD3EE', labelPaper: '#FFFDF6', stamp: '#C0364A',
+    board: '#2F3138', boardSh: '#25272D', bird: '#7FB3D5', birdSh: '#6497C2', birdBelly: '#F6E7C8', beak: '#F2B134', beakSh: '#D99A22',
+    crateGap: '#6E4529', fruitOrange: '#F29A3A', fruitRed: '#E5534B', leafGreen: '#6FA35A',
+    herSkin: '#BD8A63', herHair: '#2A201C', herHairHi: '#5A4A42', herWrap: '#EFAE3C', herWrapSh: '#D6952B', herWrapHi: '#F8CB6A', herWrapDot: '#FFF6E2',
+  });
+  const easeBack = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.70158 * Math.pow(k - 1, 3) + 1.70158 * Math.pow(k - 1, 2);
+  const mirrored = g => { const m = g.getTransform(); return m.a * m.d - m.b * m.c < 0; };
+  // text that stays readable when the drawing is mirrored (a label, a badge, a number board)
+  function readText(g, s, x, y, size, col, weight, maxW) {
+    g.save(); g.translate(x, y); if (mirrored(g)) g.scale(-1, 1);
+    g.font = `${weight || 900} ${size}px "Inter", "Helvetica Neue", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const w = g.measureText(s).width; if (maxW && w > maxW) g.scale(maxW / w, 1);
+    g.fillStyle = col; g.fillText(s, 0, 0); g.restore();
+  }
+
+  // ---- the secret: a cardboard parcel with a face (You've Changed's SMALL problem box made small, cute and sly)
+  // parcel space: origin at the bottom centre of the front face, y up negative; s = 1: the front is 160 x 134, the top and the side
+  // in oblique (30, -22). The face: two ink bean eyes with a glint (lids for sly), the kit's brows and mouths.
+  const PCL = { w: 80, h: 134, dx: 30, dy: -22, r: 11, eyeY: -78, eyeX: 31, R: 80 };
+  const PARCEL_EXPR = {
+    neutral: { eyes: 'bean', brows: { lift: 0, tilt: 0, arch: 0.26 }, mouth: { k: 'smile', w: 0.24, c: 0.1 }, blush: 0.55 },
+    worried: { eyes: 'bean', er: 1.08, look: [0, -0.25], brows: { lift: 0.07, tilt: 0.22, arch: 0.05 }, mouth: { k: 'wavy', w: 0.17 }, sweat: 1, blush: 0 },
+    sly: { eyes: 'bean', lid: 0.5, lidTilt: -0.22, look: [0.8, 0.15], browL: { lift: 0.13, tilt: 0, arch: 0.36 }, browR: { lift: -0.03, tilt: -0.12, arch: 0.06 }, mouth: { k: 'smirk', w: 0.21 }, blush: 0.45 },
+    proud: { eyes: 'closed', brows: { lift: 0.13, tilt: -0.03, arch: 0.32 }, mouth: { k: 'smile', w: 0.3, c: 0.15 }, blush: 0.95, chin: 1 },
+    shocked: { eyes: 'white', er: 1.22, brows: { lift: 0.24, tilt: 0.06, arch: 0.36 }, mouth: { k: 'o', w: 0.13, h: 0.17 }, blush: 0 },
+    happy: { eyes: 'happy', brows: { lift: 0.08, tilt: 0, arch: 0.34 }, mouth: { k: 'grin', w: 0.3 }, blush: 1 },
+  };
+  // the bits stuck on in transit, in the order they arrive as grow goes 0 -> 1 (each pops in over 0.12)
+  const PARCEL_BITS = [['bow', 0.1], ['box', 0.34], ['shop', 0.58], ['ring', 0.82]];
+  function parcelBits(o) {
+    const out = {}, gr = o.grow == null ? 0 : clamp(+o.grow || 0, 0, 1);
+    PARCEL_BITS.forEach(([k, t0]) => { out[k] = clamp((gr - t0) / 0.12, 0, 1); });
+    if (o.bits) { if (Array.isArray(o.bits)) o.bits.forEach(k => { out[k] = 1; }); else Object.assign(out, o.bits); }
+    return out;
+  }
+  function parcelEye(g, x, y, sd, E, R, look, blink, lidC, lw) {
+    const er = 0.19 * R * (E.er || 1), ew = er * 0.74, k = E.eyes;
+    if (k === 'happy') { polyline(g, quadPts([x - ew * 1.25, y + er * 0.35], [x, y - er * 1.15], [x + ew * 1.25, y + er * 0.35], 10), lw * 1.25); return; }
+    if (k === 'closed' || blink >= 0.92) { polyline(g, quadPts([x - ew * 1.25, y - er * 0.05], [x, y + er * 0.75], [x + ew * 1.25, y - er * 0.05], 10), lw * 1.2); return; }
+    const L = look || [0, 0], lid = Math.max(E.lid || 0, blink || 0);
+    let b;
+    if (k === 'white') { b = ell(x, y, ew * 1.2, er); g.fillStyle = '#FFFFFF'; g.fill(b); g.fillStyle = INK; g.fill(circ(x + L[0] * ew * 0.5, y + L[1] * er * 0.45, er * 0.3)); }
+    else {
+      const px = x + L[0] * ew * 0.32, py = y + L[1] * er * 0.22; b = ell(px, py, ew, er);
+      g.fillStyle = INK; g.fill(b); g.fillStyle = '#FFFFFF'; g.fill(circ(px - ew * 0.3, py - er * 0.42, er * 0.27)); g.fill(circ(px + ew * 0.34, py + er * 0.36, er * 0.11));
+    }
+    const y0 = y - er + 2 * er * lid, lt = (E.lidTilt || 0) * er, a = [x - sd * ew * 1.5, y0 - lt], c2 = [x + sd * ew * 1.5, y0 + lt];
+    if (lid > 0.02) { g.fillStyle = lidC; g.fill(P([[a[0], y - er * 2.4], [c2[0], y - er * 2.4], c2, a])); }
+    if (k === 'white') { g.save(); if (lid > 0.02) { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(c2[0], c2[1]); g.lineTo(c2[0], y + er * 2); g.lineTo(a[0], y + er * 2); g.closePath(); g.clip(); } strokeP(g, b, lw * 0.95); g.restore(); }
+    if (lid > 0.02) polyline(g, [lerp2(a, c2, 0.1), lerp2(a, c2, 0.9)], lw * 1.15);
+  }
+  let SHOE_P = null;
+  function parcelShoe(g, A, a, col, lw) {
+    if (!SHOE_P) SHOE_P = new Path2D('M -8,-6 C -12,0 -12,8 -11,11 Q -11,14 -7,14 L 17,14 Q 24,14 23,8 C 22,3 16,0 9,-1 C 5,-2 3,-4 2,-6 Z');
+    g.save(); g.translate(A[0], A[1]); g.rotate(a); fs(g, SHOE_P, col, 0);
+    g.save(); g.clip(SHOE_P); g.fillStyle = '#FFFFFF'; g.fillRect(-14, 9.5, 40, 6); g.restore(); strokeP(g, SHOE_P, lw * 0.85); g.restore();
+  }
+  function suitcaseDraw(g, x, y, c, lw, ld) {   // hanging from its handle at x, y
+    g.save(); g.translate(x, y);
+    const hd = new Path2D(); hd.moveTo(-11, 12); hd.lineTo(-11, 2); hd.quadraticCurveTo(-11, -3, -6, -3); hd.lineTo(6, -3); hd.quadraticCurveTo(11, -3, 11, 2); hd.lineTo(11, 12);
+    strokeP(g, hd, 5 + 2 * lw); strokeP(g, hd, 5, c('#4A4C55'));
+    const b = rrect(-32, 10, 64, 46, 8); fs(g, b, c(C.suitcase), 0); g.save(); g.clip(b); g.fillStyle = c(C.suitcaseSh); g.fillRect(18, 6, 20, 56); g.restore(); strokeP(g, b, lw);
+    [-16, 14].forEach(sx => { tube(g, [[sx, 11], [sx, 55]], 6, c(C.suitcaseBand), ld * 0.7); });
+    fs(g, circ(-1, 34, 6), c('#FFFFFF'), ld * 0.8);
+    g.restore();
+  }
+  function rosetteDraw(g, x, y, c, lw, ld, txt) {   // a PROMOTED rosette: a pleated ring, a gold heart with a star, two tails, the word on a ribbon
+    g.save(); g.translate(x, y);
+    [-1, 1].forEach(sd => fs(g, P([[sd * 4, 6], [sd * 16, 6], [sd * 20, 44], [sd * 12, 38], [sd * 6, 46]]), c(sd < 0 ? C.rosette : C.rosetteSh), ld));
+    const ring = new Path2D(); for (let i = 0; i <= 28; i++) { const a = TAU * i / 28, r = i % 2 ? 19 : 23; i ? ring.lineTo(Math.cos(a) * r, Math.sin(a) * r) : ring.moveTo(Math.cos(a) * r, Math.sin(a) * r); } ring.closePath();
+    fs(g, ring, c(C.rosette), ld * 1.1);
+    fs(g, circ(0, 0, 13), c(C.gold), ld);
+    const st = new Path2D(); for (let i = 0; i < 10; i++) { const a = -PI / 2 + PI * i / 5, r = i % 2 ? 3.4 : 8; i ? st.lineTo(Math.cos(a) * r, Math.sin(a) * r) : st.moveTo(Math.cos(a) * r, Math.sin(a) * r); } st.closePath();
+    fs(g, st, c('#FFFFFF'), ld * 0.6);
+    if (txt) { const bw = 88, bn = P([[-bw / 2 - 8, 16], [bw / 2 + 8, 16], [bw / 2 + 2, 26], [bw / 2 + 8, 36], [-bw / 2 - 8, 36], [-bw / 2 - 2, 26]]); fs(g, bn, c(C.ribbon), ld); readText(g, txt, 0, 26.5, 13, '#FFFFFF', 900, bw - 4); }
+    g.restore();
+  }
+  function trackLabel(g, x, y, a, txt, c, lw, ld) {   // a tracking sticker: a red strip, a short code or word, a barcode
+    g.save(); g.translate(x, y); g.rotate(a);
+    const w = txt ? Math.max(58, 12 + txt.length * 9) : 56, h = txt ? 40 : 30, b = rrect(-w / 2, -h / 2, w, h, 4);
+    fs(g, b, c(C.labelPaper), 0); g.save(); g.clip(b); g.fillStyle = c(C.stamp); g.fillRect(-w / 2, -h / 2, w, 6); g.restore(); strokeP(g, b, ld * 1.1);
+    if (txt) readText(g, txt, 0, -h / 2 + 15, 12, INK, 900, w - 8);
+    const bars = [2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2], y0 = txt ? 3 : -6, y1 = h / 2 - 5; let bx = -w / 2 + 8; const step = (w - 16) / 22;
+    bars.forEach((k, i) => { if (bx > w / 2 - 8) return; g.fillStyle = INK; g.fillRect(bx, y0, k * 1.3, y1 - y0); bx += step * (k > 1 ? 2 : 1.6) + 0.4 * (i % 3); });
+    g.restore();
+  }
+  function miniBox(g, cx, by, w, h, c, lw, ld) {   // a small box (the one taped on), bottom centre at cx, by
+    const d = [16, -12], top = P([[cx - w / 2 + 2, by - h], [cx - w / 2 + 2 + d[0], by - h + d[1]], [cx + w / 2 + d[0], by - h + d[1]], [cx + w / 2, by - h]]), side = P([[cx + w / 2, by - h], [cx + w / 2 + d[0], by - h + d[1]], [cx + w / 2 + d[0], by + d[1]], [cx + w / 2, by]]);
+    fs(g, side, c(C.boxSh), lw); fs(g, top, c(C.boxTop), lw); fs(g, rrect(cx - w / 2, by - h, w, h, 6), c(C.box), lw);
+    fs(g, P([[cx - 7, by - h], [cx + 7, by - h], [cx + 7, by - h + 14], [cx - 7, by - h + 14]]), c(C.tape), ld * 0.8);
+  }
+  function bowDraw(g, x, y, c, lw, ld) {   // a ribbon bow sitting on a lid
+    g.save(); g.translate(x, y);
+    [[-1, -0.35], [1, 0.35]].forEach(([sd, a]) => fs(g, P([[0, 0], [sd * 12, 10], [sd * 20, 26], [sd * 8, 22]]), c(C.ribbonSh), ld));
+    [-1, 1].forEach(sd => { const l = new Path2D(); l.moveTo(0, -2); l.bezierCurveTo(sd * 10, -24, sd * 34, -22, sd * 30, -6); l.bezierCurveTo(sd * 26, 4, sd * 10, 2, 0, -2); l.closePath(); fs(g, l, c(C.ribbon), lw * 0.85); polyline(g, quadPts([sd * 6, -4], [sd * 16, -12], [sd * 24, -9], 5), ld * 0.7); });
+    fs(g, ell(0, -2, 8, 7), c(C.ribbonSh), lw * 0.85);
+    g.restore();
+  }
+  function awningDraw(g, hw, bh, dx, dy, c, lw, ld, txt) {   // the tiny shop roof: a striped awning along the lid's front edge
+    const y0 = -bh - 16, y1 = -bh + 12, x0 = -hw - 10, x1 = hw + dx * 0.55 + 6, n = 6, bw = (x1 - x0) / n;
+    const top = P([[-hw + 6, y0], [hw + dx * 0.5, y0], [x1, y1], [x0, y1]]);
+    if (txt) {   // a little sign board standing on the lid behind it
+      const sb = rrect(-36 + dx * 0.4, y0 - 28, 72, 26, 4); fs(g, sb, c(C.labelPaper), lw * 0.85); readText(g, txt, dx * 0.4, y0 - 15, 15, c(C.stamp), 900, 64);
+    }
+    g.save(); g.clip(top); for (let i = 0; i < n + 1; i++) { g.fillStyle = c(i % 2 ? C.awningW : C.ribbon); g.fillRect(x0 + i * bw - 4, y0 - 2, bw + 1, y1 - y0 + 4); } g.restore();
+    strokeP(g, top, lw);
+    g.save(); for (let i = 0; i < n; i++) { const p = new Path2D(); p.arc(x0 + bw * (i + 0.5), y1, bw / 2, 0, PI); p.closePath(); g.fillStyle = c(i % 2 ? C.awningW : C.ribbon); g.fill(p); } g.restore();
+    for (let i = 0; i < n; i++) { const p = new Path2D(); p.arc(x0 + bw * (i + 0.5), y1, bw / 2, 0, PI); strokeP(g, p, lw * 0.9); }
+  }
+  // POV.parcel(g, x, y, scale, opts) (or (g, x, y, opts) with opts.s): (x, y) = the ground point under it (the box's bottom centre
+  // without legs; the middle of the box with opts.anchor 'center'). opts: expr (PARCEL_EXPR), look [x, y], blink, mouth (0..1 talks),
+  // facing 1|-1, legs (true | {phase, mode: 'walk'|'tiptoe'|'stand'|'sit'}; opts.phase also drives them), suitcase, badge (true or the
+  // rosette's word, default PROMOTED), grow 0..1 (bow, then a second box taped on, a tiny shop roof, a ring box; opts.bits overrides:
+  // ['bow','box','shop','ring'] or {bow: 0..1, ...}), shopText (the shop roof's sign), label (true or a short word: the tracking sticker),
+  // wave (true or a phase: a little arm waving), thumb (a little arm thumbing a ride), open 0..1 (the flaps lift), squash -1..1, rot,
+  // shadow (true or a colour), tint, lw. Returns anchors (canvas space): center, top, face, mouth, bottom, feet, handL, handR, w.
+  function parcel(g, x, y, s, o) {
+    if (s != null && typeof s === 'object') { o = s; s = o.s; }
+    o = o || {}; s = s || 1;
+    const f = o.facing === -1 ? -1 : 1, tint = o.tint, c = h => (tint ? mul(h, tint) : h);
+    const lw = o.lw != null ? o.lw / s : LW.figure, ld = lw * LW.detail / LW.figure;
+    const E = Object.assign({}, PARCEL_EXPR[o.expr] || PARCEL_EXPR.neutral, o.face || null);
+    const hw = PCL.w, bh = PCL.h, dx = PCL.dx, dy = PCL.dy;
+    const legs = o.legs ? (o.legs === true ? {} : o.legs) : null;
+    const mode = legs ? (legs.mode || (legs.tiptoe ? 'tiptoe' : (legs.phase != null || o.phase != null) ? 'walk' : 'stand')) : null;
+    const ph = legs && legs.phase != null ? legs.phase : (o.phase || 0);
+    let lift = 0, bob = 0, rotB = (o.rot || 0) + (E.chin ? -0.03 : 0);
+    if (mode === 'walk') { lift = 60; bob = 5 * Math.abs(sinA(TAU * ph)); rotB += 0.035 * sinA(TAU * ph); }
+    else if (mode === 'tiptoe') { lift = 50; bob = 10 * Math.abs(sinA(TAU * ph)); rotB += 0.11 + 0.03 * sinA(TAU * ph); }
+    else if (mode === 'stand') lift = 64 + (E.chin ? 4 : 0);
+    if (o.anchor === 'center') lift = -(bh / 2 - dy / 2);
+    const sq = clamp(o.squash || 0, -1, 1);
+    g.save(); g.translate(x, y); g.scale(s * f, s); g.lineCap = 'round'; g.lineJoin = 'round';
+    if (o.shadow && mode !== 'sit' && o.anchor !== 'center') { g.fillStyle = o.shadow === true ? 'rgba(80,40,20,0.18)' : o.shadow; g.fill(ell(dx * 0.4, 0, 104 - bob * 1.5, 13)); }
+    const B = new DOMMatrix().translate(0, -lift - bob).rotate(rotB * 180 / PI).scale(1 + 0.12 * sq, 1 - 0.12 * sq);
+    const bp = p => { const q = B.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; };
+    const legC = c(C.parcelLeg), mF = { g, lw, ld, skinC: legC };
+    // ---- legs (behind the box): two little legs with knees and shoes
+    if (legs) {
+      [-1, 1].forEach(sd => {
+        const H0 = bp([sd * 34, -4]); let A, fa = 0;
+        if (mode === 'sit') { A = [H0[0] + 40, H0[1] + 40]; fa = 0.1; }
+        else {
+          const q = ph + (sd > 0 ? 0.5 : 0), sw = sinA(TAU * q), cw = cosA(TAU * q);
+          const S = mode === 'walk' ? 24 : mode === 'tiptoe' ? 20 : 0, Hl = mode === 'walk' ? 16 : mode === 'tiptoe' ? 30 : 0;
+          A = [sd * 30 + (mode === 'stand' ? 0 : -S * cw) + (mode === 'tiptoe' ? 8 : 0), -12 - Hl * Math.max(0, sw)];
+          fa = mode === 'tiptoe' ? 0.5 + 0.3 * Math.max(0, sw) : mode === 'walk' ? 0.28 * Math.max(0, sw) - 0.12 * Math.max(0, -sw) * Math.max(0, -cw) : 0;
+        }
+        const K = ik2(H0, A, 28, 28, -1, true)[0];
+        tube(g, [H0, K, A], 12, legC, lw);
+        parcelShoe(g, A, fa, c(C.parcelShoe), lw);
+      });
+    }
+    g.save(); g.translate(0, -lift - bob); g.rotate(rotB); g.scale(1 + 0.12 * sq, 1 - 0.12 * sq);
+    const bits = parcelBits(o), pop = (k, px, py, fn) => { if (k <= 0) return; const e = easeBack(k); g.save(); g.translate(px, py); g.scale(e, e); g.translate(-px, -py); fn(); g.restore(); };
+    const op = clamp(o.open || 0, 0, 1);
+    // ---- the box: the side and the lid in oblique, then the front over them
+    const top = P([[-hw + 3, -bh], [-hw + 3 + dx, -bh + dy], [hw + dx - 1, -bh + dy], [hw - 1, -bh]]);
+    const side = P([[hw - 1, -bh + 2], [hw + dx - 1, -bh + dy + 2], [hw + dx, dy + 3], [hw, -3]]);
+    fs(g, side, c(C.boxSh), lw);
+    if (op > 0.01) {
+      fs(g, top, c(C.parcelIn), lw);
+      const th = op * PI * 0.62, L = hw - 4;
+      [[-1, [-hw + 3, -bh], [-hw + 3 + dx, -bh + dy]], [1, [hw - 1, -bh], [hw - 1 + dx, -bh + dy]]].forEach(([sd, p1, p2]) => {
+        const v = [-sd * L * cosA(th), -L * sinA(th)];
+        fs(g, P([p1, p2, [p2[0] + v[0], p2[1] + v[1]], [p1[0] + v[0], p1[1] + v[1]]]), c(sd > 0 ? C.boxSh : C.boxTop), lw);
+      });
+    } else {
+      fs(g, top, c(C.boxTop), lw);
+      fs(g, P([[-13, -bh], [13, -bh], [13 + dx, -bh + dy], [-13 + dx, -bh + dy]]), c(C.tape), ld * 0.8);
+    }
+    const front = rrect(-hw, -bh, 2 * hw, bh, PCL.r);
+    fs(g, front, c(C.box), lw);
+    fs(g, P([[-13, -bh], [13, -bh], [13, -bh + 24], [0, -bh + 30], [-13, -bh + 24]]), c(C.tape), ld * 0.8);
+    // ---- the bits added in transit
+    pop(bits.box, hw + 30, -2, () => { g.save(); g.translate(hw + 34, -2); g.rotate(0.07); miniBox(g, 0, 0, 62, 50, c, lw, ld); g.restore();
+      [[hw - 6, -40, hw + 16, -46], [hw - 4, -18, hw + 14, -12]].forEach(([x0, y0, x1, y1]) => tube(g, [[x0, y0], [x1, y1]], 9, c(C.tape), ld * 0.6)); });
+    pop(bits.bow, -46 + dx * 0.5, -bh + dy * 0.5, () => bowDraw(g, -46 + dx * 0.5, -bh + dy * 0.5, c, lw, ld));
+    pop(bits.ring, hw - 6 + dx * 0.5, -bh + dy * 0.5, () => ring(g, hw - 4 + dx * 0.45, -bh + dy * 0.5 - 22, 0.62, { box: true, lw: lw * 0.85, tint, sparkle: ph }));
+    // ---- the tracking sticker and the rosette (on the lower corners of the front; with both, the sticker moves onto the side)
+    const badgeTxt = o.badge ? (typeof o.badge === 'string' ? o.badge : 'PROMOTED') : null, lblTxt = typeof o.label === 'string' ? o.label : null;
+    if (o.label) { if (o.badge) { g.save(); g.translate(hw + dx * 0.5, -58 + dy * 0.5); g.transform(1, dy / dx, 0, 1, 0, 0); g.scale(0.46, 1); trackLabel(g, 0, 0, 0, null, c, lw, ld); g.restore(); } else trackLabel(g, -hw + 40, -24, -0.05, lblTxt, c, lw, ld); }
+    // ---- the face
+    const R = PCL.R, ey = PCL.eyeY, look = normLook(o.look) || E.look || [0, 0], lidC = c(C.box);
+    if (E.blush > 0) { g.fillStyle = c(mix(C.box, C.parcelBlush, 0.55 * E.blush)); [-1, 1].forEach(sd => g.fill(ell(sd * 54, ey + 26, 11, 6.5))); }
+    [-1, 1].forEach(sd => parcelEye(g, sd * PCL.eyeX, ey, sd, Object.assign({}, E, sd < 0 ? E.eyeL : E.eyeR), R, look, o.blink || 0, lidC, lw));
+    [-1, 1].forEach(sd => { const b = Object.assign({}, E.brows, sd < 0 ? E.browL : E.browR); brow(g, sd * PCL.eyeX + sd * 0.01 * R, ey - 0.36 * R, sd, b, R, c(INK)); });
+    mouthDraw(g, 0, ey + 0.42 * R, { mouth: E.mouth }, R, o.mouth || 0, lw, '#FFFFFF');
+    if (E.sweat) { drop(g, -hw + 12, -bh + 26, 7, c(C.sweat), lw * 0.55, -0.3); drop(g, hw - 10, -bh + 40, 5.5, c(C.sweat), lw * 0.55, 0.35); }
+    if (badgeTxt) rosetteDraw(g, hw - 26, -32, c, lw, ld, badgeTxt);
+    pop(bits.shop, 0, -bh, () => awningDraw(g, hw, bh, dx, dy, c, lw, ld, o.shopText));
+    // ---- the little arms: the back one (left) carries the suitcase, the front one (right) waves or thumbs a ride
+    const out = {};
+    const arm = (sd, kind) => {
+      const S = sd < 0 ? [-hw + 5, -60] : [hw + dx * 0.5, -60 + dy * 0.5]; let Wr, ha = 0, hand = 'fist', hs = 0.6, flip = sd;
+      if (kind === 'suitcase') { Wr = [S[0] + sd * 22, S[1] + 42]; ha = 0.05 * sd; }
+      else if (kind === 'thumb') { Wr = [S[0] + sd * 56, S[1] - 10]; hand = 'thumb'; ha = sd * PI / 2; hs = 0.62; }
+      else { const wv = sinA(TAU * ((typeof o.wave === 'number' ? o.wave : ph) * 2)); Wr = [S[0] + sd * (30 + 6 * wv), S[1] - 50]; hand = 'open'; ha = PI - sd * (0.32 + 0.3 * wv); flip = -sd; }
+      const El = ik2(S, Wr, 27, 27, sd > 0 ? 1 : -1, true)[0];
+      if (kind === 'suitcase') suitcaseDraw(g, Wr[0] + sd * 2, Wr[1] + 10, c, lw, ld);
+      tube(g, [S, El, Wr], 10, legC, lw);
+      mF.hlk = hand === 'thumb' ? 1 : 1 / (hs * HAND_K); drawHand(mF, Wr, ha, hand, flip, hs);
+      out[sd < 0 ? 'handL' : 'handR'] = Wr;
+    };
+    if (o.suitcase) arm(-1, 'suitcase');
+    if (o.thumb) arm(1, 'thumb'); else if (o.wave != null && o.wave !== false) arm(1, 'wave');
+    const M = g.getTransform(), wp = p => { const q = M.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; };
+    const res = { center: wp([dx * 0.25, -bh / 2]), top: wp([dx * 0.5, -bh + dy * 0.5]), face: wp([0, ey]), mouth: wp([0, ey + 0.42 * R]), bottom: wp([0, 0]),
+      handL: out.handL ? wp(out.handL) : null, handR: out.handR ? wp(out.handR) : null, w: (2 * hw + dx) * s, bits };
+    g.restore();
+    const M0 = g.getTransform(), q0 = M0.transformPoint(new DOMPoint(0, 0)); res.feet = [q0.x, q0.y];
+    g.restore();
+    return res;
+  }
+
+  // ---- the bird: a small round songbird. POV.bird(g, x, y, scale, {phase, flying, look, facing, blink, expr: 'innocent'|'happy'|
+  // 'surprised', mouth (opens the beak), whistle (true or a phase: a little note drifts up), hop, shadow, tint}). (x, y) = the ground point
+  // under it, standing or flying (it flies about 22 px higher at scale 1). s = 1: about 130 px long. Returns {body, head, beak, eye, feet}.
+  function bird(g, x, y, s, o) {
+    if (s != null && typeof s === 'object') { o = s; s = o.s; }
+    o = o || {}; s = s || 1;
+    const f = o.facing === -1 ? -1 : 1, c = h => (o.tint ? mul(h, o.tint) : h), lw = o.lw != null ? o.lw / s : LW.figure * 0.85, ld = lw * LW.detail / LW.figure;
+    const ph = o.phase || 0, fly = !!o.flying, flap = sinA(TAU * ph), ex = o.expr || 'innocent';
+    const by = fly ? -72 - 7 * flap : -50 - (o.hop ? 16 * Math.abs(sinA(PI * ph)) : 0), hx = 24, hy = by - 30;
+    g.save(); g.translate(x, y); g.scale(s * f, s); g.lineCap = 'round'; g.lineJoin = 'round';
+    if (o.shadow) { g.fillStyle = o.shadow === true ? 'rgba(80,40,20,0.16)' : o.shadow; g.fill(ell(4, 0, fly ? 28 : 36, 6)); }
+    const wingSpread = (k, col) => {   // a spread wing pointing up from the shoulder (k: length)
+      const p = spl([[-8, 4], [-20, -22], [-30, -50 * k], [-20, -56 * k], [-12, -46 * k], [-4, -54 * k], [4, -44 * k], [10, -46 * k], [12, -20], [8, 6]], true, 0.8);
+      fs(g, p, c(col), lw); polyline(g, quadPts([-14, -30 * k], [-6, -20], [0, -2], 5), ld * 0.8);
+    };
+    const sh = [-6, by - 10], wa = lerp(-0.4, -2.55, 0.5 - 0.5 * flap), wk = 0.62 + 0.38 * Math.abs(flap);
+    if (fly) { g.save(); g.translate(sh[0] + 6, sh[1] - 2); g.rotate(wa + 0.35); g.scale(1, wk * 0.9); wingSpread(1, mix(C.birdSh, INK, 0.18)); g.restore(); }
+    // legs: standing, thin with three toes; flying, tucked back
+    const legC = c(C.beakSh);
+    if (!fly) [-7, 11].forEach(lx => { tube(g, [[lx, by + 26], [lx - 1, -4]], 3.6, legC, lw * 0.7); [[-11, 0], [0, 1], [10, -1]].forEach(([tx, ty]) => tube(g, [[lx - 1, -3], [lx - 1 + tx, ty]], 3.2, legC, lw * 0.6)); });
+    else [-4, 8].forEach(lx => tube(g, [[lx, by + 28], [lx - 14, by + 38]], 3.6, legC, lw * 0.7));
+    // the tail
+    fs(g, spl([[-30, by - 2], [-60, by - 24], [-72, by - 20], [-62, by - 8], [-72, by + 2], [-60, by + 8], [-30, by + 12]], true, 0.9), c(C.birdSh), lw);
+    // body and head as one round shape
+    const body = ell(0, by, 40, 35), head = circ(hx, hy, 26);
+    g.lineWidth = lw * 2; g.strokeStyle = INK; g.stroke(body); g.stroke(head);
+    g.fillStyle = c(C.bird); g.fill(body); g.fill(head);
+    g.save(); g.clip(body); g.fillStyle = c(C.birdBelly); g.fill(ell(16, by + 16, 28, 22)); g.restore();
+    if (!fly) {   // the folded wing along the side
+      const w = spl([[-2, by - 14], [-26, by - 16], [-46, by - 2], [-50, by + 12], [-30, by + 18], [-6, by + 10]], true, 0.9);
+      fs(g, w, c(C.birdSh), lw); [[-36, by + 2, -22, by + 8], [-30, by - 6, -14, by + 0]].forEach(([a1, b1, a2, b2]) => polyline(g, [[a1, b1], [a2, b2]], ld * 0.8));
+    } else { g.save(); g.translate(sh[0], sh[1]); g.rotate(wa); g.scale(1, wk); wingSpread(1, C.birdSh); g.restore(); }
+    // the beak: closed, or open with o.mouth
+    const bxp = hx + 23, op = clamp(o.mouth || 0, 0, 1);
+    if (op > 0.05) { fs(g, P([[bxp, hy - 5], [bxp + 17, hy - 2 - 4 * op], [bxp, hy + 2]]), c(C.beak), lw * 0.8); fs(g, P([[bxp, hy + 2], [bxp + 14, hy + 6 + 6 * op], [bxp, hy + 8]]), c(C.beakSh), lw * 0.8); }
+    else { fs(g, P([[bxp - 1, hy - 6], [bxp + 17, hy + 1], [bxp - 1, hy + 8]]), c(C.beak), lw * 0.8); polyline(g, [[bxp + 1, hy + 1], [bxp + 12, hy + 1]], ld * 0.7); }
+    // the eye: wide and innocent, glancing up and away; a raised brow; a blush
+    const exx = hx + 9, eyy = hy - 4, lk = normLook(o.look) || (ex === 'innocent' ? [0.35, -0.65] : [0.6, 0]);
+    if (ex === 'happy') polyline(g, quadPts([exx - 8, eyy + 3], [exx, eyy - 9], [exx + 8, eyy + 3], 8), lw * 1.05);
+    else if ((o.blink || 0) >= 0.92) polyline(g, quadPts([exx - 8, eyy], [exx, eyy + 6], [exx + 8, eyy], 8), lw * 1.05);
+    else {
+      const er = ex === 'surprised' ? 11 : 9.5, pr = ex === 'surprised' ? 3.6 : 4.8, e = circ(exx, eyy, er), ll = Math.hypot(lk[0], lk[1]) || 1, kk = Math.min(1, 1 / ll);
+      fs(g, e, '#FFFFFF', 0); const px = exx + lk[0] * kk * (er - pr - 1), py = eyy + lk[1] * kk * (er - pr - 1);
+      g.fillStyle = INK; g.fill(circ(px, py, pr)); g.fillStyle = '#FFFFFF'; g.fill(circ(px - 1.6, py - 1.8, 1.5)); strokeP(g, e, lw * 0.8);
+    }
+    polyline(g, quadPts([exx - 8, eyy - (ex === 'surprised' ? 19 : 15)], [exx + 1, eyy - (ex === 'surprised' ? 25 : 20)], [exx + 9, eyy - (ex === 'surprised' ? 18 : 15)], 6), lw * 0.75);
+    g.fillStyle = c(mix(C.bird, '#E58E73', 0.6)); g.fill(ell(hx + 4, hy + 12, 6.5, 3.8));
+    if (o.whistle) {   // a little note drifting up from the beak
+      const k = o.whistle === true ? 0.4 : ((o.whistle % 1) + 1) % 1, al = k < 0.15 ? k / 0.15 : k > 0.75 ? (1 - k) / 0.25 : 1;
+      g.save(); g.globalAlpha *= al; g.translate(bxp + 22 + 14 * k, hy - 18 - 46 * k); g.rotate(0.15 * sinA(TAU * k));
+      fs(g, ell(0, 0, 6.5, 5, -0.4), INK, 0); polyline(g, [[5.5, -2], [5.5, -24]], lw * 0.8); fs(g, P([[5.5, -24], [14, -18], [12, -13], [5.5, -17]]), INK, 0);
+      g.restore();
+    }
+    const M = g.getTransform(), wp = p => { const q = M.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; };
+    const res = { body: wp([0, by]), head: wp([hx, hy]), beak: wp([bxp + 17, hy + 1]), eye: wp([exx, eyy]), feet: wp([0, 0]) };
+    g.restore();
+    return res;
+  }
+
+  // ---- the ring: POV.ring(g, x, y, s, {box (in an open ring box), sparkle (a phase), a, tint}); (x, y) = the middle of the band
+  function ring(g, x, y, s, o) {
+    if (s != null && typeof s === 'object') { o = s; s = o.s; }
+    o = o || {}; s = s || 1;
+    const c = h => (o.tint ? mul(h, o.tint) : h), lw = o.lw != null ? o.lw / s : LW.figure * 0.85, ld = lw * LW.detail / LW.figure;
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s); g.lineCap = 'round'; g.lineJoin = 'round';
+    if (o.box) {   // the lid open behind, lined; the ring stands in the slot of the cushion
+      const lid = P([[-44, 10], [-40, -40], [40, -40], [44, 10]]); fs(g, lid, c(C.ringBox), lw); fs(g, P([[-36, 6], [-33, -32], [33, -32], [36, 6]]), c(C.ringBoxIn), ld);
+    }
+    const band = new Path2D(); band.addPath(ell(0, 0, 24, 22)); band.addPath(ell(0, 1, 16.5, 14.5));
+    g.fillStyle = c(C.gold); g.fill(band, 'evenodd');
+    g.save(); g.clip(band, 'evenodd'); g.fillStyle = c(C.goldSh); g.fill(ell(9, 8, 22, 20)); g.fillStyle = c(C.gold); g.fill(ell(4, 3, 21, 19)); g.restore();
+    strokeP(g, ell(0, 0, 24, 22), lw); strokeP(g, ell(0, 1, 16.5, 14.5), lw * 0.85);
+    polyline(g, quadPts([-19, -6], [-16, -15], [-8, -19], 5), ld * 1.2, '#FFF6D6');
+    fs(g, P([[-8, -20], [8, -20], [6, -27], [-6, -27]]), c(C.gold), ld);
+    const gem = P([[-13, -30], [-8, -40], [8, -40], [13, -30], [0, -18]]); fs(g, gem, c(C.gem), lw * 0.9);
+    g.save(); g.clip(gem); g.fillStyle = c(C.gemSh); g.fill(P([[0, -18], [4, -30], [13, -30]])); g.restore(); strokeP(g, gem, lw * 0.9);
+    [[[-13, -30], [13, -30]], [[-8, -40], [-4, -30], [0, -18]], [[8, -40], [4, -30], [0, -18]]].forEach(q => polyline(g, q, ld * 0.75));
+    if (o.box) { const base = rrect(-46, 8, 92, 40, 8); fs(g, base, c(C.ringBox), 0); g.save(); g.clip(base); g.fillStyle = c(C.ringBoxSh); g.fillRect(28, 4, 24, 50); g.restore(); strokeP(g, base, lw); polyline(g, quadPts([-30, 14], [0, 20], [30, 14], 6), ld); }
+    const sp = o.sparkle == null ? 0.25 : o.sparkle, k = 0.75 + 0.35 * sinA(TAU * sp), st = new Path2D(), sx = 22, sy = -46, r = 10 * k;
+    st.moveTo(sx, sy - r); st.quadraticCurveTo(sx, sy, sx + r, sy); st.quadraticCurveTo(sx, sy, sx, sy + r); st.quadraticCurveTo(sx, sy, sx - r, sy); st.quadraticCurveTo(sx, sy, sx, sy - r); st.closePath();
+    fs(g, st, c('#FFF6C2'), ld * 0.8);
+    g.restore();
+  }
+  PROPS.parcel = parcel; PROPS.bird = bird; PROPS.ring = ring;
+
+  // ---- props for the line-up and the supplier
+  PROPS.numberBoard = function (g, x, y, o) {   // a police line-up board: o.number (big, white), o.text (an optional small line above it); x, y = its centre
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = LW.detail / s;
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    const b = rrect(-88, -58, 176, 116, 9); fs(g, b, tc(o, C.board), 0); g.save(); g.clip(b); g.fillStyle = tc(o, C.boardSh); g.fillRect(64, -64, 30, 130); g.restore(); strokeP(g, b, lw);
+    strokeP(g, rrect(-78, -48, 156, 96, 5), ld, tc(o, '#D9DCE0'));
+    const n = String(o.number == null ? 1 : o.number);
+    if (o.text) { readText(g, String(o.text), 0, -32, 17, tc(o, '#D9DCE0'), 800, 140); readText(g, n, 0, 12, 74, '#FFFFFF', 900, 140); }
+    else readText(g, n, 0, 4, 96, '#FFFFFF', 900, 140);
+    g.restore();
+  };
+  PROPS.numberBoard.unmirror = true;
+  PROPS.crate = function (g, x, y, o) {   // a supplier's wooden crate with a little depth; x, y = the middle of its front; o.contents 'produce' (default) | 'none'
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = LW.detail / s, w = 94, h = 58, dx = 24, dy = -16;
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    fs(g, P([[w, -h], [w + dx, -h + dy], [w + dx, h + dy], [w, h]]), tc(o, C.woodSh), lw);
+    fs(g, P([[-w, -h], [-w + dx, -h + dy], [w + dx, -h + dy], [w, -h]]), tc(o, C.crateGap), lw);
+    if (o.contents !== 'none') {   // oranges, tomatoes and greens piled above the rim
+      [[-60, -66, 18, C.fruitOrange], [-28, -72, 19, C.fruitRed], [8, -70, 18, C.fruitOrange], [44, -68, 19, C.fruitRed], [76, -72, 16, C.fruitOrange], [-44, -54, 17, C.fruitRed], [26, -56, 18, C.fruitOrange], [62, -54, 16, C.fruitRed]].forEach(([fx, fy, r, col]) => {
+        fs(g, circ(fx, fy, r), tc(o, col), lw * 0.85); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fill(ell(fx - r * 0.35, fy - r * 0.38, r * 0.24, r * 0.16, -0.5)); });
+      [[-12, -86, -0.5], [56, -86, 0.4]].forEach(([lx, ly, a]) => fs(g, ell(lx, ly, 15, 7, a), tc(o, C.leafGreen), ld));
+    }
+    const fr = P([[-w, -h], [w, -h], [w, h], [-w, h]]); fs(g, fr, tc(o, C.crateGap), lw);
+    [0, 1, 2].forEach(i => { const sy = -h + 4 + i * (2 * h - 8) / 3; fs(g, rrect(-w + 2, sy, 2 * w - 4, (2 * h - 8) / 3 - 7, 3), tc(o, C.wood), ld); polyline(g, [[-w + 26, sy + 9], [-w + 60, sy + 9]], ld * 0.7, tc(o, C.woodSh)); });
+    [-1, 1].forEach(sd => { fs(g, rrect(sd > 0 ? w - 20 : -w, -h, 20, 2 * h, 3), tc(o, C.woodSh), ld); [-h + 12, h - 12].forEach(ny => { g.fillStyle = INK; g.fill(circ(sd * (w - 10), ny, 2.6)); }); });
+    strokeP(g, fr, lw);
+    g.restore();
+  };
+
+  // ---- hands, expressions, poses and holdings
+  HANDS.cup = { f: [[10.5, 0.14, 28, 0.32], [3.5, 0.08, 30, 0.36], [-3.6, 0.03, 29, 0.36], [-10.6, -0.02, 25, 0.32]], t: [15, 11, 0.55, 21, 0.25] };   // curled, as round the mouth
+  Object.assign(EXPR, {
+    shh: { brows: { lift: 0.09, tilt: 0.04, arch: 0.3 }, eyes: { r: 1.08, pupil: 0.92 }, mouth: { k: 'o', w: 0.06, h: 0.06 } },   // behind the finger
+    hopeful: { brows: { lift: 0.1, tilt: 0.06, arch: 0.32 }, eyes: { r: 1.04, pupil: 1 }, mouth: { k: 'smile', w: 0.26, c: 0.11 } },
+    innocent: { brows: { lift: 0.13, tilt: 0.08, arch: 0.3 }, eyes: { r: 1.04, pupil: 0.95 }, look: [0.45, -0.75], mouth: { k: 'smile', w: 0.13, c: 0.045 } },   // 'who, me?'
+    gossip: { brows: { lift: 0.13, tilt: -0.02, arch: 0.38 }, eyes: { r: 1.12, pupil: 1.45, gloss: 1 }, mouth: { k: 'smirk', w: 0.19 } },   // eyes sparkling before they speak
+  });
+  const HOLD3 = {
+    // the facing-side hand cupped beside the mouth, leaning in; o.oneFinger: the other hand holds up one finger
+    whisper: (p, o) => Object.assign({ head: Object.assign({}, p.head, { tilt: 0.13, turn: 0.55 }), lean: Math.max(p.lean || 0, 0.06),
+      armR: { ik: [130, -274], bend: 1, ul: 0.9, fl: 0.86, hand: 'cup', flip: 1, hrot: -0.5, hs: 1.08 } },
+      o && o.oneFinger ? { armL: { ik: [-128, -236], bend: -1, ul: 0.85, fl: 0.8, hand: 'point', flip: -1, hrot: 0 } } : {}),
+    // shh: the index finger upright across the lips
+    finger_lips: p => ({ head: Object.assign({}, p.head, { tilt: -0.02 }), armR: { ik: [-8, -262], bend: -1, ul: 0.62, fl: 0.92, hand: 'point', flip: 1, hrot: -0.45 } }),
+    // the arm out toward the road, thumb up; the other hand on the hip
+    thumb_ride: (p, o) => ({ head: Object.assign({}, p.head, { turn: 0.55, tilt: 0.05 }), armR: { a: 1.42 + 0.05 * sinA(TAU * ((o && o.phase) || 0)), e: 0.2, hand: 'thumb', flip: -1 },
+      armL: { ik: [-84, -32], bend: 1, fl: 0.82, hand: 'fist', flip: 1, hrot: -0.9 } }),
+    // the line-up board held at the chest by both hands, the number readable (o.number, o.boardText, o.boardScale)
+    number_board: (p, o) => { o = o || {}; const k = o.boardScale || 1.25;
+      return { head: Object.assign({}, p.head, { nod: 0.08 }), armL: { ik: [-92 * k / 1.25, -112], bend: 1, fl: 0.72, hand: 'hold', flip: -1, hrot: -1.25 }, armR: { ik: [92 * k / 1.25, -112], bend: -1, fl: 0.72, hand: 'hold', flip: 1, hrot: 1.25 },
+        prop: { k: 'numberBoard', at: [0, -150], s: k, number: o.number == null ? 1 : o.number, text: o.boardText, under: 'LR' } }; },
+    // the secret in both arms (POV.parcel). o.parcel: the parcel's own options (expr, grow, badge, label, look...), o.parcelExpr;
+    // o.heavy (true or 0..1): lower, the knees give, leaning back, a strained face and sweat (unless expr is given)
+    parcel: (p, o) => {
+      o = o || {}; const hv = o.heavy ? (o.heavy === true ? 1 : clamp(+o.heavy || 0, 0, 1)) : 0, side = p.stance === 'side';
+      const po = Object.assign({ expr: o.parcelExpr || (hv > 0.5 ? 'sly' : 'neutral'), look: hv > 0.5 ? [-0.6, -0.6] : [0, -0.2] }, o.parcel || null);
+      const s0 = po.s || (1.2 + 0.15 * hv);
+      const h = side
+        ? { armL: { ik: [96, -100 + 26 * hv], bend: -1, fl: 0.9, hand: 'flat', flip: -1, hrot: 0.9 }, armR: { ik: [150, -112 + 26 * hv], bend: -1, fl: 0.9, hand: 'flat', flip: -1, hrot: 0.7, z: 'back' },
+          prop: Object.assign({ k: 'parcel', at: [118, -156 + 32 * hv], anchor: 'center', under: 'L' }, po, { s: s0 }) }
+        : { armL: { ik: [-86 * s0, -100 + 40 * hv], bend: 1, fl: 0.86, hand: 'flat', flip: -1, hrot: -0.95 }, armR: { ik: [86 * s0, -100 + 40 * hv], bend: -1, fl: 0.86, hand: 'flat', flip: 1, hrot: 0.95 },
+          prop: Object.assign({ k: 'parcel', at: [0, -168 + 46 * hv], anchor: 'center', under: 'LR' }, po, { s: s0 }) };
+      h.head = Object.assign({}, p.head, { nod: 0.3 + 0.12 * hv });
+      if (hv) {
+        h.lean = (p.lean || 0) - 0.05 * hv; h.shoulders = (p.shoulders || 0) - 6 * hv; h.sweat = 0.55 * hv;
+        if (!o.expr) { h.expr = 'tired'; h.face = { mouth: { k: 'grit', w: 0.17, h: 0.09 }, circles: 0 }; }
+        if (!side && !p.sit && !p.lie) { h.ground = true; h.legL = { a: -0.17 * hv, k: -0.34 * hv }; h.legR = { a: 0.17 * hv, k: 0.34 * hv }; }
+      }
+      return h;
+    },
+    // a supplier's wooden crate in both arms (o.contents 'none' empties it)
+    crate: (p, o) => ({ head: Object.assign({}, p.head, { nod: 0.15 }), armL: { ik: [-118, -96], bend: 1, fl: 0.9, hand: 'flat', flip: -1, hrot: -0.95 }, armR: { ik: [118, -96], bend: -1, fl: 0.9, hand: 'flat', flip: 1, hrot: 0.95 },
+      prop: { k: 'crate', at: [0, -136], s: 1.22, under: 'LR', contents: o && o.contents } }),
+  };
+  Object.assign(HOLD, HOLD3);
+  Object.assign(POSES, {
+    whisper: o => Object.assign({ stance: 'front', expr: 'smug', armL: STAND_ARML }, STAND_LEGS, HOLD3.whisper({ head: {} }, o)),
+    finger_lips: o => Object.assign({ stance: 'front', expr: 'shh', armL: STAND_ARML }, STAND_LEGS, HOLD3.finger_lips({ head: {} }, o)),
+    thumb_ride: o => Object.assign({ stance: 'front', expr: 'hopeful', lean: -0.02 }, { legL: { a: -0.07, k: 0 }, legR: { a: 0.1, k: 0.1 } }, HOLD3.thumb_ride({ head: {} }, o)),
+  });
+
+  // ---- 'heroine': a woman "you", the hero's counterpart: the same round head, face, line, proportions and clothes (teal zip hoodie, white
+  // trousers, teal trainers), her own hair, lashes and small gold studs. Hair variants: 'heroine.puffs' (default), 'heroine.twists',
+  // 'heroine.wrap' (or opts.variant); 'heroine.cream' gives her the hero's skin tone instead.
+  function studs(g, col, F) { [-1, 1].forEach(s => fs(g, circ(s * 100, 34, 6), F.c(col), F.lw * 0.6)); }
+  function twistBun(g, F, hr, cx, cy, r) {   // a round bun of twists, the band at its base
+    const col = F.c(hr.c), hi = F.c(hr.hi || hr.c), b = circ(cx, cy, r);
+    fs(g, b, col, F.lw);
+    g.save(); g.clip(b); g.strokeStyle = hi; g.lineWidth = F.ld * 0.9;
+    for (let i = 0; i < 7; i++) { const a = TAU * i / 7 + 0.3, p = new Path2D(); p.arc(cx + Math.cos(a) * r * 0.42, cy + Math.sin(a) * r * 0.42, r * 0.5, a + 1.2, a + 2.6); g.stroke(p); }
+    g.restore(); strokeP(g, b, F.lw);
+  }
+  HAIR2.highpuffs = function (g, hr, F, back) {   // two short natural puffs high on the crown, each tied with a teal band
+    if (back) { [-1, 1].forEach(sd => puff(g, F, sd * 60, -112, 42, F.c(hr.c), F.c(hr.hi || hr.c), 'hpuff' + sd)); return; }
+    hairCap(g, F, hr, [[-100, 4, 1], [-104, -40], [-93, -84], [-58, -108], [0, -117], [58, -108], [93, -84], [104, -40], [100, 4, 1]],
+      [[93, 2, 1], [91, -30], [82, -56], [52, -66], [0, -70], [-52, -66], [-82, -56], [-91, -30], [-93, 2, 1]]);
+    polyline(g, quadPts([0, -71], [-3, -94], [0, -116], 5), F.ld);
+    [-1, 1].forEach(sd => { g.save(); g.translate(sd * 44, -104); g.rotate(sd * 0.62); fs(g, rrect(-15, -5.5, 30, 11, 5.5), F.c(hr.ties || C.hoodie), F.lw * 0.8); g.restore(); });
+  };
+  HAIR2.twistbun = function (g, hr, F, back) {   // neat two-strand twists swept up into a bun on the crown
+    if (back) { twistBun(g, F, hr, 0, -130, 46); return; }
+    const p = hairCap(g, F, Object.assign({}, hr, { hi: null }), [[-100, 4, 1], [-104, -40], [-93, -84], [-58, -108], [0, -117], [58, -108], [93, -84], [104, -40], [100, 4, 1]],
+      [[93, 2, 1], [91, -30], [82, -56], [52, -66], [0, -70], [-52, -66], [-82, -56], [-91, -30], [-93, 2, 1]]);
+    g.save(); g.clip(p); g.strokeStyle = F.c(hr.hi || hr.c); g.lineWidth = F.ld * 0.8;
+    [[-88, -36], [-72, -58], [-46, -66], [-16, -70], [16, -70], [46, -66], [72, -58], [88, -36]].forEach(([x0, y0]) => {   // each twist: a run of little slanted ticks up to the crown
+      const pts = quadPts([x0, y0], [x0 * 0.75, (y0 - 118) / 2], [x0 * 0.22, -116], 9);
+      for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b2 = pts[i + 1], d = [b2[0] - a[0], b2[1] - a[1]], l = Math.hypot(d[0], d[1]) || 1, n = [-d[1] / l, d[0] / l];
+        g.beginPath(); g.moveTo(a[0] - n[0] * 4.5, a[1] - n[1] * 4.5); g.lineTo(b2[0] + n[0] * 4.5, b2[1] + n[1] * 4.5); g.stroke(); }
+    });
+    g.restore();
+    g.save(); g.translate(0, -114); fs(g, rrect(-24, -6, 48, 12, 6), F.c(hr.ties || C.hoodie), F.lw * 0.8); g.restore();
+  };
+  const WRAPK = [[-103, -14, 1], [-112, -66], [-100, -114], [-62, -142], [0, -152], [62, -142], [100, -114], [112, -66], [103, -14, 1], [64, -50], [0, -58], [-64, -50]];
+  function wrapKnot(g, F, hr) {   // the knot on the upper side: two loops and a tucked end
+    const kx = -64, ky = -128;
+    [[ell(kx - 28, ky - 16, 31, 17, -0.7)], [ell(kx + 12, ky - 32, 29, 16, -1.95)]].forEach(([q]) => { fs(g, q, F.c(hr.c), F.lw * 0.9); g.save(); g.clip(q); g.fillStyle = F.c(hr.sh); g.fill(ell(kx - 4, ky - 6, 18, 30)); if (hr.motif) motif(g, F.c(hr.motif), kx - 60, ky - 60, 110, 70, 'dot', 22); g.restore(); strokeP(g, q, F.lw * 0.9); });
+    fs(g, ell(kx - 5, ky - 8, 16, 13, -0.4), F.c(hr.hi || hr.c), F.lw * 0.9); polyline(g, [[kx - 13, ky - 2], [kx + 3, ky - 14]], F.ld * 0.8);
+  }
+  HAIR2.wrapknot = function (g, hr, F, back) {   // a smooth headwrap, a sparse print, knotted on the upper side; a little hair at the temples
+    if (back) return;
+    if (hr.hair) [-1, 1].forEach(sd => fs(g, spl([[sd * 100, 6, 1], [sd * 104, -24], [sd * 98, -40], [sd * 88, -30], [sd * 92, 6, 1]], true, 0.9), F.c(hr.hair), F.lw * 0.8));
+    const p = spl(WRAPK, true, 0.9);
+    fs(g, p, F.c(hr.c), 0);
+    g.save(); g.clip(p); g.fillStyle = F.c(hr.sh); g.fill(spl([[62, -146], [118, -96], [118, 0], [92, -22], [90, -92]], true)); if (hr.motif) motif(g, F.c(hr.motif), -120, -160, 240, 150, 'dot', 30); g.restore();
+    strokeP(g, p, F.lw);
+    [[[-100, -36], [-36, -96], [52, -132]], [[-56, -52], [24, -88], [106, -96]]].forEach(q => strokeP(g, spl(q, false), F.ld));
+    wrapKnot(g, F, hr);
+  };
+  Object.assign(HAIR_BACK, {
+    highpuffs: (g, hr, F) => backCap(g, F, hr, CAP_LOW),
+    twistbun: (g, hr, F) => { const p = backCap(g, F, Object.assign({}, hr, { hi: null }), CAP_LOW); g.save(); g.clip(p); g.strokeStyle = F.c(hr.hi || hr.c); g.lineWidth = F.ld * 0.8;
+      [-80, -48, -16, 16, 48, 80].forEach(x0 => { const pts = quadPts([x0, 64], [x0 * 0.9, -20], [x0 * 0.25, -110], 10); for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(d[0], d[1]) || 1, n = [-d[1] / l, d[0] / l]; g.beginPath(); g.moveTo(a[0] - n[0] * 4.5, a[1] - n[1] * 4.5); g.lineTo(b[0] + n[0] * 4.5, b[1] + n[1] * 4.5); g.stroke(); } });
+      g.restore(); },
+    wrapknot: (g, hr, F) => wrapBack(g, F, hr, [[-90, 64, 1], [-108, 20], [-112, -22], [-112, -66], [-100, -114], [-62, -142], [0, -152], [62, -142], [100, -114], [112, -66], [112, -22], [108, 20], [90, 64, 1]]),
+  });
+  Object.assign(HAIR_BACK_OVER, {
+    highpuffs: (g, hr, F, ch) => hair(g, ch, F, true),
+    twistbun: (g, hr, F, ch) => { hair(g, ch, F, true); g.save(); g.translate(0, -88); fs(g, rrect(-24, -6, 48, 12, 6), F.c(hr.ties || C.hoodie), F.lw * 0.8); g.restore(); },
+    wrapknot: (g, hr, F) => wrapKnot(g, F, hr),
+  });
+  const HER_HAIR = {
+    puffs: { k: 'highpuffs', c: C.herHair, hi: C.herHairHi, ties: C.hoodie },
+    twists: { k: 'twistbun', c: C.herHair, hi: C.herHairHi, ties: C.hoodie },
+    wrap: { k: 'wrapknot', c: C.herWrap, sh: C.herWrapSh, hi: C.herWrapHi, motif: C.herWrapDot, hair: C.herHair },
+  };
+  CAST.heroine = { skin: C.herSkin, top: CAST.hero.top, bottom: CAST.hero.bottom, shoes: CAST.hero.shoes, hair: HER_HAIR.puffs, brow: '#2A1E18',
+    lashes: 1, studs: C.gold, browAdj: { lift: 0.02, arch: 0.06, thick: 0.85 }, h: 0.97, wk: 0.97,
+    ages: { kid: { kind: 'kid' }, teen: { kind: 'teen' } },
+    variants: { puffs: { hair: HER_HAIR.puffs }, twists: { hair: HER_HAIR.twists }, wrap: { hair: HER_HAIR.wrap }, cream: { skin: C.skin } } };
+
   // ================================================================ export
   const POV = global.POV || {};
   Object.assign(POV, { W, H, C, LW, INK, rng, hashStr, lerp, clamp, mix, mul, rgba, P, spl, ell, circ, rrect, fs, polyline, tube, stage,
     CAST, TOPS, RIG, EXPR, POSES, HOLD, HANDS, PROPS, figure, drawHand, drawShoe, face, resolveExpr,
-    AGES, OUTFITS, buildWho, swoonPair, baby: PROPS.baby, motif, zzz, ARMS });
+    AGES, OUTFITS, buildWho, swoonPair, baby: PROPS.baby, motif, zzz, ARMS, PARCEL_EXPR, PARCEL_BITS });
   Object.assign(POV, PROPS);   // POV.phone, POV.clock, POV.notif, ... for convenience
   // what this kit supports, for callers to check directly: POV.FEATURES.poses.includes('lie'), or POV.supports('holding', 'apron')
   POV.FEATURES = {
@@ -2531,7 +3023,12 @@
     opts: ['x', 'y', 'scale', 'facing', 'pose', 'phase', 'expr', 'face', 'look', 'lookAt', 'blink', 'mouth', 'turn', 'nod', 'marks', 'light', 'lw', 'override', 'drawProp', 'prop',
       'holding', 'mode', 'phoneMode', 'tint', 'shadow', 'stride', 'seat', 'seatAt', 'thigh', 'q', 'view', 'age', 'outfit', 'bag', 'young', 'headset', 'baby', 'babyExpr', 'babyBlink',
       'babyLook', 'babyMouth', 'babyFists', 'fists', 'rot', 'headRot',
-      'sweat', 'sweatPhase', 'arms', 'silhouette', 'silhouetteMix', 'alpha', 'dip', 'phoneGlow', 'fling', 'hands', 'side', 'pile', 'zip'],
+      'sweat', 'sweatPhase', 'arms', 'silhouette', 'silhouetteMix', 'alpha', 'dip', 'phoneGlow', 'fling', 'hands', 'side', 'pile', 'zip',
+      'variant', 'number', 'boardText', 'boardScale', 'heavy', 'parcel', 'parcelExpr', 'oneFinger', 'contents'],
+    variants: { heroine: Object.keys(CAST.heroine.variants) },
+    parcelExpr: Object.keys(PARCEL_EXPR), parcelBits: PARCEL_BITS.map(b => b[0]),
+    parcelOpts: ['expr', 'look', 'blink', 'mouth', 'facing', 'legs', 'phase', 'suitcase', 'badge', 'grow', 'bits', 'shopText', 'label', 'wave', 'thumb', 'open', 'squash', 'rot', 'shadow', 'tint', 'lw', 'anchor', 'face'],
+    birdOpts: ['phase', 'flying', 'look', 'facing', 'blink', 'expr', 'mouth', 'whistle', 'hop', 'shadow', 'tint', 'lw'],
   };
   const FEAT_KEY = { pose: 'poses', holding: 'holdings', hold: 'holdings', arms: 'arms', view: 'views', expr: 'expressions', hand: 'hands', who: 'who', outfit: 'outfits', age: 'ages', prop: 'props', opt: 'opts', anchor: 'anchors' };
   POV.supports = (kind, name) => { const l = POV.FEATURES[FEAT_KEY[kind] || kind]; return !!(l && l.includes(name)); };
