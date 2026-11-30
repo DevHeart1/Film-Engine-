@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>SETS · You've Changed · ATM</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* YOU'VE CHANGED · Sets kit test page: ATM. Street, OUT OF SERVICE, the family queue; ?o={"place":"lobby","screen":"cash"}; {"screen":"out","from":"cash","flip":0.4} mid-flip.
+   node tools/shoot.js src/SETS_youve_atm.html frames/SET_youve_atm.png 1920 1080 300
+   Query: ?o={...} options (JSON) · &fig=0 no figures · &anchors=1 mark the anchors · &bench=1 time 48 frames */
+function draw(g, o, q) {
+  const fig = (who, opts) => { if (q.get('fig') === '0') return null; g.save(); let a = null; try { a = POV.figure(g, who, opts); } catch (e) { console.log(e.message); } g.restore(); return a; };
+  o = Object.assign({ place: "street", screen: "out" }, o);
+  const S = SETS.atm(g, o), A = S.anchors;
+  const q5 = [["fb_uncle1", "stern"], ["fb_auntie3", "wounded"], ["fb_mum", "sad"], ["fb_cousin2", "confused"], ["friend", "sad"]];
+  for (let i = 5; i >= 1; i--) { const a = A["queue" + i], [who, expr] = q5[i - 1]; fig(who, { x: a.x, y: a.y, scale: a.s, facing: 1, expr: o.screen === "out" ? expr : "happy" }); }
+  SETS.atmFront(g, o);
+  if (o.closeup) SETS.atmScreen(g, 1500, 300, 760, 467, o);
+  return S;
+}
+window.addEventListener('load', async () => {
+  const q = new URLSearchParams(location.search);
+  const g = POV.stage('#000'); await SETS.ready();
+  const o = Object.assign({ t: 0.3 }, JSON.parse(q.get('o') || '{}'));
+  if (q.get('bench')) {
+    const t0 = performance.now(); draw(g, o, q); const first = performance.now() - t0; const ms = [];
+    for (let i = 0; i < 48; i++) { g.setTransform(1, 0, 0, 1, 0, 0); const a = performance.now(); draw(g, Object.assign({}, o, { t: i / 24 }), q); g.getImageData(0, 0, 1, 1); ms.push(performance.now() - a); }
+    g.getImageData(0, 0, 1, 1);
+    window.BENCH = { first: +first.toFixed(1), mean: +(ms.reduce((s, v) => s + v, 0) / ms.length).toFixed(2), max: +Math.max(...ms).toFixed(2) };
+    window.FRAME_READY = true; return;
+  }
+  const S = draw(g, o, q);
+  if (S && S.anchors && q.get('anchors')) for (const k in S.anchors) { const a = S.anchors[k]; g.save(); g.fillStyle = '#E5534B'; g.beginPath(); g.arc(a.x, a.y, 8, 0, 6.283); g.fill(); g.font = '700 22px sans-serif'; g.fillStyle = '#1c1c1c'; g.fillText(k, a.x + 12, a.y - 6); g.restore(); }
+  window.FRAME_READY = true;
+});
+</script>

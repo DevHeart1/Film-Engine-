@@ -4,19 +4,17 @@
 /* YOU'VE CHANGED · Sets kit test page: the bedroom (night: 11:00, the phone lighting up; ?o={"tod":"day"} for day).
    node tools/shoot.js src/SETS_youve_bedroom.html frames/SET_youve_bedroom.png 1920 1080 300
    Query: ?o={...} set options (JSON) · &fig=0 no figures · &anchors=1 mark the anchors · &bench=1 time 48 frames
-   The lying hero here is a stand-in (the standing rig turned on its side); the Characters kit's own lying pose replaces it. */
+   Variants: ?o={"up":1} sitting up in bed (the duvet over the lap), {"edge":1,"lamp":true} on the edge, {"tod":"day","phone":"down"}, {"side":1} asleep on the side. &front=0 hides the duvet. */
 function draw(g, o, q) {
-  o = Object.assign({ tod: 'night', clock: '11:00', phoneGlow: o.edge || o.tod === 'day' ? 0 : 1 }, o);
+  o = Object.assign({ tod: 'night', clock: '11:00', phoneGlow: o.edge || o.up || o.tod === 'day' ? 0 : 1 }, o);
   const S = SETS.bedroom(g, o), A = S.anchors, tint = o.tod === 'day' ? null : '#B9B4D6';
   const fig = (who, opts) => { if (q.get('fig') === '0') return; g.save(); try { POV.figure(g, who, opts); } catch (e) { console.log(e.message); } g.restore(); };
+  // figures first, then the front layer (the duvet)
   if (o.edge) fig('hero', { seatAt: { x: A.bed.x, y: A.bed.y }, scale: A.bed.s, pose: 'sit', view: 'front', holding: 'phone_ear', expr: 'tired', tint });
-  else if (q.get('fig') !== '0') {
-    // stand-in lying figure (the standing rig turned on its side): head on the pillow dent, body to the right
-    const a = A.pillow; g.save(); g.translate(a.x, a.y - 92 * a.s); g.rotate(-Math.PI / 2 + 0.08);
-    fig('hero', { x: 0, y: 690 * a.s, scale: a.s, expr: o.tod === 'day' ? 'serene' : 'sleepy', blink: 1, shadow: false, tint });
-    g.restore();
-  }
-  SETS.bedroomFront(g, Object.assign({ duvet: o.edge ? 0 : 1 }, o));
+  else if (o.up) fig('hero', { seatAt: { x: A.sitUp.x, y: A.sitUp.y }, scale: A.sitUp.s, facing: 1, pose: 'sit', view: 'side', holding: 'phone_ear', expr: 'tired', tint,
+    override: { legR: { pts: [[12, -4], [168, -2], [330, -10]], z: 'back', foot: 0.05 }, legL: { pts: [[-10, 4], [156, 6], [318, 0]], foot: 0.05 } } });
+  else fig('hero', { x: A.lie.x, y: A.lie.y, scale: A.lie.s, facing: A.lie.facing, pose: o.side ? 'lie_side' : 'lie', shadow: false, tint });
+  if (q.get('front') !== '0') SETS.bedroomFront(g, Object.assign({ duvet: o.edge ? 0 : 1, sitUp: !!o.up }, o));
   return S;
 }
 window.addEventListener('load', async () => {

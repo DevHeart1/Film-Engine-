@@ -1,4 +1,4 @@
-"""Check every finished effect in audio/sfx/ with earshot: a forced choice against what it must be and what it could be
+"""Check every finished effect in audio/sfx/ (the library and You've Changed's new ones) with earshot: a forced choice against what it must be and what it could be
 mistaken for, plus its z against earshot's own 322 descriptions. One earshot process (tools/ears.py), models load once.
 
   python3 tools/sfx_check.py      -> audio/sfx/check.json
@@ -92,6 +92,44 @@ CHECKS = {
     'meter_1': ('a plucked string note', ['a doorbell', 'a phone ringing', 'a gunshot', 'a car horn']),
     'meter_2': ('a plucked string note', ['a doorbell', 'a phone ringing', 'a gunshot', 'a car horn']),
     'meter_3': ('a plucked string note', ['a doorbell', 'a phone ringing', 'a gunshot', 'a car horn']),
+    # new for You've Changed
+    'ring_pickup': ('a phone ringing once and picked up', ['an alarm clock', 'a doorbell', 'a bicycle bell', 'a bird chirping']),
+    'dream_in': ('a dreamy rising harp glissando', ['a doorbell', 'a phone ringing', 'glass breaking', 'an error sound']),
+    'dream_waves': ('gentle waves on a beach', ['wind blowing', 'rain', 'a car passing', 'static noise']),
+    'dream_pop': ('a bubble popping', ['a gunshot', 'a door knock', 'a water drop', 'a mouse click']),
+    'crickets': ('crickets chirping at night', ['wind blowing', 'rain', 'static noise', 'birds singing', 'a phone ringing']),
+    'crickets_loop': ('crickets chirping at night', ['wind blowing', 'rain', 'static noise', 'birds singing', 'a phone ringing']),
+    'curtains': ('a curtain drawn open', ['a door closing', 'wind blowing', 'a train passing', 'rain', 'a zipper']),
+    'stage_1': ('a bell ding', ['a gong', 'glass breaking', 'a phone ringing', 'a car horn']),
+    'stage_2': ('a bell ding', ['a gong', 'glass breaking', 'a phone ringing', 'a car horn']),
+    'stage_3': ('a bell ding', ['a gong', 'glass breaking', 'a phone ringing', 'a car horn']),
+    'stage_4': ('a bell ding', ['a gong', 'glass breaking', 'a phone ringing', 'a car horn']),
+    'glitch': ('a digital glitch', ['static noise', 'a gunshot', 'a door knock', 'typing on a keyboard', 'a bird chirping']),
+    'feature_chime': ('a new feature notification chime', ['a doorbell', 'glass breaking', 'a phone ringing', 'an error sound']),
+    'toggle_on': ('a switch toggled on', ['a gunshot', 'a door knock', 'a bell', 'a bird chirping']),
+    'spotlight': ('a big light switch thrown on', ['a gunshot', 'a door closing', 'a drum hit', 'a car door slamming']),
+    'found': ('a search result found chime', ['a doorbell', 'glass breaking', 'a phone ringing', 'an error sound']),
+    'loading': ('a computer loading, soft repeating blips', ['a clock ticking', 'a bird chirping', 'an alarm', 'a heartbeat', 'typing on a keyboard']),
+    'chat_flurry': ('message notification sounds', ['a doorbell', 'a bird chirping', 'a phone ringing', 'glass breaking', 'an alarm', 'a slot machine']),
+    'gavel_judge': ('a judge banging a gavel', ['a gunshot', 'a door knock', 'a hand clap', 'a drum hit']),
+    'rewind': ('a reverse whoosh', ['an explosion', 'a gunshot', 'a car passing', 'a door closing']),
+    'power_down': ('a machine powering down', ['a success chime', 'a slide whistle', 'a bomb falling', 'a car horn', 'an alarm']),
+    'slump': ('a sad comic descending sting', ['a doorbell', 'a success chime', 'a phone ringing', 'an error sound']),
+    'flip': ('a card flipped over', ['a gunshot', 'a door knock', 'a whoosh', 'a hand clap']),
+    'stomp': ('heavy footsteps', ['a gunshot', 'a door knock', 'a drum beat', 'a heartbeat', 'clapping']),
+    'frost': ('ice cracking', ['rain', 'frying bacon', 'glass breaking', 'paper crumpling', 'static noise']),
+    'sofa_scrape': ('heavy furniture dragged across the floor', ['a door creaking', 'a car engine', 'a whoosh', 'thunder', 'a cow mooing']),
+    'fade_shimmer': ('a magical shimmer fading away', ['wind blowing', 'rain', 'static noise', 'glass breaking']),
+    'gasp': ('a person gasping in shock', ['a sneeze', 'a cough', 'wind blowing', 'a sigh', 'a whoosh']),
+    'paper_tear': ('a sheet of paper torn in two', ['cloth tearing', 'a zipper', 'a whoosh', 'a gunshot', 'velcro']),
+    'update_chime': ('a software update complete chime', ['a doorbell', 'glass breaking', 'a phone ringing', 'an error sound']),
+    'lock': ('a small padlock clicking shut', ['a gunshot', 'a door knock', 'a bell', 'typing on a keyboard']),
+    'zip': ('a zipper being pulled closed', ['a whoosh', 'paper tearing', 'a bird chirping', 'a door creaking', 'a ratchet']),
+    'unroll': ('a paper scroll unrolling', ['wind blowing', 'a whoosh', 'paper tearing', 'rain', 'a snake hissing']),
+    'crumple': ('paper being crumpled into a ball', ['rain', 'fire crackling', 'footsteps on gravel', 'applause', 'a whoosh']),
+    'notif_flood': ('a phone flooded with notifications', ['a doorbell', 'a bird chirping', 'a phone ringing', 'glass breaking', 'an alarm', 'a slot machine']),
+    'silent_click': ('a switch toggled off', ['a gunshot', 'a door knock', 'a bell', 'a bird chirping']),
+    'sofa_sit': ('someone sinking into a sofa', ['a door creaking', 'a whoosh', 'footsteps', 'a gunshot']),
 }
 
 

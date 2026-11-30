@@ -29,14 +29,17 @@
 
   // ================================================================ the hero: Old You and New You (design/DECISIONS.md)
   // Old You: tired, sweating, slouched, the phone glowing in his hand. New You: the same hero, calm and upright, no sweat.
-  YC.OLD = { pose: 'slouch', expr: 'tired', sweat: true, faceOver: { sweat: 1 }, hold: 'phone_front', glow: 1 };
+  YC.OLD = { pose: 'slouch', expr: 'tired', sweat: 0.8, hold: 'phone_front', glow: 1 };
   YC.NEW = { pose: 'stand', expr: 'neutral' };
   YC.hero = function (c, o) {
     o = o || {}; const old = !!o.old; const op = Object.assign({}, old ? YC.OLD : YC.NEW, o); delete op.old;
-    if (!old && op.faceOver === undefined) op.faceOver = null;
+    // sweat: the kit's drops (sliding with sweatPhase) or, until it has them, the face's own sweat key
+    if (op.sweat) { if (ART.povHas('sweat')) { if (op.sweatPhase == null) op.sweatPhase = c.t * 0.7; } else op.faceOver = Object.assign({ sweat: 1 }, op.faceOver || {}); }
+    // the phone's glow: the kit lights the held phone (phoneGlow), else a soft cool halo at the hand
+    const phoneHeld = op.hold && String(op.hold).startsWith('phone');
+    if (op.glow && phoneHeld && ART.povHas('glow')) op.phoneGlow = op.glow;
     const f = c.fig('hero', op);
-    // the phone's glow (until the kit lights its own): a soft cool halo at the hand that holds it
-    if (op.glow && op.hold && String(op.hold).startsWith('phone') && !ART.povHas('glow') && f.A) YC.glow(c, op.hold === 'phone_ear' ? f.A.handR : f.A.handR, (op.s || 1), op.glow);
+    if (op.glow && phoneHeld && !ART.povHas('glow') && f.A) YC.glow(c, f.A.handR, (op.s || 1), op.glow);
     return f;
   };
   YC.glow = function (c, p, s, k) {
@@ -78,23 +81,53 @@
     if (!(fo && fo.noFront)) c.setFront('home', so);
     return f;
   };
-  // the hero in bed (the bedroom set): o.sit true sits him up against the headboard, else asleep on the pillow; o.fig figure opts
+  // the hero in bed (the bedroom set): asleep (pose 'lie', head on the pillow, the duvet to his chin) or o.sit: sitting up against
+  // the headboard, legs along the bed under the duvet. The figure is clipped at the mattress so nothing of him shows below the bed,
+  // and SETS.bedroomFront (the duvet) is drawn after him. o.fig: figure opts; o.old: Old You.
+  const LEGS_ALONG = { legL: { pts: [[-10, 4], [158, 2], [318, 6]], foot: 0 }, legR: { pts: [[12, -4], [170, -6], [330, -2]], z: 'back', foot: 0 } };
   YC.bed = function (c, so, o) {
-    so = so || {}; o = o || {}; const r = c.set('bedroom', so); const t = c.t;
-    const pil = c.anchor('bedroom', 'pillow', [700, 700, 1]), s = (o.s || 0.78) * (pil.s || 1);
+    so = so || {}; o = o || {}; const g = c.g; c.set('bedroom', so);
+    const lie = c.anchor('bedroom', 'lie', [900, 676, 0.9]), up = c.anchor('bedroom', 'sitUp', [700, 676, 0.9]);
+    const s = (o.s || 1) * (o.sit ? (up.s || 0.9) : (lie.s || 0.9)), bedY = (o.sit ? up.y : lie.y);
+    g.save(); g.beginPath(); g.rect(-2000, -2000, 6000, bedY + 34 + 2000); g.clip();   // nothing of him below the mattress
     let f;
     if (o.sit) {
-      const sit = c.anchor('bedroom', 'sitUp', [800, 745, 1]);
-      f = YC.hero(c, Object.assign({ old: o.old, x: sit.x + 40 * s, y: sit.y + 230 * s, s, face: 1, pose: 'sit', view: 'side', seat: 230 / 1 }, o.fig || {}));
+      f = YC.hero(c, Object.assign({ old: o.old, x: up.x, y: bedY + 240 * s, seatAt: { x: up.x, y: up.y }, s, face: 1, pose: 'sit', view: 'side', override: Object.assign({}, LEGS_ALONG, (o.fig && o.fig.override) || {}) }, o.fig || {}, { override: Object.assign({}, LEGS_ALONG, (o.fig && o.fig.override) || {}) }));
     } else if (ART.povHas('lie')) {
-      f = YC.hero(c, Object.assign({ x: pil.x, y: pil.y, s, pose: 'lie', expr: 'serene', faceOver: null }, o.fig || {}));
+      f = YC.hero(c, Object.assign({ old: o.old, x: lie.x, y: lie.y, s, face: -1, pose: 'lie', expr: 'asleep', hold: null, shadow: false }, o.fig || {}));
     } else {
-      // stand-in: the standing rig turned on its back, head on the pillow (the blanket covers the rest)
       ART.placeholders.fig['adult lying pose'] = 1;
+      const pil = c.anchor('bedroom', 'pillow', [588, 612, 0.9]);
       f = c.fig('hero', Object.assign({ x: pil.x + 700 * s, y: pil.y + 4 * s, s, rot: -Math.PI / 2, pose: 'stand', expr: 'serene', breath: 0.012, shadow: false }, o.fig || {}));
     }
-    c.setFront('bedroom', so);
+    g.restore();
+    c.setFront('bedroom', Object.assign({}, so, { duvet: o.sit ? 0.55 : 1, hump: 1 }));
     return f;
+  };
+  // the dream bubble: SETS.dreamBubble(g, x, y, r, {t grow 0..1, pop 0..1, from [x, y], time}) or the stand-in thought cloud
+  YC.dream = function (c, x, y, r, o) {
+    o = o || {}; const f = SK('dreamBubble');
+    if (f) { try { return f(c.g, x, y, r, { t: o.grow == null ? 1 : o.grow, pop: o.pop || 0, from: o.from, time: c.t }); } catch (e) { FILM.warn('SETS.dreamBubble: ' + e.message); } }
+    ART.placeholders.set['card dreamBubble'] = 1; const k = o.grow == null ? 1 : o.grow; if (o.pop >= 0.25) return null;
+    F.dreamBubble(c.g, { x, y, scale: r / 380, k: k * (1 - clamp((o.pop || 0) * 4, 0, 1)), t: c.t, tailTo: o.from ? [(o.from[0] - x) / (r / 380), (o.from[1] - y) / (r / 380)] : null });
+    return null;
+  };
+  // the theatre with the four-stage meter hung under its valance (o.lit, o.flash): the kit's banner when it has SETS.stageMeter,
+  // else the meter card drawn over the set
+  YC.theatre = function (c, o) {
+    o = o || {}; const meter = o.lit != null; const kitMeter = !!SK('stageMeter') && ART.hasSet('theatre');
+    const so = { open: o.open == null ? 1 : o.open, t: c.t, spot: o.spot };
+    if (meter && kitMeter) so.banner = { lit: o.lit, flash: o.flash || 0, k: o.meterK == null ? 1 : o.meterK, t: c.t };
+    const r = c.set('theatre', so);
+    return { r, meter: meter && !kitMeter ? () => YC.card(c, 'stageMeter', { x: 960, y: o.meterY || 200, scale: o.meterScale || 0.9, lit: o.lit, flash: o.flash || 0, k: o.meterK == null ? 1 : o.meterK }) : () => { } };
+  };
+  // the doorway with its silhouette (the kit draws the figure itself: o.figure {who, nod}, o.reveal 0..1), or the stand-in
+  YC.doorway = function (c, o) {
+    o = o || {}; const fig = Object.assign({ who: 'stranger' }, o.figure || {});
+    if (ART.hasSet('doorway')) return c.set('doorway', { open: o.open == null ? 1 : o.open, light: o.light, figure: fig, reveal: o.reveal || 0, figureX: o.figureX, figureY: o.figureY, t: c.t });
+    const r = c.set('doorway', o); const a = c.anchor('doorway', 'door', [960, 945, 0.95]);
+    c.fig(fig.who, Object.assign({ x: o.figureX || a.x, y: o.figureY || a.y, s: (a.s || 0.95) * (fig.s || 1), face: 1, silhouette: 1 - (o.reveal || 0), expr: 'happy' }, fig));
+    return r;
   };
 
   // ================================================================ speech bubbles: the tail on the mouth, the bubble clear of every face
@@ -363,7 +396,7 @@
     const n = Math.floor(o.flip || 0), u = (o.flip || 0) - n, months = o.months || ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
     const page = (lab, sy) => { g.save(); g.scale(1, sy); body(g, w, h, { band: '#E5534B', bandH: 140, r: 24 }); text(g, lab, 0, -h / 2 + 74, { size: 72, weight: 900, color: '#FFFFFF', letter: 4 }); g.fillStyle = '#C9D3DC'; for (let i = 0; i < 20; i++) g.fillRect(-w / 2 + 60 + (i % 5) * 110, -h / 2 + 200 + Math.floor(i / 5) * 95, 70, 50); g.restore(); };
     page(months[(n + 1) % months.length], 1);
-    if (u < 0.999) { g.save(); g.translate(0, -h / 2); page(months[n % months.length], Math.cos(u * Math.PI / 2) * 1); g.restore(); }
+    if (u < 0.999) { g.save(); g.translate(0, -h / 2); g.scale(1, Math.max(0.02, Math.cos(u * Math.PI / 2))); g.translate(0, h / 2); page(months[n % months.length], 1); g.restore(); }
     for (const sx of [-180, 180]) { rr(g, sx - 14, -h / 2 - 40, 28, 70, 14); inked(g, '#9AA0A6', 4); }
   };
   // ---- the ladder of nos: rungs bottom to top, each a portrait label, crossed out at rung.cross; o.hl lights a rung
@@ -423,14 +456,19 @@
   // ================================================================ the phone's new screen modes
   // YC.phone(c, mode, o): SETS.phoneScreen in that mode when the kit draws it; else chat and dm on the kit's chat screen, flood on its
   // lock screen with notifications, and lastSeen, status, voiceNotes, silent painted into the kit phone's screen rect
-  const phoneHas = mode => { const f = SK('phoneScreen'); return !!(f && new RegExp("['\"]" + mode + "['\"]").test(Function.prototype.toString.call(f))); };
+  const YC_MODE_NAMES = ['lastSeen', 'status', 'voiceNotes', 'flood', 'silent', 'dm', 'topic', 'group'];
+  const phoneHas = mode => { const f = SK('phoneScreen'); if (!f) return false; const src = Function.prototype.toString.call(f);
+    return new RegExp("['\"]" + mode + "['\"]").test(src) || (/YC_MODES/.test(src) && YC_MODE_NAMES.includes(mode)); };
   YC.phoneHas = phoneHas;
+  // options as the kit names them: chat {group, topic, messages [{who, text, k}]}, lastSeen {contact, lastSeen, avatarColor, messages},
+  // status {from, when, text, highlight, color, progress}, voiceNotes {contact, notes, n}, flood {items [{icon, title, body}], n, time},
+  // silent {time, k, label}, dm {from, text, k, messages}
   YC.phone = function (c, mode, o) {
     o = Object.assign({ t: c.t }, o || {});
     if (mode === 'chat' || phoneHas(mode)) return STAGE.phone(c, Object.assign({}, o, { mode }));
     ART.placeholders.set['phone mode ' + mode] = 1;
-    if (mode === 'dm') return STAGE.phone(c, Object.assign({}, o, { mode: 'chat', contact: o.contact || 'Private', status: o.status == null ? 'private chat' : o.status }));
-    if (mode === 'flood') return STAGE.phone(c, Object.assign({}, o, { mode: 'lock', notes: o.notes, notesK: o.notesK, time: o.time || '9:41', buzz: o.buzz }));
+    if (mode === 'dm') return STAGE.phone(c, Object.assign({}, o, { mode: 'chat', contact: o.from || 'Private', status: 'private chat', messages: (o.messages || []).concat([{ from: 'them', text: o.text, k: o.k == null ? 1 : o.k }]) }));
+    if (mode === 'flood') { const n = o.n == null ? 3 : o.n; return STAGE.phone(c, Object.assign({}, o, { mode: 'lock', notes: (o.items || []).map(it => ({ icon: it.icon === 'voice' ? 'msg' : it.icon, title: it.title, body: it.body, count: it.count })), notesK: n, time: o.time || '9:41', buzz: o.buzz })); }
     const f = SK('phoneScreen'); c.screen(); let r = null;
     if (f) { c.g.save(); r = f(c.g, Object.assign({}, o, { mode: 'lock', notes: [], time: o.time || '' })); c.g.restore(); }
     else { YC.ground(c, 'peach'); r = { screen: { x: 960 - 288, y: 540 - 503, w: 576, h: 1006 } }; }
@@ -443,7 +481,7 @@
       const cx = s.x + s.w / 2; g.fillStyle = '#FBF3E7'; g.fillRect(s.x, s.y, s.w, s.h);
       g.fillStyle = o.color || '#77CC81'; g.fillRect(s.x, s.y, s.w, 360); ell(g, cx, s.y + 300, 130, 130); inked(g, '#FFFFFF', LW()); text(g, (o.contact || 'Cousin').charAt(0), cx, s.y + 305, { size: 130, weight: 900, color: o.color || '#77CC81' });
       text(g, o.contact || 'Cousin', cx, s.y + 500, { size: 72, weight: 900 });
-      text(g, 'last seen', cx, s.y + 600, { size: 52, weight: 800, color: '#8A8F96' }); text(g, o.when || '3 weeks ago', cx, s.y + 672, { size: 62, weight: 900, color: '#C0364A' });
+      YC.lines(g, o.lastSeen || 'last seen 3 weeks ago', cx, s.y + 640, s.w - 80, 54, '#C0364A');
       rr(g, s.x + 60, s.y + s.h - 220, s.w - 120, 110, 55); inked(g, '#E3E8EE', 4); text(g, 'Message', cx, s.y + s.h - 163, { size: 52, weight: 900, color: '#9AA3AB' });
     },
     // a status post on a coloured card: the poster's name and a dramatic line
@@ -451,11 +489,11 @@
       const cx = s.x + s.w / 2; g.fillStyle = o.bg || '#7B5EA7'; g.fillRect(s.x, s.y, s.w, s.h);
       g.fillStyle = 'rgba(255,255,255,0.18)'; for (let i = 0; i < 3; i++) g.fillRect(s.x + 30 + i * (s.w - 60) / 3, s.y + 90, (s.w - 60) / 3 - 12, 10);
       g.fillStyle = '#FFFFFF'; g.fillRect(s.x + 30, s.y + 90, ((s.w - 60) / 3 - 12) * clamp(o.progress == null ? 0.6 : o.progress, 0, 1), 10);
-      ell(g, s.x + 90, s.y + 170, 46, 46); inked(g, o.avatar || '#E2A33B', 4); text(g, (o.contact || 'Uncle').charAt(0), s.x + 90, s.y + 172, { size: 50, weight: 900, color: '#FFFFFF' });
-      text(g, o.contact || 'Uncle', s.x + 156, s.y + 160, { size: 52, weight: 900, align: 'left', color: '#FFFFFF' }); text(g, o.ago || 'just now', s.x + 156, s.y + 210, { size: 40, weight: 700, align: 'left', color: 'rgba(255,255,255,0.8)' });
+      ell(g, s.x + 90, s.y + 170, 46, 46); inked(g, o.avatar || '#E2A33B', 4); text(g, (o.from || 'Uncle').charAt(0), s.x + 90, s.y + 172, { size: 50, weight: 900, color: '#FFFFFF' });
+      text(g, o.from || 'Uncle', s.x + 156, s.y + 160, { size: 52, weight: 900, align: 'left', color: '#FFFFFF' }); text(g, o.when || 'just now', s.x + 156, s.y + 210, { size: 40, weight: 700, align: 'left', color: 'rgba(255,255,255,0.8)' });
       const rs = rows(g, o.text || 'Some people forget who was there for them.', 60, 900, s.w - 90); const y0 = s.y + s.h / 2 - (rs.length - 1) * 36;
       rs.forEach((r, i) => text(g, r, cx, y0 + i * 72, { size: 60, weight: 900, color: '#FFFFFF' }));
-      if (o.tag) text(g, o.tag, cx, y0 + rs.length * 72 + 40, { size: 66, weight: 900, color: '#FFE38A' });
+      if (o.highlight) text(g, '#' + String(o.highlight).toUpperCase(), cx, y0 + rs.length * 72 + 40, { size: 66, weight: 900, color: '#FFE38A' });
     },
     // voice notes piling up: rows with a play button, a waveform and a duration
     voiceNotes(g, s, o) {
@@ -468,7 +506,7 @@
     },
     // the phone on silent: a crossed bell, SILENT, a calm moon
     silent(g, s, o) {
-      const cx = s.x + s.w / 2, k = clamp(o.on == null ? 1 : o.on, 0, 1);
+      const cx = s.x + s.w / 2, k = clamp(o.k == null ? 1 : o.k, 0, 1);
       const gr = g.createLinearGradient(0, s.y, 0, s.y + s.h); gr.addColorStop(0, '#2C3E6B'); gr.addColorStop(1, '#5C6FA0'); g.fillStyle = gr; g.fillRect(s.x, s.y, s.w, s.h);
       ell(g, cx + 120, s.y + 200, 70, 70); g.fillStyle = '#FFF2C8'; g.fill(); ell(g, cx + 150, s.y + 180, 60, 60); g.fillStyle = '#2E416F'; g.fill();
       g.save(); g.translate(cx, s.y + 520); g.scale(2.4, 2.4); GFX.bell(g, 0, 0, 1, 0); g.restore();
@@ -528,7 +566,7 @@
     ART.clock(g, x, y, r, hm);
   };
   // ---- the ATM in a bank's street wall; the queue stands to its left, facing it
-  const ATM = { x: 1260, y: 250, w: 420, h: 650, anchors: { atm: A(1470, 990, 1), q1: A(1080, 990, 1), q2: A(860, 990, 1), q3: A(650, 990, 1), q4: A(440, 990, 1), q5: A(230, 990, 1), left: A(330, 990, 1), center: A(900, 990, 1), right: A(1560, 990, 1), screen: A(1470, 400, 1) } };
+  const ATM = { x: 1260, y: 250, w: 420, h: 650, anchors: { atm: A(1470, 400, 1), queue1: A(1080, 990, 1), queue2: A(860, 990, 1), queue3: A(650, 990, 1), queue4: A(440, 990, 1), queue5: A(230, 990, 1), left: A(330, 990, 1), center: A(900, 990, 1), right: A(1560, 990, 1), screen: A(1470, 400, 1) } };
   ART.PH_SETS.atm = function (c, o) {
     cached(() => 'atm', (q) => {
       box(q, 0, 0, W, H, '#EBCB9F', 0); for (let i = 0; i < 12; i++) for (let j = 0; j < 16; j++) { q.fillStyle = (i + j) % 3 ? 'rgba(160,100,60,0.08)' : 'rgba(160,100,60,0.14)'; q.fillRect(j * 124 + (i % 2) * 62, i * 76, 116, 68); }
@@ -544,7 +582,7 @@
       // a potted plant and a bin for life
       rr(q, 120, 760, 120, 160, 14); inked(q, '#C9645E', 4); for (let i = 0; i < 6; i++) { ell(q, 150 + i * 14, 700 - (i % 2) * 40, 26, 70, (i - 2.5) * 0.3); inked(q, '#87A26A', 3); }
     })(c, o);
-    const g = c.g; YC.atmFace(g, ATM.x + 40, ATM.y + 100, ATM.w - 80, 210, o.screen || 'welcome', o.screenTo, o.flip, c.t);
+    const g = c.g; YC.atmFace(g, ATM.x + 40, ATM.y + 100, ATM.w - 80, 210, o.from || o.screen || 'welcome', o.from ? o.screen : null, o.flip, c.t);
     // notes sliding out of the cash slot (o.cash 0..1)
     const ck = clamp(o.cash || 0, 0, 1); if (ck > 0) for (let i = 0; i < 3; i++) GFX.banknote(g, ATM.x + ATM.w / 2 + (i - 1) * 30, ATM.y + 612 + 60 * ease.outBack(clamp(ck * 1.5 - i * 0.2, 0, 1)), 0.9, (i - 1) * 0.15);
     return { anchorsSet: ATM.anchors, floorY: 990 };
@@ -626,7 +664,7 @@
     // the flaps (open as it unpacks)
     const op = clamp(o.open || 0, 0, 1); for (const sd of [-1, 1]) { g.save(); g.translate(sd * 260, -720); g.rotate(-sd * (0.15 + 2.2 * ease.outBack(op))); rr(g, sd > 0 ? -260 : 0, -40, 260, 40, 8); inked(g, '#D8AC74', 5); g.restore(); }
     // the little face and the SMALL label
-    rr(g, -150, -470, 300, 110, 14); inked(g, '#FFF8EC', 5); text(g, o.label || 'SMALL', 0, -414, { size: 76, weight: 900, color: '#C0364A' });
+    rr(g, -150, -470, 300, 110, 14); inked(g, '#FFF8EC', 5); g.save(); g.scale(f, 1); text(g, o.label || 'SMALL', 0, -414, { size: 76, weight: 900, color: '#C0364A' }); g.restore();   // the label reads the right way round whichever way it walks
     for (const sd of [-1, 1]) { ell(g, sd * 50, -590, 16, 18); g.fillStyle = INK; g.fill(); ell(g, sd * 50 - 5, -596, 5, 5); g.fillStyle = '#FFFFFF'; g.fill(); }
     g.beginPath(); g.arc(0, -548, 22, Math.PI * 0.15, Math.PI * 0.85); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
     // suitcases
@@ -692,4 +730,9 @@
   };
   // a timer pill counting down from m:ss
   YC.timerPill = function (g, x, y, s, secs, k) { if (k <= 0) return; s = (s || 1) * (0.35 + 0.65 * ease.outBack(clamp(k, 0, 1), 2)); g.save(); g.translate(x, y); g.scale(s, s); rr(g, -190, -80, 380, 160, 80); inked(g, '#FFF8EC', LW() + 1); ell(g, -110, 0, 46, 46); inked(g, '#FFFFFF', 5); const a = -Math.PI / 2 + ((secs % 60) / 60) * TAU; g.beginPath(); g.moveTo(-110, 0); g.lineTo(-110 + Math.cos(a) * 32, Math.sin(a) * 32); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); const m = Math.floor(secs / 60), ss = Math.floor(secs % 60); text(g, m + ':' + String(ss).padStart(2, '0'), 50, 4, { size: 84, weight: 900 }); g.restore(); };
+})(window);
+
+// a sleeper's Zs: the kit's POV.zzz(g, x, y, t, o) when it has it, else the engine's
+(function (global) {
+  global.YC.zzz = function (c, x, y, s) { const P = global.POV; if (P && typeof P.zzz === 'function') P.zzz(c.g, x, y, c.t, { s: s || 1 }); else global.GFX.zzz(c.g, x, y, s || 1, c.t); };
 })(window);

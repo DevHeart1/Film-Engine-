@@ -89,6 +89,42 @@ baby_hmm        a baby's small "hm" (half a second of earshot's baby/cry, soften
 lab_beep        two soft beeps
 door_slam, _2   the career doors slamming on their words (earshot door/slam)
 
+New for You've Changed (`--new` renders only these and merges them into plan.json; the music is in E-flat major again,
+so every tonal effect above stays as it is):
+ring_pickup     the first-ring pickup: 0.32 s of phone_ring cut off by a small switch click (earshot switch/small)
+dream_in        the dream bubble appearing: a harp glissando rising E-flat5 -> B-flat6 (earshot's real harp) over a soft shimmer
+dream_waves     the beach in the dream: 2 s of earshot waves/sand, soft fades
+dream_pop       the dream popping when he jolts awake: earshot balloon/burst, its first 0.4 s
+crickets        "Silence.": 2.6 s of earshot night/crickets with soft fades (crickets_loop: 6 s of it for a bed)
+curtains        "Now the show begins": earshot curtain/draw (take 2), 1.8 s
+stage_1..4      the stage meter: one glockenspiel ding per stage climbing E-flat6, G6, B-flat6, E-flat7; stage 4 rings twice
+glitch          "Did someone hack your phone?": earshot glitch/stutter
+feature_chime   the NEW FEATURE pop-up: glockenspiel E-flat6 -> B-flat6
+toggle_on       the "No" toggle switching on: earshot toggle/up
+spotlight       the guilt aunty's spotlight: earshot switch/panel (a big switch thrown)
+found           the memory search's one result: glockenspiel G6 B-flat6 E-flat7
+loading         a loading bar or spinner: soft sine blips cycling four pitches, ten a second, 1.6 s
+chat_flurry     the group chat's messages flying: send, receive, send, receive, 0.25 s apart
+gavel_judge     the verdict: earshot gavel/strike twice, 0.22 s apart (a judge's gavel, not Firstborn's wooden spoon)
+rewind          the flashback: earshot whoosh_fast/reverse
+power_down      the ATM going offline: earshot downlifter/synth_fall
+slump           the family queue groaning and slumping: a sad pizzicato fall B-flat3 A3 A-flat3 G3 (voices read as chanting)
+flip            a speech bubble flipping to its meaning, a card turning: earshot paper/card
+stomp           the big problem's heavy steps: Firstborn's footsteps lowered 5 semitones
+frost           the cold shoulder: earshot ice/crack with a soft glockenspiel sparkle (B-flat6 E-flat7 G7)
+sofa_scrape     the sofa dragged away: One Too Many's chair2 lowered 6 semitones (CC0)
+fade_shimmer    the disappearer fading out: earshot sparkle/magic, 1.6 s, fading
+gasp            the cameos' dramatic gasp: earshot gasp/breath (take 2)
+paper_tear      THE OLD DEAL torn up: earshot envelope/tear, 1.3 s
+update_chime    UPDATE INSTALLED: celesta B-flat5 E-flat6 G6 B-flat6
+lock            the restart button locked: earshot lock/latch
+zip             zipping his mouth: earshot zipper/jacket, 1.1 s
+unroll          a scroll unrolling: earshot tape/peel (paper peeling off a roll)
+crumple         the apology scroll crumpled: earshot paper/ball, 1.3 s
+notif_flood     the phone flooded: buzzes, pings and pops piling up faster and faster, 2.4 s
+silent_click    the phone flipped to silent: earshot toggle/rocker_off
+sofa_sit        leaning back on the sofa: earshot sofa/sit (take 2), 1.3 s
+
 Every pick was ranked with earshot against its description and alternatives (audio/sfx/check.json; the variants that
 lost are listed in audio/README.md). The chosen Stable Audio takes (tools/sfx_gen.py, audio/gen_plan.json) are kept
 raw as FLAC in audio/gen/ (fresh .wav takes are gitignored); TAKES says which take and window each finished sound is. Without the raw take, the
@@ -208,6 +244,7 @@ def finish_take(x, sr, gate=True):
 
 
 def main():
+    import sys
     os.makedirs(OUT, exist_ok=True)
     plan = {}
 
@@ -215,6 +252,12 @@ def main():
         x = norm(np.asarray(x, dtype=np.float64))
         sf.write(os.path.join(OUT, name + '.flac'), x.astype(np.float32), SR, subtype='PCM_24', format='FLAC')
         plan[name] = {'source': src, 'licence': lic, 'how': how, 'dur_s': round(len(x) / SR, 3)}
+
+    if '--new' in sys.argv:                  # only You've Changed's new effects, merged into the existing plan
+        pj = os.path.join(OUT, 'plan.json'); plan.update(json.load(open(pj)) if os.path.exists(pj) else {})
+        youve_changed(W)
+        json.dump(plan, open(pj, 'w'), indent=1)
+        print('wrote', len(plan), 'entries in plan.json'); return
 
     # phone_buzz: two pulses on the coffee table
     b = np.zeros(int(0.95 * SR)); place(b, buzz_pulse(0.34, seed=1), 0.0); place(b, buzz_pulse(0.34, seed=2), 0.5, 0.9)
@@ -387,6 +430,8 @@ def main():
 
     # ---- new for Firstborn (each picked with earshot over its alternatives; audio/README.md lists the losers) ----
     firstborn(W, onset_trim)
+    # ---- new for You've Changed ----
+    youve_changed(W)
 
     json.dump(plan, open(os.path.join(OUT, 'plan.json'), 'w'), indent=1)
     print('wrote', ', '.join(f"{k} ({v['dur_s']} s)" for k, v in plan.items()))
@@ -575,6 +620,93 @@ def review_cues(W):
     # door_slam: the career doors slamming on Doctor, Lawyer, Engineer (earshot door/slam): 99 % 'a door slamming shut'
     W('door_slam', fade(es('door/slam', 1), 0.0005, 0.08), 'earshot door/slam (seed 11, take 1)', ES_SRC, ES_LIC)
     W('door_slam_2', fade(es('door/slam', 2), 0.0005, 0.08), 'earshot door/slam (seed 11, take 2)', ES_SRC, ES_LIC)
+
+
+def youve_changed(W):
+    """You've Changed's new effects. Each was picked with earshot over its alternatives (audio/README.md lists the
+    losers): the music is in E-flat major again, so the tonal ones are in E-flat major too."""
+    lib = lambda n: sf.read(os.path.join(OUT, n + '.flac'), dtype='float64')[0]
+    ring_to = lambda x, d: fade(x[: int(d * SR)], 0.0005, min(0.6, d / 3))      # a ringing note cut to d s, the last third faded
+    one = lambda s: es(s, 1, 1)                       # earshot's first take of a design, seed 11
+
+    # the phone: one ring, picked up at once (an earshot phone/ring with a click read 85 %, this one 82 %: it is the
+    # library's own ring, the one the 2 a.m. calls use)
+    ring = lib('phone_ring'); r = ring[: int(0.32 * SR)].copy(); r[-480:] *= np.linspace(1, 0, 480)
+    x = np.zeros(int(0.85 * SR)); place(x, r, 0.0); place(x, norm(one('switch/small')) * 0.7, 0.315)
+    W('ring_pickup', fade(x, 0.001, 0.05), "the library's phone_ring, its first 0.32 s, cut off by earshot switch/small (the pickup) at -3 dB",
+      ES_SRC, ES_LIC)
+    # the dream: a harp glissando up over a soft shimmer; the beach; the pop
+    gl = played('harp', [(0.04 * i, n_, 0.5 + 0.04 * i) for i, n_ in enumerate(['Eb5', 'F5', 'G5', 'Bb5', 'C6', 'Eb6', 'F6', 'G6', 'Bb6'])], vel=0.45)
+    x = np.zeros(int(1.8 * SR)); place(x, norm(gl), 0.0); place(x, norm(one('heal/glow')) * 0.3, 0.05)
+    W('dream_in', fade(x, 0.01, 0.4), "a harp glissando rising E-flat5 -> B-flat6 (9 notes, 40 ms apart, earshot's real harp, VCSL CC0) over "
+      'earshot heal/glow at -10 dB', ES_SRC, ES_LIC)
+    W('dream_waves', fade(one('waves/sand')[: int(2.0 * SR)], 0.3, 0.5), 'earshot waves/sand, 2.0 s, 0.3 s in, 0.5 s out', ES_SRC, ES_LIC)
+    W('dream_pop', fade(one('balloon/burst')[: int(0.4 * SR)], 0.0005, 0.12), 'earshot balloon/burst, its first 0.4 s', ES_SRC, ES_LIC)
+    # the silence: crickets
+    ck = es('night/crickets', 1, 2)
+    W('crickets', fade(ck[: int(2.6 * SR)], 0.3, 0.4), 'earshot night/crickets (seed 11, take 1 of 2), 2.6 s, 0.3 s in, 0.4 s out', ES_SRC, ES_LIC)
+    W('crickets_loop', ck[: int(6.0 * SR)], 'earshot night/crickets (seed 11, take 1 of 2), 6 s, for a looped bed', ES_SRC, ES_LIC)
+    # the show: curtains, the stage meter
+    W('curtains', fade(es('curtain/draw', 2)[: int(1.8 * SR)], 0.01, 0.3), 'earshot curtain/draw (seed 11, take 2), 1.8 s', ES_SRC, ES_LIC)
+    for i, nm in enumerate(['Eb6', 'G6', 'Bb6']):
+        W(f'stage_{i + 1}', ring_to(played('glockenspiel', [(0, nm, 0.9)], vel=0.55), 1.6),
+          f"one glockenspiel ding, {nm.replace('b', '-flat')}: the meter lighting stage {i + 1} (earshot's glockenspiel)", ES_SRC, ES_LIC)
+    g = played('glockenspiel', [(0, 'Eb7', 0.85)], vel=0.55); x = np.zeros(int(1.5 * SR)); place(x, norm(g) * 0.85, 0.0); place(x, norm(g), 0.14)
+    W('stage_4', fade(x, 0.0005, 0.3), 'two glockenspiel dings on E-flat7, 0.14 s apart: stage 4 lights red (a low pizzicato under it read as a gong)',
+      ES_SRC, ES_LIC)
+    # stage 1: the hack, the new feature
+    W('glitch', one('glitch/stutter'), 'earshot glitch/stutter', ES_SRC, ES_LIC)
+    W('feature_chime', ring_to(played('glockenspiel', [(0, 'Eb6', 0.8), (0.1, 'Bb6', 1.0)], vel=0.5), 1.6), 'glockenspiel E-flat6 then B-flat6, 0.1 s apart, 1.6 s',
+      ES_SRC, ES_LIC)
+    W('toggle_on', one('toggle/up'), 'earshot toggle/up (a small switch, click-clack)', ES_SRC, ES_LIC)
+    # stage 2: the spotlight, the memory search
+    W('spotlight', one('switch/panel'), 'earshot switch/panel (a big switch thrown)', ES_SRC, ES_LIC)
+    W('found', ring_to(played('glockenspiel', [(0, 'G6', 0.8), (0.08, 'Bb6', 0.9), (0.16, 'Eb7', 1.0)], vel=0.5), 1.6), 'glockenspiel G6 B-flat6 E-flat7, 80 ms apart, 1.6 s',
+      ES_SRC, ES_LIC)
+    x = np.zeros(int(1.6 * SR))
+    for i in range(16):
+        tt = T(0.04); f = [880, 988, 1109, 1175][i % 4] * 0.84
+        place(x, np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.008) * (0.5 + 0.5 * (i % 4 == 0)), 0.1 * i)
+    W('loading', fade(lp(x, 4000), 0.001, 0.05), 'soft sine blips (8 ms decay) cycling 739-987 Hz, ten a second, every fourth louder, 1.6 s')
+    # stage 3: the group chat
+    sd, rc = lib('send'), lib('receive'); x = np.zeros(int(1.5 * SR))
+    for y, t0, gg in ((sd, 0.0, 0.8), (rc, 0.25, 0.7), (sd, 0.5, 0.7), (rc, 0.75, 0.6)): place(x, y * gg, t0)
+    W('chat_flurry', fade(x, 0.001, 0.2), "the library's send, receive, send, receive, 0.25 s apart, each softer")
+    # stage 4: the gavel, the flashback, the ATM
+    gv = [one('gavel/strike')] + [es('gavel/strike', 2, 3)]; x = np.zeros(int(0.8 * SR)); place(x, norm(gv[0]), 0.0); place(x, norm(gv[1]) * 0.85, 0.22)
+    W('gavel_judge', fade(x, 0.0005, 0.05), 'earshot gavel/strike twice (seed 11, takes 1 and 2), 0.22 s apart, the second -1.4 dB', ES_SRC, ES_LIC)
+    W('rewind', one('whoosh_fast/reverse'), 'earshot whoosh_fast/reverse', ES_SRC, ES_LIC)
+    W('power_down', ring_to(one('downlifter/synth_fall'), 1.8), 'earshot downlifter/synth_fall (a synthesised fall: the machine powering down), 1.8 s', ES_SRC, ES_LIC)
+    W('slump', ring_to(played('pizzicato', [(0, 'Bb3', 0.9), (0.3, 'A3', 0.85), (0.6, 'Ab3', 0.8), (0.9, 'G3', 1.0)], vel=0.6), 1.8),
+      "a sad comic fall on pizzicato, B-flat3 A3 A-flat3 G3, 0.3 s apart, 1.8 s (earshot's real pizzicato, VSCO-2 CE / VCSL, CC0)", ES_SRC, ES_LIC)
+    # what it means, the four groups
+    W('flip', one('paper/card'), 'earshot paper/card (a card flicked and turned)', ES_SRC, ES_LIC)
+    W('stomp', varispeed(lib('footsteps'), -5), "the library's footsteps (One Too Many's steps, CC0) lowered 5 semitones by varispeed: heavier, slower",
+      'otm/step1-4 (as footsteps)', 'CC0')
+    ic = es('ice/crack', 1); sh = played('glockenspiel', [(0.0, 'Bb6', 0.5), (0.06, 'Eb7', 0.45), (0.12, 'G7', 0.4)], vel=0.4)
+    x = np.zeros(int(1.2 * SR)); place(x, norm(ic) * 0.9, 0.0); place(x, norm(sh) * 0.25, 0.05)
+    W('frost', fade(x, 0.002, 0.2), 'earshot ice/crack (take 1) with a glockenspiel sparkle B-flat6 E-flat7 G7 at -12 dB', ES_SRC, ES_LIC)
+    W('sofa_scrape', fade(varispeed(otm('chair2')[: int(1.3 * SR)], -6), 0.01, 0.2), "One Too Many's chair2, its first 1.3 s, lowered 6 semitones (a heavy sofa)",
+      'otm/chair2: "Chair Scrape mp3" by ME_Studios_Official, https://freesound.org/people/ME_Studios_Official/sounds/656682/', 'CC0')
+    sp = one('sparkle/magic')[: int(1.6 * SR)]
+    W('fade_shimmer', fade(sp * np.linspace(1, 0, len(sp)) ** 1.5, 0.02, 0.05), 'earshot sparkle/magic, 1.6 s, fading out', ES_SRC, ES_LIC)
+    # yes, you changed
+    W('gasp', es('gasp/breath', 2), 'earshot gasp/breath (seed 11, take 2)', ES_SRC, ES_LIC)
+    W('paper_tear', fade(one('envelope/tear')[: int(1.3 * SR)], 0.002, 0.15), 'earshot envelope/tear, 1.3 s', ES_SRC, ES_LIC)
+    W('update_chime', ring_to(played('celesta', [(0, 'Bb5', 0.7), (0.1, 'Eb6', 0.8), (0.2, 'G6', 0.85), (0.3, 'Bb6', 1.0)], vel=0.5), 1.8),
+      'celesta B-flat5 E-flat6 G6 B-flat6, 0.1 s apart, 1.8 s', ES_SRC, ES_LIC)
+    W('lock', one('lock/latch'), 'earshot lock/latch (a small latch snapped shut)', ES_SRC, ES_LIC)
+    # three steps
+    W('zip', fade(one('zipper/jacket')[: int(1.1 * SR)], 0.002, 0.12), 'earshot zipper/jacket, 1.1 s', ES_SRC, ES_LIC)
+    W('unroll', fade(one('tape/peel'), 0.005, 0.1), 'earshot tape/peel (paper peeling off a roll)', ES_SRC, ES_LIC)
+    W('crumple', fade(one('paper/ball')[: int(1.3 * SR)], 0.002, 0.15), 'earshot paper/ball, 1.3 s', ES_SRC, ES_LIC)
+    nt, pp, pb = lib('notify'), lib('pop'), lib('phone_buzz'); x = np.zeros(int(2.4 * SR)); tt = 0.0; k = 0; rng = np.random.default_rng(3)
+    while tt < 1.9:
+        y = [pb[: int(0.36 * SR)], nt, pb[: int(0.36 * SR)], pp][k % 4]; place(x, y * (0.55 + 0.25 * rng.random()), tt); k += 1; tt += max(0.08, 0.3 * 0.86 ** k)
+    W('notif_flood', fade(x, 0.001, 0.3), "the library's phone_buzz, notify and pop piling up, each gap 14 % shorter than the last (0.26 s down to 0.08 s), 2.4 s")
+    # one boundary
+    W('silent_click', one('toggle/rocker_off'), 'earshot toggle/rocker_off (a rocker switch flipped off)', ES_SRC, ES_LIC)
+    W('sofa_sit', fade(es('sofa/sit', 2)[: int(1.3 * SR)], 0.005, 0.25), 'earshot sofa/sit (seed 11, take 2), 1.3 s', ES_SRC, ES_LIC)
 
 
 if __name__ == '__main__':

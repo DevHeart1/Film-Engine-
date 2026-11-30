@@ -83,7 +83,7 @@
           [['asker', 230], ['guilt', 590], ['mum', 960], ['uncle', 1330], ['sulker', 1690]].forEach(([who, x], i) => {
             c.fig(who, { x, y: 1480, s: 1.05, face: x < 960 ? 1 : -1, expr: t > T.gets ? 'smug' : 'neutral', turn: 0.3, look: [0.6, -0.5], nod: FILM.nod(t, [T.gets + i * 0.05, T.everyone2 + i * 0.05], 0.4) * 0.8, shadow: false });
           });
-          YC.card(c, 'stageMeter', { x: 960, y: 230, scale: 1.08, lit: 4 * seg(t, T.stage4 + 0.05, T.four + 0.25), flash: t > T.stage4b ? 1 : 0.4, k: YC.k(t, T.stage4 - 0.1, 0.35) });
+          YC.card(c, 'stageMeter', { x: 960, y: 220, scale: 1.0, lit: 4 * seg(t, T.stage4 + 0.05, T.four + 0.25), flash: t > T.stage4b ? 1 : 0.4, k: YC.k(t, T.stage4 - 0.1, 0.35) });
         } },
     ],
   });

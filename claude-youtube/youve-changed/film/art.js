@@ -278,10 +278,11 @@
   ART.FOLDED = FOLDED;
   // does the Characters kit draw this option itself? (POV.FEATURES when it lists them; else its pose, holding or outfit tables; else
   // the option's name in POV.figure's source). Until it does, the adapter draws a stand-in (a silhouette, folded arms, a back view).
-  const OPT_SIGN = { silhouette: /\.silhouette\b/, back: /view\s*===?\s*['"]back['"]/, folded: /['"]folded['"]/, sweat: /\.sweat\b/, glow: /\.glow\b/ };
+  const OPT_SIGN = { silhouette: /\.silhouette\b/, back: /view\s*===?\s*['"]back['"]/, folded: /['"]folded['"]/, sweat: /\.sweat\b/, glow: /phoneGlow/ };
   ART.povHas = function (k) {
     const P = pov(); if (!P) return false;
     if (Array.isArray(P.FEATURES) && P.FEATURES.indexOf(k) >= 0) return true;
+    if (k === 'folded') return !!(P.ARMS && P.ARMS.folded);
     if (P.POSES && P.POSES[k]) return true; if (P.HOLD && P.HOLD[k]) return true; if (P.OUTFITS && (Array.isArray(P.OUTFITS) ? P.OUTFITS.includes(k) : P.OUTFITS[k])) return true;
     const re = OPT_SIGN[k]; return !!(re && re.test(ART._povSrc || (ART._povSrc = String(P.figure))));
   };

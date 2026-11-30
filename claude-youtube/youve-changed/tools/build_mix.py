@@ -2,13 +2,14 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy", "scipy", "soundfile", "pyloudnorm"]
 # ///
-"""Mix Firstborn's soundtrack: the author's narration, the music beds and the effects, mastered for YouTube.
-(Adapted from Seven Days of No's build_mix.py: the music now follows a timeline of spoken words in the sound map,
-effect beds such as the party murmur are placed from the cue sheet's beds, and every effect's level as heard is
-reported.)
+"""Mix You've Changed's soundtrack: the author's narration, the music beds and the effects, mastered for YouTube.
+(Firstborn's build_mix.py, itself adapted from Seven Days of No's: the music follows a timeline of spoken words in the
+sound map, effect beds are placed from the cue sheet's beds, and every effect's level as heard is reported. New here:
+a timeline segment's gain_db inside one variation, such as the bed softening under "Yes, lately, I sleep", is eased in
+place over 1 s instead of being dropped when the segments join.)
 
   /home/user/leonxlnx/earshot/.venv/bin/python tools/build_mix.py [--sheet audio/cues_draft.json]   (or: uv run tools/build_mix.py)
-      -> out/mix/firstborn_mix.wav (48 kHz stereo, 24-bit), out/mix/stems/{voice,music,fx}.flac, out/mix/report.json
+      -> out/mix/youve_changed_mix.wav (48 kHz stereo, 24-bit), out/mix/stems/{voice,music,fx}.flac, out/mix/report.json
 
 Reads the cue sheet the engine writes (out/cuesheet.json: named beds and cues on the clock), or audio/cues_draft.json
 (tools/cues_draft.py, drafted from design/SEQUENCES.md) until it exists; audio/score_plan.json (which take and window each
@@ -19,20 +20,21 @@ music bed is); audio/sound_map.json (which file and level each cue is, and the m
 2. Music: where the cue sheet has a music bed, the sound map's music timeline (beds.music.timeline: segments from one
    spoken phrase to another, each a variation of audio/score_plan.json or null for a stop-down) says which variation
    plays; adjacent spans of one variation are joined. Each span is a window of its take, pitch-shifted into the shared
-   key (E-flat major; score_plan beds), at level_db re Lv, with its fades centred on the span's edges (so beds crossfade
-   at chapter turns); the closing bed is aligned so the take's final chord dies away on the last frame. (A sound map
+   key (E-flat major; score_plan beds), at level_db re Lv (plus a segment's gain_db), with its fades centred on the span's
+   edges (so beds crossfade at chapter turns); the closing bed is aligned so the take's final chord dies away on the last frame. (A sound map
    whose music bed has by_seq instead of timeline maps the cue sheet's sequences, as Seven Days of No did.)
 3. Ducking: speech regions from the narration's own envelope (pauses under 1.2 s merged, so the music does not pump
    between sentences). In each region the music is held 15 dB under the voice's level there (its 3 s loudness, ridden
    down only, never up; a bed's own under_voice_db overrides the map's), with a 0.35 s attack
    before the words and a 0.9 s release after. Where no one speaks (the
    stop-down, the end screen) the bed plays at its own level. Under the voice the music also takes a gentle 3 dB
-   presence dip at 2.5 kHz (zero-phase), so the consonants stay clear without pulling the bed down further. The cue sheet's silences mute the music (Q10's freeze;
-   a cue placed inside one, like the freeze itself, still plays); its ducks (level factors) apply to the music.
+   presence dip at 2.5 kHz (zero-phase), so the consonants stay clear without pulling the bed down further. The cue
+   sheet's silences mute the music (the freeze on "But notice something"; a cue placed inside one, like the crickets in
+   "Silence.", still plays); its ducks (level factors) apply to the music.
 4. Effects: each cue's sound at rel_db re Lv (its loudest 100 ms, K-weighted), peak- or start-aligned, placed gently toward
    its source on screen (the cue's x, at most ±0.3; centre without one); the voice stays centred, the music beds stay
    stereo (their side raised up to 3 dB where they are already well correlated: the mono fold is unchanged). Effect
-   beds (a sound-map bed with a file: the party murmur) loop under their cue-sheet span at rel_db re Lv (integrated),
+   beds (a sound-map bed with a file: the crickets, if the cue sheet names them as a bed) loop under their cue-sheet span at rel_db re Lv (integrated),
    from two offsets of the recording for left and right (wide, uncorrelated, mono-safe). The report gives each effect
    as heard: its loudest 400 ms against the voice's 3 s loudness around it.
 5. Master: gain to -14 LUFS integrated, then a look-ahead true-peak limiter (4x oversampled detection) at -1.5 dBTP,
@@ -278,8 +280,10 @@ def music_spans(cs, M, T, missing, report):
     spans = []
     for sg in sorted(segs, key=lambda x: x['t0']):
         if spans and spans[-1]['var'] == sg['var'] and abs(spans[-1]['t1'] - sg['t0']) < 0.1:
+            # one variation, joined: a segment's own gain_db (a softer passage inside a bed) is a breakpoint, eased in place
+            if float(sg.get('gain_db', 0) or 0) != float(spans[-1]['gpts'][-1][1]): spans[-1]['gpts'].append((sg['t0'], float(sg.get('gain_db', 0) or 0)))
             spans[-1]['t1'] = sg['t1']; spans[-1]['fo'] = sg['fo']
-        else: spans.append(dict(sg))
+        else: spans.append(dict(sg, gpts=[(sg['t0'], float(sg.get('gain_db', 0) or 0))]))
     for i, sp in enumerate(spans):
         prev = spans[i - 1] if i else None; nxt = spans[i + 1] if i + 1 < len(spans) else None
         meets_prev = prev is not None and abs(prev['t1'] - sp['t0']) < 0.1
@@ -348,10 +352,16 @@ def main():
         env = np.ones(n); nfi, nfo = min(n // 2, int(sp['fi'] * SR)), min(n // 2, int(sp['fo'] * SR))
         if nfi: env[:nfi] *= raised(nfi)
         if nfo: env[-nfo:] *= raised(nfo, False)
-        seg = seg * env[:, None] * undb(float(sp.get('gain_db', 0) or 0))
+        gp = sp['gpts']; gdb = np.full(n, gp[0][1])                    # the span's gain, with 1 s raised-cosine turns at breakpoints
+        for (tb, gb), (_, ga) in zip(gp[1:], gp[:-1]):
+            k0 = int(round((tb - 0.5 - a) * SR)); k1 = int(round((tb + 0.5 - a) * SR)); k0c, k1c = max(0, k0), min(n, k1)
+            if k1c > k0c: gdb[k0c:k1c] = ga + (gb - ga) * raised(k1 - k0)[k0c - k0:k1c - k0]
+            gdb[max(0, k1):] = gb
+        seg = seg * env[:, None] * undb(gdb)[:, None]
         i0 = int(round(a * SR)); i1 = min(N, i0 + len(seg)); music[i0:i1] += seg[: i1 - i0]
         sp['under'] = float(e.get('under_voice_db', MX['music_under_voice_db']))
         placed.append({'var': sp['var'], 'take': e['take'], 't0': round(sp['t0'], 2), 't1': round(sp['t1'], 2), 'fi': sp['fi'], 'fo': sp['fo'],
+                       'gain_db': [[round(t, 2), g] for t, g in sp['gpts']],
                        'from_take_s': round(src0 / SR / tscale, 2), 'resume': sp.get('resume') is not None, 'level_db': e['level_db']})
     report['music'] = placed
 
@@ -544,7 +554,7 @@ def main():
         g_total = tp_limiter_gain(mix * undb(gain_db), MX['true_peak_ceiling_dbtp'])
     final = mix * (undb(gain_db) * g_total)[:, None]
     for k in stems: stems[k] = stems[k] * (undb(gain_db) * g_total)[:, None]
-    out_wav = os.path.join(OUT, 'firstborn_mix.wav')
+    out_wav = os.path.join(OUT, 'youve_changed_mix.wav')
     sf.write(out_wav, final.astype(np.float32), SR, subtype='PCM_24')
     for k, x in stems.items(): sf.write(os.path.join(OUT, 'stems', k + '.flac'), x.astype(np.float32), SR, subtype='PCM_24', format='FLAC')
     # measure: ffmpeg's ebur128 (integrated, LRA, true peak), the limiter's work, the music under the voice
@@ -591,7 +601,7 @@ def main():
           f"end screen {meas['end_screen_music_lufs']} LUFS; voice in mix {meas['voice_lufs_in_mix']} LUFS")
     if missing: print('MISSING:', ', '.join(sorted(missing)))
     print('effects as heard re voice: ' + ', '.join(f"{k} median {v['median']} dB ({v['min']} to {v['max']}, n {v['n']})" for k, v in heard_sum.items()))
-    print('wrote out/mix/firstborn_mix.wav, out/mix/stems/{voice,music,fx}.flac, out/mix/report.json')
+    print('wrote out/mix/youve_changed_mix.wav, out/mix/stems/{voice,music,fx}.flac, out/mix/report.json')
 
 
 if __name__ == '__main__':

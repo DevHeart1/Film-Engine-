@@ -1,15 +1,16 @@
-"""Write audio/cues_draft.json: Firstborn's beds and cues on the narration clock, drafted from design/SEQUENCES.md and
-anchored to spoken words (audio/vo/words.json), so the mix can be built before the Engine's cue sheet exists.
+"""Write audio/cues_draft.json: You've Changed's beds and cues on the narration clock, drafted from design/SEQUENCES.md
+and anchored to spoken words (audio/vo/words.json), so the mix can be built before the Engine's cue sheet exists.
+(Firstborn's tool, re-written for this video.)
 
   python3 tools/cues_draft.py          -> audio/cues_draft.json (the same shape as out/cuesheet.json)
 
 The shape is the engine's cue-sheet dump (tools/cuesheet.js): {total, seqs:[{id,title,start,end}], beds:[{seq,name,t0,t1,p}],
-cues:[{seq,name,t,x,word,p}], silences:[{seq,t0,t1}], ducks:[{seq,t0,t1,level}]}, in global seconds. tools/build_mix.py reads
-out/cuesheet.json when it exists and this draft otherwise. Every time below is a phrase looked up in words.json near the time
-SEQUENCES.md gives (so a re-timed take re-times the draft), plus an offset in seconds. Effects are few and quiet: one motif per
-kind of picture event, the story's own sounds (the cry, the sneeze, the phone, the ka-ching, the gavel, the coins, the swoon)
-in the pauses after their words. The music's variations and stop-downs are the sound map's timeline, not this file: here
-the music is one bed per chapter.
+cues:[{seq,name,t,x,word,p}], silences:[{seq,t0,t1}], ducks:[{seq,t0,t1,level}]}, in global seconds; x is the source across
+the frame (0 left, 0.5 centre, 1 right). tools/build_mix.py reads out/cuesheet.json when it exists and this draft
+otherwise. Every time below is a phrase looked up in words.json near the time SEQUENCES.md gives (so a re-timed take
+re-times the draft), plus an offset in seconds. Whisper's word starts are good and its word ends run late, so the story's
+sounds that land in a pause carry after_speech in the sound map, which finds the pause in the narration itself. The
+music's variations and stop-downs are the sound map's timeline, not this file: here the music is one bed per chapter.
 """
 import json, os, re, subprocess
 
@@ -17,12 +18,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = json.load(open(os.path.join(ROOT, 'audio', 'vo', 'words.json')))['words']
 NORM = [re.sub(r"[^a-z0-9']", '', w['w'].lower()) for w in W]
 NARR = os.path.join(ROOT, 'out', 'vo', 'narration.wav')
-END = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', NARR]))  # 401.5 s
-TOTAL = round(END + 8.0, 3)                           # the 8 s end screen: 409.5 s
+END = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', NARR]))  # 270.6 s
+TOTAL = round(END + 8.0, 3)                           # the 8 s end screen: 278.6 s
 
-SEQS = [('Q01', 'Born and hired'), ('Q02', 'Version 1.0'), ('Q03', 'Promoted at six'), ('Q04', 'The teenage years'),
-        ('Q05', 'The first salary'), ('Q06', 'Management at 30'), ('Q07', 'The honest part'), ('Q08', 'One thing you can do'),
-        ('Q09', 'Call your elder sibling'), ('END', 'End screen')]
+SEQS = [('Q01', 'You said no'), ('Q02', 'The old you'), ('Q03', 'Stage 1: shock'), ('Q04', 'Stage 2: guilt'),
+        ('Q05', 'Stage 3: the committee'), ('Q06', 'Stage 4: the verdict'), ('Q07', 'What it means'), ('Q08', 'The four groups'),
+        ('Q09', 'Yes, you changed'), ('Q10', 'Three steps'), ('Q11', 'One boundary'), ('END', 'End screen')]
 
 
 def hit(phrase, near):
@@ -39,118 +40,162 @@ def at(phrase, near, off=0.0):
     i, _ = hit(phrase, near); return round(W[i]['t0'] + off, 3)
 
 
-def end_of(phrase, near, off=0.0):
-    """t1 of the last word of `phrase` plus off (Whisper's t1 runs a little late: cues with after_speech find the pause)"""
-    i, n = hit(phrase, near); return round(W[i + n - 1]['t1'] + off, 3)
-
-
 def last_word(phrase, near, off=0.0):
     """t0 of the last word of `phrase` plus off"""
     i, n = hit(phrase, near); return round(W[i + n - 1]['t0'] + off, 3)
 
 
 def main():
-    st = {'Q01': 0.0, 'Q02': at("So let's walk through", 24.3), 'Q03': at('Then a baby arrives', 74.9),
-          'Q04': at('Now you are a teenager', 137.0), 'Q05': at('graduate', 196.8), 'Q06': at('By 30', 258.1),
-          'Q07': at("Now let's be honest", 294.8), 'Q08': at('So here is something you can do', 342.7),
-          'Q09': at('So that is your whole life', 365.9), 'END': round(END, 3)}
+    st = {'Q01': 0.0, 'Q02': at('First, meet', 22.7), 'Q03': at('Stage 1', 64.1), 'Q04': at('Stage two', 74.5),
+          'Q05': at('Stage three', 91.3), 'Q06': at('And now, stage four', 104.9), 'Q07': at('So what does', 125.5),
+          'Q08': at('Two weeks later', 156.7), 'Q09': at('So yes, you changed', 195.3), 'Q10': at('Now, how do you', 207.2),
+          'Q11': at('So, one boundary', 250.8), 'END': round(END, 3)}
     order = [s[0] for s in SEQS]
     seqs = [{'id': sid, 'title': title, 'start': st[sid], 'end': (st[order[k + 1]] if k + 1 < len(order) else TOTAL)}
             for k, (sid, title) in enumerate(SEQS)]
     seq_of = lambda t: [s['id'] for s in seqs if s['start'] <= t + 1e-6][-1]
 
-    # ---- beds: the music under every chapter (the sound map's timeline picks the variation), the party murmur ----
+    # ---- beds: the music under every chapter (the sound map's timeline picks the variation and the stop-downs) ----
     beds = [{'seq': s['id'], 'name': 'music', 't0': s['start'], 't1': s['end'], 'p': {}} for s in seqs]
-    beds.append({'seq': 'Q06', 'name': 'party_murmur', 't0': at('At every wedding', 263.3), 't1': at('Not if', 292.1), 'p': {}})
 
     # ---- effects: (name, time, x on screen or None, params) ----
     C = []
     def add(name, t, x=None, **p): C.append((name, round(t, 3), x, p))
-    # chapter turns: one soft whoosh each (the sincere ones softer)
-    for q in ('Q02', 'Q03', 'Q04', 'Q05', 'Q06', 'Q09'): add('whoosh', st[q] - 0.1)
-    for q in ('Q07', 'Q08'): add('whoosh', st[q] - 0.1, gain_db=-4)
-    # Q01 born and hired
-    add('baby_cry', last_word('You have just been born', 1.0, 0.3), 0.45)        # the newborn in the cot
-    add('pop', at('Welcome', 2.0))                                               # the tiny banner
-    add('whoosh_2', at('hired', 8.4))                                            # the job-offer card slides in
-    for ph, nr in (('No interview', 9.1), ('No contract', 10.3), ('No salary', 11.5), ('no resignation letter', 12.6)):
-        add('stamp', last_word(ph, nr, 0.15))                                    # four items stamped out, one per phrase
-    add('pop', at('first born', 18.6), 0.5)                                      # the badge pinned on the baby
-    add('grow', at('career', 23.3))                                              # the ladder rises out of the cot
-    # Q02 version 1.0
-    add('footsteps', at('walk through', 25.0), 0.4, n=3, gap=0.42)               # the hero walks onto the life path
-    add('wobble', at('no idea', 34.6))                                           # the young parents panicking
-    add('sneeze', last_word('You sneeze once', 38.7), 0.5)                       # the baby sneezes
-    add('run', at('They carry you to the hospital', 41.7), 0.55)                 # Dad with the huge bag, Mum running
-    add('sneeze', last_word('sneezes the same sneeze', 46.9), 0.6, gain_db=-2)   # the little brother, the same sneeze
-    add('notify', at('version', 50.3))                                           # the software-update screen
-    add('pop', at('full of bugs', 51.6)); add('pop', at('full of bugs', 51.6, 0.3))   # bug icons
-    add('typing', at('fixing you', 53.6), n=10)                                  # the parents typing at laptops
-    add('card_land', at('Oh the rules', 57.9))                                   # the rules board
-    add('pop', at('No sweets', 59.6)); add('pop', at('no biscuits', 60.4)); add('pop', at('bed at', 61.9))
-    add('bulb', at('experiment', 69.7))                                          # the lab coats
-    add('ding', at('stable release', 73.3))                                      # the shiny stable-release box
-    # Q03 promoted at six
-    add('baby_cry', last_word('Then a baby arrives', 74.9, 0.2), 0.4)            # Mum with the new baby
-    add('swell', at('know the look', 78.5), gain_db=-2)                          # the look
-    add('stamp_yes', at('promoted', 81.8))                                       # the promotion badge
-    add('pop', at('Carry your sister', 82.9)); add('pop', at('Watch your brother', 84.0)); add('pop', at("Don't let him touch that", 85.1))
-    add('baby_cry', last_word('If the small one cries', 93.2, 0.2), 0.4)   # the small one cries
-    add('gavel', last_word('Judgment already passed', 102.9, 0.2), 0.5)          # the wooden spoon lands: tok-tok
-    for ph, nr in (('First name', 107.7), ('Middle', 108.8), ('Surname', 109.5)):
-        add('meter', last_word(ph, nr, 0.1))                                     # the meter rises with each name
-    add('footsteps', at('You go', 117.0), 0.6, n=3, gap=0.38)                    # the salt errand
-    add('coins', at('all of it', 120.6), 0.55)                                   # every coin handed over
-    add('calculator', last_word('this family audits', 123.5, 0.3), 0.6, n=6)     # Dad with a calculator
-    add('card_land', last_word('You are now a poster', 131.7))                   # the poster on the wall
-    # Q04 the teenage years
-    add('whoosh_2', at('They belong to the family', 141.1)); add('whoosh_2', at('They belong to the family', 141.1, 0.7))
-    add('phone_ring', last_word('An auntie calls', 145.9), 0.3)                  # the auntie calls from another state
-    add('pop', at('Doctor lawyer engineer', 155.9)); add('pop', last_word('Doctor lawyer', 155.9)); add('pop', last_word('Doctor lawyer engineer', 155.9))
-    add('sting_1', last_word('is also doctor', 161.0, 0.3))                      # the fourth door: also doctor
-    add('pop', last_word('something creative', 164.0), 0.4)                      # the paintbrush
-    add('swoon', at('hold your mother', 168.3), 0.55)                            # Mum swoons into Dad's arms (in the stop-down)
-    add('pop', at('Good for him', 180.4), 0.6, gain_db=-2)                       # the neighbour's boy asleep under his book
-    add('pop', last_word('Your younger siblings are watching', 184.0), 0.3)
-    add('pop', last_word('the whole queue behind you', 194.0), 0.5); add('pop', last_word('the whole queue behind you', 194.0, 0.22), 0.6)
-    # Q05 the first salary
-    add('pop', at('You get a job', 197.5))
-    add('credit_alert', last_word('First salary alert', 198.8), 0.55)            # the bank-app notification
-    add('ka_ching', last_word('You feel like a champion', 200.0), 0.55)
-    add('phone_ring', last_word('Then the calls start', 205.6), 0.6)
-    for ph, nr in (('School fees', 214.7), ('Rent', 215.9), ('A hospital bill', 216.5), ('Just a small thing', 217.7)):
-        add('card_land', at(ph, nr, 0.1))                                        # the bills fly in
-    add('stamp', last_word('the invoice is real', 222.5, 0.1))                   # the big invoice
-    add('ka_ching', last_word('you are now the family bank', 227.5), 0.5)        # the bank counter
-    for ph, nr in (('No interest', 230.2), ('no collateral', 231.0), ('no customer care', 232.4)): add('pop', at(ph, nr))
-    add('card_land', last_word('paying my own rent', 235.0))                     # his own rent bill
-    add('bulb', last_word('God will provide', 237.5, 0.2))                       # Mum's hands raised
-    add('notify', last_word('keeps using your account', 241.0), 0.6)             # a transfer from his account
-    # Q06 management at 30
-    add('stamp_yes', last_word('You are now management', 261.0))                 # the new job badge
-    add('whoosh_2', at('At every wedding', 263.3))                               # the party hall
-    add('clang', last_word('who is handling the rice', 269.6, 0.1), 0.5)         # the giant pot of rice
-    add('deflate', last_word('I came here to attend', 274.6))
-    add('whoosh_2', at('only talk through you', 279.0), 0.35); add('whoosh_2', at('only talk through you', 279.0, 0.6), 0.65)
-    add('gavel', last_word('you are the United Nations', 281.1), 0.5)            # the podium between the cousins
-    add('swell', at('when are we eating your rice', 289.0), gain_db=-2)          # the aunties close in
-    add('sting_2', at('When', 293.3))                                            # "Not if. When." (in the stop-down)
-    # Q07 the honest part (sparse)
-    add('button_click', at('Position not talent', 310.2))                        # the "first" spot lights
-    add('grow', last_word('how to say it softly', 326.0), gain_db=-2)            # rough bubbles soften into hearts
-    add('whoosh_2', at('often means we are afraid', 329.5), gain_db=-3)          # a bubble flips to its meaning
-    add('whoosh_2', at('often means we are counting', 333.5), gain_db=-3)
-    # Q08 one thing you can do
-    add('pop', last_word('Pick one thing you carry', 345.3))
-    for ph, nr in (('One bill', 347.7), ('one phone call', 348.9), ('one decision', 350.3)): add('pop', at(ph, nr), gain_db=-2)
-    add('card_land', last_word('as a plan', 358.0))                              # the plan board
-    add('card_land', last_word('give it a person', 360.6))                       # a sticky note with a sibling's face
-    add('grow', last_word('waiting to be asked', 364.0))                         # hands go up
-    # Q09 call your elder sibling
-    for ph, nr in (('Born', 368.5), ('hired', 369.4), ('promoted', 370.0), ('never paid', 371.0)): add('card_land', at(ph, nr))
-    add('notify', last_word('tell me in the comments', 374.0))                   # the comment bubble
-    add('phone_ring', last_word('Call your elder sibling today', 391.0), 0.4, gain_db=-2)   # the sibling dials
-    add('pop', at('See you in the next one', 400.3), 0.35)                       # a wave
+    # chapter turns: a soft whoosh where no other sound marks the turn (the stages have their meter dings)
+    for q in ('Q02', 'Q09', 'Q11'): add('whoosh', st[q] - 0.1)
+    for q in ('Q07', 'Q10'): add('whoosh', st[q] - 0.1, gain_db=-4)
+
+    # Q01 you said no
+    for ph, nr, x in (('everyone', 3.5, 0.2), ('saying', 4.1, 0.8), ('two words', 4.8, 0.3), ('words', 5.2, 0.7)):
+        add('pop', at(ph, nr), x)                                                # the cameos pop in, each with a bubble
+    add('flip', at("You've changed", 6.5))                                       # every bubble shows it at once
+    add('timer', at('Stay with me', 8.3), 0.7)                                   # a timer
+    add('yes_dark', last_word("everybody's yes", 12.6), 0.5)                     # the YES button on his chest goes dark
+    add('page_flip', at('really means', 15.5))                                   # the dictionary card
+    for k, x in enumerate((0.3, 0.5, 0.7)): add('card_land', at('three steps', 17.3, 0.25 * k), x)   # three step tiles
+    add('whoosh_2', at('And stage four', 19.5))                                  # the four-step meter slides in
+    add('stage_4', at('four gets everyone', 20.8))                               # stage 4 flashes red
+
+    # Q02 the old you
+    add('ring_pickup', last_word('pick up on the first ring', 28.6), 0.6)        # one ring, answered at once
+    add('clock_tick', at('Eleven at night', 31.9), 0.75)                         # the bedroom clock at 11:00
+    add('dream_in', at('Were you sleeping', 33.5, 0.3), 0.6)                     # asleep, a dream bubble
+    add('dream_waves', at('beach', 36.3), 0.62)                                  # the beach in the dream
+    add('dream_pop', at('no, no', 38.3), 0.6)                                    # he jolts upright, the dream pops
+    add('whoosh_2', at('Great. I have', 40.9))                                   # the split-screen call
+    add('door', at('That is how', 44.5), 0.8)                                    # the big problem at his front door
+    add('stomp', at('big problem', 45.1), 0.72)                                  # it walks in
+    add('thud', at('moving into your house', 46.8, 0.6), 0.6)                    # and unpacks
+    add('page_flip', at('months', 50.1)); add('page_flip', at('months', 50.1, 0.35))   # the calendar flipping
+    add('counter_tick', at('until', 50.4), 0.65); add('counter_tick', at('request number', 51.2), 0.65)
+    add('counter_land', at('17', 52.0), 0.65)                                    # the counter lands on 17
+    add('deflate', at('tired', 54.2), 0.5)                                       # he slumps
+    add('tick_count', last_word('Seven words', 56.2, 0.45), 0.5, n=7, gap=0.13)  # seven small ticks
+    add('sparkle', at("I can't do that", 57.9, -0.15), 0.5)                      # New You: upright, the sweat gone
+    add('freeze', at('Sorry', 59.46, 0.5))                                       # everything freezes
+    add('crickets', at('Sorry', 59.46, 0.55))                                    # crickets in the silence
+    add('curtains', at('show begins', 62.6, -0.1))                               # the theatre curtains open
+
+    # Q03 stage 1: shock
+    add('stage_1', last_word('Stage 1', 64.1))                                   # the meter lights 1
+    add('gasp', last_word('Shock', 65.06), 0.7)                                  # the asker, jaw dropped
+    add('glitch', at('hack', 67.6), 0.35)                                        # a hacker skull over his phone
+    add('feature_chime', last_word('seen this feature', 72.6), 0.45)             # the NEW FEATURE pop-up
+    add('toggle_on', last_word('seen this feature', 72.6, 0.55), 0.45)           # the No toggle switches on
+
+    # Q04 stage 2: guilt
+    add('stage_2', last_word('Stage two', 74.5))
+    add('spotlight', at('After everything', 76.3, -0.2), 0.62)                   # a spotlight on the guilt aunty
+    add('swoon', at('chai', 78.7), 0.62)                                         # she sways, about to faint
+    add('typing', at('search your memory', 82.2), 0.5, n=8)                      # the search bar typing
+    add('loading', last_word('search your memory', 82.2, 0.3), 0.5)              # a loading bar
+    add('found', at('one lift', 83.7), 0.5)                                      # one result
+    add('stamp', last_word('in 2016', 84.3), 0.55)                               # stamped 2016
+    add('shrink', at('still feel guilty', 86.8), 0.5)                            # he shrinks anyway
+    add('vibes', at('vibes', 89.1), 0.65)                                        # the VIBES meter in the red
+    add('tray', at('not evidence', 89.6, 0.3), 0.35)                             # the empty evidence tray
+
+    # Q05 stage 3: the committee
+    add('stage_3', last_word('Stage three', 91.3))
+    add('chat_flurry', at('group chat', 93.4), 0.5)                              # the family group chat, messages flying
+    add('chairs', at('We are just worried', 96.2, -0.3), 0.4)                    # the committee at the table
+    for k, x in enumerate((0.3, 0.5, 0.7)): add('glasses', at('counselor', 99.3, 0.2 * k), x)   # glasses on
+    add('clipboard', at('counselor', 99.3, 0.7), 0.5)                            # clipboards up
+    add('snore', last_word('I sleep', 103.4), 0.5)                               # asleep, peaceful, a soft z
+
+    # Q06 stage 4: the verdict
+    add('stage_4', last_word('stage four', 105.5))
+    add('whoosh', at('The verdict', 106.6))                                      # the courtroom
+    add('gavel', last_word("You've changed", 108.1), 0.5)                        # the gavel
+    add('unroll', at('reading your sentence', 110.4), 0.5)                       # a scroll unrolls
+    add('freeze', at('But notice something', 112.2))                             # freeze, pull back
+    add('rewind', at('Nobody said that', 113.8, -0.2))                           # the flashbacks
+    add('coins', at('lending money', 114.8, 0.3), 0.6)                           # Old You handing over money
+    add('phone_ring', at('answering calls', 117.3), 0.6)                         # calls at two in the morning
+    add('whoosh_2', at('Only when you said no', 119.7, -0.1))                    # back to New You
+    add('atm_beep', at('The ATM', 123.24, 0.1), 0.6)                             # the ATM's screen
+    add('power_down', last_word('went offline', 123.96), 0.6)                    # OUT OF SERVICE
+    add('groan', last_word('went offline', 123.96, 0.75), 0.45)                  # the family queue groans and slumps
+
+    # Q07 what it means
+    add('card_land', at('Let me translate', 127.9, 0.3), 0.5)                    # the TRANSLATE card
+    for ph, nr in (('means', 130.3), ('means', 135.0), ('Means', 139.3)): add('flip', at(ph, nr), 0.6)   # each bubble flips to its meaning
+    add('flip', at('changed the rules', 149.8, 0.4), 0.4)                        # the RULES board changes
+    add('memo', last_word('sent no memo', 151.0), 0.7)                           # the MEMO envelope in his outbox
+
+    # Q08 the four groups
+    add('page_flip', at('Two weeks later', 156.7))                               # the calendar card
+    for k, x in enumerate((0.2, 0.4, 0.6, 0.8)): add('card_land', at('four groups', 159.3, 0.22 * k), x)   # the board's four zones
+    add('thumbs_up', last_word('the quick adjusters', 161.7, 0.3), 0.4)          # thumbs up
+    add('huff', last_word('the Sulkers', 166.3), 0.6)                            # back turned, arms folded
+    add('frost', at('Cold shoulder', 167.3, 0.3), 0.6)                           # frost on his shoulder
+    add('notify', at('dramatic status', 168.6, 0.4), 0.5)                        # the status screen
+    add('sofa_scrape', last_word('move that sofa', 172.3), 0.6)                  # the sofa carried away
+    add('fade_shimmer', at('the disappearers', 174.3), 0.4)                      # the cousin fading out
+    add('last_seen', at('It stings', 175.8, -0.2), 0.6)                          # a "last seen" screen
+    add('strings', at('attached', 179.1), 0.5)                                   # strings tied to the favours
+    add('stamp', last_word('you finally canceled', 184.2), 0.5)                  # SUBSCRIPTION CANCELLED
+    add('door_creak', at('the secret group', 187.2), 0.7)                        # the doorway silhouette
+    add('message', at('text you privately', 188.8), 0.6)                         # a private message
+    add('stamp_yes', last_word('gave somebody permission', 192.9), 0.5)          # PERMISSION GRANTED
+    add('sparkle', last_word('gave somebody permission', 192.9, 0.9), 0.7)       # the silhouette steps into the light
+
+    # Q09 yes, you changed
+    add('stand_tall', at('So yes, you changed', 195.3, 0.9), 0.5)                # New You standing taller
+    add('strain', at('carry everything', 199.0), 0.4)                            # Old You bent under the pile
+    add('pile_topple', at('growth looks like', 200.8), 0.4)                      # the pile falls away
+    add('gasp', last_word('looks like betrayal', 201.4, 0.3), 0.65)              # the cameos gasp
+    add('paper_tear', last_word('the old deal', 203.1), 0.5)                     # THE OLD DEAL torn
+    add('update_chime', at('Update installed', 204.1, 0.4), 0.5)                 # UPDATE INSTALLED
+    add('lock', last_word('do not restart me', 206.0), 0.6)                      # the restart button locked
+
+    # Q10 three steps
+    add('cloud', last_word('starting a war', 209.5), 0.5)                        # the tiny war puffed away
+    for k, x in enumerate((0.3, 0.5, 0.7)): add('card_land', at('Three steps', 210.6, 0.3 + 0.25 * k), x)
+    for ph, nr in (('One. Start kind', 211.9), ('Two. Say the line', 215.1), ('Three, stop talking', 218.6)): add('whoosh_2', at(ph, nr))
+    add('pop', at("I can't do that", 217.0), 0.55)                               # the speech bubble with the line
+    add('zip', last_word('stop talking', 219.6), 0.5)                            # he zips his mouth
+    add('unroll', at('No essay', 222.1, 0.6), 0.5)                               # the apology scroll unrolls off the frame
+    add('crumple', last_word('paragraph apology', 223.8), 0.5)                   # and is crumpled
+    add('pop', at('extra sentence', 225.5), 0.4); add('pop', at('invitation', 226.7), 0.6)   # bubbles become INVITATION cards
+    add('chairs', last_word('to negotiate', 227.4), 0.7)                         # the asker pulls up a negotiating chair
+    add('swell', at('gets louder', 230.2), 0.5)                                  # the volume meter rising
+    add('button_mash', at('try it harder', 235.0), 0.65, n=5, gap=0.16)          # pressing the button harder and harder
+    add('notif_flood', at('More calls', 236.2), 0.5)                             # calls, guilt and voice notes flood in
+    add('loading', at('struggling to load', 242.1), 0.5)                         # the spinner stuck on OLD YOU
+    add('cross', last_word('Not your mother', 245.7), 0.4)                       # Mum crossed out
+    add('cross', last_word('Not your boss', 246.6), 0.6)                         # the boss crossed out
+    add('pop', at('safest no', 248.3), 0.5)                                      # declining a free sample
+
+    # Q11 one boundary
+    add('line_draw', at('one boundary', 251.7, 0.3), 0.5)                        # one line on the ground
+    add('silent_click', last_word('on silent', 257.16), 0.5)                     # the phone flips to silent
+    add('sofa_sit', last_word('on silent', 257.16, 0.75), 0.45)                  # he leans back on the sofa
+    add('sigh', last_word('say finally', 258.42), 0.45)                          # a contented sigh
+    add('pop', at('what is the funniest', 262.0), 0.6)                           # the comment bubble
+    for k in range(3): add('jar', at('I am collecting them', 267.4, 0.35 * k), 0.6)   # comment cards into a jar
+    add('pop', at('See you in the next one', 269.5, 0.4), 0.45, gain_db=-2)      # a wave
+
     cues = []
     for n, t, x, p in sorted(C, key=lambda c: c[1]):
         k = min(range(len(W)), key=lambda i: abs(W[i]['t0'] - t))
