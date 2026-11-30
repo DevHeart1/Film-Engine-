@@ -64,8 +64,8 @@ window.addEventListener('load', () => {
 
   // ---- band 4: hand on chest, and seated from behind, the hero in front of the committee
   y0 = 2660; base = y0 + 580;
-  band(y0, 700, '#F4EFE6', "HAND ON CHEST: pose 'hand_chest', phase sways, opts.fling 0..1   ·   SEATED FROM BEHIND: pose 'sit', view 'back'");
-  [[0, "phase 0"], [0.25, "phase 0.25"], [0.75, "phase 0.75"]].forEach(([ph, l], i) => { const x = 160 + i * 250; fig('fb_auntie3', { x, y: base, pose: 'hand_chest', phase: ph, mouth: i === 0 ? 0.5 : 0 }); label('GUILT AUNTY', x, base + 44, l); });
+  band(y0, 700, '#F4EFE6', "HAND ON CHEST: pose 'hand_chest' (expr 'wounded', mouth 'sob'), phase sways, opts.fling 0..1   ·   SEATED FROM BEHIND: pose 'sit', view 'back'");
+  [[0, "phase 0"], [0.25, "phase 0.25"], [0.75, "phase 0.75"]].forEach(([ph, l], i) => { const x = 160 + i * 250; fig('fb_auntie3', { x, y: base, pose: 'hand_chest', phase: ph, expr: 'wounded', scale: 0.56, mouth: i === 1 ? 0.6 : 0 }); label('GUILT AUNTY', x, base + 44, l); });
   fig('hero', { x: 900, y: base, pose: 'hand_chest', fling: 0, expr: 'sweet' });
   label('HAND ON HEART', 900, base + 44, "hero, fling 0");
   { const tx = 1440, ty = base - 160;

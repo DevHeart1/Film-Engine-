@@ -51,23 +51,23 @@
       "off": 0.45
      },
      "until": {
-      "at": "Now the show begins",
-      "near": 62.12
+      "at": "Stage 1",
+      "near": 64.1
      },
-     "why": "the first comic stop-down: dead air after \"Sorry.\", then \"Silence.\" (spoken 60.75-61.3 s) and the crickets, until \"Now the show begins\""
+     "why": "the first comic stop-down: dead air after \"Sorry.\", then \"Silence.\" (spoken 60.75-61.3 s) and the crickets; the curtains open and the drum roll leads in on \"Now the show begins\" (the Engine's cue sheet has no music bed there either)"
     },
     {
      "var": "main_b",
      "from": {
-      "at": "Now the show begins",
-      "near": 62.12
+      "at": "Stage 1",
+      "near": 64.1
      },
      "until": {
       "at": "Yes, lately, I sleep",
       "near": 101.9
      },
-     "fi": 0.25,
-     "why": "Q03-Q05: the stages, back at full tilt on a downbeat as the curtains open"
+     "fi": 0.15,
+     "why": "Q03-Q05: the stages, back at full tilt on a downbeat on \"Stage 1\", out of the drum roll"
     },
     {
      "var": "main_b",
@@ -190,6 +190,7 @@
  },
  "bed_aliases": {
   "music_main": "music",
+  "music_closing": "music",
   "music_soft": "music",
   "music_memory": "music",
   "music_steady": "music",
@@ -450,7 +451,8 @@
    "file": "sigh",
    "rel_db": -14,
    "align": "start",
-   "class": "story"
+   "class": "story",
+   "after_speech": 1.0
   },
   "strain": {
    "file": "strain",
@@ -733,7 +735,8 @@
    "file": "gasp",
    "rel_db": -13,
    "align": "start",
-   "class": "story"
+   "class": "story",
+   "after_speech": 0.5
   },
   "paper_tear": {
    "file": "paper_tear",

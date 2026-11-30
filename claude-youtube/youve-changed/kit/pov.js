@@ -70,7 +70,8 @@
    expr: wounded (the guilt aunty), polite, asleep, deadpan, zipped.   hand shape: pinch.
    Lying anchors add pillow (where the pillow goes under the head), pillowW, chest (a blanket's top edge), bed (the bed line), toes.
    carry_pile with the default pile adds pileTop. Props: POV.zzz(g, x, y, t, {s, dir, n, period, fill}) rising Zs (t in seconds),
-   POV.pile(g, x, y, {w, phase}), POV.cash(g, x, y, {a, n, s}), POV.pen. */
+   POV.pile(g, x, y, {w, phase}), POV.cash(g, x, y, {a, n, s}), POV.pen. Mouth kind 'sob' (a sorrowful O that still talks; 'wounded' uses it).
+   POV.FEATURES lists what the kit supports (who, poses, holdings, arms, views, expressions, hands, props, anchors, opts); POV.supports(kind, name). */
 (function (global) {
   'use strict';
   const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
@@ -294,6 +295,12 @@
   }
   function mouthDraw(g, mx, my, E, R, open, lw, white) {
     let m = E.mouth || { k: 'smile', w: 0.27, c: 0.09 };
+    if (m.k === 'sob') {   // a sorrowful O, a little wider at the bottom; talking opens it further
+      const w = (m.w || 0.1) * R, h = (m.h || 0.12) * R * (1 + 0.9 * clamp(open || 0, 0, 1)), cy = my + h * 0.2, p = new Path2D();
+      p.moveTo(mx - w * 0.8, cy - h * 0.55); p.quadraticCurveTo(mx, cy - h * 1.15, mx + w * 0.8, cy - h * 0.55); p.bezierCurveTo(mx + w * 1.25, cy + h * 0.2, mx + w * 0.8, cy + h, mx, cy + h); p.bezierCurveTo(mx - w * 0.8, cy + h, mx - w * 1.25, cy + h * 0.2, mx - w * 0.8, cy - h * 0.55); p.closePath();
+      g.fillStyle = C.mouthIn; g.fill(p); g.save(); g.clip(p); g.fillStyle = C.tongue; g.fill(ell(mx, cy + h * 0.95, w * 0.75, h * 0.5)); g.restore(); strokeP(g, p, lw * 0.85);
+      return;
+    }
     const openKinds = { grin: 1, o: 1, yawn: 1, scream: 1, grit: 1 };
     if (open > 0.04 && !openKinds[m.k]) {               // talking: an open mouth whose height follows `open`
       const up = m.k === 'smile' ? 1 : m.k === 'frown' ? -1 : 0;
@@ -2052,7 +2059,7 @@
     silhouette: '#2B2622', zFill: '#FFFFFF',
   });
   Object.assign(EXPR, {
-    wounded: { brows: { lift: 0.12, tilt: 0.22, arch: 0.1 }, eyes: { r: 1.04, pupil: 0.9, lid: 0.18, gloss: 1 }, look: [0.25, -0.9], mouth: { k: 'frown', w: 0.15, c: 0.07 } },   // 'after everything I did for you'
+    wounded: { brows: { lift: 0.15, tilt: 0.27, arch: 0.1, thick: 0.85 }, eyes: { r: 1.1, pupil: 1.3, gloss: 1, pool: 1, lower: 0.08 }, look: [0.05, -0.4], tears: 1, mouth: { k: 'sob', w: 0.1, h: 0.12 } },   // 'after everything I did for you': hurt, eyes brimming, a sorrowful O
     polite: { brows: { lift: 0.06, tilt: 0.07, arch: 0.26 }, eyes: { r: 1, pupil: 1 }, mouth: { k: 'smile', w: 0.2, c: 0.075 } },   // a small apologetic smile
     asleep: { brows: { lift: 0, tilt: 0.03, arch: 0.18 }, eyes: { k: 'closed' }, mouth: { k: 'smile', w: 0.12, c: 0.05 } },
     deadpan: { brows: { lift: -0.03, tilt: 0, arch: 0.03 }, eyes: { lid: 0.5, lidTilt: 0, pupil: 1 }, mouth: { k: 'flat', w: 0.13 } },
@@ -2503,5 +2510,19 @@
     CAST, TOPS, RIG, EXPR, POSES, HOLD, HANDS, PROPS, figure, drawHand, drawShoe, face, resolveExpr,
     AGES, OUTFITS, buildWho, swoonPair, baby: PROPS.baby, motif, zzz, ARMS });
   Object.assign(POV, PROPS);   // POV.phone, POV.clock, POV.notif, ... for convenience
+  // what this kit supports, for callers to check directly: POV.FEATURES.poses.includes('lie'), or POV.supports('holding', 'apron')
+  POV.FEATURES = {
+    who: Object.keys(CAST), aliases: Object.keys(WHO_ALIAS), ages: Object.keys(AGE_KIND), outfits: Object.keys(OUTFITS),
+    poses: Object.keys(POSES), holdings: Object.keys(HOLD), arms: Object.keys(ARMS), views: ['side', 'front', 'sofa', 'back'],
+    expressions: Object.keys(EXPR), hands: Object.keys(HANDS).concat(['thumb', 'stop', 'pray', 'pocket', 'none']), phoneModes: ['ear', 'front', 'show', 'out'],
+    props: Object.keys(PROPS), anchors: ['head', 'headTop', 'headR', 'mouth', 'handL', 'handR', 'elbowL', 'elbowR', 'pelvis', 'knee', 'kneeL', 'kneeR', 'feet', 'seat', 'lap', 'tool',
+      'scale', 'bodyScale', 'pillow', 'pillowW', 'chest', 'bed', 'toes', 'pileTop', 'back'],
+    opts: ['x', 'y', 'scale', 'facing', 'pose', 'phase', 'expr', 'face', 'look', 'lookAt', 'blink', 'mouth', 'turn', 'nod', 'marks', 'light', 'lw', 'override', 'drawProp', 'prop',
+      'holding', 'mode', 'phoneMode', 'tint', 'shadow', 'stride', 'seat', 'seatAt', 'thigh', 'q', 'view', 'age', 'outfit', 'bag', 'young', 'headset', 'baby', 'babyExpr', 'babyBlink',
+      'babyLook', 'babyMouth', 'babyFists', 'fists', 'rot', 'headRot',
+      'sweat', 'sweatPhase', 'arms', 'silhouette', 'silhouetteMix', 'alpha', 'dip', 'phoneGlow', 'fling', 'hands', 'side', 'pile', 'zip'],
+  };
+  const FEAT_KEY = { pose: 'poses', holding: 'holdings', hold: 'holdings', arms: 'arms', view: 'views', expr: 'expressions', hand: 'hands', who: 'who', outfit: 'outfits', age: 'ages', prop: 'props', opt: 'opts', anchor: 'anchors' };
+  POV.supports = (kind, name) => { const l = POV.FEATURES[FEAT_KEY[kind] || kind]; return !!(l && l.includes(name)); };
   global.POV = POV;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -2,10 +2,11 @@
 <script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
 <script>
 /* YOU'VE CHANGED · Sets kit test page: the cards this video adds, SETS.<card>(g, x, y, scale, o), over the plain ground.
-   ?p=1..11 picks the page: node tools/shoot.js 'src/SETS_youve_cards.html?p=N' frames/SET_youve_cardsN.png 1920 1080 300
+   ?p=1..12 picks the page: node tools/shoot.js 'src/SETS_youve_cards.html?p=N' frames/SET_youve_cardsN.png 1920 1080 300
    1 stageMeter, featurePopup, translateCard · 2 memorySearch, memo · 3 vibesMeter · 4 groupsBoard · 5 subscription, permission
    6 oldDeal (tearing), updateWindow · 7 stepCard x3 · 8 apologyScroll, invitation · 9 volumeMeter, loading, calendar
-   10 noLadder, counter, apologyScroll crumpled · 11 commentJar (with a sample comment), boundaryLine. Cards drawn small grow so titles stay >= 64 px and lines >= 48 px on screen.
+   10 noLadder, counter, apologyScroll crumpled · 11 commentJar (with a sample comment), boundaryLine
+   12 memo and invitation at scale 0.45/0.4: top at their minimum, bottom with o.prop (no growth); updateWindow with o.tryRestart. Cards drawn small grow so titles stay >= 64 px and lines >= 48 px on screen.
    Query: ?o={...} merged into every card · &anchors=1 mark the anchors a card returns · &bench=1 time 48 frames */
 function draw(g, o, q) {
   const p = +(q.get('p') || 1), O = (x) => Object.assign({ time: 0.6 }, x, o, { t: x.t });
@@ -25,6 +26,8 @@ function draw(g, o, q) {
   if (p === 9) { SETS.volumeMeter(g, 520, 290, 0.6, O({ level: 0.75 })); SETS.loading(g, 560, 820, 0.8, O({})); SETS.calendar(g, 1460, 520, 0.85, O({ t: 0.6, label: '2 WEEKS LATER' })); }
   if (p === 10) { const r = SETS.noLadder(g, 560, 540, 0.95, O({})); mark(Object.assign({}, r.slots)); SETS.counter(g, 1400, 300, 0.75, O({ n: 16.5 })); SETS.apologyScroll(g, 1400, 560, 0.8, O({ t: 1, crumple: 0.9 })); }
   if (p === 11) { SETS.commentJar(g, 960, 470, 0.8, O({ n: 7.4, comment: 'My aunty said I changed because I bought a blender', name: 'viewer' })); SETS.boundaryLine(g, 960, 1000, 1, O({ t: 0.7 })); }
+  if (p === 12) { SETS.memo(g, 330, 300, 0.45, O({})); SETS.memo(g, 330, 800, 0.45, O({ prop: true })); SETS.invitation(g, 960, 300, 0.4, O({})); SETS.invitation(g, 960, 800, 0.4, O({ prop: true }));
+    SETS.updateWindow(g, 1500, 540, 0.5, O({ t: 1, tryRestart: 0.15, prop: true })); }
   return null;
 }
 window.addEventListener('load', async () => {

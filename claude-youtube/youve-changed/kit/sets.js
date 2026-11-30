@@ -31,9 +31,9 @@
    Phone screens (SETS.phoneScreen modes): 'chat' with o.group/o.topic or messages {who, text} (a group chat, 'Family'), 'lastSeen',
      'status', 'voiceNotes', 'flood' (piles up with o.t * o.rate, or o.n), 'silent', 'dm'. Text 48 px or more at scale 1.
    Cards (SETS.<card>(g, x, y, scale, o), or (g, o) with o.x/o.y/o.scale; o.k pops in, o.t = the card's action 0..1, o.time = idle
-     motion; cards grow so titles stay >= 64 px and lines >= 48 px on screen): stageMeter {lit, flash}, featurePopup {t}, memorySearch
+     motion; cards grow so titles stay >= 64 px and lines >= 48 px on screen; o.prop or o.minText 0 stops that for a prop card): stageMeter {lit, flash}, featurePopup {t}, memorySearch
      {query, t, year}, vibesMeter {t, tray}, translateCard {from, to}, memo {state 'unsent'|'sent', t}, groupsBoard {lit, shown} (returns
-     anchors zone1..zone4), subscription {t}, permission {t}, oldDeal {t: tears}, updateWindow {t}, stepCard {n, title, lit, dim},
+     anchors zone1..zone4), subscription {t}, permission {t}, oldDeal {t: tears}, updateWindow {t, tryRestart}, stepCard {n, title, lit, dim},
      apologyScroll {t, crumple}, invitation, volumeMeter {level}, loading {label 'OLD YOU'}, counter {n}, calendar {from, to, t, label},
      noLadder {rungs [{label, who, cross, lit}]} (returns slots), boundaryLine {t, w}, commentJar {n, comment}.
    Helpers: SETS.silhouette(g, draw, color, alpha), SETS.portrait(g, who, x, y, r, o) (a cast member's head in a round slot).
@@ -3667,8 +3667,8 @@
   function spaced(g, px) { if ('letterSpacing' in g) g.letterSpacing = px + 'px'; }
   // cards take (g, x, y, scale, o) (this video) or (g, o) with o.x, o.y, o.scale (the older cards' form)
   function cardArgs(x, y, s, o) {
-    if (x != null && typeof x === 'object') return Object.assign({}, x);
-    const r = Object.assign({}, o || {}); if (x != null) r.x = x; if (y != null) r.y = y; if (s != null) r.scale = s; return r;
+    if (x != null && typeof x === 'object') { const r0 = Object.assign({}, x); if (r0.prop) r0.minText = 0; return r0; }
+    const r = Object.assign({}, o || {}); if (x != null) r.x = x; if (y != null) r.y = y; if (s != null) r.scale = s; if (r.prop) r.minText = 0; return r;
   }
   // the caller's coordinates of a local point inside a card (cardIn has translated, rotated and scaled g since M0)
   function localToCaller(g, M0, x, y) {
@@ -4466,6 +4466,8 @@
     o = o || {}; const TS = o.size || 50, LH = Math.round(TS * 1.24), NS = 46, padX = 28, padY = 22, maxW = Math.round(area.w * 0.8);
     g.font = font(700, TS);
     const lay = msgs.map((m, idx) => {
+      if (typeof m === 'string') m = { text: m }; else if (m && m.who == null && m.from != null) m = Object.assign({}, m, { who: m.from });
+      m = m || { text: '' };
       const k = m.k == null ? 1 : clamp(m.k), me = m.who === 'me' || m.from === 'me', named = !me && o.names && m.who;
       const nameW = named ? ycMeasure(g, m.who, NS, 900) : 0, top = named ? NS + 14 : 0;
       if (m.typing) return { m, k, me, w: 150, h: 84, lines: [], top: 0, idx };
@@ -4478,9 +4480,9 @@
     let y = area.y + area.h - 24; const lx = area.x + 26, rx = area.x + area.w - 26;
     for (let i = lay.length - 1; i >= 0; i--) {
       const L = lay[i]; if (L.k <= 0) continue;
-      const e = easeOutBack(L.k), me = L.me, bx = me ? rx - L.w : lx, by = y - L.h, fill = me ? (L.m.voice ? '#D9F0EE' : X.teal) : '#FFFFFF';
+      const ek = easeOutCubic(L.k), sc = 0.3 + 0.7 * ek, me = L.me, bx = me ? rx - L.w : lx, by = y - L.h, fill = me ? (L.m.voice ? '#D9F0EE' : X.teal) : '#FFFFFF';
       g.save(); g.globalAlpha *= clamp(L.k * 3);
-      const ox = me ? bx + L.w : bx, oy = by + L.h; g.translate(ox, oy); g.scale(0.5 + 0.5 * e, 0.5 + 0.5 * e); g.translate(-ox, -oy);
+      const ox = me ? bx + L.w : bx, oy = by + L.h; g.translate(ox, oy); g.scale(sc, sc); g.translate(-ox, -oy);
       g.beginPath();
       if (me) { g.moveTo(bx + L.w - 40, by + L.h - 2); g.quadraticCurveTo(bx + L.w + 2, by + L.h + 4, bx + L.w + 18, by + L.h + 14); g.quadraticCurveTo(bx + L.w + 2, by + L.h - 10, bx + L.w - 2, by + L.h - 34); }
       else { g.moveTo(bx + 40, by + L.h - 2); g.quadraticCurveTo(bx - 2, by + L.h + 4, bx - 18, by + L.h + 14); g.quadraticCurveTo(bx - 2, by + L.h - 10, bx + 2, by + L.h - 34); }
@@ -4510,7 +4512,7 @@
         for (let j = 0; j < n; j++) { g.beginPath(); g.moveTo(tx + j * 13, ty - 4); g.lineTo(tx + 7 + j * 13, ty + 4); g.lineTo(tx + 22 + j * 13, ty - 12); g.stroke(); }
       }
       g.restore();
-      y -= (L.h + 24) * easeOutCubic(L.k);
+      y -= L.h * sc + 24 * ek;   // older bubbles move up exactly as far as the new one grows: they never overlap, newest at the bottom
     }
     g.restore();
   }
@@ -4695,7 +4697,8 @@
 
   // ---------------------------------------------------------------- CARDS for this video: SETS.<card>(g, x, y, scale, o) (or (g, o) with o.x, o.y, o.scale)
   // As the older cards: o.k 0..1 pops in (1..2 out), o.rot, and the card grows on screen so titles stay >= 64 px and lines >= 48 px
-  // (o.minText: 0 turns that off). o.t is the card's own action (0..1); o.time (s) drives idle motion. Each returns its rect {x, y, w, h}.
+  // (o.minText: 0 or o.prop: true turns that off, for a card that is a prop in a busy shot rather than read). o.t is the card's own
+  // action (0..1); o.time (s) drives idle motion. Each returns its rect {x, y, w, h}.
   const STAGE_LABELS = ['SHOCK', 'GUILT', 'COMMITTEE', 'VERDICT'], STAGE_COLS = ['#F4BF54', '#F5A454', '#EE8B4A', '#E5534B'];
   // stage meter: o.lit (tiles lit, a float: 2.5 = the third half lit), o.labels, o.flash 0..1 (the last tile pulses red, with o.time)
   SETS.stageMeter = function (g, x, y, s, o) {
@@ -4855,7 +4858,7 @@
   SETS.memo = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const w = 900, h = 720, sent = o.state === 'sent', t = clamp(o.t || 0), tray = o.tray == null ? 'OUTBOX' : String(o.tray);
-    const st = cardIn(g, o, 960, 540, 52, 64); if (!st) return null;
+    const st = cardIn(g, o, 960, 540, 64, 104); if (!st) return null;
     // tray back
     shape(g, () => polyP(g, [-400, 120, 400, 120, 370, 300, -370, 300]), '#B9824F', LW.big, '#9C6A48', () => rectP(g, -420, 270, 840, 40));
     // the envelope, standing up out of the tray
@@ -4871,16 +4874,16 @@
     // tray front with its label
     shape(g, () => polyP(g, [-430, 150, 430, 150, 400, 330, -400, 330]), '#C98A55', LW.big, '#B07446', () => rectP(g, -440, 296, 880, 40));
     g.strokeStyle = rgba(INK, 0.3); g.lineWidth = 3; g.beginPath(); for (const yy of [200, 250]) { g.moveTo(-420, yy); g.lineTo(420, yy); } g.stroke();
-    const tw2 = ycMeasure(g, tray, 60, 1000) + 60;
-    shape(g, () => rrP(g, -tw2 / 2, 190, tw2, 96, 14), '#FFF8EC', LW.small, '#EFE2CC', () => rectP(g, -tw2 / 2, 262, tw2, 24));
-    ycText(g, tray, 0, 240, 60, 1000, INK);
+    const tw2 = ycMeasure(g, tray, 64, 1000) + 60;
+    shape(g, () => rrP(g, -tw2 / 2, 188, tw2, 100, 14), '#FFF8EC', LW.small, '#EFE2CC', () => rectP(g, -tw2 / 2, 264, tw2, 24));
+    ycText(g, tray, 0, 240, 64, 1000, INK);
     if (!sent) {   // the UNSENT tag on a string from the tray's corner
-      const tx = 330, ty = -170, tl = o.tag == null ? 'UNSENT' : String(o.tag), tw3 = ycMeasure(g, tl, 56, 1000) + 50;
+      const tx = 330, ty = -170, tl = o.tag == null ? 'UNSENT' : String(o.tag), tw3 = ycMeasure(g, tl, 64, 1000) + 50;
       line(g, 400, 140, tx + 20, ty + 44, 3);
       g.save(); g.translate(tx, ty); g.rotate(0.12 + Math.sin((o.time || 0) * 2.4) * 0.04);
-      shape(g, () => { g.beginPath(); g.moveTo(-tw3 / 2, -40); g.lineTo(tw3 / 2 - 24, -40); g.lineTo(tw3 / 2 + 10, 0); g.lineTo(tw3 / 2 - 24, 40); g.lineTo(-tw3 / 2, 40); g.closePath(); }, '#E5534B', LW.small, '#C9443D', () => rectP(g, -tw3, 20, tw3 * 2, 30));
+      shape(g, () => { g.beginPath(); g.moveTo(-tw3 / 2, -44); g.lineTo(tw3 / 2 - 24, -44); g.lineTo(tw3 / 2 + 12, 0); g.lineTo(tw3 / 2 - 24, 44); g.lineTo(-tw3 / 2, 44); g.closePath(); }, '#E5534B', LW.small, '#C9443D', () => rectP(g, -tw3, 22, tw3 * 2, 30));
       ellP(g, tw3 / 2 - 22, 0, 8, 8); paint(g, '#FFF8EC', 2.5);
-      ycText(g, tl, -14, 3, 56, 1000, '#FFFFFF');
+      ycText(g, tl, -14, 3, 64, 1000, '#FFFFFF');
       g.restore();
     }
     return cardDone(g, st, w, h);
@@ -4981,7 +4984,8 @@
   };
   function tickMini(g, x, y) { g.beginPath(); g.moveTo(x - 16, y); g.lineTo(x - 4, y + 13); g.lineTo(x + 18, y - 14); g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 8; g.strokeStyle = '#3E7D4F'; g.stroke(); }
   // update window: o.title ('SYSTEM UPDATE'), o.text ('UPDATE INSTALLED'), o.button ('RESTART'), o.t 0..1 (0-0.6 the bar fills, then the
-  // tick, the text, the greyed button and its little lock; default 1)
+  // tick, the text, the greyed button and its little lock; default 1), o.tryRestart 0..1 (someone tries the greyed button: it nudges and
+  // the lock wiggles, flushing red)
   SETS.updateWindow = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const title = o.title == null ? 'SYSTEM UPDATE' : String(o.title), text = o.text == null ? 'UPDATE INSTALLED' : String(o.text), btn = o.button == null ? 'RESTART' : String(o.button), XF = 80;
@@ -5001,11 +5005,12 @@
     if (p > 0) { rrP(g, x0 + 80, by, Math.max(56, (w - 160) * p), 56, 28); paint(g, done ? C.bubGreen : X.teal, LW.small); }
     ycText(g, Math.round(p * 100) + '%', x0 + w - 80, by - 38, 56, 900, '#5A6670', 'right');
     // the restart button, greyed out, with a small lock
-    const bk = clamp((t - 0.72) / 0.2), bw2 = ycMeasure(g, btn, 64, 1000) + 140, bh = 116, bcx = 0, bcy = y0 + h - 130;
+    const tr = clamp(o.tryRestart || 0), env = Math.sin(tr * Math.PI), wig = Math.sin(tr * TAU * 5) * env;
+    const bk = clamp((t - 0.72) / 0.2), bw2 = ycMeasure(g, btn, 64, 1000) + 140, bh = 116, bcx = wig * 8, bcy = y0 + h - 130 + 6 * env;
     rrP(g, bcx - bw2 / 2, bcy - bh / 2 + 14, bw2, bh, bh / 2); paint(g, '#BDB7AE', LW.small);
     shape(g, () => rrP(g, bcx - bw2 / 2, bcy - bh / 2, bw2, bh, bh / 2), mix(X.teal, '#DAD6CF', done ? bk : 0), LW.small, mix('#2F7280', '#CFCAC2', done ? bk : 0), () => rectP(g, bcx - bw2 / 2, bcy + 10, bw2, bh));
     ycText(g, btn, bcx, bcy + 3, 64, 1000, mix('#FFFFFF', '#A39D94', done ? bk : 0));
-    if (done && bk > 0) { const e = easeOutBack(bk); g.save(); g.translate(bcx + bw2 / 2 - 6, bcy - bh / 2 + 6); g.scale(e, e); lockIcon(g, 0, 0, 1.15, '#F4BF54'); g.restore(); }
+    if (done && bk > 0) { const e = easeOutBack(bk) * (1 + 0.18 * env); g.save(); g.translate(bcx + bw2 / 2 - 6, bcy - bh / 2 + 6); g.rotate(wig * 0.45); g.scale(e, e); lockIcon(g, 0, 0, 1.15, tr > 0 ? mix('#F4BF54', '#E5534B', env) : '#F4BF54'); g.restore(); }
     return cardDone(g, st, w, h);
   };
   // step card: o.n (1-3), o.title (default START KIND, SAY THE LINE, STOP TALKING; two lines), o.icon ('heart'|'speech'|'zip', by n),
@@ -5076,13 +5081,13 @@
   SETS.invitation = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const over = o.over == null ? 'YOU ARE INVITED' : String(o.over), title = o.title == null ? 'INVITATION' : String(o.title), sub = o.sub == null ? 'TO NEGOTIATE' : String(o.sub);
-    const w = Math.max(960, ycMeasure(g, title, 96, 1000) + 200, ycMeasure(g, sub, 68, 1000) + 200, ycMeasure(g, over, 52, 900) + 220), h = 620;
-    const st = cardIn(g, o, 960, 540, 52, 68); if (!st) return null;
+    const w = Math.max(960, ycMeasure(g, title, 96, 1000) + 200, ycMeasure(g, sub, 68, 1000) + 200, ycMeasure(g, over, 60, 900) + 220), h = 620;
+    const st = cardIn(g, o, 960, 540, 60, 96); if (!st) return null;
     const x0 = -w / 2, y0 = -h / 2;
     paperCard(g, x0, y0, w, h, { fill: '#FFF8EC', sh: '#F3E8D2', r: 20 });
     rectP(g, x0 + 26, y0 + 26, w - 52, h - 52); paint(g, null, 6, '#D9A640'); rectP(g, x0 + 42, y0 + 42, w - 84, h - 84); paint(g, null, 2.5, '#D9A640');
     for (const [cx, cy] of [[x0 + 42, y0 + 42], [x0 + w - 42, y0 + 42], [x0 + 42, y0 + h - 42], [x0 + w - 42, y0 + h - 42]]) { g.save(); g.translate(cx, cy); g.rotate(Math.PI / 4); rectP(g, -12, -12, 24, 24); paint(g, '#F4BF54', 2.5); g.restore(); }
-    spaced(g, 5); ycText(g, over, 0, y0 + 112, 52, 900, '#B86E10'); spaced(g, 0);
+    spaced(g, 4); ycText(g, over, 0, y0 + 110, 60, 900, '#B86E10'); spaced(g, 0);
     ycText(g, title, 0, y0 + 222, 96, 1000, '#7A1F27');
     ycText(g, sub, 0, y0 + 322, 68, 1000, INK);
     for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 60, y0 + 386); g.bezierCurveTo(sx * 160, y0 + 360, sx * 220, y0 + 410, sx * 320, y0 + 386); g.lineWidth = 4; g.strokeStyle = '#D9A640'; g.stroke(); }
