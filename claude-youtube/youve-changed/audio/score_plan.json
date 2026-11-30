@@ -85,9 +85,9 @@
    "method": "rubberband",
    "align": "end",
    "end_s": 62.75,
-   "level_db": -3.0,
+   "level_db": -0.5,
    "under_voice_db": 12.5,
-   "why": "C-sharp major up 2 semitones (less its +3.0 c). One boundary (Q11) into the end screen, aligned so its final chord (57.75 s in the take) lands at 273.6 s and rings out to the last frame (278.6 s)"
+   "why": "C-sharp major up 2 semitones (less its +3.0 c). One boundary (Q11) into the end screen, aligned so its final chord (57.75 s in the take) lands at 273.6 s and rings out to the last frame (278.6 s); level_db -0.5 puts the end screen about 4 LU under the speech, as the take is quiet as it ends"
   }
  },
  "key_centre": "E-flat major (C minor) at A = 440",

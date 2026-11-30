@@ -1,12 +1,12 @@
 <!doctype html><meta charset="utf-8"><title>You've Changed · kit additions</title>
-<script src="../kit/pov.js"></script>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
 <script>
-/* YOU'VE CHANGED · CHARACTER KIT ADDITIONS (reference, not part of the video; labels allowed). 1920 x 6180.
+/* YOU'VE CHANGED · CHARACTER KIT ADDITIONS (reference, not part of the video; labels allowed). 1920 x 7460. The last band borrows the Sets kit's bedroom (kit/sets.js) to show sit_up_bed and lie where they are used.
    Every addition on the cast member who uses it: sweat and the slouch (Old You), arms folded (the committee, the sulker), hand on chest
    (the guilt aunty), the back view, lying asleep and the Zs, silhouette and fade layers, and the small acting pieces.
-   Rendered with: node tools/shoot.js src/SHEET_youve_changed.html frames/SHEET_youve_changed.png 1920 6180 600 */
-window.addEventListener('load', () => {
-  const W = 1920, H = 6180;
+   Rendered with: node tools/shoot.js src/SHEET_youve_changed.html frames/SHEET_youve_changed.png 1920 7460 900 */
+window.addEventListener('load', async () => {
+  const W = 1920, H = 7460;
   document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
   const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -139,6 +139,35 @@ window.addEventListener('load', () => {
   label('ZIP MOUTH', 1550, base - 220, 'phase 0 / 0.5 / 1');
   fig('fb_uncle2', { x: 1800, y: base, view: 'back', pose: 'walk', phase: 0.3, arms: 'folded' });
   label('WALKING OFF', 1800, base + 44, 'back + walk + folded');
+
+  // ---- band 9: skirts and wrappers from behind, standing, walking, seated
+  y0 = 6180; base = y0 + 520;
+  band(y0, 640, '#FFFFFF', "SKIRTS FROM BEHIND (turn: 1): stand / walk / sit for each   ·   SIT UP BED out of bed: pose 'sit_up_bed'");
+  ['fb_mum', 'fb_auntie', 'fb_auntie3', 'fb_cousin2', 'mum'].forEach((who, i) => {
+    [{}, { pose: 'walk', phase: 0.25 }, { pose: 'sit', seat: 200 }].forEach((o, j) => POV.figure(g, who, Object.assign({ x: 70 + i * 300 + j * 92, y: base, scale: 0.34, turn: 1, shadow: SH }, o)));
+    label(who.toUpperCase(), 162 + i * 300, base + 44, '');
+  });
+  fig('hero', { x: 1560, y: base, pose: 'sit_up_bed', expr: 'surprised', scale: 0.46, shadow: null });
+  fig('fb_mum', { x: 1720, y: base, pose: 'sit_up_bed', expr: 'neutral', scale: 0.4, shadow: null });
+  label('SIT UP BED', 1700, base + 44, 'hero, fb_mum (the skirt drapes to the ankles)');
+
+  // ---- band 10: in the Sets kit's bedroom (half size): sitting up to answer at 11 pm; asleep, 'lately, I sleep'
+  y0 = 6820;
+  band(y0, 640, '#2A2633', '');
+  g.fillStyle = 'rgba(255,255,255,0.8)'; g.font = `800 22px ${F}`; g.textAlign = 'left'; g.fillText("IN THE BEDROOM (kit/sets.js): pose 'sit_up_bed' at anchors.sitUp + bedroomFront {sitUp: true}   ·   pose 'lie' at anchors.lie + bedroomFront, POV.zzz", 28, y0 + 38);
+  if (typeof SETS !== 'undefined' && SETS.bedroom) {
+    if (SETS.ready) await SETS.ready();
+    const tint = '#B9B4D6';
+    [[0, 'up'], [960, 'lie']].forEach(([dx, mode]) => {
+      g.save(); g.translate(dx, y0 + 70); g.scale(0.5, 0.5); g.beginPath(); g.rect(0, 0, 1920, 1080); g.clip();
+      const o = { tod: 'night', clock: mode === 'up' ? '11:00' : '2:00', t: 0.3, phone: mode === 'up' ? false : 'down' }, A = SETS.bedroom(g, o).anchors;
+      if (mode === 'up') POV.figure(g, 'hero', { x: A.sitUp.x, y: A.sitUp.y, scale: A.sitUp.s, facing: 1, pose: 'sit_up_bed', holding: 'phone_ear', expr: 'surprised', sweat: 0.7, phoneGlow: 0.8, tint });
+      else POV.figure(g, 'hero', { x: A.lie.x, y: A.lie.y, scale: A.lie.s, facing: A.lie.facing, pose: 'lie', shadow: false, tint });
+      SETS.bedroomFront(g, Object.assign({ duvet: 1, sitUp: mode === 'up' }, o));
+      if (mode === 'lie') POV.zzz(g, A.pillow.x + 40, A.pillow.y - 120, 0.9, { s: 1.1, dir: 1 });
+      g.restore();
+    });
+  }
   window.FRAME_READY = true;
 });
 </script>

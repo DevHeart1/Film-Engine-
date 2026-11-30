@@ -64,6 +64,7 @@
      toward the facing side, (x, y) = the bed line under the pelvis; hands:'head' for the beach), lie_side (or side: true: curled, hands
      under the cheek), zip_mouth (phase 0..1 pulls a zip across the lips), carry_pile (arms up, a stack resting on the head, phase wobbles it;
      opts.pile(g, x, y, w) draws the stack in the caller's space from its bottom centre (x, y), width w, else POV.pile boxes),
+     sit_up_bed (sitting up in bed, legs straight out on the mattress; (x, y) = the hips on the mattress, the Sets bedroom's anchors.sitUp),
      head_scratch (phase scratches), explain (open palm up; phase lifts it), polite_no (hand raised palm out, small smile; phase shakes the head).
    holding: money_out (banknotes held out), apron (somebody else's apron, with a name badge; also outfit 'apron' or the token '.apron'),
      glasses_clipboard (reading glasses on, clipboard held up, pen poised; works seated).
@@ -1142,12 +1143,12 @@
     ['L', 'R'].forEach(s => { if (front(legs[s])) legEnd(legs[s]); });
     const SL = B.len || 214, SF = B.flare || 86;   // skirt length and hem half-width (the last video's Mom: 214, 86)
     if (isSkirt && pose.sit) {   // seated: the skirt drapes from the waist over the thighs to the knees
-      const K = (stance === 'side' ? legs.L : legs.R).K, sk = new Path2D();
+      const K = pose.skirtK ? lerp2(legs.L.K, legs.L.A, pose.skirtK) : (stance === 'side' ? legs.L : legs.R).K, sk = new Path2D();
       if (stance === 'side') { sk.moveTo(-62, -28); sk.lineTo(54, -28); sk.quadraticCurveTo(K[0] * 0.6, K[1] - 36, K[0] + 12, K[1] - 30); sk.quadraticCurveTo(K[0] + 26, K[1], K[0] + 16, K[1] + 32); sk.quadraticCurveTo(K[0] * 0.5, K[1] + 44, -40, 42); sk.quadraticCurveTo(-66, 20, -62, -28); }
       else { sk.moveTo(-60, -28); sk.lineTo(60, -28); sk.lineTo(80, 60); sk.quadraticCurveTo(0, 72, -80, 60); sk.closePath(); }
       sk.closePath(); fs(g, sk, c(B.c), F.lw); polyline(g, quadPts([10, 10], [K[0] * 0.45, K[1] - 4], [K[0] - 10, K[1] + 4], 6), F.ld);
       if (B.motif) { g.save(); g.clip(sk); motif(g, c(B.motif), -120, -40, 360, 140, 'dots'); g.restore(); strokeP(g, sk, F.lw); }
-      if (SL > 230) sitHang(F, legs, stance, c(B.c), c(B.sh), B.motif ? c(B.motif) : null, SL - 150);
+      if (SL > 230 && !pose.skirtK) sitHang(F, legs, stance, c(B.c), c(B.sh), B.motif ? c(B.motif) : null, SL - 150);
     } else if (isSkirt) {
       const sw = (legs.R.A[0] + legs.L.A[0]) * 0.25, L = SL;
       const sk = new Path2D();
@@ -1454,11 +1455,11 @@
   function drawRobe(F, t, legs, pose, stance, light, torsoXf, TX) {
     const g = F.g, c = F.c, L = t.long, hw = t.hw;
     if (pose.sit) {
-      const K = (pose.sit === 'front' ? legs.R : legs.L).K, sk = new Path2D();
+      const K = pose.skirtK ? lerp2(legs.L.K, legs.L.A, pose.skirtK * 0.7) : (pose.sit === 'front' ? legs.R : legs.L).K, sk = new Path2D();
       if (pose.sit === 'front') { sk.moveTo(-hw, -20); sk.lineTo(hw, -20); sk.lineTo(hw + 10, 60); sk.quadraticCurveTo(0, 70, -hw - 10, 60); sk.closePath(); }
       else { sk.moveTo(-hw * 0.8, -20); sk.lineTo(hw * 0.7, -20); sk.quadraticCurveTo(K[0] * 0.6, K[1] - 40, K[0] + 14, K[1] - 32); sk.quadraticCurveTo(K[0] + 28, K[1], K[0] + 18, K[1] + 34); sk.quadraticCurveTo(K[0] * 0.5, K[1] + 46, -40, 44); sk.quadraticCurveTo(-hw * 0.9, 24, -hw * 0.8, -20); sk.closePath(); }
       fs(g, sk, c(t.c), F.lw);
-      if (L > 150) sitHang(F, legs, pose.sit === 'front' ? 'front' : 'side', c(t.c), c(t.sh), null, Math.min(L - 120, 150));
+      if (L > 150 && !pose.skirtK) sitHang(F, legs, pose.sit === 'front' ? 'front' : 'side', c(t.c), c(t.sh), null, Math.min(L - 120, 150));
       return;
     }
     const ax = legs.L.A[0], bx = legs.R.A[0], mid = (ax + bx) * 0.25 / TX.k, half = Math.max(hw + 6, Math.abs(ax - bx) / 2 / TX.k + 44);
@@ -2498,6 +2499,14 @@
       const b = 6 * sinA(TAU * (o.phase || 0));
       return Object.assign({ stance: 'front', expr: 'neutral', head: { tilt: 0.05 }, armL: STAND_ARML,
         armR: { ik: [178, -148 - b], bend: 1, ul: 0.95, fl: 0.95, hand: 'open', flip: 1, hrot: -1.25 } }, STAND_LEGS);
+    },
+    // sitting up in bed: torso upright, legs straight out along the mattress toward the facing side, toes up. (x, y) = where the hips meet
+    // the mattress (the Sets kit's bedroom anchors.sitUp; bedroomFront with o.sitUp covers the lap and legs); or seatAt / seat like 'sit'.
+    sit_up_bed: o => {
+      const seat = o.seat || 0, py = -(seat + 30);
+      return { stance: 'side', ground: false, pelvis: { y: py }, seatH: seat, sit: 'side', skirtK: 0.92, lean: -0.03, expr: 'surprised', head: { turn: 0.3 },
+        legR: { pts: [[12, -6], [146, -4], [278, -2]], z: 'back', foot: -1.0 }, legL: { pts: [[-8, 2], [132, 6], [266, 8]], foot: -1.0 },
+        armL: { ik: [112, -22], bend: 1, ul: 0.95, hand: 'flat', flip: -1, hrot: 0.5 }, armR: { ik: [-34, 14], bend: -1, ul: 1, hand: 'flat', flip: -1, hrot: -0.4, z: 'back' } };
     },
     // a polite no: the hand raised beside the shoulder, palm out, a small smile; phase shakes the head gently
     polite_no: o => Object.assign({ stance: 'front', expr: 'polite', head: { tilt: -0.03, turn: o.phase == null ? 0 : 0.22 * sinA(TAU * o.phase) }, armL: STAND_ARML,

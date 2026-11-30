@@ -266,9 +266,9 @@
   },
   "receive": {
    "file": "receive",
-   "rel_db": -18,
+   "rel_db": -16,
    "align": "start",
-   "class": "pop"
+   "class": "story"
   },
   "send": {
    "file": "send",
@@ -285,7 +285,7 @@
   },
   "ding": {
    "file": "ding",
-   "rel_db": -17,
+   "rel_db": -12.5,
    "align": "start",
    "class": "story"
   },
@@ -303,7 +303,7 @@
   },
   "cloud": {
    "file": "cloud",
-   "rel_db": -18,
+   "rel_db": -20,
    "align": "start",
    "class": "pop"
   },
@@ -315,7 +315,7 @@
   },
   "grow": {
    "file": "grow",
-   "rel_db": -19,
+   "rel_db": -21,
    "align": "start",
    "class": "pop"
   },
@@ -327,7 +327,7 @@
   },
   "stomach_drop": {
    "file": "stomach_drop",
-   "rel_db": -19,
+   "rel_db": -21,
    "align": "start",
    "class": "pop"
   },
@@ -345,13 +345,13 @@
   },
   "wrong": {
    "file": "wrong",
-   "rel_db": -17,
+   "rel_db": -20.5,
    "align": "start",
    "class": "pop"
   },
   "thud": {
    "file": "thud",
-   "rel_db": -14,
+   "rel_db": -11.5,
    "align": "start",
    "class": "story"
   },
@@ -381,7 +381,7 @@
   },
   "swoon": {
    "file": "swoon",
-   "rel_db": -12,
+   "rel_db": -10,
    "align": "start",
    "class": "impact"
   },
@@ -403,19 +403,19 @@
     "meter_2",
     "meter_3"
    ],
-   "rel_db": -12,
+   "rel_db": -14.5,
    "align": "start",
    "class": "story"
   },
   "strings": {
    "file": "meter_2",
-   "rel_db": -17,
+   "rel_db": -14.5,
    "align": "start",
    "class": "story"
   },
   "stamp": {
    "file": "stamp",
-   "rel_db": -3,
+   "rel_db": -4.5,
    "align": "peak",
    "class": "impact",
    "variants": [
@@ -437,13 +437,13 @@
     "snore",
     "snore_2"
    ],
-   "rel_db": -19,
+   "rel_db": -15,
    "align": "start",
    "class": "story"
   },
   "huff": {
    "file": "huff",
-   "rel_db": -15,
+   "rel_db": -10.5,
    "align": "start",
    "class": "story"
   },
@@ -456,13 +456,13 @@
   },
   "strain": {
    "file": "strain",
-   "rel_db": -16,
+   "rel_db": -12,
    "align": "start",
    "class": "story"
   },
   "creak": {
    "file": "lid_creak",
-   "rel_db": -18,
+   "rel_db": -15.5,
    "align": "start",
    "class": "story"
   },
@@ -480,15 +480,15 @@
   },
   "lab_beep": {
    "file": "lab_beep",
-   "rel_db": -16,
+   "rel_db": -12.5,
    "align": "start",
    "class": "story"
   },
   "pile_topple": {
    "file": "pile_topple",
-   "rel_db": -14,
+   "rel_db": -9,
    "align": "start",
-   "class": "story"
+   "class": "impact"
   },
   "plate_slide": {
    "file": "plate_slide",
@@ -510,7 +510,7 @@
   },
   "door": {
    "file": "door",
-   "rel_db": -15,
+   "rel_db": -9.5,
    "align": "peak",
    "class": "story"
   },
@@ -535,13 +535,13 @@
   },
   "ring_once": {
    "file": "ring_once",
-   "rel_db": -14,
+   "rel_db": -15.5,
    "align": "start",
    "class": "story"
   },
   "pickup": {
    "file": "pickup",
-   "rel_db": -17,
+   "rel_db": -14.5,
    "align": "start",
    "class": "story"
   },
@@ -559,7 +559,7 @@
   },
   "dream_pop": {
    "file": "dream_pop",
-   "rel_db": -9,
+   "rel_db": -3.0,
    "align": "start",
    "class": "impact"
   },
@@ -571,7 +571,7 @@
   },
   "curtains": {
    "file": "curtains",
-   "rel_db": -14,
+   "rel_db": -12,
    "align": "start",
    "class": "story"
   },
@@ -582,7 +582,7 @@
     "stage_3",
     "stage_4"
    ],
-   "rel_db": -11,
+   "rel_db": -12,
    "align": "start",
    "class": "story",
    "variants": [
@@ -594,25 +594,25 @@
   },
   "stage_1": {
    "file": "stage_1",
-   "rel_db": -11,
+   "rel_db": -12,
    "align": "start",
    "class": "story"
   },
   "stage_2": {
    "file": "stage_2",
-   "rel_db": -11,
+   "rel_db": -12,
    "align": "start",
    "class": "story"
   },
   "stage_3": {
    "file": "stage_3",
-   "rel_db": -11,
+   "rel_db": -12,
    "align": "start",
    "class": "story"
   },
   "stage_4": {
    "file": "stage_4",
-   "rel_db": -11,
+   "rel_db": -12.5,
    "align": "start",
    "class": "story"
   },
@@ -636,7 +636,7 @@
   },
   "spotlight": {
    "file": "spotlight",
-   "rel_db": -12,
+   "rel_db": -13.5,
    "align": "start",
    "class": "story"
   },
@@ -660,7 +660,7 @@
   },
   "gavel": {
    "file": "gavel_judge",
-   "rel_db": -5,
+   "rel_db": -7,
    "align": "start",
    "class": "impact"
   },
@@ -672,13 +672,13 @@
   },
   "power_down": {
    "file": "power_down",
-   "rel_db": -16,
+   "rel_db": -13,
    "align": "start",
    "class": "story"
   },
   "atm_offline": {
    "file": "power_down",
-   "rel_db": -9,
+   "rel_db": -12,
    "align": "start",
    "class": "impact"
   },
@@ -690,7 +690,7 @@
   },
   "flip": {
    "file": "flip",
-   "rel_db": -16,
+   "rel_db": -13,
    "align": "start",
    "class": "story"
   },
@@ -701,7 +701,7 @@
    "class": "story"
   },
   "big_footsteps": {
-   "rel_db": -16,
+   "rel_db": -9,
    "align": "start",
    "class": "story",
    "steps": [
@@ -715,7 +715,7 @@
   },
   "frost": {
    "file": "frost",
-   "rel_db": -14,
+   "rel_db": -11.5,
    "align": "start",
    "class": "story"
   },
@@ -733,7 +733,7 @@
   },
   "gasp": {
    "file": "gasp",
-   "rel_db": -13,
+   "rel_db": -9,
    "align": "start",
    "class": "story",
    "after_speech": 0.5
@@ -752,7 +752,7 @@
   },
   "lock": {
    "file": "lock",
-   "rel_db": -14,
+   "rel_db": -11.5,
    "align": "start",
    "class": "story"
   },
@@ -782,7 +782,7 @@
   },
   "silent_click": {
    "file": "silent_click",
-   "rel_db": -12,
+   "rel_db": -6,
    "align": "start",
    "class": "story"
   },
@@ -794,7 +794,7 @@
   },
   "yawn": {
    "file": "yawn",
-   "rel_db": -17,
+   "rel_db": -13,
    "align": "start",
    "class": "story"
   },
@@ -806,19 +806,19 @@
   },
   "throat_clear": {
    "file": "throat_clear",
-   "rel_db": -18,
+   "rel_db": -16,
    "align": "start",
    "class": "story"
   },
   "chalk": {
    "file": "chalk",
-   "rel_db": -17,
+   "rel_db": -12,
    "align": "start",
    "class": "story"
   },
   "chalk_line": {
    "file": "chalk_stroke",
-   "rel_db": -15,
+   "rel_db": -11,
    "align": "start",
    "class": "story"
   },
@@ -837,13 +837,13 @@
   },
   "sad_note": {
    "file": "sad_note",
-   "rel_db": -16,
+   "rel_db": -14,
    "align": "start",
    "class": "story"
   },
   "tiny_cannon": {
    "file": "tiny_cannon",
-   "rel_db": -14,
+   "rel_db": -11,
    "align": "start",
    "class": "story"
   },
@@ -855,7 +855,7 @@
   },
   "tick": {
    "file": "click",
-   "rel_db": -23,
+   "rel_db": -26,
    "align": "start",
    "class": "pop"
   },
@@ -903,9 +903,9 @@
   },
   "button_jab": {
    "file": "click",
-   "rel_db": -18,
+   "rel_db": -19.5,
    "align": "start",
-   "class": "pop"
+   "class": "story"
   },
   "button_mash": {
    "rel_db": -19,
@@ -923,14 +923,14 @@
     "pop_2",
     "pop_3"
    ],
-   "rel_db": -21,
+   "rel_db": -23,
    "align": "start",
    "class": "pop",
    "variants": [
     {
      "if_word": "^no$",
      "file": "dream_pop",
-     "rel_db": -9,
+     "rel_db": -3.0,
      "class": "impact"
     }
    ]
