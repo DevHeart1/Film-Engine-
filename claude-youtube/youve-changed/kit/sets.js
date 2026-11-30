@@ -4634,16 +4634,18 @@
       const bw = ycMeasure(g, '+' + extra, 64, 900) + 52; rrP(g, sx + sw / 2 - bw / 2, py + 36, bw, 84, 42); paint(g, C.badgeRed, 3.5);
       g.fillStyle = '#FFFFFF'; g.font = font(900, 64); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('+' + extra, sx + sw / 2, py + 80);
     }
-    g.save(); rectP(g, sx, sy + 212, sw, sh); g.clip();
+    g.save(); rectP(g, sx, sy + 214, sw, sh); g.clip();
     for (let slot = Math.min(full, arrived) - 1; slot >= 0; slot--) {
       const idx = arrived - 1 - slot, it = items[idx % items.length], k = slot === 0 ? clamp(n - (arrived - 1)) : 1;
-      const y = y0 + slot * (card + gap) - (1 - eNew) * (card + gap) - (slot === 0 ? (1 - eNew) * 60 : 0);
-      g.save(); g.globalAlpha *= slot === 0 ? clamp(k * 3) : 1;
+      // the newest slides in from the right into the top slot (never from under the clock); the others step down to make room
+      const y = y0 + slot * (card + gap) - (slot > 0 ? (1 - eNew) * (card + gap) : 0), dx = slot === 0 ? (1 - eNew) * (sw * 0.9) : 0;
+      g.save(); g.translate(dx, 0); g.globalAlpha *= slot === 0 ? clamp(k * 3) : 1;
       rrP(g, L + 4, y + 8, cw, card, 30); g.fillStyle = 'rgba(30,40,40,0.2)'; g.fill();
       rrP(g, L, y, cw, card, 30); paint(g, 'rgba(255,252,246,0.98)', 3.5);
       floodIcon(g, it.icon || 'msg', L + 58, y + 58);
-      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; g.font = font(900, YPT.title); g.fillText(ycWrap(g, it.title || '', cw - 132, 1)[0] || '', L + 112, y + 54);
-      g.fillStyle = '#333333'; g.font = font(700, YPT.body); ycWrap(g, it.body || '', cw - 44, 2).forEach((l, j) => g.fillText(l, L + 24, y + 120 + j * 60));
+      const tcol = L + 120, tw5 = cw - 136;   // a fixed icon column: both lines start clear of the icon
+      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#1c1c1c'; g.font = font(900, YPT.title); g.fillText(ycWrap(g, it.title || '', tw5, 1)[0] || '', tcol, y + 54);
+      g.fillStyle = '#333333'; g.font = font(700, YPT.body); ycWrap(g, it.body || '', tw5, 2).forEach((l, j) => g.fillText(l, tcol, y + 120 + j * 60));
       g.restore();
     }
     g.restore();
