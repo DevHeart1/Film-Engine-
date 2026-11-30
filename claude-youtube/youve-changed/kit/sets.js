@@ -3630,6 +3630,322 @@
     return { x: st.x - w / 2 * st.sc, y: st.y - h / 2 * st.sc, w: w * st.sc, h: h * st.sc };
   };
 
+  // ================================================================ YOU'VE CHANGED: the third video's sets, screens and cards
+  // The API is listed in the header at the top of this file. Everything here is new; nothing above changed.
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function ycText(g, s, x, y, px, wt, col, align, base) {
+    g.font = font(wt || 900, px); g.fillStyle = col || INK; g.textAlign = align || 'center'; g.textBaseline = base || 'middle'; g.fillText(String(s), x, y);
+    return g.measureText(String(s)).width;
+  }
+  function ycMeasure(g, s, px, wt) { g.save(); g.font = font(wt || 900, px); const w = g.measureText(String(s)).width; g.restore(); return w; }
+  function spaced(g, px) { if ('letterSpacing' in g) g.letterSpacing = px + 'px'; }
+  // cards take (g, x, y, scale, o) (this video) or (g, o) with o.x, o.y, o.scale (the older cards' form)
+  function cardArgs(x, y, s, o) {
+    if (x != null && typeof x === 'object') return Object.assign({}, x);
+    const r = Object.assign({}, o || {}); if (x != null) r.x = x; if (y != null) r.y = y; if (s != null) r.scale = s; return r;
+  }
+  // the caller's coordinates of a local point inside a card (cardIn has translated, rotated and scaled g since M0)
+  function localToCaller(g, M0, x, y) {
+    const M1 = g.getTransform ? g.getTransform() : null;
+    if (!M1 || !M0 || typeof DOMMatrix === 'undefined') return { x, y, k: 1 };
+    const M = M0.inverse().multiply(M1), p = M.transformPoint(new DOMPoint(x, y));
+    return { x: p.x, y: p.y, k: Math.hypot(M.a, M.b) };
+  }
+  function cardShadow(g, path, dx, dy, al) { g.save(); g.translate(dx, dy); path(); g.fillStyle = 'rgba(70,32,16,' + (al || 0.25) + ')'; g.fill(); g.restore(); }
+  // a paper card: drop shadow, a fill with one flat shadow band low down, an optional header band, the outline
+  function paperCard(g, x0, y0, w, h, o) {
+    o = o || {}; const r = o.r == null ? 30 : o.r, fill = o.fill || '#FFFAF0', sh = o.sh || '#F1E6D2';
+    const path = () => rrP(g, x0, y0, w, h, r);
+    cardShadow(g, path, 14, 18);
+    shape(g, path, fill, 0, sh, () => polyP(g, [x0, y0 + h - 50, x0 + w, y0 + h - 110, x0 + w, y0 + h + 4, x0, y0 + h + 4]));
+    if (o.band) {
+      clipDo(g, path, () => { rectP(g, x0, y0, w, o.bandH); paint(g, o.band, 0); rectP(g, x0, y0 + o.bandH - 22, w, 22); paint(g, dark(o.band, 0.87), 0); });
+      line(g, x0, y0 + o.bandH, x0 + w, y0 + o.bandH, LW.small);
+    }
+    path(); paint(g, null, LW.frame);
+  }
+  function cardDone(g, st, w, h, extra) { g.restore(); return Object.assign({ x: st.x - w / 2 * st.sc, y: st.y - h / 2 * st.sc, w: w * st.sc, h: h * st.sc }, extra || {}); }
+  // the first u (0..1) of a polyline's length
+  function partialLine(g, pts, u) {
+    let L = 0; const seg = []; for (let i = 2; i < pts.length; i += 2) { const d = Math.hypot(pts[i] - pts[i - 2], pts[i + 1] - pts[i - 1]); seg.push(d); L += d; }
+    let left = L * clamp(u); g.beginPath(); g.moveTo(pts[0], pts[1]);
+    for (let i = 0; i < seg.length && left > 0; i++) { const f = Math.min(1, left / seg[i]); g.lineTo(lerp(pts[i * 2], pts[i * 2 + 2], f), lerp(pts[i * 2 + 1], pts[i * 2 + 3], f)); left -= seg[i]; }
+  }
+  // a round badge with a tick that draws itself (k 0..1)
+  function tickBadge(g, x, y, r, k, col) {
+    if (!(k > 0)) return; const e = easeOutBack(clamp(k / 0.45));
+    g.save(); g.translate(x, y); g.scale(e, e);
+    ellP(g, 0, 0, r, r); paint(g, col || C.bubGreen, LW.frame);
+    const u = clamp((k - 0.25) / 0.6);
+    if (u > 0) { partialLine(g, [-r * 0.46, r * 0.02, -r * 0.12, r * 0.36, r * 0.5, -r * 0.34], u); g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = r * 0.2 + 6; g.strokeStyle = INK; g.stroke(); g.lineWidth = r * 0.2; g.strokeStyle = '#FFFFFF'; g.stroke(); }
+    g.restore();
+  }
+  // a red cross drawn in two strokes (k 0..1)
+  function crossMark(g, x, y, r, k, col) {
+    if (!(k > 0)) return; g.save(); g.lineCap = 'round';
+    for (let i = 0; i < 2; i++) {
+      const u = clamp(k * 2 - i); if (u <= 0) continue; const sx = i ? -1 : 1;
+      partialLine(g, [x - r * sx, y - r, x + r * sx, y + r], u); g.lineWidth = r * 0.24 + 6; g.strokeStyle = INK; g.stroke(); g.lineWidth = r * 0.24; g.strokeStyle = col || C.badgeRed; g.stroke();
+    }
+    g.restore();
+  }
+  // a rubber stamp of one or more lines (text with \n), slamming down at k (as SETS.stamp)
+  function stampBlock(g, x, y, text, k, o) {
+    o = o || {}; if (!(k > 0)) return null;
+    const col = o.color || C.badgeRed, size = o.size || 80, lines = String(text).split('\n');
+    const land = clamp(k / 0.3), s = land < 1 ? 2.3 - 1.3 * easeInCubic(land) : 1 + 0.07 * Math.exp(-(k - 0.3) * 12) * Math.cos((k - 0.3) * 40);
+    g.save(); g.globalAlpha *= land < 1 ? 0.25 + 0.6 * land : 0.94; g.translate(x, y); g.rotate(o.rot == null ? -0.18 : o.rot); g.scale(s, s);
+    g.font = font(1000, size); spaced(g, size * 0.05);
+    const tw = Math.max(...lines.map(l => g.measureText(l).width)), lh = size * 1.06, w = tw + size * 0.8, h = lines.length * lh + size * 0.5;
+    rrP(g, -w / 2, -h / 2, w, h, size * 0.18); g.lineWidth = size * 0.1; g.strokeStyle = col; g.stroke();
+    rrP(g, -w / 2 + size * 0.14, -h / 2 + size * 0.14, w - size * 0.28, h - size * 0.28, size * 0.1); g.lineWidth = size * 0.035; g.stroke();
+    g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle';
+    lines.forEach((l, i) => g.fillText(l, size * 0.03, (i - (lines.length - 1) / 2) * lh + size * 0.06));
+    spaced(g, 0); g.restore();
+    return { w: w * s, h: h * s };
+  }
+  // small icons (centred on x, y; s = scale; drawn with the kit's ink)
+  function bellIcon(g, x, y, s, col, slashK) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    g.beginPath(); g.moveTo(-46, 30); g.quadraticCurveTo(-36, 18, -36, -6); g.bezierCurveTo(-36, -44, -20, -58, 0, -58); g.bezierCurveTo(20, -58, 36, -44, 36, -6); g.quadraticCurveTo(36, 18, 46, 30); g.closePath(); paint(g, col || '#F4BF54', 5);
+    ellP(g, 0, 40, 12, 10); paint(g, col || '#F4BF54', 5); rrP(g, -6, -72, 12, 16, 6); paint(g, col || '#F4BF54', 4);
+    if (slashK > 0) { partialLine(g, [-58, -66, 58, 58], slashK); g.lineCap = 'round'; g.lineWidth = 20; g.strokeStyle = INK; g.stroke(); g.lineWidth = 11; g.strokeStyle = C.badgeRed; g.stroke(); }
+    g.restore();
+  }
+  function lockIcon(g, x, y, s, col) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    g.beginPath(); g.arc(0, -10, 18, Math.PI, 0); g.lineWidth = 12; g.strokeStyle = INK; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#C9CED3'; g.stroke();
+    rrP(g, -27, -12, 54, 42, 8); paint(g, col || '#F4BF54', 4); ellP(g, 0, 6, 5, 5); paint(g, INK, 0); rectP(g, -2, 6, 4, 12); paint(g, INK, 0);
+    g.restore();
+  }
+  function heartIcon(g, x, y, s, col, broken) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    const path = () => { g.beginPath(); g.moveTo(0, 34); g.bezierCurveTo(-62, -6, -40, -62, 0, -28); g.bezierCurveTo(40, -62, 62, -6, 0, 34); g.closePath(); };
+    if (!broken) { path(); paint(g, col || C.badgeRed, 5); g.restore(); return; }
+    for (const sd of [-1, 1]) { g.save(); g.translate(sd * 8, sd * 3); g.rotate(sd * 0.12); clipDo(g, () => { g.beginPath(); g.moveTo(0, -40); g.lineTo(-8, -18); g.lineTo(8, -2); g.lineTo(-6, 16); g.lineTo(2, 40); g.lineTo(sd * 80, 40); g.lineTo(sd * 80, -40); g.closePath(); }, () => { path(); paint(g, col || C.badgeRed, 5); }); g.restore(); }
+    g.restore();
+  }
+  function micGlyph(g, x, y, s, col) {
+    g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = col; g.strokeStyle = col; g.lineWidth = 5; g.lineCap = 'round';
+    rrP(g, -9, -24, 18, 32, 9); g.fill(); g.beginPath(); g.arc(0, -2, 16, 0.15, Math.PI - 0.15); g.stroke(); g.beginPath(); g.moveTo(0, 14); g.lineTo(0, 22); g.stroke();
+    g.restore();
+  }
+  function calmFace(g, x, y, r) {
+    ellP(g, x, y, r, r); paint(g, C.skin, LW.frame);
+    softEll(g, x - r * 0.52, y + r * 0.2, r * 0.2, r * 0.12, 'rgba(240,150,140,0.55)'); softEll(g, x + r * 0.52, y + r * 0.2, r * 0.2, r * 0.12, 'rgba(240,150,140,0.55)');
+    g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = r * 0.07;
+    for (const sd of [-1, 1]) { g.beginPath(); g.arc(x + sd * r * 0.36, y - r * 0.12, r * 0.16, Math.PI * 0.12, Math.PI * 0.88); g.stroke(); }
+    g.beginPath(); g.arc(x, y + r * 0.22, r * 0.22, Math.PI * 0.2, Math.PI * 0.8); g.stroke();
+  }
+  function magnifier(g, x, y, s, col) {
+    g.save(); g.translate(x, y); g.scale(s, s); g.lineCap = 'round';
+    line(g, 10, 10, 30, 30, 12, col); ellP(g, -4, -4, 20, 20); g.lineWidth = 7; g.strokeStyle = col; g.stroke(); g.restore();
+  }
+  function speakerIcon(g, x, y, s, waves, col) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    polyP(g, [-40, -20, -14, -20, 14, -48, 14, 48, -14, 20, -40, 20]); paint(g, col || '#3A8594', 5);
+    g.lineCap = 'round'; for (let i = 0; i < waves; i++) { g.beginPath(); g.arc(14, 0, 34 + i * 26, -0.7, 0.7); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
+    g.restore();
+  }
+  // a figure from the Characters kit drawn as a flat silhouette (or any draw(g) callback), through one reused offscreen canvas
+  let SIL = null;
+  function silhouette(g, draw, col, alpha) {
+    if (alpha != null && alpha <= 0.001) return;
+    const cw = g.canvas ? g.canvas.width : W, ch = g.canvas ? g.canvas.height : H;
+    if (!SIL || SIL.width !== cw || SIL.height !== ch) SIL = mkCanvas(cw, ch);
+    const sg = SIL.getContext('2d'); sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = 'source-over'; sg.clearRect(0, 0, cw, ch);
+    if (g.getTransform) sg.setTransform(g.getTransform()); sg.lineCap = 'round'; sg.lineJoin = 'round';
+    draw(sg);
+    sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = 'source-in'; sg.fillStyle = col || '#2B2622'; sg.fillRect(0, 0, cw, ch); sg.globalCompositeOperation = 'source-over';
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); if (alpha != null) g.globalAlpha *= alpha; g.drawImage(SIL, 0, 0); g.restore();
+  }
+  // a cast member's head and shoulders inside a round slot (needs the Characters kit); head offsets are measured once per id
+  const HEADM = {};
+  function portrait(g, who, x, y, r, o) {
+    o = o || {}; const P = global.POV; if (!P || typeof P.figure !== 'function') return false;
+    let m = HEADM[who];
+    if (!m) { try { const c = mkCanvas(2, 2), cg = c.getContext('2d'); const a = P.figure(cg, who, { x: 0, y: 0, scale: 1, shadow: false }); m = HEADM[who] = { hx: a.head[0], hy: a.head[1], hr: a.headR || 100 }; } catch (e) { return false; } }
+    const sc = r * (o.fill || 0.56) / m.hr;
+    g.save(); ellP(g, x, y, r, r); g.clip();
+    try { P.figure(g, who, Object.assign({ x: x - m.hx * sc, y: y + r * 0.12 - m.hy * sc, scale: sc, shadow: false }, o.fig || {})); } catch (e) { /* the slot stays empty */ }
+    g.restore(); return true;
+  }
+
+  // ---------------------------------------------------------------- BEDROOM (Q02 "eleven at night", Q05 "lately, I sleep", Q06 "two in the morning")
+  // SETS.bedroom(g, o): a bed seen side-on (headboard left, pillow, bottom sheet), a bedside table with a lamp and the phone, a window
+  // with curtains, a wall clock (o.clock '11:00' | '2:00' | hours), a door (right), a rug. o.tod 'night' (default) | 'day'; o.lamp (true:
+  // the bedside lamp on, a warm pool; default off); o.phoneGlow 0..1 (the phone on the table lights up, cold blue; it pulses with o.t);
+  // o.phone 'table' (default) | 'down' (face down, dark) | false (not on the table: the hero holds it). Text: none.
+  // Anchors: pillow (the dent where the back of a lying head rests, s 0.9), lie (the mattress under the hips of a figure lying head-left,
+  // s 0.9), sitUp (sitting up in bed, back to the pillow, legs along the bed under the duvet at o.duvet ~0.55), bed (sitting on the bed's
+  // front edge: a seatAt point, s 0.95, feet on the floor; fold the duvet back, o.duvet 0), standL, standR (standing either side),
+  // door (just inside the door, s 0.92), phone (the phone on the table), lamp, clock {r}, window, left, center, right.
+  // SETS.bedroomFront(g, o): the duvet, drawn over whoever lies in the bed (draw it for an empty bed too: it is the made bed).
+  // o.duvet 0..1 (1 default: pulled up to the chin; ~0.55: over the legs only, for sitting up; 0: folded at the foot), o.hump (1: the body's
+  // lump under it; 0 flat), o.tod/o.lamp as the set (the night light falls on it too).
+  const YB = { FY: 800, wall: '#F3CFAE', wallSh: '#E6B48E', skirt: '#E0A87E', floor: '#C98B5E', floorLine: '#B07A50', floorSh: '#9C6247',
+    wood: '#9C6A48', woodSh: '#86593C', woodLt: '#B9824F', woodLtSh: '#9C6A48', duvet: '#E37F78', duvetSh: '#C9655F', duvetHi: '#F2A49B', sheet: '#FFF8EE', sheetSh: '#EADFCF',
+    curtain: '#3A8594', curtainSh: '#2F7280', rod: '#7E5A3E', winFrame: '#F6E6C8', rug: '#7FC4C9', rugSh: '#6AB0B5', shade: '#F4BF54', shadeSh: '#DCA640',
+    lampBase: '#3A8594', door: '#B07446', doorSh: '#965E35', doorFrame: '#C98A55',
+    win: { x: 720, y: 140, w: 440, h: 330, t: 22, m: 18 }, bed: { x0: 476, x1: 1334, top: 655, edge: 690, side: 765, rail: 838, floor: 905 }, clock: [1262, 214, 70], phone: [349, 628] };
+  const BEDNIGHT = [[0, '#DCD8F0'], [0.22, '#ABA2C8'], [0.55, '#7774A6'], [1, '#55588A']];
+  const BEDLAMP = [[0, '#FFF1D8'], [0.18, '#E9C6A8'], [0.5, '#8E84AE'], [1, '#5A5D90']];
+  function bedroomGrade(g, o) {
+    if (o.tod === 'day') return;
+    if (o.lamp) grade(g, 268, 520, 40, 1500, BEDLAMP); else grade(g, 940, 300, 60, 1550, BEDNIGHT);
+  }
+  function bedroomPanes(g, skyK) {
+    const Wn = YB.win, gw = Wn.w - 2 * Wn.t, pw = (gw - Wn.m) / 2;
+    for (const px of [Wn.x + Wn.t, Wn.x + Wn.t + pw + Wn.m]) { clipDo(g, () => rectP(g, px, Wn.y + Wn.t, pw, Wn.h - 2 * Wn.t), () => sky(g, Wn.x + Wn.t, Wn.y + Wn.t, gw, Wn.h - 2 * Wn.t, skyK, 71)); rectP(g, px, Wn.y + Wn.t, pw, Wn.h - 2 * Wn.t); paint(g, null, 2.6, X.inkSoft); }
+  }
+  function bedFrame(g) {
+    const B = YB.bed, P = YB;
+    floorShadow(g, 905, B.floor + 2, 500, 18, P.floorSh, 6);
+    // headboard (left) and footboard (right) seen edge-on, legs, the side rail
+    shape(g, () => rrP(g, 408, 452, 70, B.floor - 452, [30, 30, 4, 4]), P.wood, LW.big, P.woodSh, () => rectP(g, 452, 440, 30, 480));
+    rrP(g, 420, 480, 46, 200, 16); paint(g, null, LW.detail);
+    shape(g, () => rrP(g, 1330, 598, 58, B.floor - 598, [24, 24, 4, 4]), P.wood, LW.big, P.woodSh, () => rectP(g, 1366, 590, 30, 330));
+    for (const lx of [512, 1296]) shape(g, () => rectP(g, lx - 12, B.rail - 4, 24, B.floor - B.rail + 4), P.woodSh, LW.small);
+    // the mattress: top surface strip, side; the bottom sheet over it
+    shape(g, () => rrP(g, B.x0, B.top, B.x1 - B.x0, B.side - B.top, 18), P.sheet, LW.big, P.sheetSh, () => rectP(g, B.x0, B.side - 26, B.x1 - B.x0, 30));
+    line(g, B.x0 + 14, B.edge, B.x1 - 14, B.edge, LW.detail, rgba(INK, 0.45));
+    shape(g, () => rrP(g, 470, B.side - 6, 866, B.rail - B.side + 6, 8), P.woodLt, LW.big, P.woodLtSh, () => rectP(g, 470, B.rail - 22, 866, 22));
+    // pillow
+    shape(g, () => { g.beginPath(); g.moveTo(496, B.edge); g.bezierCurveTo(470, 640, 486, 596, 540, 594); g.quadraticCurveTo(600, 586, 668, 598); g.bezierCurveTo(712, 606, 714, 664, 696, B.edge); g.closePath(); }, P.sheet, LW.big, P.sheetSh, () => ellP(g, 640, 690, 110, 40));
+    g.beginPath(); g.moveTo(540, 640); g.quadraticCurveTo(585, 655, 640, 636); g.lineWidth = LW.detail; g.strokeStyle = rgba(INK, 0.5); g.stroke();
+  }
+  function bedsideTable(g, o) {
+    const P = YB;
+    floorShadow(g, 305, 884, 120, 12, P.floorSh, 4);
+    for (const lx of [222, 386]) shape(g, () => rectP(g, lx - 9, 820, 18, 62), P.woodSh, LW.small);
+    shape(g, () => rectP(g, 206, 650, 196, 176), P.woodLt, LW.big, P.woodLtSh, () => rectP(g, 366, 650, 36, 176));
+    rectP(g, 224, 690, 160, 56); paint(g, null, LW.detail); ellP(g, 304, 718, 8, 8); paint(g, '#F4BF54', LW.detail);
+    rectP(g, 224, 760, 160, 50); paint(g, null, LW.detail); ellP(g, 304, 785, 8, 8); paint(g, '#F4BF54', LW.detail);
+    // the top seen a little from above
+    shape(g, () => polyP(g, [212, 616, 396, 616, 410, 652, 198, 652]), P.wood, LW.big, P.woodSh, () => polyP(g, [198, 642, 410, 642, 410, 652, 198, 652]));
+    // lamp: a round teal base, a stem, a tapered shade
+    shape(g, () => { g.beginPath(); g.moveTo(240, 628); g.quadraticCurveTo(226, 590, 252, 566); g.lineTo(284, 566); g.quadraticCurveTo(310, 590, 296, 628); g.closePath(); }, P.lampBase, LW.small, dark(P.lampBase, 0.82), () => rectP(g, 276, 556, 40, 80));
+    shape(g, () => rectP(g, 264, 528, 8, 40), '#C9CED3', LW.detail);
+    shape(g, () => polyP(g, [222, 470, 314, 470, 340, 534, 196, 534]), P.shade, LW.big, P.shadeSh, () => polyP(g, [290, 470, 314, 470, 340, 534, 306, 534]));
+    if (o.lamp) { softFill(g, 10, 'rgba(255,244,200,0.7)', () => polyP(g, [226, 474, 310, 474, 334, 530, 202, 530]), 'screen'); polyP(g, [222, 470, 314, 470, 340, 534, 196, 534]); paint(g, null, LW.big); }
+    // a glass of water
+    shape(g, () => polyP(g, [366, 612, 390, 612, 388, 580, 368, 580]), 'rgba(220,240,246,0.95)', LW.detail);
+    // the phone lying on the table top (seen at an angle)
+    const ph = o.phone == null ? 'table' : o.phone;
+    if (ph) { const [px, py] = YB.phone; shape(g, () => polyP(g, [px - 34, py - 8, px + 26, py - 10, px + 36, py + 6, px - 26, py + 8]), ph === 'down' ? '#2E3038' : '#3D3F48', LW.small);
+      if (ph !== 'down') { polyP(g, [px - 27, py - 5, px + 23, py - 7, px + 30, py + 4, px - 21, py + 5]); paint(g, '#2B3E4A', 0); } }
+  }
+  function bedroomStatic(g, o) {
+    const P = YB, FY = P.FY, day = o.tod === 'day', skyK = day ? 'morning' : 'night';
+    rectP(g, 0, 0, W, FY); paint(g, P.wall, 0);
+    planks(g, FY, P.floor, P.floorLine);
+    shape(g, () => rectP(g, -10, FY - 22, W + 20, 22), P.skirt, LW.detail);
+    // window with teal curtains on a rod
+    const Wn = P.win;
+    windowBox(g, Wn.x, Wn.y, Wn.w, Wn.h, { sky: skyK, seed: 71, frame: P.winFrame, ink: X.inkSoft, t: Wn.t, mull: Wn.m });
+    curtain(g, Wn.x - 100, Wn.y - 40, 110, Wn.h + 96, P, false); curtain(g, Wn.x + Wn.w - 10, Wn.y - 40, 110, Wn.h + 96, P, true);
+    shape(g, () => rrP(g, Wn.x - 124, Wn.y - 48, Wn.w + 248, 12, 6), P.rod, LW.detail);
+    for (const ex of [Wn.x - 124, Wn.x + Wn.w + 124]) { ellP(g, ex, Wn.y - 42, 11, 11); paint(g, P.rod, LW.detail); }
+    // a small framed picture over the bedside table (hills and a sun, no text)
+    shape(g, () => rectP(g, 228, 236, 150, 120), '#C98A3E', LW.small);
+    clipDo(g, () => rectP(g, 240, 248, 126, 96), () => { g.fillStyle = '#FFF1D2'; g.fillRect(240, 248, 126, 96); ellP(g, 330, 280, 16, 16); g.fillStyle = '#F4BF54'; g.fill(); ellP(g, 270, 366, 90, 50); g.fillStyle = '#9DCFC6'; g.fill(); ellP(g, 360, 372, 70, 50); g.fillStyle = '#7FC4C9'; g.fill(); });
+    rectP(g, 240, 248, 126, 96); paint(g, null, LW.detail);
+    // the wall clock (hands are live)
+    const [cx, cy, cr] = P.clock; clockFaceRim(g, cx, cy, cr, '#C98A3E', mix(P.wall, P.wallSh, 0.85));
+    // the door (right)
+    shape(g, () => rectP(g, 1580, 196, 250, FY - 196 + 2), P.doorFrame, LW.big, dark(P.doorFrame, 0.86), () => rectP(g, 1580, 196, 250, 18));
+    shape(g, () => rectP(g, 1602, 216, 206, FY - 216 + 2), P.door, LW.small, P.doorSh, () => rectP(g, 1770, 216, 38, FY - 214));
+    for (const [py, ph] of [[250, 220], [500, 250]]) { rectP(g, 1630, py, 150, ph); paint(g, null, LW.detail); }
+    ellP(g, 1782, 500, 12, 12); paint(g, '#F4BF54', LW.small);
+    wallBand(g, P.wall, P.wallSh, [0, 0, W, FY - 22], [-20, 110, 600, 20, 1300, 20, W + 20, 110]);
+    line(g, 0, FY, W, FY, LW.arch);
+    // rug and slippers
+    shape(g, () => ellP(g, 990, 968, 470, 64), P.rug, LW.small, P.rugSh, () => ellP(g, 1010, 990, 470, 50));
+    g.save(); g.setLineDash([14, 12]); ellP(g, 990, 968, 420, 48); g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,0.6)'; g.stroke(); g.restore();
+    for (const [sx, rot] of [[690, -0.1], [772, 0.1]]) { g.save(); g.translate(sx, 944); g.rotate(rot); shape(g, () => rrP(g, -46, -14, 92, 28, 14), '#E9EEF2', LW.small, '#C9D3DC', () => rectP(g, -50, 4, 100, 20)); shape(g, () => { g.beginPath(); g.moveTo(-6, 6); g.quadraticCurveTo(-4, -26, 16, -26); g.quadraticCurveTo(34, -26, 34, 6); g.closePath(); }, '#7BAFE1', LW.small, '#6497C9', () => rectP(g, 18, -30, 30, 40)); g.restore(); }
+    if (day) {
+      clipDo(g, () => rectP(g, 0, 0, W, FY), () => softFill(g, 14, 'rgba(255,250,232,0.35)', () => polyP(g, [742, 160, 1140, 160, 1500, FY, 980, FY]), 'screen'));
+      softFill(g, 16, 'rgba(255,248,226,0.35)', () => polyP(g, [980, FY + 6, 1500, FY + 6, 1720, H, 1080, H]), 'screen');
+    }
+    bedsideTable(g, o);
+    bedFrame(g);
+    bedroomGrade(g, o);
+    if (!day) {
+      bedroomPanes(g, 'night');
+      softFill(g, 40, 'rgba(160,170,230,0.16)', () => polyP(g, [760, 470, 1120, 470, 1420, FY + 40, 700, FY + 40]), 'screen');
+      if (o.lamp) { softFill(g, 46, 'rgba(255,214,150,0.4)', () => ellP(g, 268, 540, 300, 210), 'screen'); softFill(g, 10, 'rgba(255,244,200,0.75)', () => polyP(g, [226, 474, 310, 474, 334, 530, 202, 530]), 'screen'); }
+    }
+  }
+  function bedroomAnchors() {
+    const [cx, cy, cr] = YB.clock, [px, py] = YB.phone;
+    return { pillow: { x: 588, y: 612, s: 0.9 }, lie: { x: 900, y: 676, s: 0.9 }, sitUp: { x: 700, y: 676, s: 0.9 }, bed: { x: 1010, y: 690, s: 0.95 },
+      standL: { x: 330, y: 985, s: 1 }, standR: { x: 1500, y: 985, s: 1 }, door: { x: 1705, y: 905, s: 0.92 },
+      phone: { x: px, y: py, s: 1 }, lamp: { x: 268, y: 500, s: 1 }, clock: { x: cx, y: cy, s: 1, r: cr }, window: { x: 940, y: 305, s: 1 },
+      left: { x: 330, y: 985, s: 1 }, center: { x: 1000, y: 985, s: 1 }, right: { x: 1500, y: 985, s: 1 } };
+  }
+  function bedroomKey(o) { return 'bedroom|' + (o.tod === 'day' ? 'day' : 'night') + '|' + (o.lamp ? 1 : 0) + '|' + (o.phone == null ? 'table' : o.phone || 'none'); }
+  SETS.bedroom = function (g, o) {
+    o = o || {}; const xf = camXf(o.cam), day = o.tod === 'day';
+    blit(g, xf, layer(bedroomKey(o), devRes(g, xf), (lg) => bedroomStatic(lg, o)));
+    live(g, xf, (g2) => {
+      const [cx, cy, cr] = YB.clock; clockHands(g2, cx, cy, cr, o.clock != null ? o.clock : (day ? 7.5 : 23));
+      const glow = clamp(o.phoneGlow || 0), ph = o.phone == null ? 'table' : o.phone;
+      if (glow > 0 && ph === 'table') {
+        const [px, py] = YB.phone, p = 0.85 + 0.15 * Math.sin((o.t || 0) * TAU * 1.6);
+        softEll(g2, px, py - 30, 190 * glow, 150 * glow, 'rgba(170,220,255,' + (0.45 * glow * p).toFixed(3) + ')');
+        polyP(g2, [px - 27, py - 5, px + 23, py - 7, px + 30, py + 4, px - 21, py + 5]); g2.fillStyle = mix('#2B3E4A', '#E6F7FF', glow); g2.fill();
+        softEll(g2, px + 10, py - 150, 80 * glow, 120 * glow, 'rgba(200,236,255,' + (0.26 * glow * p).toFixed(3) + ')');
+      }
+    });
+    return result(xf, bedroomAnchors(), 985, YB.FY, { tint: day ? null : (o.lamp ? '#C3B2C6' : '#9C98C4') });
+  };
+  // the duvet: from its head-end edge to the foot, a lump where the body lies, a turned-down sheet band, the hem hanging over the side
+  const DUVET_HUMP = [[640, 150], [720, 162], [830, 168], [950, 138], [1050, 112], [1110, 126], [1200, 84], [1262, 104], [1312, 60], [1340, 36]];
+  function duvetTop(x, hump) {
+    const P = DUVET_HUMP; if (x <= P[0][0]) return YB.bed.edge - P[0][1] * hump;
+    for (let i = 1; i < P.length; i++) if (x <= P[i][0]) { const u = (x - P[i - 1][0]) / (P[i][0] - P[i - 1][0]), s = u * u * (3 - 2 * u); return YB.bed.edge - lerp(P[i - 1][1], P[i][1], s) * hump; }
+    return YB.bed.edge - P[P.length - 1][1] * hump;
+  }
+  function duvetDraw(g, o) {
+    const B = YB.bed, P = YB, cover = o.duvet == null ? 1 : clamp(o.duvet), hump = o.hump == null ? 1 : clamp(o.hump, 0, 2), foot = 1340;
+    let path;
+    if (cover < 0.12) {   // folded at the foot of the bed
+      const x0 = 1110;
+      path = () => { g.beginPath(); g.moveTo(x0, B.edge - 4); g.bezierCurveTo(x0 - 14, B.edge - 50, x0 + 10, B.edge - 74, x0 + 60, B.edge - 72); g.lineTo(foot - 10, B.edge - 70); g.quadraticCurveTo(foot + 14, B.edge - 40, foot, B.edge + 40); g.lineTo(foot, B.side + 24); g.quadraticCurveTo(lerp(x0, foot, 0.5), B.side + 34, x0 + 10, B.side + 20); g.closePath(); };
+      shape(g, path, P.duvet, LW.big, P.duvetSh, () => rectP(g, x0 - 20, B.edge - 4, 400, 140));
+      line(g, x0 + 30, B.edge - 30, foot - 20, B.edge - 32, LW.detail, rgba(INK, 0.5));
+      return path;
+    }
+    const ex = lerp(1150, 650, (cover - 0.12) / 0.88), hemY = B.side + 26, n = 22;
+    const tops = []; for (let i = 0; i <= n; i++) { const x = lerp(ex, foot, i / n); tops.push([x, duvetTop(x, hump)]); }
+    path = () => {
+      g.beginPath(); g.moveTo(ex - 4, B.edge + 6); g.quadraticCurveTo(ex - 14, tops[0][1] + 10, tops[0][0] + 6, tops[0][1] - 2);
+      for (let i = 1; i <= n; i++) g.lineTo(tops[i][0], tops[i][1]);
+      g.quadraticCurveTo(foot + 18, B.edge - 20, foot + 4, B.edge + 24); g.lineTo(foot + 2, hemY);
+      for (let i = 6; i >= 0; i--) { const x = lerp(ex, foot, i / 6); g.quadraticCurveTo(x + (foot - ex) / 12, hemY + (i % 2 ? 14 : 4), x, hemY + (i % 2 ? 2 : 10)); }
+      g.closePath();
+    };
+    shape(g, path, P.duvet, LW.big, P.duvetSh, () => { g.beginPath(); g.moveTo(ex - 40, B.edge + 18); for (let i = 0; i <= 10; i++) g.lineTo(lerp(ex, foot + 40, i / 10), B.edge + 18 + Math.sin(i * 1.3) * 6); g.lineTo(foot + 40, hemY + 40); g.lineTo(ex - 40, hemY + 40); g.closePath(); });
+    // a print of soft dots, the side seam, a fold line or two
+    clipDo(g, path, () => { g.fillStyle = P.duvetHi; for (let i = 0; i < 30; i++) { const x = ex + 30 + ((i * 97) % Math.max(60, foot - ex - 40)), y = B.edge - 70 + ((i * 53) % 140); ellP(g, x, y, 6, 6); g.fill(); } });
+    g.beginPath(); for (let i = 0; i <= 12; i++) { const x = lerp(ex + 10, foot - 6, i / 12); i ? g.lineTo(x, B.edge + 12 + Math.sin(i * 1.3) * 5) : g.moveTo(x, B.edge + 12); } g.lineWidth = LW.detail; g.strokeStyle = rgba(INK, 0.55); g.stroke();
+    if (hump > 0.3) { g.beginPath(); g.moveTo(1095, duvetTop(1095, hump) + 14); g.quadraticCurveTo(1080, B.edge - 20, 1050, B.edge - 6); g.lineWidth = LW.detail; g.strokeStyle = rgba(INK, 0.4); g.stroke(); }
+    // the turned-down sheet at the head end
+    if (cover > 0.3) {
+      const bw = 40, top0 = tops[0][1], top1 = duvetTop(ex + bw, hump);
+      shape(g, () => { g.beginPath(); g.moveTo(ex - 4, B.edge + 6); g.quadraticCurveTo(ex - 14, top0 + 10, ex + 6, top0 - 2); g.lineTo(ex + bw, top1 - 1); g.quadraticCurveTo(ex + bw - 8, lerp(top1, hemY, 0.5), ex + bw + 4, hemY + 6); g.lineTo(ex + 2, hemY + 4); g.closePath(); }, P.sheet, LW.small, P.sheetSh, () => rectP(g, ex - 20, B.edge + 10, 80, 80));
+    }
+    return path;
+  }
+  SETS.bedroomFront = function (g, o) {
+    o = o || {}; const xf = camXf(o.cam);
+    live(g, xf, (g2) => {
+      const path = duvetDraw(g2, o);
+      if (o.tod !== 'day') { g2.save(); path(); g2.clip(); bedroomGrade(g2, o); g2.restore(); path(); paint(g2, null, LW.big); }
+    });
+    return result(xf, bedroomAnchors(), 985, YB.FY);
+  };
+
   // ================================================================ exports
   SETS.W = W; SETS.H = H;
   SETS.ready = ready;

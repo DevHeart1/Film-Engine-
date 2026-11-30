@@ -445,6 +445,8 @@
     brows(g, 100, o, F, E, G);
     if (ch.glasses === 'cat') catGlasses(g, F, G, ch.glassesC); else if (ch.glasses) glasses(g, F, G);
     if (o.headset) headset(g, F, G);
+    if (o.zip != null) zipper(g, F, G, o.zip);
+    if (o.sweat > 0) sweatDrops(g, F, G, o.sweat, o.sweatPhase);
   }
 
   // ================================================================ hands (wrist at origin, fingers toward +y, thumb toward +x)
@@ -973,6 +975,7 @@
     if (pr.k === 'baby') return drawBabyProp(F, pr, at);
     const o = Object.assign({ lw: F.lw * 0.9 }, pr, { s: pr.s || 1, tint: F.tint });
     o.lw = F.lw * 0.9 * (pr.s || 1);
+    if (F.phoneGlow && pr.k === 'phone' && o.glow == null) o.glow = F.phoneGlow;
     if (pr.align && pr.hand) o.a = (pr.a || 0) + PI - (pr.hand === 'L' ? J.armL : J.armR).ha;   // a stick prop (bowl/bristles toward -y) along the forearm
     if (pr.tipLen) { const q = rot([0, -pr.tipLen * (pr.s || 1)], o.a || 0), m0 = g.getTransform().transformPoint(new DOMPoint(at[0] + q[0], at[1] + q[1])); F.tool = [m0.x, m0.y]; }
     const fn = PROPS[pr.k]; if (!fn) return;
@@ -987,6 +990,7 @@
     pose = typeof pose === 'function' ? pose(opts) : typeof pose === 'string' ? (POSES[pose] || POSES.stand)(opts) : pose;
     pose = Object.assign({}, pose);
     if (opts.holding && HOLD[opts.holding]) { const h = HOLD[opts.holding](pose, opts); for (const k in h) pose[k] = k === 'head' ? Object.assign({}, pose.head, h.head) : h[k]; }
+    if (opts.arms && ARMS[opts.arms]) { const h = ARMS[opts.arms](pose, opts); pose.prop = null; pose.prop2 = null; for (const k in h) pose[k] = k === 'head' ? Object.assign({}, pose.head, h.head) : h[k]; }   // arms only, over any pose
     if (opts.override) for (const k in opts.override) pose[k] = Object.assign({}, pose[k], opts.override[k]);
     return pose;
   }
@@ -995,8 +999,12 @@
   // adult: arm targets and props above the shoulders are carried over to the bigger head, props in the hands grow (AG.prop).
   function figure(g, who, opts) {
     opts = opts || {};
-    const BW = buildWho(who, opts), ch = BW.ch, AG = BW.AG;
+    if (!opts._inLayer && ((opts.alpha != null && opts.alpha < 1) || opts.silhouette)) return layered(g, who, opts);   // drawn on its own layer, then composited
+    const BW = buildWho(who, opts), AG = BW.AG;
+    let ch = BW.ch;
     if (BW.newborn) return newbornFigure(g, ch, opts, BW);
+    const back = opts.view === 'back' || (typeof opts.turn === 'number' && opts.turn >= 1);   // seen from behind
+    if (back) opts = Object.assign({}, opts, { turn: 0, view: 'front', _back: true });
     const kb = AG ? AG.kb : 1, hr = AG ? AG.kh / AG.kb : 1, WK = (AG ? AG.wk : 1) * (ch.wk || 1), LK = AG ? AG.limb : 1, shoeK = AG ? AG.shoe : 1;
     if (opts.seatAt) {   // sit so the seat contact lands on a set anchor; y (the floor under the feet) defaults to 224 px below it
       const sa = Array.isArray(opts.seatAt) ? opts.seatAt : [opts.seatAt.x, opts.seatAt.y], s0 = (opts.scale || 1) * (ch.h || 1), fy = opts.y != null ? opts.y : sa[1] + 224 * s0;
@@ -1005,13 +1013,15 @@
     const t = Object.assign({ k: ch.top.k }, TOPS[ch.top.k], ch.top);
     if (LK !== 1) { t.arm *= LK; if (t.sleeveW) t.sleeveW *= LK; }
     let pose = resolvePose(AG ? Object.assign({}, opts, { ankleH: 54 * shoeK }) : opts);
+    if (pose.glasses && !ch.glasses) ch = Object.assign({}, ch, { glasses: 1 });
+    if (pose.apron && !ch.apron) ch = Object.assign({}, ch, { apron: C.apron });
     const bagKind = pose.bag || BW.bag;
     if (bagKind) pose = Object.assign(pose, bagParts(pose, bagKind, AG));
     if (AG) pose = ageRemap(pose, AG, hr);
     const facing = opts.facing === -1 ? -1 : 1, sc = (opts.scale || 1) * (ch.h || 1);
     const tint = opts.tint || null, cache = {};
     const c = tint ? (h => cache[h] || (cache[h] = mul(h, tint))) : (h => h);
-    const F = { g, ch, c, skinC: c(ch.skin), browC: c(ch.brow || INK), tint };
+    const F = { g, ch, c, skinC: c(ch.skin), browC: c(ch.brow || INK), tint, opts, M0: g.getTransform(), back, phoneGlow: opts.phoneGlow };
     F.lw = (opts.lw ? opts.lw / sc : LW.figure / (ch.h || 1)) / kb; F.ld = F.lw * LW.detail / LW.figure;
     if (AG) { F.hlk = 1 / AG.hand; F.shoeK = shoeK; }
     const light = (opts.light == null ? 1 : opts.light) * facing;   // screen side the light comes from, in body space
@@ -1026,13 +1036,18 @@
       const sp = pose['leg' + side] || { a: 0, k: 0 }, sg = i ? 1 : -1;
       let Hp, K, A;
       if (sp.pts) { [Hp, K, A] = sp.pts; if (AG) { const d = dist(K, A), mx = shinL * 1.02; if (d > mx) A = lerp2(K, A, mx / d); } }   // a child's feet dangle
-      else { Hp = [sg * hipX, RIG.hipY]; K = along(Hp, sp.a || 0, RIG.thigh); A = along(K, (sp.a || 0) - (sp.k || 0), shinL); }
+      else { Hp = [sg * hipX, RIG.hipY]; K = along(Hp, sp.a || 0, RIG.thigh * (sp.fk || 1)); A = along(K, (sp.a || 0) - (sp.k || 0), shinL * (sp.fk || 1)); }
       legs[side] = { H: Hp, K, A, z: sp.z, foot: sp.foot || 0, sg };
     });
     if (pose.ground) { const lowest = Math.max(legs.L.A[1], legs.R.A[1]); pel[1] += (RIG.hipY + RIG.thigh + shinL) - lowest - (pose.lift || 0); }
     // ground shadow (in feet space, before moving to the pelvis)
-    if (opts.shadow && pose.ground !== false) { g.fillStyle = opts.shadow; g.fill(ell(pel[0] + (legs.L.A[0] + legs.R.A[0]) / 2 + 12 * (stance === 'side' ? 1 : 0), 0, (stance === 'side' ? 120 + Math.abs(legs.L.A[0] - legs.R.A[0]) * 0.45 : 104) * WK, 15 / Math.sqrt(kb))); }
-    g.translate(pel[0], pel[1]);
+    if (opts.shadow && pose.ground !== false) {
+      const shE = () => ell(pel[0] + (legs.L.A[0] + legs.R.A[0]) / 2 + 12 * (stance === 'side' ? 1 : 0), 0, (stance === 'side' ? 120 + Math.abs(legs.L.A[0] - legs.R.A[0]) * 0.45 : 104) * WK, 15 / Math.sqrt(kb));
+      if (opts._shadowTo) shadowOnto(g, opts._shadowTo, opts.shadow, shE());   // a silhouette's shadow stays a shadow
+      else { g.fillStyle = opts.shadow; g.fill(shE()); }
+    }
+    if (pose.lie) { g.translate(pose.lie.dx || 0, -pose.lie.rest); g.rotate(pose.lie.a); }   // lying: the pelvis on the bed line, the body turned flat
+    else g.translate(pel[0], pel[1]);
     const lean = pose.lean || 0, hd = pose.head || {}, shR = pose.shoulders || 0, q3 = clamp(pose.torso3q || 0, 0, 1);
     // three-quarter torso: the silhouette narrows a little and shifts toward the facing side, its details (zip, hood, pocket) shift further
     const TX = { dx: q3 * 6, k: (1 - 0.12 * q3) * WK }, DX = { dx: q3 * 16, k: (1 - 0.22 * q3) / (1 - 0.12 * q3) }, headDX = q3 * 18;
@@ -1050,7 +1065,7 @@
     const J = { armL: arms.L, armR: arms.R, legL: legs.L, legR: legs.R };
     const front = o => o.z !== 'back';
     // ---- what is carried on the back (school bag, the house, a holdall): behind everything
-    if (pose.back) pose.back.forEach(pr => drawBackProp(F, pr, lean, T));
+    if (pose.back && !back) pose.back.forEach(pr => pr.k === 'pile' ? drawPile(F, pr, lean, T) : drawBackProp(F, pr, lean, T));
     // ---- legs
     const legPts = L => [L.H, L.K, along(L.A, angOf(L.K, L.A) + PI, legW / 2)];
     const thighW = pose.sit ? legW * 1.22 : legW;   // seated thighs read as thick as the refs' (foreshortened)
@@ -1074,7 +1089,9 @@
     const shortsInk = L => { if (isShorts) tubeInk(g, shortsPts(L), legW * 1.62, F.lw); };
     const shortsFill = L => { if (!isShorts) return; const p = shortsPts(L); tubeFill(g, p, legW * 1.62, c(B.c)); const b = bandPts(p[0], p[1], 4, 0, legW * 0.81); polyline(g, [b[1], b[2]], F.ld); };
     const socks = L => { if (!B.socks) return; const p0 = lerp2(L.K, L.A, 0.5); tube(g, [p0, along(L.A, angOf(L.K, L.A), 4)], legW + 4, c(B.socks), F.lw * 0.85); };
-    const shoeFor = L => drawShoe(F, along(L.A, angOf(L.K, L.A), isSkirt ? 0 : 2), stance === 'front' ? L.sg : 1, stance, L.foot);
+    const shoeFor = back && stance === 'front' ? (L => drawHeel(F, along(L.A, angOf(L.K, L.A), isSkirt ? 0 : 2), L.sg))
+      : pose.toesUp ? (L => drawShoe(F, along(L.A, angOf(L.K, L.A), isSkirt ? 0 : 2), -1, stance, L.foot))
+      : (L => drawShoe(F, along(L.A, angOf(L.K, L.A), isSkirt ? 0 : 2), stance === 'front' ? L.sg : 1, stance, L.foot));
     ['L', 'R'].forEach(s => { const L = legs[s]; if (L.z === 'back') { shoeFor(L); legInk(L); legFill(L); socks(L); shortsInk(L); shortsFill(L); legEnd(L); } });
     const fl = ['L', 'R'].map(s => legs[s]).filter(front);
     fl.forEach(shoeFor);
@@ -1086,7 +1103,7 @@
     if (!isSkirt && !isShorts) {
       fl.forEach(L => { const sh = offsetLine([L.H, L.K, L.A], light * (legW / 2 - 6), 0.12, 0.9); tubeFill(g, sh, 9, c(B.sh)); });
       if (B.crease) fl.forEach(L => polyline(g, offsetLine([L.H, L.K, L.A], 0, 0.3, 0.92), F.ld * 0.7));
-      if (B.fly && stance === 'front' && !pose.sit) polyline(g, quadPts([2, -4], [3, 22], [-8, 32], 6), F.ld);
+      if (B.fly && stance === 'front' && !pose.sit && !back) polyline(g, quadPts([2, -4], [3, 22], [-8, 32], 6), F.ld);
     }
     ['L', 'R'].forEach(s => { if (front(legs[s])) legEnd(legs[s]); });
     const SL = B.len || 214, SF = B.flare || 86;   // skirt length and hem half-width (the last video's Mom: 214, 86)
@@ -1106,7 +1123,8 @@
       if (B.motif) motif(g, c(B.motif), -110, -30, 220, L + 20, B.mermaid ? 'ring' : 'dots', B.mermaid ? 30 : undefined);
       g.restore();
       strokeP(g, sk, F.lw);
-      if (B.wrap) {   // a wrapper: the overlapping front edge and the tuck at the waist
+      if (B.wrap && back) polyline(g, quadPts([-30, -20], [-34, L * 0.5], [-40 + sw, L + 6], 10), F.ld);   // from behind: the wrapper's back fold
+      else if (B.wrap) {   // a wrapper: the overlapping front edge and the tuck at the waist
         polyline(g, quadPts([38, -24], [30, L * 0.5], [22 + sw, L + 6], 10), F.lw * 0.8);
         fs(g, ell(42, -16, 13, 9, 0.5), c(B.c), F.ld); polyline(g, quadPts([40, -10], [50, 14], [44, 36], 5), F.ld);
       } else if (B.mermaid) { polyline(g, quadPts([-44 + sw * 0.6, L * 0.72], [-30 + sw * 0.8, L * 0.86], [-40 + sw, L], 6), F.ld); polyline(g, quadPts([40 + sw * 0.6, L * 0.72], [34 + sw * 0.8, L * 0.86], [46 + sw, L], 6), F.ld); }
@@ -1116,6 +1134,7 @@
     const sleeveEnd = A => along(A.Wr, angOf(A.E, A.Wr) + PI, t.arm / 2 + 2);
     const armTube = A => [A.S, A.E, sleeveEnd(A)];
     const drawArm = (A, clipped) => {
+      if (back) { if (armHiddenBack(A, t)) return upperArmBack(F, A, t, clipped); A = Object.assign({}, A, { flip: -A.flip }); }   // from behind: a forearm across the front is hidden; a hand shows its back
       if (t.sleeve === 'short') {
         const sv = sleeveShort(A.S, A.E, t);
         tube(g, [sv.M, A.E, along(A.Wr, angOf(A.E, A.Wr) + PI, 2)], t.arm, F.skinC, F.lw);
@@ -1144,12 +1163,17 @@
     g.save(); g.rotate(lean);
     g.save(); g.translate(TX.dx, 0); g.scale(TX.k, 1);
     g.save(); g.clip(F.torsoP); g.fillStyle = c(t.sh); g.fill(P([[light > 0 ? -t.hw - 10 : t.hw + 10, -150], [light > 0 ? -t.hw + 16 : t.hw - 16, -150], [light > 0 ? -t.hw + 18 : t.hw - 18, t.hem + 10], [light > 0 ? -t.hw - 10 : t.hw + 10, t.hem + 10]])); g.restore();
-    g.save(); g.translate(DX.dx, 0); g.scale(DX.k, 1); torsoDetails(F, t); if (pose.straps) drawStraps(F, t, pose.straps, stance, LK); g.restore();
+    g.save(); g.translate(DX.dx, 0); g.scale(DX.k, 1);
+    if (back) torsoBack(F, t); else { torsoDetails(F, t); if (pose.straps) drawStraps(F, t, pose.straps, stance, LK); }
+    if (ch.apron) apronDraw(F, t, pose, back);
     g.restore();
+    g.restore();
+    if (pose.back && back) pose.back.forEach(pr => pr.k === 'pile' ? drawPile(F, pr, lean, T) : drawBackProp(F, pr, lean, T));   // seen from behind, what is carried on the back is in front
     // ---- head (a child's is bigger than its body scale: drawn at hr, sitting on the same neck)
     g.save(); g.translate(headDX, RIG.neckY); g.rotate(hd.tilt || 0);
     const headCY = hr === 1 ? RIG.headDy : RIG.neckY - (8 + 100 * hr);
-    g.translate(0, headCY - RIG.neckY + (hd.sink || 0)); if (hr !== 1) g.scale(hr, hr);
+    const dip = opts.dip != null ? opts.dip : (opts.silhouette ? Math.max(0, opts.nod || 0) : 0);   // a nod as a head movement (it reads in a silhouette)
+    g.translate(0, headCY - RIG.neckY + (hd.sink || 0) + 16 * dip); if (hr !== 1) g.scale(hr, hr);
     let turn = opts.turn != null ? opts.turn : (hd.turn || 0), look = normLook(opts.look);
     if (opts.lookAt) {   // a point in the caller's space (same as x, y): turn the face and the eyes toward it
       const tp = normLook(opts.lookAt), hb = rot([headDX, headCY], lean), hx = (opts.x || 0) + facing * sc * kb * (pel[0] + hb[0]), hy = (opts.y || 0) + sc * kb * (pel[1] + hb[1]);
@@ -1158,15 +1182,19 @@
       if (opts.look == null) look = [dxb / dd, dy / dd];
     }
     const lw0 = F.lw, ld0 = F.ld; if (hr !== 1) { F.lw /= hr; F.ld /= hr; }
-    drawHead(g, ch, F, { expr: opts.expr || pose.expr || 'neutral', face: opts.face || pose.face, look, blink: opts.blink, mouth: opts.mouth, turn, nod: opts.nod != null ? opts.nod : (hd.nod || 0), marks: opts.marks, headset: opts.headset || pose.headset || BW.headset });
+    const ho = { expr: opts.expr || pose.expr || 'neutral', face: opts.face || pose.face, look, blink: opts.blink, mouth: opts.mouth, turn, nod: opts.nod != null ? opts.nod : (hd.nod || 0), marks: opts.marks, headset: opts.headset || pose.headset || BW.headset };
+    const sweat = opts.sweat != null ? opts.sweat : pose.sweat, zip = opts.zip != null ? opts.zip : pose.zip;
+    if (sweat > 0) { ho.sweat = Math.min(1, sweat); ho.sweatPhase = opts.sweatPhase != null ? opts.sweatPhase : opts.phase; }
+    if (zip != null) ho.zip = zip;
+    if (back) drawHeadBack(g, ch, F, ho); else drawHead(g, ch, F, ho);
     F.lw = lw0; F.ld = ld0;
     J.head = g.getTransform();
     g.restore();
     g.restore();   // un-lean
     // ---- held props, then the front arms over them
     const shoulderClip = A => { const cl = new Path2D(); cl.rect(-3000, -3000, 6000, 6000); cl.arc(A.S[0], A.S[1], t.arm * 0.62, 0, TAU); return cl; };
-    const allProps = [pose.prop, pose.prop2].filter(Boolean), props = opts.prop === false ? [] : allProps;
-    const under = allProps.map(p => p.under || '').join('');
+    const allProps = [pose.prop, pose.prop2].filter(Boolean), props = opts.prop === false ? [] : back ? allProps.filter(p => p.backOk) : allProps;
+    const under = back ? '' : allProps.map(p => p.under || '').join('');
     fa.forEach(A => { if (under.includes(A.sg < 0 ? 'L' : 'R')) drawArm(A, shoulderClip(A)); });
     props.forEach(pr => { if (!pr.over) drawProp(F, pr, J); });
     if (opts.drawProp) opts.drawProp(g, J, F);
@@ -1179,6 +1207,13 @@
     const out = { head: hw([0, 0]), headTop: hw([0, -100]), headR: 100 * sc * (AG ? AG.kh : 1), mouth: hw([0, 50]), handL: wp(arms.L.Wr), handR: wp(arms.R.Wr), elbowL: wp(arms.L.E), elbowR: wp(arms.R.E), pelvis: wp([0, 0]), scale: sc, bodyScale: sc * kb,
       knee: wp(near.K), kneeL: wp(legs.L.K), kneeR: wp(legs.R.K), feet: wp([(legs.L.A[0] + legs.R.A[0]) / 2, Math.max(legs.L.A[1], legs.R.A[1]) + 54 * shoeK]),
       seat: pose.sit ? wp([0, pose.seatH != null ? -pel[1] - pose.seatH : RIG.hipY + thW]) : null, lap: pose.sit ? wp([(near.H[0] + near.K[0]) / 2, (near.H[1] + near.K[1]) / 2 - thW]) : null, tool: F.tool || null };
+    if (pose.lie) {   // lying: where the pillow goes (under the head), the bed line, the chest (a blanket's top edge), the toes
+      const R = dist(out.head, out.headTop), sx = Math.sign(F.M0.a || 1) * facing; out.pillow = [out.head[0] + sx * 0.12 * R, out.head[1] + 0.8 * R]; out.pillowW = 2.7 * R;
+      const bp = F.M0.transformPoint(new DOMPoint(opts.x || 0, opts.y || 0)); out.bed = [bp.x, bp.y];
+      out.chest = wp(T([0, -206])); out.toes = wp([(legs.L.A[0] + legs.R.A[0]) / 2 + (pose.toesUp ? -60 : 60), Math.max(legs.L.A[1], legs.R.A[1]) + 20]);
+    }
+    if (back) out.back = true;
+    if (F.pileTop) out.pileTop = F.pileTop;
     g.restore();
     return out;
   }

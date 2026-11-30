@@ -1,0 +1,8 @@
+{
+ "id": "T1",
+ "role": "main",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental background music for a warm, funny narrated video about saying no to people, about 90 seconds. Light Afro-pop and West African highlife colour: a bright clean electric guitar picking a bouncy, cheeky highlife pattern, a kalimba answering in short playful phrases, soft marimba, a round warm bass, a gentle shaker and a soft talking drum tapping lightly; no drum kit. Mid-tempo, around 100 BPM, playful, cheeky and warm, gently comic, like a knowing smile. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]"
+}

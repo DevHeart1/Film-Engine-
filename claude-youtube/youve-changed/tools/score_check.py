@@ -2,9 +2,9 @@
 
   /home/user/leonxlnx/earshot/.venv/bin/python tools/score_check.py [T1 T3 ...]     -> audio/score/check.json
 
-Adapted from claude-film/long-distance/tools/score_check.py (and Seven Days of No's, with its tuning fix). Per take (audio/score/T*.mp3): duration; tuning offset from
+You've Changed's copy of Firstborn's (from claude-film/long-distance/tools/score_check.py, with Seven Days of No's tuning fix). Per take (audio/score/T*.mp3): duration; tuning offset from
 A440 in cents (librosa; tools/build_mix.py removes it via the bed's tune_cents); the strongest pitch class and a
-Krumhansl key estimate (the beds are moved into one key centre, C major / A minor, to crossfade cleanly); tempo; earshot's description and
+Krumhansl key estimate (the beds are moved into one key centre to crossfade cleanly; audio/score_plan.json key_centre); tempo; earshot's description and
 AudioSet tags (singing, speech, a choir or a drum kit would rule a take out); a forced choice against what the take's
 role must be and must not be; the loudness envelope in 5 s steps (where it breathes, where it ends) and, for the
 closing take, where its final chord dies away.
@@ -19,8 +19,7 @@ PLAN = json.load(open(os.path.join(ROOT, 'audio', 'score_plan.json')))
 ROLE = {t['id']: t.get('role', 'main') for t in PLAN['takes']}
 WANT = {
     'main': 'warm, playful African highlife background music with a bright clean guitar, kalimba, marimba and a shaker',
-    'party': 'light, festive African highlife music with bright interlocking guitars and soft percussion',
-    'sincere': 'gentle, warm, tender fingerpicked acoustic guitar and kalimba, soft and hopeful',
+    'steady': 'gentle, warm, steady fingerpicked acoustic guitar and kalimba, calm and reassuring',
     'end': 'warm, playful African highlife music with guitar and kalimba that ends on a final chord',
 }
 NOT = ['a pop song with vocals', 'a person singing', 'people chanting', 'a heavy drum beat', 'a choir singing',

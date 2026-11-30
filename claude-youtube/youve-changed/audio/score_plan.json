@@ -1,0 +1,35 @@
+{
+ "note": "You've Changed: the music. Filled in after the takes are heard (tools/score_check.py).",
+ "budget_requests": 8,
+ "takes": [
+  {
+   "id": "T1",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a warm, funny narrated video about saying no to people, about 90 seconds. Light Afro-pop and West African highlife colour: a bright clean electric guitar picking a bouncy, cheeky highlife pattern, a kalimba answering in short playful phrases, soft marimba, a round warm bass, a gentle shaker and a soft talking drum tapping lightly; no drum kit. Mid-tempo, around 100 BPM, playful, cheeky and warm, gently comic, like a knowing smile. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+   "why": "the main bed: the cold open and the old you (Q01-Q02), then the four groups and 'Yes, you changed' (Q08-Q09)"
+  },
+  {
+   "id": "T2",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a cheeky, comic narrated video about family drama, about 90 seconds. A marimba playing a light, bouncy, sneaky repeating figure, a plucked round bass walking under it, a bright clean electric guitar adding little highlife licks between its phrases, kalimba sparkles, a shaker and soft hand percussion (a talking drum played lightly, a small hand drum); no drum kit. Around 104 BPM, mischievous, playful and warm, gently comic, like a sitcom scene where everyone overreacts. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+   "why": "the stages bed: shock, guilt, the committee and the verdict (Q03-Q06), in the same palette as T1 but its own figure, so the comedy does not loop one take"
+  },
+  {
+   "id": "T3",
+   "role": "steady",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for the calm, kind, practical part of a narrated video, about 90 seconds. A gentle fingerpicked acoustic guitar with a warm West African lilt playing a steady, even pattern, a soft kalimba playing a simple warm melody, a few soft marimba notes, warm low bass notes, and a very soft shaker keeping a steady pulse. Around 84 BPM. Calm, warm, steady and reassuring, encouraging and hopeful, not sad, not dramatic. Soft and even all the way through, leaving room for a voice speaking over it: no build, no drop. Purely instrumental: no vocals, no singing, no humming, no choir, no drum kit. In E-flat major, in tune at A = 440.",
+   "why": "the gentler, steadier bed: 'What it means' (Q07, 125.5-156.7 s) and the three steps (Q10, 207.2-250.8 s)"
+  },
+  {
+   "id": "T4",
+   "role": "end",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental closing music for the end of a warm, funny narrated video, about 60 seconds. Light Afro-pop and highlife colour: a bright clean electric guitar picking a sweet pattern, kalimba and marimba, a round bass, a gentle shaker and a soft talking drum; no drum kit. Around 100 BPM, warm, smiling, relaxed and content, like finally sitting back on the sofa. It grooves gently, then winds down and ends cleanly on a final held major chord that rings out and stops. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+   "why": "one boundary (Q11) into the 8 s end screen: ends on its own final chord at 278.6 s"
+  }
+ ],
+ "beds": {}
+}

@@ -96,8 +96,12 @@
   ART.setFront = function (c, name, o) {
     o = Object.assign({ t: c.t }, o); const S = setsKit(), fn = S && typeof S[name + 'Front'] === 'function' ? S[name + 'Front'] : null;
     if (fn) { try { return callSet(c, fn, o); } catch (e) { FILM.warn('SETS.' + name + 'Front: ' + e.message); } }
+    // the front layer of a placeholder room (film/yc.js), only while the kit has no set of that name
+    const ph = !(S && typeof S[name] === 'function') && ART.PH_FRONTS[name];
+    if (ph) { try { return ph(c, o); } catch (e) { FILM.warn('placeholder ' + name + 'Front: ' + e.message); } }
     return null;
   };
+  ART.PH_FRONTS = {};
   // the figure tint a set suggests for its light (the living room's evening multiply), or null
   ART.tintFor = function (c, name, k) {
     const r = c.sets[name]; if (!r || !r.tint) return null; k = k == null ? 0.2 : k;
@@ -149,8 +153,11 @@
   ART.clock = clockFace;
 
   // ---------------------------------------------------------------- characters
+  // blink seeds per character (a role and the kit id it resolves to share one, so a cut between them never re-times the blinks)
   const SEED = { hero: 1, boss: 2, friend: 3, mum: 4, coworker: 5, stranger: 6, dad: 7, sister: 8, brother: 10, auntie: 11, auntie2: 12, auntie3: 13, uncle: 14, uncle2: 15, cousin: 16, cousin2: 17, neighbour: 18,
-    fb_mum: 4, fb_dad: 7, fb_sister: 8, fb_brother: 10, fb_auntie: 11, fb_auntie2: 12, fb_auntie3: 13, fb_uncle1: 14, fb_uncle2: 15, fb_cousin1: 16, fb_cousin2: 17, fb_okafor_son: 18 };
+    fb_mum: 4, fb_dad: 7, fb_sister: 8, fb_brother: 10, fb_auntie: 11, fb_auntie2: 12, fb_auntie3: 13, fb_uncle1: 14, fb_uncle2: 15, fb_cousin1: 16, fb_cousin2: 17, fb_okafor_son: 18,
+    // You've Changed's roles
+    asker: 3, guilt: 13, adjuster: 5, adjuster2: 17, sulker: 15, disappearer: 16, secret: 6 };
   // a seed for any other id (dot-suffixed ids share their base's)
   const seedOf = who => SEED[who] || SEED[String(who).split('.')[0]] || (9 + (FILM.hashStr(String(who)) % 40));
   const EXPR_ALIAS = { beaming: 'happy', calm: 'neutral', honest: 'happy' };
@@ -164,6 +171,10 @@
     uncle: ['fb_uncle1', 'uncle'], uncle2: ['fb_uncle2', 'uncle2'],
     cousin: ['fb_cousin1', 'cousin'], cousin2: ['fb_cousin2', 'cousin2'],
     neighbour: ['fb_okafor_son', 'okafor_son', 'neighbour'],
+    // You've Changed (design/DECISIONS.md): the asker, the guilt relative, the committee (mum, uncle, auntie), the quick adjusters,
+    // the sulker, the disappearer, the doorway silhouette (the secret fourth group)
+    asker: ['friend'], guilt: ['fb_auntie3', 'auntie3'], adjuster: ['coworker'], adjuster2: ['fb_cousin2', 'cousin2'],
+    sulker: ['fb_uncle2', 'uncle2'], disappearer: ['fb_cousin1', 'cousin'], secret: ['stranger'],
   };
   // roles the kit has no figure for yet, drawn as a recoloured variant of one it has (a second and third auntie for the wedding)
   ART.VARIANTS = {};   // e.g. { auntie2: { base: 'fb_auntie', top: [c, sh], bottom: [c, sh], hair: [c, sh, hi], skin: 'fbSkinMum' } }
@@ -246,13 +257,46 @@
     sit_laptop: (P, o) => { const b = sofa(P, o); return Object.assign(b, P.HOLD.laptop ? P.HOLD.laptop(b, o) : {}); },
     sit_stomach: (P, o) => Object.assign(sofa(P, o), { head: { tilt: 0.08, sink: 6, turn: 0.2 }, armR: { ik: [40, -100], bend: -1, ul: 0.9, hand: 'flat', flip: -1, hrot: 0.6 } }),
     sit_handup: (P, o) => Object.assign(sofa(P, o), { armR: { a: 1.0, e: 1.75, hand: 'open', flip: 1 } }),
+    // ---- You've Changed: stand-ins for the poses the Characters kit is adding (each steps aside the moment POV.POSES has its own)
+    // Old You's slouch: the head sunk and forward, the shoulders down, the knees a little soft
+    slouch: (P, o) => Object.assign(P.POSES.stand(o), { lean: 0.07, shoulders: -6, head: { sink: 14, nod: 0.32, tilt: 0.05 },
+      armL: { a: -0.04, e: 0.16, hand: 'relax', hs: 1.1 }, armR: { a: 0.1, e: 0.2, hand: 'relax', hs: 1.1 }, legL: { a: -0.03, k: 0.08 }, legR: { a: 0.04, k: 0.06 } }),
+    arms_folded: (P, o) => Object.assign(P.POSES.stand(o), FOLDED()),
+    // a hand pressed to the chest, the other arm flung out (the guilt relative's drama)
+    hand_chest: (P, o) => Object.assign(P.POSES.stand(o), { head: { tilt: -0.08, nod: -0.15 }, armR: { ik: [-18, -196], bend: -1, ul: 0.92, fl: 0.92, hand: 'flat', flip: -1, hrot: 0.6 }, armL: { a: -0.95, e: -0.7, hand: 'open', flip: -1 } }),
+    // zipping the mouth: a pinch dragged across the lips (phase or t moves it), the other hand a fist of effort
+    zip_mouth: (P, o) => { const u = 0.5 + 0.5 * Math.sin((o.t || 0) * 5); return Object.assign(P.POSES.stand(o), { head: { tilt: 0.05 }, armR: { ik: [-34 + 70 * u, -268], bend: 1, ul: 0.62, hand: 'fist', flip: -1, hrot: 0.2 }, armL: { a: -0.25, e: -0.9, hand: 'fist', flip: 1 } }); },
+    head_scratch: (P, o) => Object.assign(P.POSES.stand(o), { head: { tilt: 0.12 }, armR: { ik: [96, -352 + 8 * Math.sin((o.t || 0) * 16)], bend: 1, ul: 0.95, fl: 0.95, hand: 'fist', flip: 1, hrot: 0.3 } }),
+    // explaining: an open palm offered at chest height
+    explain: (P, o) => Object.assign(P.POSES.stand(o), { armR: { ik: [176, -150], bend: 1, ul: 0.95, hand: 'open', flip: -1, hrot: -1.3 } }),
+    polite_no: (P, o) => Object.assign(P.POSES.no ? P.POSES.no(o) : P.POSES.stand(o), { head: { tilt: 0.06 } }),
+    // bent under a pile (the pile itself is drawn by the caller above the back): the house pose without its house
+    carry_pile: (P, o) => Object.assign(P.POSES.house ? P.POSES.house(o) : P.POSES.stand(o), { back: [] }),
+  };
+  // arms crossed at the chest (stand or sit): the near forearm over the far one
+  const FOLDED = () => ({ armR: { ik: [-58, -168], bend: -1, ul: 0.9, fl: 0.92, hand: 'fist', flip: -1, hrot: 0.9 }, armL: { ik: [52, -150], bend: 1, ul: 0.9, fl: 0.92, hand: 'fist', flip: 1, hrot: -0.9 } });
+  ART.FOLDED = FOLDED;
+  // does the Characters kit draw this option itself? (POV.FEATURES when it lists them; else its pose, holding or outfit tables; else
+  // the option's name in POV.figure's source). Until it does, the adapter draws a stand-in (a silhouette, folded arms, a back view).
+  const OPT_SIGN = { silhouette: /\.silhouette\b/, back: /view\s*===?\s*['"]back['"]/, folded: /['"]folded['"]/, sweat: /\.sweat\b/, glow: /\.glow\b/ };
+  ART.povHas = function (k) {
+    const P = pov(); if (!P) return false;
+    if (Array.isArray(P.FEATURES) && P.FEATURES.indexOf(k) >= 0) return true;
+    if (P.POSES && P.POSES[k]) return true; if (P.HOLD && P.HOLD[k]) return true; if (P.OUTFITS && (Array.isArray(P.OUTFITS) ? P.OUTFITS.includes(k) : P.OUTFITS[k])) return true;
+    const re = OPT_SIGN[k]; return !!(re && re.test(ART._povSrc || (ART._povSrc = String(P.figure))));
   };
   const sofa = (P, o) => P.POSES.sit_sofa ? P.POSES.sit_sofa(o) : P.POSES.sit(Object.assign({}, o, { view: 'front' }));
   // the options the engine itself reads; everything else goes to POV.figure as it is
   const OWN = new Set(['x', 'y', 's', 'face', 'pose', 'expr', 'walk', 'phase', 'talk', 'blinks', 'blink', 'mouth', 'nod', 'look', 'turn', 'hold', 'mode', 'seat', 'view', 'tint', 'shadow', 'alpha', 'dx', 'dy',
-    'tremble', 'rot', 'marks', 'override', 'prop', 'drawProp', 'faceOver', 'breath', 'noBlink', 'A', 't', 'stride', 'lw', 'seatAt', 'thigh', 'q', 'tag', 'age', 'holdBaby', 'lie', 'upright', 'babyRot', 'who']);
+    'tremble', 'rot', 'marks', 'override', 'prop', 'drawProp', 'faceOver', 'breath', 'noBlink', 'A', 't', 'stride', 'lw', 'seatAt', 'thigh', 'q', 'tag', 'age', 'holdBaby', 'lie', 'upright', 'babyRot', 'who', '_sil', 'silColor']);
   ART.fig = function (c, who, o) {
+    // a silhouette the kit cannot draw yet: the figure into a scratch canvas, filled dark (o.silhouette: true, or 0..1 laid over the
+    // lit figure as it steps into the light)
+    if (o && o.silhouette && !o._sil && !ART.povHas('silhouette')) return silhouetteFig(c, who, o);
     const t = c.t, g = c.g; const op = Object.assign({}, o); op.t = t; op.s = op.s || 1; op.face = op.face === -1 ? -1 : 1;
+    // the kit's stand-ins for options still being drawn: folded arms over any pose, a back turned (three-quarter away)
+    if (op.arms === 'folded' && !ART.povHas('folded')) { op.override = Object.assign({}, FOLDED(), op.override || {}); ART.placeholders.fig['arms folded'] = 1; }
+    if (op.view === 'back' && !ART.povHas('back')) { op.view = null; op.turn = op.turn == null ? 0.95 : op.turn; op.look = op.look || [1, 0.1]; ART.placeholders.fig['back view'] = 1; }
     if (op.x == null) op.x = W / 2; if (op.y == null) op.y = 962;
     if (op.mouth == null) op.mouth = op.talk ? FILM.talk(t, op.talk) : 0;
     if (op.blink == null) op.blink = op.blinks ? FILM.blinkAt(t, op.blinks) : (op.noBlink ? 0 : FILM.blink(t, seedOf(who)));
@@ -295,6 +339,7 @@
     }
     if (P && spec) {
       let pose = op.pose || 'stand';
+      if (typeof pose === 'string' && !P.POSES[pose] && NEW_POSES.has(pose)) { ART.placeholders.pose = ART.placeholders.pose || {}; ART.placeholders.pose[pose + ' (engine stand-in)'] = 1; }
       if (typeof pose === 'string' && !P.POSES[pose]) { const ex = EXTRA[pose] || EXTRA[{ running: 'run', typing: 'type' }[pose]]; pose = ex ? (oo => ex(P, oo)) : (P.POSES[POSE_ALIAS[pose]] ? POSE_ALIAS[pose] : 'stand'); }
       const phase = op.phase != null ? op.phase : op.walk != null ? op.walk / 2 : (op.pose === 'wave' ? t * 1.4 : op.pose === 'clap' ? t * 2.2 : (op.pose === 'swoon' || op.pose === 'sneeze') ? 1 : 0);
       const po = { x: op.x, y: op.y, scale: drawS, facing: op.face, pose, phase, expr: EXPR_ALIAS[op.expr] || op.expr || 'neutral', look: op.look, blink: op.blink, mouth: op.mouth,
@@ -321,6 +366,19 @@
     op.A = out; return op;
   };
   ART._poseWarned = {};
+  const NEW_POSES = new Set(['slouch', 'arms_folded', 'hand_chest', 'zip_mouth', 'head_scratch', 'explain', 'polite_no', 'carry_pile']);
+  // the silhouette stand-in: the figure drawn into a scratch canvas under the same transform, then filled with one dark tone
+  function silhouetteFig(c, who, o) {
+    const g = c.g; ART.placeholders.fig['silhouette'] = 1;
+    const sc = ART._scratch || (ART._scratch = FILM.makeCanvas(g.canvas ? g.canvas.width : W, g.canvas ? g.canvas.height : H)); const sg = sc.getContext('2d');
+    sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = 'source-over'; sg.globalAlpha = 1; sg.clearRect(0, 0, sc.width, sc.height); sg.setTransform(g.getTransform());
+    const k = o.silhouette === true ? 1 : FILM.clamp(+o.silhouette || 0, 0, 1);
+    const c2 = Object.assign({}, c, { g: sg }); const r = ART.fig(c2, who, Object.assign({}, o, { _sil: true, silhouette: false, alpha: null, shadow: false }));
+    sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = 'source-in'; sg.fillStyle = o.silColor || '#2B2622'; sg.fillRect(0, 0, sc.width, sc.height); sg.globalCompositeOperation = 'source-over';
+    if (k < 1) ART.fig(c, who, Object.assign({}, o, { _sil: true, silhouette: false }));   // the lit figure under a fading silhouette
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha *= (o.alpha == null ? 1 : FILM.clamp(o.alpha, 0, 1)) * k; g.drawImage(sc, 0, 0); g.restore();
+    return r;
+  }
   function nameTag(g, label, x, y, s, age, k) {
     const sz = Math.max(16, Math.round(24 * Math.min(1.4, Math.max(0.7, s))));
     g.save(); g.font = `800 ${sz}px ${FONT}`; const text = label + (age ? ' · ' + age : ''); const w = g.measureText(text).width + sz;
@@ -373,5 +431,5 @@
     if (fn) { try { c.g.save(); fn(c.g, o.x || 0, o.y || 0, o); c.g.restore(); return; } catch (e) { c.g.restore(); FILM.warn('POV.PROPS.' + name + ': ' + e.message); } }
     if (global.GFX && global.GFX.prop) global.GFX.prop(c.g, name, o);
   };
-  ART.report = () => ({ sets: Object.keys(ART.placeholders.set), figures: Object.keys(ART.placeholders.fig) });
+  ART.report = () => ({ sets: Object.keys(ART.placeholders.set), figures: Object.keys(ART.placeholders.fig).concat(Object.keys(ART.placeholders.pose || {})) });
 })(window);
