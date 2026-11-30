@@ -4413,8 +4413,9 @@
 
   // ---------------------------------------------------------------- PHONE SCREENS for this video (SETS.phoneScreen modes; the older ones draw as before)
   // mode 'chat' with o.group / o.topic, or messages carrying `who`: a group chat. o.group ('Family'), o.topic (a pinned bar under the
-  //   header, 54 px, e.g. 'Topic: you'), o.messages [{who, text, k}] (who 'me' sends; others get their name over the bubble in a colour
-  //   of their own), o.typing (a name: dots), o.draft. Bubbles 50 px, names 46 px.
+  //   header, 64 px, e.g. 'Topic: you'), o.messages [{who, text, k}] (who 'me' sends; others get their name over the bubble in a colour
+  //   of their own), o.typing (a name: dots), o.draft. Bubbles 64 px (letters ~45 px tall with the phone at scale 1), names 52 px; long
+  //   messages wrap to 4 lines and end in an ellipsis (o.maxLines), never shrink. Two or three messages fill the screen: send few.
   // mode 'lastSeen': o.contact (name, 72 px), o.lastSeen ('last seen 2 weeks ago', 54 px, wraps), o.avatarColor, o.messages [{text, k}]
   //   (your unanswered messages, one grey tick each), o.cobweb (true: a small cobweb on the picture).
   // mode 'status': a full-screen text status: o.from (name), o.when ('just now'), o.text (72-84 px, wraps), o.highlight (a word drawn in
@@ -4426,7 +4427,8 @@
   //   show in full and the rest stack under them with a '+N' count. o.time (the lock-screen clock). Titles 56 px, bodies 48 px.
   // mode 'silent': o.time, o.k 0..1 (the bell's slash draws and the switch slides on), o.label ('Silent'). Calm colours.
   // mode 'dm': a private message: o.from (name), o.text (54 px), o.messages (more [{who, text}]), o.k (the message pops in).
-  // All of them take o.banner, o.buzz, o.scale, o.x, o.y, o.bg like the other modes.
+  // All of them take o.banner, o.buzz, o.scale, o.x, o.y, o.bg like the other modes. Sizes above are at scale 1 (the phone 1050 px tall);
+  // the text grows with o.scale. Flood: 64 px titles, 60 px bodies wrapping to two lines, three cards in full. dm 68 px, status 64-84 px.
   const NAME_COLS = ['#B9473F', '#2F7280', '#8A5AA8', '#B86E10', '#3E7D4F', '#3E6FA6'];
   function nameCol(who) { let h = 0; for (const ch of String(who)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return NAME_COLS[h % NAME_COLS.length]; }
   function ycHeader(g, o, title, sub, avatar) {
@@ -5230,6 +5232,7 @@
       if (r.tag) { const tg = String(r.tag), tw4 = ycMeasure(g, tg, 52, 1000) + 44, tx4 = Math.min(x0 + w - 70 - tw4, x0 + 360 + lw3); rrP(g, tx4, ry - 34, tw4, 68, 34); paint(g, '#F4EFE6', LW.small); ycText(g, tg, tx4 + tw4 / 2, ry + 2, 52, 1000, '#6E6660'); }
       g.restore();
     });
+    if (o.fromBottom) slots.reverse();   // slots[i] matches o.rungs[i]
     return cardDone(g, st, w, h, { slots });
   };
   // boundary line: one line drawn on the ground, centred on (x, y), left to right as o.t runs 0..1; o.w (length, 1000), o.color
