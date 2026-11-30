@@ -446,7 +446,8 @@
     const lit = o.empty ? 0 : (o.lit - 1) + seg(t, o.litAt == null ? t0 + 0.55 : o.litAt, (o.litAt == null ? t0 + 0.55 : o.litAt) + 0.32);
     // the stops still to come stay blank (the gag: nobody knows the next stop until it lights)
     const stops = TOLD.STOPS.map((l, i) => i < (o.lit || 0) ? { label: l, time: TOLD.TIMES[i] } : { label: '', time: '' });
-    TOLD.card(c, 'tracking', { x: TOLD.TRACK_X, y, scale: o.scale || TOLD.TRACK_S, wide: true, lit, time: t, seal: o.seal, sealK: o.sealAt == null ? null : seg(t, o.sealAt - 0.05, o.sealAt + 0.4),
+    const k = o.empty && o.emptyAt != null ? 0.55 + 0.45 * seg(t, o.emptyAt, o.emptyAt + 0.3) : 1;   // the empty card pops in on its word
+    TOLD.card(c, 'tracking', { x: TOLD.TRACK_X, y, scale: o.scale || TOLD.TRACK_S, wide: true, k, lit, time: t, seal: o.seal, sealK: o.sealAt == null ? null : seg(t, o.sealAt - 0.05, o.sealAt + 0.4),
       stamp: o.stamp, stampK: o.stampAt == null ? null : seg(t, o.stampAt - 0.05, o.stampAt + 0.4), empty: !!o.empty, stops, emptyK: o.emptyAt == null ? 1 : seg(t, o.emptyAt, o.emptyAt + 0.4), labels: o.labels, subs: o.subs });
   };
   // the split-screen call, eyelines toward the other panel (YC's)
@@ -635,4 +636,13 @@
     return r;
   };
   TOLD.shopFront = (c, o) => c.setFront('shop', o || {});
+  // your shop softened evenly (blurred, a cream veil) as a backdrop for cards and the end screen; cached
+  TOLD.SHOP_MINE = { mine: true, sign: 'THE LITTLE SHOP', t: 0 };
+  TOLD.softShop = function (c, veil) {
+    const cv = FILM.cache('told|softshop|' + (veil == null ? 0.5 : veil), (q) => {
+      const draw = g => { const S = SK('shop'); if (S) { try { S(g, TOLD.SHOP_MINE); const F2 = SK('shopFront'); if (F2) F2(g, TOLD.SHOP_MINE); return; } catch (e) { } } g.fillStyle = '#FCE9A7'; g.fillRect(0, 0, W, H); };
+      q.filter = 'blur(14px)'; draw(q); q.filter = 'none'; q.fillStyle = `rgba(255,246,230,${veil == null ? 0.5 : veil})`; q.fillRect(0, 0, W, H);
+    });
+    c.g.drawImage(cv, 0, 0);
+  };
 })(window);

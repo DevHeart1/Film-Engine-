@@ -24,6 +24,8 @@
     const t = c.t, L = TOLD.card(c, 'lineup', { numbers: false, n: 5 }), an = (L && L.anchors) || {};
     return FIVE.map((who, i) => { const sl = an['slot' + (i + 1)]; return TOLD.fig(c, who, Object.assign({ x: sl ? sl.x : XS[i], y: sl ? sl.y : 1000, s: sl ? sl.s * 0.85 : 0.68, face: 1, hold: 'number_board', number: i + 1, expr: 'neutral', turn: 0, look: [0, 0], blinks: [T.so + 0.4 + i * 0.3] }, o ? o(i) : {})); });
   };
+  // the van's back opening in card space (the kit's: 120 x 290, the content point 55% of the way down): draw inside it only
+  const inDoor = (g, x, y, fn) => { g.save(); g.beginPath(); g.rect(x - 60, y - 0.55 * 290, 120, 290); g.clip(); fn(); g.restore(); };
   const NEIGHBOURS = ['fb_dad', 'fb_sister.grown', 'boss', 'fb_okafor_son', 'fb_brother.grown', 'coworker', 'fb_uncle2', 'fb_auntie3', 'stranger', 'fb_cousin1'];
 
   FILM.seq({
@@ -57,13 +59,13 @@
           // five in a row on the pavement of the street of houses, big; the camera follows the pair whispering now
           const t = c.t, u = 4 * seg(t, T.everyone, T.trick + 0.6), k = Math.min(3, Math.floor(u)), f = u - Math.floor(u);
           const X = [300, 640, 980, 1320, 1660], mid = lerp((X[Math.min(3, Math.floor(u))] + X[Math.min(4, Math.floor(u) + 1)]) / 2, (X[Math.min(4, Math.floor(u) + 1)] + X[Math.min(4, Math.floor(u) + 2)]) / 2, ease.inOutCubic(seg(f, 0.75, 1)));
-          c.camera({ x: mid, y: 640, zoom: 1.4 }); TOLD.street(c, { windows: 0, t }); TOLD.streetFront(c, { windows: 0, t });
+          c.camera({ x: mid, y: 620, zoom: 1.32 }); TOLD.street(c, { windows: 0, t }); TOLD.streetFront(c, { windows: 0, t });
           const figs = FIVE.map((who, i) => { const tell = i === k && u < 4 && f < 0.8, hear = i === k + 1 && u < 4;
             return TOLD.fig(c, who, { x: X[i], y: 1000, s: 0.78, face: hear ? -1 : 1, pose: tell ? 'whisper' : 'stand', expr: hear ? (f > 0.35 ? 'surprised' : 'neutral') : tell ? 'smug' : i <= k ? 'happy' : 'neutral',
               turn: tell ? 0.6 : hear ? 0.6 : 0.15, look: tell || hear ? [1, 0] : [0.3, 0], dx: tell ? 34 : hear ? 8 : 0 }); });
-          // the parcel hops from the teller's head to the listener's at the end of each whisper
+          // the parcel hops from the teller to the listener at the end of each whisper
           const a = figs[Math.min(4, Math.floor(u))], b = figs[Math.min(4, Math.floor(u) + 1)];
-          if (a && a.A && b && b.A) { const ha = ART.head(null, a), hb = ART.head(null, b), h = ease.inOutSine(seg(f, 0.65, 1)); const x = lerp(ha.x, hb.x, h), y = lerp(ha.y, hb.y, h) - ha.r - 30 - Math.sin(h * Math.PI) * 70;
+          if (a && a.A && b && b.A) { const ha = ART.head(null, a), hb = ART.head(null, b), h = ease.inOutSine(seg(f, 0.65, 1)); const x = lerp(ha.x + ha.r * 0.9, hb.x - hb.r * 0.9, h), y = lerp(ha.y, hb.y, h) + ha.r * 2.5 - Math.sin(h * Math.PI) * 90;   // handed along at shoulder height
             TOLD.parcel(c.g, x, y, 0.6, { expr: 'happy', grow: 0.46, t }); }
         } },
       { at: T.every, name: '"Every person believes they are the last stop": each stands beside a little LAST STOP sign, quite sure', in: 'cut', push: { from: 1.02, to: 1.08, x: 960, y: 540 },
@@ -92,7 +94,7 @@
         draw(c) {
           const t = c.t; TOLD.street(c, { windows: 1, t }); TOLD.streetFront(c, { windows: 1, t });
           c.reset(); const vx = 1100, vy = 1010, s = 1.0;
-          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, facing: 1, door: 1, time: t, content: (g, x, y, sc) => TOLD.parcel(g, x, y + 60 * sc, 0.8 * sc, { expr: 'proud', grow: 1, badge: 'PROMOTED', wave: t > T.your ? (t * 1.6) % 1 : false, t }) });
+          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, facing: 1, door: 1, time: t, content: (g, x, y, sc) => inDoor(g, x, y, () => TOLD.parcel(g, x, y + 120, 0.62, { expr: 'proud', grow: 1, t })) });
         } },
       { at: T.it, name: '"It was shipped. Express.": the doors shut and the van zooms off, the parcel waving from the back', in: 'cut',
         draw(c) {
@@ -100,7 +102,7 @@
           c.reset(); const go = seg(t, T.express - 0.05, T.express + 0.9, 'inCubic'), vx = 1100 + go * 1700, vy = 1010, s = 1.0;
           // the door swings almost shut on "shipped", the parcel still waving through the gap as it zooms off on "Express"
           const door = 1 - 0.6 * seg(t, T.shipped - 0.1, T.shipped + 0.25);
-          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, facing: 1, door, speed: go > 0 ? 1 : 0, time: t, content: (g, x, y, sc) => TOLD.parcel(g, x, y + 60 * sc, 0.8 * sc, { expr: go > 0 ? 'happy' : 'proud', grow: 1, badge: 'PROMOTED', wave: (t * 2) % 1, t }) });
+          TOLD.card(c, 'van', { x: vx, y: vy, scale: s, facing: 1, door, speed: go > 0 ? 1 : 0, time: t, content: (g, x, y, sc) => inDoor(g, x, y, () => TOLD.parcel(g, x, y + 120, 0.62, { expr: go > 0 ? 'happy' : 'proud', grow: 1, t })) });
         } },
     ],
   });

@@ -1,0 +1,268 @@
+<!doctype html><meta charset="utf-8"><title>I Told One Person thumbnails</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* I TOLD ONE PERSON · YouTube thumbnails (Test & Compare), drawn as illustrated posters with the production's kits, in the idiom of
+   the series' earlier posters (youve-changed/src/THUMB_youtube.html). One idea each, 2 to 4 words in heavy outlined type at the top,
+   nothing important in the bottom-right corner (the timestamp). Drawn at 1920x1080, delivered 1280x720. Concepts: publish/titles.md.
+     ?v=a  I AM A VAULT       the best friend, hand on his heart, eyes shut, swearing it; behind him the vault door stands wide open and
+                              the secret tiptoes out with a little suitcase, glancing at you; "you" at the left edge, walking off relieved.
+                                                                   (pairs with title 1, "You Told One Person. By 6 PM, Your Uncle Knew.")
+     ?v=b  CONTENTS CHANGED   the parcel burst open like a jack-in-the-box: a little shop and a ring box on springs, the supplier waving
+                              from behind his crate; Mum on the phone, beaming, the bird on her shoulder; "you" holding up QUIT JOB.
+                                                                   (pairs with title 2, "How Your Secret Travels (Nobody Is the Villain)")
+     ?v=c  SHIPPED. EXPRESS.  the street of houses, a neighbour in every window and door; the EXPRESS van speeding off the left edge with
+                              the parcel waving from the back; "you" in the road, arms out, jaw dropped, in its dust.
+                                                                   (pairs with title 3, "Your Best Friend Swore. Your Mum Still Found Out.")
+   node tools/shoot.js "src/THUMB_youtube.html?v=a" thumbs/thumb_a.png 1280 720 1500, then JPG (quality 92) and delete the PNG.
+   ?guide=1 marks the timestamp corner; ?full=1 renders at 1920x1080. The other query numbers are the layout knobs used while composing;
+   their defaults are the delivered posters. Drawn here, not in the kits: the sunbursts, the hook type, the jack-in-the-box springs, the
+   little shop, the QUIT JOB note, the dust. The cast, the parcel, the bird, the ring, the crate, the vault, the van and the street come
+   live from the kits: re-render after a change to them. Contact sheet: thumbs/SHEET_thumbs.jpg. */
+window.addEventListener('load', async () => {
+  const Q = new URLSearchParams(location.search);
+  const v = (Q.get('v') || 'a').toLowerCase();
+  if (SETS.ready) await SETS.ready();
+  const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
+  const C = POV.C, INK = POV.C.ink;
+  const work = document.createElement('canvas'); work.width = W; work.height = H;
+  const g = work.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const dryC = document.createElement('canvas'); dryC.width = W; dryC.height = H; const dry = dryC.getContext('2d');
+  const FLW = 7.6;                                       // figure outline at 1920 (the posters' heavier line)
+  const P = k => Q.get(k) != null ? +Q.get(k) : null;
+  const D = (k, d) => { const x = P(k); return x == null ? d : x; };
+
+  // ------------------------------------------------------------------ helpers
+  const rr = (x, y, w, h, r) => { const p = new Path2D(); p.roundRect(x, y, w, h, r); return p; };
+  const circ = (x, y, r) => { const p = new Path2D(); p.arc(x, y, r, 0, TAU); return p; };
+  const ellp = (x, y, rx, ry, a) => { const p = new Path2D(); p.ellipse(x, y, rx, ry, a || 0, 0, TAU); return p; };
+  const poly = (pts, close) => { const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (close !== false) p.closePath(); return p; };
+  const fs = (p, fill, lw, ink) => { if (fill) { g.fillStyle = fill; g.fill(p); } if (lw) { g.lineWidth = lw; g.strokeStyle = ink || INK; g.stroke(p); } };
+  const line = (pts, lw, col) => { const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); g.lineWidth = lw; g.strokeStyle = col || INK; g.stroke(p); };
+  const rgba = POV.rgba;
+  function shade(p, fill, sh, shP, lw) { fs(p, fill); if (sh) { g.save(); g.clip(p); fs(shP, sh); g.restore(); } if (lw) fs(p, null, lw); }
+  function txt(s, x, y, size, col, o) { o = o || {}; g.save(); g.font = SETS.font(o.weight || 1000, size); g.fillStyle = col; g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; g.translate(x, y); if (o.rot) g.rotate(o.rot); if ('letterSpacing' in g) g.letterSpacing = (o.sp || 0) + 'px'; g.fillText(s, 0, 0); g.restore(); }
+
+  function burst(cx, cy, c1, c2, n, rot) {
+    g.fillStyle = c1; g.fillRect(0, 0, W, H);
+    g.fillStyle = c2; const R = 3200, st = TAU / n;
+    for (let i = 0; i < n; i++) { const a = (rot || 0) + i * st; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.lineTo(cx + Math.cos(a + st / 2) * R, cy + Math.sin(a + st / 2) * R); g.closePath(); g.fill(); }
+  }
+  function glow(cx, cy, r, col, a) { const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, rgba(col, a)); gr.addColorStop(1, rgba(col, 0)); g.fillStyle = gr; g.fillRect(cx - r, cy - r, 2 * r, 2 * r); }
+  function vignette(col, a) { const gr = g.createRadialGradient(W / 2, H * 0.48, H * 0.42, W / 2, H * 0.5, H * 1.05); gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(1, rgba(col, a)); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+
+  // heavy hook type: the production's Nunito at its heaviest, a thick ink outline and a flat ink drop
+  function hookFont(size) { g.font = SETS.font(1000, size); if ('letterSpacing' in g) g.letterSpacing = Math.round(size * 0.015) + 'px'; }
+  function measure(str, size) { g.save(); hookFont(size); const w = g.measureText(str).width; g.restore(); return w; }
+  function hook(str, x, y, size, fill, o) {
+    o = o || {};
+    g.save(); g.translate(x, y); g.rotate(o.rot || 0); hookFont(size);
+    g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+    const lw = size * (o.stroke || 0.21), d = size * 0.085;
+    g.lineWidth = lw; g.strokeStyle = g.fillStyle = o.drop || 'rgba(50,20,10,0.5)'; g.strokeText(str, d * 0.25, d); g.fillText(str, d * 0.25, d);
+    g.strokeStyle = INK; g.strokeText(str, 0, 0);
+    g.fillStyle = fill; g.fillText(str, 0, 0);
+    g.restore();
+  }
+  function hookLine(parts, cx, y, size, o) {
+    const ws = parts.map(p => measure(p[0], size)), tw = ws.reduce((a, b) => a + b, 0);
+    let x = cx - tw / 2; const spans = [];
+    parts.forEach((p, i) => { hook(p[0], x, y, size, p[1], o); spans.push([x, x + ws[i]]); x += ws[i]; });
+    return { x0: cx - tw / 2, x1: cx + tw / 2, spans };
+  }
+  function ticks(cx, cy, list, lw) { list.forEach(([a, r0, r1]) => line([[cx + Math.cos(a) * r0, cy + Math.sin(a) * r0], [cx + Math.cos(a) * r1, cy + Math.sin(a) * r1]], lw)); }
+  function sparkle(x, y, r, col) {
+    const p = new Path2D(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU - PI / 2, q = i % 2 ? r * 0.32 : r; p.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } p.closePath();
+    fs(p, col || '#FFFFFF', Math.max(3, r * 0.14));
+  }
+  // a figure's IK target: world point -> body space (origin at the pelvis, 330 px * scale above the feet; mirrored when facing -1)
+  const ikW = (fx, fy, s, f, wx, wy) => [(wx - fx) * (f || 1) / s, (wy - (fy - 330 * s)) / s];
+  // a soft puff of dust: overlapping round blobs, a darker underside, ink outline
+  // a puff of dust: a row of round blobs, smaller toward the ends, a darker underside, a thin ink edge
+  function dust(x, y, w, r, n, seed) {
+    const rnd = POV.rng(seed || 3), blobs = [];
+    for (let i = 0; i < n; i++) { const t = n > 1 ? i / (n - 1) : 0.5, e = Math.sin(PI * (0.15 + 0.7 * t)); blobs.push([x + (t - 0.5) * w + (rnd() - 0.5) * r * 0.4, y - r * 0.55 * e - rnd() * r * 0.2, r * (0.45 + 0.55 * e) * (0.85 + 0.3 * rnd())]); }
+    const path = new Path2D(); blobs.forEach(([bx, by, br]) => { path.moveTo(bx + br, by); path.arc(bx, by, br, 0, TAU); });
+    g.save(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(path); g.fillStyle = '#F6EEDD'; g.fill(path);
+    g.clip(path); g.fillStyle = '#E6D6B8'; g.fillRect(x - w, y + r * 0.1, w * 2, r * 2); g.restore();
+  }
+
+  // ================================================================== A · I AM A VAULT
+  function drawA() {
+    burst(D('bx', 800), D('by', 560), '#F4B13C', '#F7C35A', 28, 0.04);
+    glow(800, 560, 900, '#FFF4D6', 0.5);
+    vignette('#8A4A10', 0.3);
+
+    // the vault, wide open, filling the right
+    const VX = D('vx', 1430), VY = D('vy', 660), VS = D('vs', 1.02);
+    SETS.vault(g, VX, VY, VS, { t: D('vt', 0.55), prop: true });
+    // the secret, tiptoeing out over the lip with its little suitcase, glancing at you
+    const pk = POV.parcel(g, D('px', 1390), D('py', VY + 330 * VS), D('ps', 1.75), { expr: 'sly', facing: -1, legs: { mode: 'tiptoe', phase: D('pph', 0.2) }, suitcase: true,
+      look: [D('plx', 0.1), D('ply', 0.25)], shadow: 'rgba(0,0,0,0.25)', lw: FLW });
+
+    // "you", small at the left edge, walking off relieved, not looking back
+    const YX = D('yx', 165), YY = D('yy', 1250), YS = D('ys', 0.82);
+    POV.figure(g, 'heroine', { x: YX, y: YY, scale: YS, facing: -1, pose: 'walk', phase: D('yph', 0.18), lw: FLW * 0.9,
+      expr: { brows: { lift: 0.1, tilt: 0.02, arch: 0.32 }, eyes: { k: 'closed' }, mouth: { k: 'smile', w: 0.26, c: 0.12 }, cheeks: 1 } });
+
+    // the best friend, hand on his heart, eyes shut, swearing it
+    const FX = D('fx', 700), FY = D('fy', 1500), FS = D('fs', 1.38);
+    const fr = POV.figure(g, 'friend', { x: FX, y: FY, scale: FS, facing: 1, pose: 'hand_chest', fling: D('fl', 1), lw: FLW,
+      expr: { brows: { lift: D('bl', 0.15), tilt: D('bt', 0.08), arch: 0.32 }, eyes: { k: 'closed' }, mouth: { k: Q.get('fm') || 'o', w: 0.1, h: 0.12, c: 0.06 } } });
+    const R = fr.headR, hx = fr.head[0], hy = fr.head[1];
+    sparkle(hx - R * 1.45, hy - R * 0.9, 30); sparkle(hx + R * 1.5, hy - R * 0.5, 24, '#FFE27A');
+
+    // title, one line across the top
+    hookLine([['I AM A ', '#FFFFFF'], ['VAULT', '#FFD447']], D('tx', 960), D('ty', 190), D('ts', 180));
+    return { pk, fr };
+  }
+
+  // ================================================================== B · CONTENTS CHANGED
+  function drawB() {
+    const BX = D('pbx', 960), BY = D('pby', 1080), BS = D('pbs', 2.3);
+    burst(BX, D('by', 640), '#8ACCC2', '#9FD8CF', 30, 0.02);
+    glow(BX, 640, 760, '#F2FFFC', 0.6);
+    vignette('#2C6E68', 0.32);
+
+    // Mum at the left: on the phone, beaming, a hand to her cheek, the bird on her shoulder
+    const MX = D('mx', 250), MY = D('my', 1470), MS = D('ms', 1.12);
+    const mo = { x: MX, y: MY, scale: MS, facing: 1, pose: 'stand', holding: 'phone_ear', lw: FLW, look: [0.6, -0.1], turn: 0.18,
+      expr: { brows: { lift: 0.1, tilt: 0.02, arch: 0.36 }, eyes: { k: 'happy' }, mouth: { k: 'grin', w: 0.34 }, cheeks: 1 } };
+    const m0 = POV.figure(dry, 'fb_mum', mo);
+    mo.override = { armL: { ik: ikW(MX, MY, MS, 1, m0.head[0] - m0.headR * D('mcx', 0.72), m0.head[1] + m0.headR * D('mcy', 0.62)), bend: D('mbd', -1), ul: 1, fl: 1, hand: 'flat', flip: D('mfl', -1), hrot: D('mhr', 0.5) } };
+    const M = POV.figure(g, 'fb_mum', mo);
+    POV.bird(g, M.head[0] - M.headR * D('bdx', 1.05), M.head[1] + M.headR * D('bdy', 1.38), D('bds', 1.15), { expr: 'innocent', whistle: 0.4, facing: -1, lw: 6 });
+
+    // the parcel, burst open
+    const pkOpts = { expr: 'shocked', open: 1, lw: FLW, shadow: 'rgba(20,70,60,0.25)' };
+    const pk = POV.parcel(g, BX, BY, BS, pkOpts);
+    const rimY = BY - 134 * BS, inX = BX + 15 * BS, inY = rimY - 11 * BS;
+    const above = () => { g.beginPath(); g.rect(0, 0, W, rimY + 2); g.clip(); };
+    // jack-in-the-box springs from inside to what popped out
+    const SH = [D('shx', 640), D('shy', 520)], RG = [D('rgx', 1265), D('rgy', 470)];
+    g.save(); above();
+    spring([inX - 70, inY], SH, 26, 10); spring([inX + 70, inY], RG, 24, 9);
+    g.restore();
+    // the supplier rising out of it, waving from behind his crate
+    const SX = D('sx', 960), SS = D('ss', 0.78), SY = rimY + D('sdy', 470) * SS;
+    g.save(); above();
+    POV.figure(g, 'fb_cousin1', { x: SX, y: SY, scale: SS, facing: 1, pose: 'wave', phase: 0.25, lw: FLW * 0.9, expr: 'happy' });
+    g.restore();
+    POV.crate(g, SX - 10, rimY - D('cry', 30) * SS, { s: D('crs', 1.15) * SS, contents: 'produce', lw: FLW * 0.9 });
+    // the little shop and the ring box on their springs
+    littleShop(SH[0], SH[1], D('shs', 1), D('sha', -0.1));
+    POV.ring(g, RG[0], RG[1], D('rgs', 1.7), { box: true, sparkle: 0.3, a: D('rga', 0.12), lw: FLW * 0.9 });
+    sparkle(RG[0] + 110, RG[1] - 120, 26, '#FFE27A'); sparkle(SH[0] - 150, SH[1] - 100, 22);
+
+    // "you", right of centre: mouth open, holding up the tiny note that says only QUIT JOB
+    const YX = D('yx', 1490), YY = D('yy', 1470), YS = D('ys', 1.16);
+    const yo = { x: YX, y: YY, scale: YS, facing: -1, pose: 'stand', lw: FLW, look: [0.55, -0.15], turn: 0.18,
+      expr: { brows: { lift: 0.16, tilt: 0.05, arch: 0.36 }, eyes: { r: 1.2, pupil: 0.66 }, mouth: { k: 'o', w: 0.12, h: 0.17 } },
+      override: { armL: { ik: ikW(YX, YY, YS, -1, D('nhx', 1720), D('nhy', 470)), bend: D('nbd', -1), ul: 1, fl: 1, hand: 'hold', flip: D('nfl', -1), hrot: D('nhr', 0.4) } } };
+    const y0 = POV.figure(dry, 'heroine', yo), Mg = g.getTransform();
+    yo.drawProp = (gg) => { gg.save(); gg.setTransform(Mg); note(y0.handL[0] + D('ndx', 0), y0.handL[1] + D('ndy', -80), D('nr', 0.08)); gg.restore(); };
+    const Y = POV.figure(g, 'heroine', yo);
+    ticks(Y.head[0], Y.head[1], [[PI * 1.15, Y.headR + 24, Y.headR + 62], [PI * 1.0, Y.headR + 26, Y.headR + 66], [PI * 1.85, Y.headR + 26, Y.headR + 66], [PI * 2.0, Y.headR + 24, Y.headR + 62]], 9);
+
+    // title: CONTENTS, then CHANGED in the tracking card's red stamp
+    const ts = D('ts', 146), L = hookLine([['CONTENTS ', '#FFFFFF'], ['CHANGED', '#FF5E52']], 960, D('ty', 196), ts);
+    if (D('stamp', 1)) stampFrame(L.spans[1][0] - 26, L.spans[1][1] + 6, D('ty', 196) - ts * 0.84, D('ty', 196) + ts * 0.2, D('str', -0.035));
+  }
+  // a coil spring from a (inside the box) to b (under what popped out): a wobbling zigzag with an ink edge
+  function spring(a, b, r, n) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux, pts = [];
+    for (let i = 0; i <= n * 2; i++) { const t = i / (n * 2), s = i === 0 || i === n * 2 ? 0 : (i % 2 ? 1 : -1); pts.push([a[0] + dx * t + nx * r * s, a[1] + dy * t + ny * r * s]); }
+    line(pts, 15, INK); line(pts, 7, '#C9D1D8');
+  }
+  // the little shop that popped out: a cream front, a striped awning, a SHOP sign, a door and a window
+  function littleShop(x, y, s, a) {
+    g.save(); g.translate(x, y); g.rotate(a || 0); g.scale(s, s);
+    const lw = FLW;
+    shade(rr(-130, -40, 260, 170, 10), '#FFF4E3', '#EADCC4', rr(80, -40, 50, 170, 0), lw);
+    fs(rr(-100, 20, 90, 70, 6), '#BFE3F2', lw * 0.7); line([[-55, 20], [-55, 90]], 4); line([[-100, 55], [-10, 55]], 4);
+    fs(rr(25, 4, 72, 126, 6), '#3A8594', lw * 0.7); fs(circ(84, 70, 6), '#F4BF54', 3);
+    const top = poly([[-150, -40], [150, -40], [134, -96], [-134, -96]]);
+    g.save(); g.clip(top); for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#FFFFFF' : '#E5534B'; g.fillRect(-150 + i * 37.5, -100, 37.5, 64); } g.restore(); fs(top, null, lw);
+    for (let i = 0; i < 8; i++) { const p = new Path2D(); p.arc(-150 + 18.75 + i * 37.5, -40, 18.75, 0, PI); p.closePath(); fs(p, i % 2 ? '#FFFFFF' : '#E5534B', lw * 0.8); }
+    fs(rr(-90, -168, 180, 66, 12), '#FFFFFF', lw); txt('SHOP', 0, -133, 50, '#E5534B');
+    g.restore();
+  }
+  // the tiny note "you" holds up: a scrap of lined paper with a strip of tape
+  function note(x, y, a) {
+    g.save(); g.translate(x, y); g.rotate(a || 0);
+    const w = D('nw', 290), h = D('nh', 140);
+    fs(rr(-w / 2 + 6, -h / 2 + 9, w, h, 8), 'rgba(20,60,55,0.25)');
+    fs(rr(-w / 2, -h / 2, w, h, 8), '#FFFCF2', 6);
+    for (let i = 0; i < 3; i++) line([[-w / 2 + 14, -h / 2 + 34 + i * 34], [w / 2 - 14, -h / 2 + 34 + i * 34]], 3, '#C7E0EA');
+    txt('QUIT JOB', 0, 4, D('nfs', 54), INK, { sp: 1 });
+    g.restore();
+  }
+  // a rubber-stamp frame around a word: a thick red rounded rect and a thin inner rule, outlined in ink so it reads on the burst
+  function stampFrame(x0, x1, y0, y1, rot) {
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = x1 - x0, h = y1 - y0;
+    g.save(); g.translate(cx, cy); g.rotate(rot || 0);
+    const outer = rr(-w / 2, -h / 2, w, h, 22), inner = rr(-w / 2 + 20, -h / 2 + 20, w - 40, h - 40, 12);
+    g.lineWidth = 30; g.strokeStyle = INK; g.stroke(outer); g.lineWidth = 18; g.strokeStyle = '#FF5E52'; g.stroke(outer);
+    g.restore();
+  }
+
+  // ================================================================== C · SHIPPED. EXPRESS.
+  // the street of houses with its sky taken away (the houses, roofs, chimneys, lamps and the ground; the sunburst shows above)
+  const HS_ROW = [[330, 170, 0.7], [360, 210, 0], [320, 160, 0.3], [350, 200, 0.75], [334, 176, 0.25]];
+  function houseClip() {
+    const p = new Path2D(), GY = 850;
+    HS_ROW.forEach(([top, peak, chim], i) => {
+      const x0 = 24 + i * 376, x1 = x0 + 358, cx = (x0 + x1) / 2;
+      p.moveTo(x0 - 34, top + 12); p.lineTo(cx, top - peak - 18); p.lineTo(x1 + 34, top + 12); p.closePath();
+      p.rect(x0 - 26, top, x1 - x0 + 52, GY - top);
+      if (chim) { const chx = x0 + (x1 - x0) * chim; p.rect(chx - 32, top - peak * 0.85 - 18, 64, peak * 0.85 + 24); }
+    });
+    p.rect(-20, 372, W + 40, H);
+    return p;
+  }
+  function drawC() {
+    burst(D('bx', 1100), D('by', 560), '#86C5E0', '#9DD3EA', 30, 0.03);
+    glow(1100, 400, 800, '#F4FCFF', 0.55);
+    const so = { tod: 'day', windows: 1 };
+    g.save(); g.clip(houseClip()); const S = SETS.street(g, so); g.restore();
+    // a neighbour in every window and door, all thrilled
+    const WHO = { win1: 'fb_uncle1', win2: 'fb_auntie3', win3: 'friend', win4: 'fb_cousin1', win5: 'fb_auntie2', win6: 'coworker', win7: 'fb_mum',
+      win8: 'fb_cousin2', win9: 'fb_auntie', win10: 'fb_uncle2', door1: 'stranger', door2: 'fb_auntie3', door3: 'boss', door4: 'coworker', door5: 'fb_dad' };
+    const EX = { friend: 'innocent', fb_mum: 'gossip', fb_cousin2: 'gossip' };
+    S.windows.concat(S.doors).forEach((a, i) => {
+      const who = WHO[a.name]; if (!who) return;
+      g.save(); g.beginPath(); g.rect(a.clip.x, a.clip.y, a.clip.w, a.clip.h); g.clip();
+      const o = { x: a.x, y: a.y, scale: a.s, facing: a.x < D('yx', 1120) ? 1 : -1, shadow: false, lw: 5, turn: 0.3, look: [0.7, 0.1], expr: EX[who] || (i % 3 ? 'surprised' : 'happy') };
+      if (who === 'fb_mum' || who === 'fb_cousin2') o.holding = 'phone_ear';
+      POV.figure(g, who, o);
+      g.restore();
+    });
+    SETS.streetFront(g, so);
+
+    // the van, speeding off the left edge, the parcel waving from the back
+    const VX = D('vx', 330), VY = D('vy', 1062), VS = D('vs', 0.94);
+    const van = SETS.van(g, VX, VY, VS, { facing: -1, speed: 1, door: 1, time: D('vt', 0.42), prop: true });
+    // the parcel leaning out of the back door, waving back at you
+    POV.parcel(g, van.door.x + D('pcx', 20), van.door.y + D('pcy', -10), D('pcs', 1.0), { anchor: 'center', expr: 'happy', wave: D('pw', 0.3), facing: 1, rot: D('pcr', 0.12), lw: FLW * 0.9 });
+
+    // "you" in the road: arms out, jaw dropped, in its dust
+    const YX = D('yx', 1120), YY = D('yy', 1066), YS = D('ys', 0.9);
+    dust(YX - D('d1x', 230), YY - 4, D('d1w', 300), D('d1r', 46), 6, 11);
+    const Y = POV.figure(g, 'heroine', { x: YX, y: YY, scale: YS, facing: -1, pose: 'stand', lw: FLW, look: [0.85, -0.05], turn: 0.25,
+      expr: { brows: { lift: 0.22, tilt: 0.06, arch: 0.38 }, eyes: { r: 1.26, pupil: 0.58 }, mouth: { k: 'o', w: 0.15, h: 0.25 } },
+      override: { armL: { a: D('al', -1.25), e: D('el', -0.35), hand: 'open', flip: -1, hrot: -0.2 }, armR: { a: D('ar', 1.25), e: D('er', 0.35), hand: 'open', flip: 1, hrot: 0.2 } } });
+    dust(YX + D('d2x', 10), YY + 12, D('d2w', 300), D('d2r', 40), 6, 5);
+    ticks(Y.head[0], Y.head[1], [[PI * 1.15, Y.headR + 22, Y.headR + 58], [PI * 1.0, Y.headR + 24, Y.headR + 62], [PI * 1.85, Y.headR + 24, Y.headR + 62], [PI * 2.0, Y.headR + 22, Y.headR + 58]], 8);
+
+    hookLine([['SHIPPED. ', '#FFFFFF'], ['EXPRESS.', '#FF5E52']], 960, D('ty', 190), D('ts', 170));
+  }
+
+  ({ a: drawA, b: drawB, c: drawC }[v] || drawA)();
+
+  if (Q.get('guide')) { g.save(); g.strokeStyle = '#FF00FF'; g.lineWidth = 4; g.setLineDash([16, 10]); g.strokeRect(W - 300, H - 110, 290, 100); g.restore(); }
+  const full = Q.get('full');
+  const out = document.createElement('canvas'); out.width = full ? W : 1280; out.height = full ? H : 720; document.body.appendChild(out);
+  const o = out.getContext('2d'); o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high'; o.drawImage(work, 0, 0, out.width, out.height);
+  window.FRAME_READY = true;
+});
+</script>

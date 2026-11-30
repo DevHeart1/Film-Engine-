@@ -44,12 +44,12 @@
         } },
       { at: T.uncle, name: 'evening at home: your uncle beams with a thumbs-up, "so how\'s the business going?"; you freeze', in: { type: 'wipe', dir: 'left' }, push: { from: 1.02, to: 1.08, x: 900, y: 520 },
         draw(c) {
-          const t = c.t; c.camera({ x: 1150, y: 580, zoom: 1.27 }); c.set('home', { tod: 'evening', doorOpen: true, t });
+          const t = c.t; c.camera({ x: 1150, y: 520, zoom: 1.12 }); c.set('home', { tod: 'evening', doorOpen: true, t });
           const walk = FILM.walk(t, T.uncle - 0.2, T.uncle + 0.7, 1760, 1500, { s: 1 });
           c.fig('uncle', Object.assign({ x: walk.x, y: 1000, s: 1, face: -1, pose: walk.moving ? 'walk' : t > T.ask ? 'thumbs_up' : 'wave', walk: walk.walk, expr: 'happy', talk: [T.so, T.goingEnd], nod: FILM.nod(t, [T.business, T.going]) * 0.4 }, EYE));
           c.setFront('home', { tod: 'evening', doorOpen: true });
           const frozen = t > T.business + 0.05, fk = seg(t, T.business + 0.05, T.business + 0.6);
-          const y = TOLD.you(c, Object.assign({ x: 960, y: 1004, s: 1, face: 1, pose: 'stand', expr: t > T.so ? 'surprised' : 'happy', breath: frozen ? false : undefined, noBlink: frozen, blink: frozen ? 0 : undefined, tremble: 0 }, EYE));
+          const y = TOLD.you(c, Object.assign({ x: 690, y: 1004, s: 1, face: 1, pose: 'stand', expr: t > T.so ? 'surprised' : 'happy', breath: frozen ? false : undefined, noBlink: frozen, blink: frozen ? 0 : undefined, tremble: 0 }, EYE));
           if (fk > 0 && y.A) TOLD.iceBlock(c.g, y, fk, t);
         } },
       { at: T.and, name: '"And you do not have a business yet": you, blank, under a shop sign with an empty name; a tumbleweed rolls past', in: 'cut', push: { from: 1.0, to: 1.07, x: 960, y: 560 },

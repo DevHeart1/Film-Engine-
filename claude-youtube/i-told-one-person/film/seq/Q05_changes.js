@@ -34,7 +34,7 @@
       S.cue('sign_swing', T.now + 0.05, { x: 960 }); S.cue('alarm_soft', T.warns, { x: 960 });
       S.cue('footsteps', T.the, { x: 700, n: 8 }); [1, 2, 3, 4].forEach(i => S.cue('grow', T.the + (T.travelsEnd + 0.8 - T.the) * (i + 0.15) / 5, { x: 600 + i * 260 }));
       S.cue('mobile_ring', T.your, { x: 960 }); S.cue('pickup', T.my - 0.2, { x: 960 });
-      S.cue('bird', T.a + 0.05, { x: 700 }); S.cue('flutter', T.bird, { x: 500 });
+      S.cue('flutter', T.a, { x: 700 }); S.cue('bird', T.a + 0.9, { x: 620 });
       S.cue('track_slide', T.tracking, { x: 1260 }); S.cue('scooter', T.tracking + 0.3, { x: 430 }); S.cue('track_ding', T.out, { x: 1260 });
       S.cue('box_open', T.quit - 0.3, { x: 1200 }); S.cue('tick', T.quit, { x: 1200 }); S.cue('pop', T.shop, { x: 1200 }); S.cue('ring_sparkle', T.marrying + 0.1, { x: 1200 }); S.cue('boing', T.supplier + 0.1, { x: 1200 });
       S.cue('paper', T.wanted + 0.1, { x: 1100 });
@@ -75,8 +75,10 @@
         draw(c) {
           const t = c.t;
           TOLD.call(c, (cc, r) => { STAGE.fit(cc, r, { x: 760, y: 440, zoom: 1.9 }); cc.set('mumKitchen', { t }); const inn = t > T.nobody2 - 0.1;
-            mumOnPhone(cc, { talk: [T.nobody2, T.birdEnd], expr: inn ? 'innocent' : 'sweet', look: inn ? [0.5, -0.8] : [-1, 0] });
-            const u = seg(t, T.a - 0.1, T.a + 1.5); if (u > 0 && u < 1) TOLD.bird(cc.g, lerp(1250, 250, u), 150 - Math.sin(u * Math.PI * 3) * 30, 1.1, { flying: true, phase: t * 5, face: -1, expr: 'innocent', look: [1, 0] }); },
+            mumOnPhone(cc, { talk: [T.nobody2, T.birdEnd], expr: inn ? 'innocent' : 'sweet', look: t > T.a + 0.4 ? [-0.7, -0.7] : inn ? [0.5, -0.8] : [-1, 0] });
+            // the bird: in from the right on "bird", fluttering down onto her window sill beside her, then sitting there, innocent
+            const u = seg(t, T.a - 0.05, T.a + 0.85, 'outCubic'); if (u > 0) { const landed = u >= 1;
+              TOLD.bird(cc.g, lerp(1060, 950, u), lerp(190, 345, u) - (landed ? Math.max(0, Math.sin((t - T.a - 0.85) * 9)) * 8 : Math.sin(u * Math.PI * 4) * 14), 1.0, { flying: !landed, phase: t * 6, face: -1, expr: 'innocent', look: [1, 0.2], whistle: landed ? (t * 1.2) % 1 : false }); } },
             (cc, r) => { STAGE.fit(cc, r, { x: 820, y: 440, zoom: 1.9 }); cc.set('home', { tod: 'evening', t }); youOnPhone(cc, { talk: [T.mom, T.toldEnd], expr: t > T.bird ? 'deadpan' : 'worried' }); });
         } },
       { at: T.tracking, name: 'tracking update #4: OUT FOR DELIVERY; the parcel rides a delivery scooter', in: 'cut', push: { from: 1.0, to: 1.04 },
@@ -101,7 +103,7 @@
           if (rg) TOLD.ring(g, rg.x, rg.y + 40 * rg.s, 1.5 * rg.s, { t, box: true });
           // the supplier rises out of the open parcel with his crate, a proper size (clipped at the box's top, he stands inside it)
           const su = seg(t, T.supplier - 0.1, T.supplier + 0.5, 'outBack');
-          if (su > 0) { g.save(); g.beginPath(); g.rect(0, -2000, 3840, py - 205 + 2000); g.clip(); TOLD.fig(c, 'cousin', { x: px, y: py + 800 - 690 * su, s: 0.95, face: -1, hold: 'crate', expr: 'happy', turn: 0.35, look: [1, 0] }); g.restore(); }
+          if (su > 0) { g.save(); g.beginPath(); g.rect(0, -2000, 3840, py - 205 + 2000); g.clip(); TOLD.fig(c, 'cousin', { x: px, y: py + 800 - 590 * su, s: 0.95, face: -1, hold: 'crate', expr: 'happy', turn: 0.35, look: [1, 0] }); g.restore(); }
           TOLD.parcel(g, px, py, 1.9, { expr: t > T.supplier ? 'shocked' : t > T.shop ? 'worried' : 'happy', open, look: [-1, -0.4], t });
         } },
       { at: T.wanted, name: 'you, holding a tiny note: QUIT JOB ("that was the whole plan")', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 460 },
