@@ -2316,5 +2316,53 @@
   "best_alt_pct": 45.0,
   "pass": true,
   "summary": "toy_horn.flac: 'a small car horn beeping twice' -> strong (z +4.4; would rank #1 among 322 vocabulary descriptions; cosine 0.30). Forced choice vs your alternatives: 'a small car horn beeping twice' 49%, 'a duck quacking' <1%, 'a doorbell' <1%, 'a phone ringing' <1%, 'a trumpet' 45%, 'an alarm' 6%. It sounds most like: 'a car horn honking' (z +3.4), 'an error buzz' (z +3.4), 'an alarm clock beeping' (z +3.2), 'a cow mooing' (z +2.5). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "boing": {
+  "query": "a cartoon boing",
+  "alts": [
+   "a car horn",
+   "a dog barking",
+   "a gunshot",
+   "a doorbell",
+   "an error sound"
+  ],
+  "verdict": "strong",
+  "z": 4.21,
+  "forced_choice_pct": 33.0,
+  "best_alt_pct": 67.0,
+  "pass": false,
+  "summary": "boing.flac: 'a cartoon boing' -> strong (z +4.2; would rank #2 among 322 vocabulary descriptions; cosine 0.25). Forced choice vs your alternatives: 'a cartoon boing' 33%, 'a car horn' <1%, 'a dog barking' <1%, 'a gunshot' <1%, 'a doorbell' <1%, 'an error sound' 67%. It sounds most like: 'bubbles underwater' (z +3.7), 'a sub bass drop' (z +2.7), 'a success chime' (z +2.5), 'an error buzz' (z +2.4). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "drawer_open": {
+  "query": "a drawer sliding open",
+  "alts": [
+   "a door knock",
+   "a gunshot",
+   "footsteps",
+   "typing on a keyboard",
+   "a car door"
+  ],
+  "verdict": "strong",
+  "z": 4.0,
+  "forced_choice_pct": 99.5,
+  "best_alt_pct": 0.5,
+  "pass": true,
+  "summary": "drawer_open.flac: 'a drawer sliding open' -> strong (z +4.0; would rank #1 among 322 vocabulary descriptions; cosine 0.37). Forced choice vs your alternatives: 'a drawer sliding open' >99%, 'a door knock' <1%, 'a gunshot' <1%, 'footsteps' <1%, 'typing on a keyboard' <1%, 'a car door' <1%. It sounds most like: 'a record scratch' (z +3.1), 'a drawer closing' (z +2.7), 'a fast whoosh' (z +2.6), 'a rubber stretch' (z +2.5). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "drawer_close": {
+  "query": "a drawer pushed shut",
+  "alts": [
+   "a door knock",
+   "a gunshot",
+   "footsteps",
+   "typing on a keyboard",
+   "a car door"
+  ],
+  "verdict": "strong",
+  "z": 3.73,
+  "forced_choice_pct": 99.5,
+  "best_alt_pct": 0.5,
+  "pass": true,
+  "summary": "drawer_close.flac: 'a drawer pushed shut' -> strong (z +3.7; would rank #1 among 322 vocabulary descriptions; cosine 0.30). Forced choice vs your alternatives: 'a drawer pushed shut' >99%, 'a door knock' <1%, 'a gunshot' <1%, 'footsteps' <1%, 'typing on a keyboard' <1%, 'a car door' <1%. It sounds most like: 'a drawer closing' (z +3.4), 'a record scratch' (z +3.0), 'a box lid closing' (z +2.6), 'a body falling on the ground' (z +2.4). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
  }
 }

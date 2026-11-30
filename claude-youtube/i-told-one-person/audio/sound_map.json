@@ -1321,6 +1321,16 @@
    "class": "pop",
    "file": "pop_3"
   },
+  "hop": {
+   "rel_db": -24,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop_2",
+    "pop",
+    "pop_3"
+   ]
+  },
   "halo_ting": {
    "rel_db": -19,
    "align": "start",
@@ -1395,7 +1405,8 @@
   "scooter_pass / car_pass": "the PLAN scroll thumbing a ride: a small horn, twice",
   "window_open": "the whole street opening up: twelve windows and doors popping open, alternating, spread over the span the picture gives (p.spread)",
   "halo_ting": "a halo over each innocent face: glockenspiel dings climbing E-flat6, G6, B-flat6, E-flat7",
-  "shrug": "each shrug a tiny pop, 26 dB under (the narrator voices everyone)"
+  "shrug": "each shrug a tiny pop, 26 dB under (the narrator voices everyone)",
+  "hop": "the secret hopping along the chain of whispers: a small pop at each hop, 24 dB under"
  },
  "aliases": {
   "timer": "clock_tick",
