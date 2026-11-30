@@ -46,8 +46,9 @@
       { at: T.one, name: 'one: start kind: the hero, warm, his hand on his heart ("I would love to help")', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.08, x: 760, y: 460 },
         draw(c) {
           const t = c.t; c.set('home', ROOM);
-          YC.hero(c, { x: 720, y: 990, s: 1.05, face: 1, pose: 'hand_chest', fling: 0, expr: 'sweet', turn: 0.3, look: [0.5, 0], talk: [T.love, T.helpEnd], blinks: [T.kind + 0.4] });
-          c.setFront('home', ROOM); STEP(c, 1, 'START KIND', 'heart', 1440, 470, 0.72, YC.k(t, T.one, 0.4));
+          c.setFront('home', ROOM);
+          YC.hero(c, { x: 720, y: 1008, s: 1.05, face: 1, pose: 'hand_chest', fling: 0, expr: 'sweet', turn: 0.3, look: [0.5, 0], talk: [T.love, T.helpEnd], blinks: [T.kind + 0.4] });
+          STEP(c, 1, 'START KIND', 'heart', 1440, 470, 0.72, YC.k(t, T.one, 0.4));
         } },
       { at: T.two, name: 'two: say the line: calm, a bubble with "I can\'t do that."', in: 'cut', push: { from: 1.0, to: 1.08, x: 900, y: 460 },
         draw(c) {
@@ -59,8 +60,9 @@
       { at: T.three, name: 'three: stop talking: he zips his mouth and strains ("the hard one")', in: 'cut', push: { from: 1.0, to: 1.1, x: 760, y: 420 },
         draw(c) {
           const t = c.t; c.set('home', ROOM);
-          YC.hero(c, { x: 720, y: 990, s: 1.05, face: 1, pose: 'zip_mouth', phase: seg(t, T.stop, T.stop + 0.7), expr: 'zipped', turn: 0.15, look: [0.3, -0.1], tremble: t > T.hard ? 2.5 : 0, blinks: [T.three + 0.4] });
-          c.setFront('home', ROOM); STEP(c, 3, 'STOP TALKING', 'zip', 1440, 470, 0.72, YC.k(t, T.three, 0.4));
+          c.setFront('home', ROOM);
+          YC.hero(c, { x: 720, y: 1008, s: 1.05, face: 1, pose: 'zip_mouth', phase: seg(t, T.stop, T.stop + 0.7), expr: 'zipped', turn: 0.15, look: [0.3, -0.1], tremble: t > T.hard ? 2.5 : 0, blinks: [T.three + 0.4] });
+          STEP(c, 3, 'STOP TALKING', 'zip', 1440, 470, 0.72, YC.k(t, T.three, 0.4));
           if (t > T.hard) { const k = 0.5 + 0.5 * Math.sin(t * 9); GFX.sweat(c.g, 840, 330 + 20 * k, 1.2); }
         } },
       { at: T.noEssay, name: 'a long apology scroll unrolls off the frame, then crumples', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.04 },
@@ -74,9 +76,10 @@
           c.fig('asker', sit ? { x: 1640, y: 990, seatAt: { x: 1620, y: 770 }, s: 0.95, face: -1, pose: 'sit', view: 'side', expr: 'smug', turn: 0.45, look: [1, 0] } : { x: cx + 140, y: 990, s: 0.95, face: -1, pose: 'walk', walk: ck * 3, expr: 'smug', turn: 0.4 });
           c.setFront('home', ROOM);
           // each extra sentence: a bubble in the space between them that flips into an INVITATION card, landing on the pile
-          ['But...', 'And also...', "I'm so sorry..."].forEach((txt, i) => { const t0 = T.every + 0.3 + i * 0.6, tf = t0 + 0.6, x = 960 + (i - 1) * 46, y = 400 + (i - 1) * 24, rot = (i - 1) * 0.07;
-            const st = FILM.pop(t, t0, 0.28); if (!st.on) return; const k = seg(t, tf, tf + 0.3), sx = Math.max(0.03, Math.abs(Math.cos(k * Math.PI)));
-            GFX.at(c.g, x, y, { sx: st.sx * sx, sy: st.sy, a: st.a, rot }, g => { if (k < 0.5) { GFX.bubble(g, 0, 0, 420, 170, { tail: [-260, 200] }); YC.lines(g, txt, 0, 0, 380, 56); } else YC.raw(g, 'invitation', { x: 0, y: 0, scale: 0.5, k: 1 }, t); }); });
+          ['But...', 'And also...', "I'm so sorry..."].forEach((txt, i) => { const t0 = T.every + 0.3 + i * 0.6, tf = t0 + 0.45, sx0 = 640, sy0 = 170, x1 = 1000 + (i - 1) * 46, y1 = 470 + (i - 1) * 24, rot = (i - 1) * 0.07;
+            const st = FILM.pop(t, t0, 0.28); if (!st.on) return; const k = seg(t, tf, tf + 0.35), m = ease.inOutCubic(k), sx = Math.max(0.03, Math.abs(Math.cos(k * Math.PI)));
+            const x = lerp(sx0, x1, m), y = lerp(sy0, y1, m) - Math.sin(m * Math.PI) * 80;
+            GFX.at(c.g, x, y, { sx: st.sx * sx, sy: st.sy, a: st.a, rot: rot * m }, g => { if (k < 0.5) { GFX.bubble(g, 0, 0, 400, 160, { tail: [-250, 170] }); YC.lines(g, txt, 0, 0, 360, 56); } else YC.raw(g, 'invitation', { x: 0, y: 0, scale: 0.5, k: 1, prop: false }, t); }); });
         } },
       { at: T.warning, name: 'a volume meter rises, then falls on "quieter"', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.05 },
         draw(c) { const t = c.t; YC.ground(c, 'peach'); const lv = ease.inOutSine(seg(t, T.warning + 0.2, T.louder + 0.6)) - 0.75 * ease.inOutSine(seg(t, T.quieter - 0.1, T.quieter + 0.7)); YC.card(c, 'volumeMeter', { x: 960, y: 560, scale: 1.1, level: lv + 0.04 * Math.sin(t * 20) * (lv > 0.5 ? 1 : 0), k: YC.k(t, T.warning, 0.4) }); } },
@@ -85,19 +88,19 @@
           const t = c.t; c.camera({ x: 960, y: 500, zoom: 1.3 }); c.set('home', ROOM);
           const jabs = [0, 1, 2, 3, 4, 5].map(i => T.people + i * (0.42 - i * 0.04)); let press = 0; for (const tj of jabs) { const u = (t - tj) / 0.16; if (u >= 0 && u < 1) press = Math.sin(u * Math.PI); }
           const lastJab = jabs.filter(x => t >= x).pop(); if (lastJab != null && t - lastJab < 0.2) c.impact(lastJab, 0.2, 3 + 2 * jabs.indexOf(lastJab));
-          const h = YC.hero(c, { x: 820, y: 990, s: 1, face: 1, expr: 'neutral', faceOver: { mouth: { k: 'smile', w: 0.2, c: 0.06 } }, turn: 0.4, look: [1, 0.1], blinks: [T.when + 0.6, T.harder + 0.4] });
-          const hd = ART.head('hero', h), bx = hd.x + 10, by = hd.y + hd.r * 2.75;
-          GFX.button(c.g, bx, by, 240, 104, 'YES', { color: '#5FAF6E', dim: 1, size: 60, press });
-          c.fig('asker', { x: 1110, y: 990, s: 1, face: -1, pose: 'point', expr: t > T.people ? 'angry' : 'sweet', turn: 0.3, look: [1, 0.3], dx: -26 * press, override: { armR: { ik: [150 + 34 * press, -80], bend: 1, ul: 1, fl: 1, hand: 'point', flip: -1 } } });
           c.setFront('home', ROOM);
+          const h = YC.hero(c, { x: 820, y: 1008, s: 1, face: 1, expr: 'neutral', faceOver: { mouth: { k: 'smile', w: 0.2, c: 0.06 } }, turn: 0.4, look: [1, 0.1], blinks: [T.when + 0.6, T.harder + 0.4] });
+          const hd = ART.head('hero', h), bx = hd.x + 10, by = hd.y + hd.r * 2.75;
+          YC.yesButton(c.g, bx, by, 0.86, 0, press, t);
+          c.fig('asker', { x: 1110, y: 1008, s: 1, face: -1, pose: 'point', expr: t > T.people ? 'angry' : 'sweet', turn: 0.3, look: [1, 0.3], dx: -26 * press, override: { armR: { ik: [150 + 34 * press, -80], bend: 1, ul: 1, fl: 1, hand: 'point', flip: -1 } } });
         } },
       { at: T.more, name: 'the phone floods: calls, guilt, voice notes', in: 'pop',
-        draw(c) { const t = c.t; YC.phone(c, 'flood', { time: '9:41', n: YC.count(t, [T.calls - 0.1, T.guilt - 0.1, T.voice - 0.1]) + seg(t, T.voice, T.proof) * 3, buzz: 0.6,
-          items: [{ icon: 'call', title: 'The asker', body: '5 missed calls', count: 5 }, { icon: 'msg', title: 'Auntie', body: 'After everything I did...' }, { icon: 'voice', title: 'Uncle', body: 'Voice note (7:01)' }, { icon: 'call', title: 'Mum', body: 'Missed call' }, { icon: 'voice', title: 'Auntie', body: 'Voice note (4:32)' }, { icon: 'msg', title: 'The asker', body: 'Hello??' }] }); } },
+        draw(c) { const t = c.t; YC.phone(c, 'flood', { scale: 1.2, y: 600, time: '9:41', n: YC.count(t, [T.calls - 0.1, T.guilt - 0.1, T.voice - 0.1]) + seg(t, T.voice, T.proof) * 3, buzz: 0.6,
+          items: [{ icon: 'call', title: 'Dayo', body: '5 missed calls', count: 5 }, { icon: 'msg', title: 'Auntie', body: 'After everything I did...' }, { icon: 'voice', title: 'Uncle', body: 'Voice note (7:01)' }, { icon: 'call', title: 'Mum', body: 'Missed call' }, { icon: 'voice', title: 'Auntie', body: 'Voice note (4:32)' }, { icon: 'msg', title: 'Dayo', body: 'Hello??' }] }); } },
       { at: T.proof, name: 'the hero calm, sipping tea, the phone buzzing face-down on the table', in: { type: 'wipe', dir: 'right' }, push: { from: 1.04, to: 1.1, x: 1000, y: 560 },
         draw(c) {
           const t = c.t; const so = Object.assign({ t }, ROOM);
-          YC.sofa(c, so, { seat_at: 'sofaM', hold: 'sip', expr: 'serene', look: [0, 0], blinks: [] });
+          YC.sofa(c, so, { seat_at: 'sofaL', hold: 'sip', expr: 'serene', look: [0, 0], blinks: [] });
           const tb = c.anchor('home', 'table', [935, 862]); c.g.save(); c.g.translate(tb.x + 110 + 4 * Math.sin(t * 60), tb.y - 14); GFX.rr(c.g, -54, -12, 108, 22, 8); GFX.inked(c.g, '#3D3F48', 4); c.g.restore(); c.prop('buzz', { x: tb.x + 110, y: tb.y - 16, s: 1, rx: 70, t });
         } },
       { at: T.system, name: 'LOADING OLD YOU, stuck', in: 'cut', push: { from: 1.0, to: 1.05 },

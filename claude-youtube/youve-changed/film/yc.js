@@ -75,7 +75,7 @@
   // the hero on the home sofa (seat sofaL | sofaM | sofaR), the coffee table drawn in front
   YC.sofa = function (c, so, fo, who) {
     so = Object.assign({ tod: 'day' }, so || {}); c.set('home', so);
-    const a = c.anchor('home', (fo && fo.seat_at) || 'sofaM');
+    const a = c.anchor('home', (fo && fo.seat_at) || 'sofaL');   // sofaL: his feet land under the middle of the coffee table, not past its end
     // the feet on the floor just behind the coffee table's front legs (y 948, short thighs), so the table drawn after him covers his shins
     const base = { x: a.x, y: 948, s: a.s || 1, seatAt: { x: a.x, y: a.y }, thigh: 118, face: 1, pose: 'sit_sofa', expr: 'neutral' };
     const f = (who && who !== 'hero') ? c.fig(who, Object.assign(base, fo || {})) : YC.hero(c, Object.assign(base, fo || {}));
@@ -203,7 +203,7 @@
   const KIT_ARGS = {
     stageMeter: (o, time) => Object.assign(o, { time }),
     featurePopup: (o, time) => Object.assign(o, { time, t: cl(o.toggle), label: o.label || 'No' }),
-    memorySearch: (o, time) => Object.assign(o, { time, t: cl(o.result) > 0 ? 0.65 + 0.35 * cl(o.result) : cl(o.loading) > 0 ? 0.35 + 0.3 * cl(o.loading) : 0.35 * cl(o.typed) }),
+    memorySearch: (o, time) => Object.assign(o, { time, t: o.kitT != null ? o.kitT : cl(o.result) > 0 ? 0.65 + 0.35 * cl(o.result) : cl(o.loading) > 0 ? 0.35 + 0.3 * cl(o.loading) : 0.35 * cl(o.typed) }),
     vibesMeter: (o, time) => Object.assign(o, { time, t: cl(o.level), title: undefined }),
     translateCard: (o, time) => Object.assign(o, { time, from: 'FAMILY', to: 'ENGLISH' }),
     memo: (o, time) => Object.assign(o, { time, state: 'unsent', tray: o.trayLabel || 'OUTBOX', t: 0 }),

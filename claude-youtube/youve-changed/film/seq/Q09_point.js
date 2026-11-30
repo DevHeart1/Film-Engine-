@@ -36,7 +36,7 @@
       { at: T.growth, name: '"growth looks like betrayal": the pile falls away, he stands up straight; the cameos gasp', in: 'cut', push: { from: 1.0, to: 1.05, x: 960, y: 520 },
         draw(c) {
           const t = c.t, fall = seg(t, T.growth + 0.05, T.growth + 0.8), up = t > T.growth + 0.2; c.set('street', { t });
-          [['asker', 380, 1], ['guilt', 1390, -1], ['mum', 1620, -1]].forEach(([who, x, f], i) => c.fig(who, { x, y: 990, s: 0.74, face: f, pose: t > T.betrayal ? 'hand_mouth' : 'stand', expr: t > T.betrayal - 0.1 ? 'surprised' : 'neutral', turn: 0.5, look: [1, -0.2] }));
+          [['asker', 640, 1], ['guilt', 1390, -1], ['mum', 1620, -1]].forEach(([who, x, f], i) => c.fig(who, { x, y: 990, s: 0.74, face: f, pose: t > T.betrayal ? 'hand_mouth' : 'stand', expr: t > T.betrayal - 0.1 ? 'surprised' : 'neutral', turn: 0.5, look: [1, -0.2] }));
           const f = YC.hero(c, up ? { x: 900, y: 990, s: 0.74 + 0.04 * ease.outBack(seg(t, T.growth + 0.2, T.growth + 0.6)), face: 1, expr: 'happy', turn: 0.1, look: [0, -0.1] } : { old: true, x: 900, y: 990, s: 0.74, face: 1, pose: PILE_POSE, hold: null, glow: 0, phase: t * 0.6 });
           const hd = ART.head('hero', f); YC.pile(c.g, 900, up ? hd.y - hd.r - 30 : hd.y - hd.r + 8, 0.74, t, fall);
           if (fall > 0.6 && fall < 1) GFX.sparkles(c.g, 900, 400, 300, t * 2, 8, '#FFE38A');

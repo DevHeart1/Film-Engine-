@@ -26,7 +26,7 @@
           c.set('home', { tod: 'day', t });
           if (k > 0) { c.g.save(); c.g.globalAlpha = k; c.g.drawImage(room(), 0, 0); c.g.restore(); }
           const glance = lt > 4 && lt < 5.6;
-          const h = YC.hero(c, { x: lerp(960, 330, k) + 8 * Math.sin(lt * 0.7) * k, y: lerp(990, 1000, k), s: lerp(1.04, 0.95, k), face: 1, hold: 'phone_front', expr: 'happy',
+          const h = YC.hero(c, { x: lerp(960, 330, k) + 8 * Math.sin(lt * 0.7) * k, y: lerp(1010, 1000, k), s: lerp(1.04, 0.95, k), face: 1, hold: 'phone_front', expr: 'happy',
             turn: glance ? 0.5 : 0.05 * Math.sin(lt * 0.9), look: glance ? [1, 0] : [0.1, 0.5], dy: -FILM.breath(t, 1), blinks: [T0 + 1.2, T0 + 3.4, T0 + 5.9, T0 + 6.15], nod: 0.06 * Math.sin(lt * 1.3) });
           // a little SILENT badge by the phone: a bell with a slash
           if (h.A) { const p = h.A.handR, bx = p[0] + 70, by = p[1] - 90, st = FILM.pop(t, T0 + 1.3, 0.35); GFX.at(c.g, bx, by, st, g => { GFX.rr(g, -46, -46, 92, 92, 46); GFX.inked(g, '#2C3E6B', 5); GFX.bell(g, 0, -4, 0.85, 0); g.lineCap = 'round'; g.lineWidth = 7; g.strokeStyle = '#FFFFFF'; g.beginPath(); g.moveTo(-26, -30); g.lineTo(26, 26); g.stroke(); }); }

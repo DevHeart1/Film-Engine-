@@ -55,13 +55,13 @@
         draw(c) { const t = c.t; if (t > strike) c.impact(strike, 0.3, 10); court(c, { talk: [T.yc, T.changedEnd], heroBlinks: [T.verdict + 0.4, strike + 0.2] }); } },
       { at: T.set, name: 'closer: a scroll unrolls from her hand: THE VERDICT, CHARGED WITH: SAYING NO', in: 'cut', push: { from: 1.0, to: 1.05, x: 1100, y: 480 },
         draw(c) {
-          const t = c.t; c.camera({ x: 1080, y: 500, zoom: 1.45 }); const r = court(c, { scroll: true, talk: [T.judge, Wend('sentence')] });
+          const t = c.t; c.camera({ x: 1190, y: 480, zoom: 1.4 }); const r = court(c, { scroll: true, talk: [T.judge, Wend('sentence')] });
           YC.scroll(c.g, 1330, 330, 0.85, seg(t, T.set + 0.1, T.sentence + 0.3), [{ text: 'THE VERDICT', size: 60, color: '#B03A48' }, { text: 'CHARGED WITH:', size: 50 }, { text: 'SAYING NO', size: 72, color: '#1c1c1c' }, { text: '(once, politely)', size: 48 }]);
         } },
       { at: T.but, name: '"But notice something": the frame freezes and drains; the camera pulls back', in: 'cut',
         draw(c) {
           const t = c.t, k = ease.inOutCubic(seg(t, T.but + 0.1, T.nobody - 0.1));
-          c.camera({ x: lerp(1080, 960, k), y: lerp(500, 540, k), zoom: lerp(1.45, 1.0, k) });
+          c.camera({ x: lerp(1190, 960, k), y: lerp(480, 540, k), zoom: lerp(1.4, 1.0, k) });
           const r = court(c, { scroll: true, ft: T.but });
           YC.scroll(c.g, 1330, 330, 0.85, 1, [{ text: 'THE VERDICT', size: 60, color: '#B03A48' }, { text: 'CHARGED WITH:', size: 50 }, { text: 'SAYING NO', size: 72, color: '#1c1c1c' }, { text: '(once, politely)', size: 48 }]);
           YC.drain(c, seg(t, T.but, T.but + 0.3));
@@ -75,7 +75,7 @@
       { at: T.covering, name: 'flashback: Old You at a kiosk counter in someone else\'s apron', in: 'cut', push: { from: 1.0, to: 1.05 },
         draw(c) {
           const t = c.t; memory(c, () => { c.set('shop', { t }); const a = c.anchor('shop', 'seller', [1150, 940, 0.95]);
-            YC.fig(c, 'hero', Object.assign({}, YC.OLD, { x: a.x, y: a.y, s: a.s || 0.95, face: -1, outfit: 'apron', apronName: 'TUNDE', hold: null, glow: 0, turn: 0.3, look: [0.6, 0] }));
+            YC.fig(c, 'hero', Object.assign({}, YC.OLD, { x: a.x, y: a.y + 12, s: (a.s || 0.95) * 0.84, face: -1, outfit: 'apron', apronName: 'TUNDE', hold: null, glow: 0, turn: 0.3, look: [0.6, 0] }));
             c.setFront('shop', {}); });
         } },
       { at: T.answering, name: 'flashback: Old You in bed at 2:00, bleary, phone at his ear', in: 'cut', push: { from: 1.0, to: 1.05 },

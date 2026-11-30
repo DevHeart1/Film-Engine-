@@ -48,7 +48,7 @@
         draw(c) {
           const t = c.t, m = (text, t0, who) => ({ from: who || 'them', who: who || 'them', text, k: YC.k(t, t0, 0.35) });
           const grp = YC.phoneHas('topic');
-          YC.phone(c, 'chat', { group: 'Family', contact: 'Family', status: 'Mum, Uncle, Auntie', avatarColor: '#E2A33B', time: '9:12', topic: t > T.topic ? 'Topic: you' : null,
+          YC.phone(c, 'chat', { scale: 1.1, y: 520, group: 'Family', contact: 'Family', status: 'Mum, Uncle, Auntie', avatarColor: '#E2A33B', time: '9:12', topic: t > T.topic ? 'Topic: you' : null,
             messages: grp ? [m('Have you heard?', T.group + 0.3, 'Mum'), m('He said NO.', T.topic, 'Uncle'), m('To who??', T.you + 0.1, 'Auntie'), m('Meeting. Sunday.', T.you + 0.5, 'Mum')]
               : [m('MUM: Have you heard?', T.group + 0.3), m('UNCLE: He said NO.', T.topic), m('AUNTIE: To who??', T.you + 0.1), m('MUM: Meeting. Sunday.', T.you + 0.5)] });
           if (!grp) STAGE.tag(c, 960, 300, 'TOPIC: YOU', { t0: T.topic, size: 56, fill: '#FFE38A' });

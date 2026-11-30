@@ -49,21 +49,23 @@
           const t = c.t; c.camera({ x: 900, y: 560, zoom: 1.2 }); c.set('home', ROOM);
           const h = YC.hero(c, { x: 480, y: 1120, s: 1.05, face: 1, expr: 'confused', turn: 0.35, look: [0.8, -0.9], blinks: [T.search + 1.6], shadow: false });
           const hd = ART.head('hero', h); [[0.3, 16], [0.55, 22], [0.78, 28]].forEach(([u, r], i) => { const x = lerp(hd.x + 90, 900, u), y = lerp(hd.y - 140, 420, u); if (t > T.search + 0.1 * i) { c.g.beginPath(); c.g.arc(x, y, r, 0, Math.PI * 2); GFX.inked(c.g, '#FFFFFF', 4); } });
-          YC.card(c, 'memorySearch', { x: 1250, y: 470, scale: 0.72, query: 'everything she did for me', typed: seg(t, T.search + 0.15, T.memory + 0.5), loading: seg(t, T.memory + 0.5, T.one - 0.1), result: seg(t, T.one - 0.1, T.one + 0.2), resultText: 'ONE LIFT', year: '2016', k: YC.k(t, T.search, 0.4) });
-          if (t > T.y2016) STAGE.stamp(c, 1060, 600, T.y2016, '2016', { size: 70, rot: -0.18 });
+          // the card's own timeline: typing, loading, the clean photo on "one lift", and its single 2016 stamp slamming on the word "2016"
+          const kt = t < T.memory + 0.5 ? 0.35 * seg(t, T.search + 0.15, T.memory + 0.5) : t < T.one - 0.1 ? 0.35 + 0.3 * seg(t, T.memory + 0.5, T.one - 0.1) : t < T.y2016 - 0.05 ? 0.65 + 0.149 * seg(t, T.one - 0.1, T.one + 0.3) : 0.8 + 0.2 * seg(t, T.y2016 - 0.05, T.y2016 + 0.25);
+          YC.card(c, 'memorySearch', { x: 1250, y: 470, scale: 0.72, query: 'everything she did for me', kitT: kt, typed: seg(t, T.search + 0.15, T.memory + 0.5), loading: seg(t, T.memory + 0.5, T.one - 0.1), result: seg(t, T.one - 0.1, T.one + 0.2), resultText: 'ONE LIFT', year: '2016', k: YC.k(t, T.search, 0.4) });
+          if (!YC.SK('memorySearch') && t > T.y2016) STAGE.stamp(c, 1060, 600, T.y2016, '2016', { size: 70, rot: -0.18 });
         } },
       { at: T.still, name: 'he shrinks a little anyway ("you still feel guilty")', in: 'cut', push: { from: 1.04, to: 1.1, x: 935, y: 520 },
         draw(c) {
           const t = c.t; c.set('home', ROOM); const k = ease.inOutCubic(seg(t, T.guilty - 0.1, T.guilty + 0.6));
-          YC.hero(c, { x: 935, y: 990, s: lerp(1.0, 0.78, k), face: 1, expr: 'guilty', pose: 'slouch', turn: 0.2, look: [0.3, 0.7], blinks: [T.still + 0.3] });
           c.setFront('home', ROOM);
+          YC.hero(c, { x: 935, y: 1008, s: lerp(1.0, 0.78, k), face: 1, expr: 'guilty', pose: 'slouch', turn: 0.2, look: [0.3, 0.7], blinks: [T.still + 0.3] });
         } },
       { at: T.because, name: 'the courtroom: an empty EVIDENCE tray beside a VIBES meter rising into the red', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.06, x: 1100, y: 500 },
         draw(c) {
           const t = c.t; c.set('courtroom', { t });
           // the kit's vibes card carries its own empty EVIDENCE tray; the stand-in meter gets the tray beside it
           const kitVibes = !!YC.SK('vibesMeter'); c.setFront('courtroom', kitVibes ? {} : { evidence: { k: YC.k(t, T.evidence - 0.25, 0.4), x: 1480, y: 470 } });
-          YC.card(c, 'vibesMeter', { x: kitVibes ? 960 : 600, y: kitVibes ? 540 : 520, scale: kitVibes ? 0.8 : 0.95, level: ease.outCubic(seg(t, T.vibes - 0.3, T.vibes + 0.4)), k: YC.k(t, T.because, 0.4) });
+          YC.card(c, 'vibesMeter', { x: kitVibes ? 960 : 600, y: kitVibes ? 540 : 520, scale: kitVibes ? 0.8 : 0.95, level: seg(t, T.because + 0.15, T.because + 0.5), count: '0', k: YC.k(t, T.because - 0.1, 0.3) });
         } },
     ],
   });

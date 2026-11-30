@@ -17,7 +17,7 @@
     id: 'Q11', title: 'One boundary', chapter: 'One boundary', from: T.start,
     sound(S) {
       S.bed('music_closing', T.start, T.end, { mood: 'the closing theme: warm, resolved; its last chord lands on the end screen' });
-      S.cue('chalk_line', T.boundary, { x: 960 }); S.cue('curtain_call', T.everyone, { x: 960 }); S.cue('switch_silent', T.silent + 0.05, { x: 960 });
+      S.cue('chalk_line', T.start + 0.05, { x: 960 }); S.cue('curtain_call', T.says - 0.2, { x: 960 }); S.cue('switch_silent', T.silent + 0.05, { x: 960 });
       S.cue('sofa_settle', T.say, { x: 935 }); S.cue('content_sigh', T.finally2 + 0.2, { x: 935 });
       S.cue('typing', T.now + 0.6, { x: 960, n: 18 }); S.cue('heart_pop', T.heard + 0.2, { x: 1300 });
       S.cue('card_drop', T.drop + 0.3, { x: 1200 }); S.cue('card_drop', T.drop + 0.9, { x: 1200 }); S.cue('card_drop', T.collecting, { x: 1200 }); S.cue('jar_clink', T.collecting + 0.4, { x: 1200 });
@@ -27,13 +27,14 @@
       { at: T.start, name: 'one line drawn on the floor in front of the hero', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 960, y: 700 },
         draw(c) {
           const t = c.t; c.camera({ x: 960, y: 650, zoom: 1.1 }); c.set('home', ROOM); c.setFront('home', ROOM);
-          YC.card(c, 'boundaryLine', { x0: 480, x1: 1440, y: 1030, draw: seg(t, T.boundary - 0.1, T.boundary + 0.7), k: 1 });
-          YC.hero(c, { x: 960, y: 972, s: 0.96, face: 1, pose: 'stand', arms: 'folded', expr: 'neutral', faceOver: { mouth: { k: 'smile', w: 0.24, c: 0.09 } }, turn: 0.1 * Math.sin(t * 0.8), look: [0, 0.6 * (1 - seg(t, T.boundary + 0.8, T.everyone))], blinks: [T.start + 0.6] });
+          YC.card(c, 'boundaryLine', { x0: 480, x1: 1440, y: 1030, draw: seg(t, T.start + 0.05, T.boundary + 0.1), k: 1 });
+          YC.hero(c, { x: 960, y: 972, s: 0.96, face: 1, pose: 'stand', arms: 'folded', expr: 'neutral', faceOver: { mouth: { k: 'smile', w: 0.24, c: 0.09 } }, turn: 0.1 * Math.sin(t * 0.8), look: [0, 0.6 * (1 - seg(t, T.boundary + 0.4, T.boundary + 1.0))], nod: FILM.nod(t, [T.boundary + 0.5], 0.5) * 0.4, blinks: [T.start + 0.6] });
         } },
-      { at: T.everyone, name: 'a curtain call: the cameos in a row on the stage, each mouthing "you\'ve changed"', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 500 },
+      { at: T.says - 0.2, name: 'a curtain call: the cameos in a row on the stage, each mouthing "you\'ve changed" from behind the same chalk line', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 500 },
         draw(c) {
           const t = c.t; YC.theatre(c, { open: 1 }); const a = c.anchor('theatre', 'stage', [960, 760, 0.72]);
           [['asker', 470], ['guilt', 715], ['mum', 960], ['uncle', 1205], ['sulker', 1450]].forEach(([who, x], i) => c.fig(who, { x, y: a.y, s: a.s, face: x < 960 ? 1 : -1, pose: who === 'guilt' ? 'hand_chest' : 'stand', fling: 0.4, expr: 'stern', turn: 0.15, look: [0.2, 0], talk: [T.says + i * 0.05, T.ycEnd + i * 0.06] }));
+          YC.card(c, 'boundaryLine', { x0: 330, x1: 1590, y: a.y + 46, draw: 1, k: 1 });   // the same chalk line along the front of the stage
           c.setFront('theatre', {});
         } },
       { at: T.andYou, name: 'the phone flips to silent', in: 'pop',
@@ -41,7 +42,7 @@
       { at: T.say, name: '"say finally": on the sofa he leans back, eyes closed, a contented sigh', in: { type: 'wipe', dir: 'left' }, push: { from: 1.04, to: 1.12, x: 935, y: 520 },
         draw(c) {
           const t = c.t, k = ease.inOutSine(seg(t, T.say, T.finally2 + 0.6)); const so = Object.assign({ t }, ROOM);
-          YC.sofa(c, so, { seat_at: 'sofaM', expr: t > T.finally2 ? 'serene' : 'neutral', talk: [T.say, Wend('finally', 2)], override: { lean: -0.06 - 0.06 * k }, dy: 4 * k, look: [0, -0.2] });
+          YC.sofa(c, so, { seat_at: 'sofaL', expr: t > T.finally2 ? 'serene' : 'neutral', talk: [T.say, Wend('finally', 2)], override: { lean: -0.06 - 0.06 * k }, dy: 4 * k, look: [0, -0.2] });
           const tb = c.anchor('home', 'table', [935, 862]); c.g.save(); c.g.translate(tb.x + 110, tb.y - 14); GFX.rr(c.g, -54, -12, 108, 22, 8); GFX.inked(c.g, '#3D3F48', 4); c.g.restore();
         } },
       { at: T.now, name: 'a comment bubble with a sample comment writing itself in', in: 'cut', push: { from: 1.0, to: 1.05 },
@@ -55,7 +56,7 @@
           YC.hero(c, { x: 480, y: 1060, s: 0.95, face: 1, expr: 'happy', turn: 0.45, look: [1, -0.2], blinks: [T.drop + 0.6], shadow: false });
         } },
       { at: T.see, name: 'a wave: "See you in the next one."', in: { type: 'wipe', dir: 'right' }, push: { from: 1.02, to: 1.08, x: 960, y: 480 },
-        draw(c) { const t = c.t; c.set('home', ROOM); YC.hero(c, { x: 960, y: 990, s: 1.04, face: 1, pose: 'wave', phase: t * 1.4, expr: 'happy', turn: 0.05, look: [0, 0], blinks: [T.see + 0.4] }); c.setFront('home', ROOM); } },
+        draw(c) { const t = c.t; c.set('home', ROOM); c.setFront('home', ROOM); YC.hero(c, { x: 960, y: 1010, s: 1.04, face: 1, pose: 'wave', phase: t * 1.4, expr: 'happy', turn: 0.05, look: [0, 0], blinks: [T.see + 0.4] }); } },
     ],
   });
 })();

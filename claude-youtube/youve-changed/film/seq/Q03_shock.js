@@ -13,7 +13,7 @@
     sound: W('this does not sound'), likeEnd: Wend('you', { after: FILM.W('this does not sound') }), itIs: W('it is me'), feature: W('feature'), featureEnd: Wend('feature'),
     end: FILM.W('stage two'),
   };
-  const STREET = (cc, r, zoom, y) => { STAGE.fit(cc, r, { x: 640, y: y || 540, zoom: zoom || 1.25 }); cc.set('street', { t: cc.t }); };
+  const STREET = (cc, r, zoom, y) => { STAGE.fit(cc, r, { x: 1100, y: y || 540, zoom: zoom || 1.25 }); cc.set('street', { t: cc.t }); };   // framed away from the tree (no crown behind his head)
   const HOME = (cc, r, zoom, y) => { STAGE.fit(cc, r, { x: 935, y: y || 540, zoom: zoom || 1.3 }); cc.set('home', { tod: 'day', t: cc.t }); };
 
   FILM.seq({
@@ -36,23 +36,23 @@
       { at: T.okay, name: 'split call: "Are you okay?": the asker shocked; New You calm', in: { type: 'wipe', dir: 'right' },
         draw(c) {
           const t = c.t;
-          STAGE.call(c, (cc, r) => { STREET(cc, r); cc.fig('asker', { x: 640, y: 975, s: 1, face: 1, hold: 'phone_ear', expr: 'surprised', talk: [T.okay, T.okayEnd], turn: 0.3, look: [0.6, 0] }); },
-            (cc, r) => { HOME(cc, r); YC.hero(cc, { x: 935, y: 990, s: 1, face: -1, hold: 'phone_ear', expr: 'neutral', turn: 0.3, look: [0.6, 0] }); cc.setFront('home', { tod: 'day' }); },
+          STAGE.call(c, (cc, r) => { STREET(cc, r); cc.fig('asker', Object.assign({ x: 1100, y: 975, s: 1, hold: 'phone_ear', expr: 'surprised', talk: [T.okay, T.okayEnd] }, YC.CALL_L)); },
+            (cc, r) => { HOME(cc, r); cc.setFront('home', { tod: 'day' }); YC.hero(cc, Object.assign({ x: 935, y: 1008, s: 1, hold: 'phone_ear', expr: 'neutral' }, YC.CALL_R)); },
             { k: seg(t, T.okay, T.okay + 0.45) });
         } },
       { at: T.hack, name: '"Did someone hack your phone?": the asker peers into his own phone; a hacker skull wobbles over the hero\'s', in: 'cut',
         draw(c) {
           const t = c.t;
-          STAGE.call(c, (cc, r) => { STREET(cc, r, 1.4, 500); cc.fig('asker', { x: 640, y: 975, s: 1, face: 1, hold: 'phone_front', expr: 'confused', talk: [T.hack, T.phoneEnd], nod: 0.3, look: [0.4, 0.8], dy: 0 }); },
-            (cc, r) => { HOME(cc, r, 1.4, 480); const h = YC.hero(cc, { x: 935, y: 990, s: 1, face: -1, hold: 'phone_ear', expr: 'neutral', turn: 0.3, look: [0.6, 0], blinks: [T.hack + 1.0] });
-              cc.setFront('home', { tod: 'day' }); const p = h.A.handR; GFX.at(cc.g, p[0] - 150, p[1] - 160, FILM.pop(t, T.hack + 0.4, 0.3), g => YC.skull(g, 0, 0, 0.85, t)); },
+          STAGE.call(c, (cc, r) => { STREET(cc, r, 1.4, 500); cc.fig('asker', { x: 1100, y: 975, s: 1, face: 1, hold: 'phone_front', expr: 'confused', talk: [T.hack, T.phoneEnd], nod: 0.3, look: [0.4, 0.8], dy: 0 }); },
+            (cc, r) => { HOME(cc, r, 1.4, 480); cc.setFront('home', { tod: 'day' }); const h = YC.hero(cc, Object.assign({ x: 935, y: 1008, s: 1, hold: 'phone_ear', expr: 'neutral', blinks: [T.hack + 1.0] }, YC.CALL_R));
+              const p = h.A.handR; GFX.at(cc.g, p[0] + 140, p[1] - 160, FILM.pop(t, T.hack + 0.4, 0.3), g => YC.skull(g, 0, 0, 0.85, t)); },
             { k: 1 });
         } },
       { at: T.no, name: 'closer: the hero\'s calm "No." with a small head shake; the asker squints, suspicious', in: 'cut',
         draw(c) {
           const t = c.t, shake = t < T.sound ? 0.35 * Math.sin((t - T.no) * 16) * Math.exp(-(t - T.no) * 2) : 0;
-          STAGE.call(c, (cc, r) => { STREET(cc, r, 1.9, 420); cc.fig('asker', { x: 640, y: 975, s: 1, face: 1, hold: 'phone_ear', expr: t > T.sound ? 'stern' : 'surprised', talk: [T.sound, T.likeEnd], turn: 0.35, look: [0.8, 0], faceOver: t > T.sound ? { eyes: { lid: 0.5, lidTilt: -0.1, pupil: 1 } } : null }); },
-            (cc, r) => { HOME(cc, r, 1.9, 420); YC.hero(cc, { x: 935, y: 990, s: 1, face: -1, hold: 'phone_ear', expr: 'neutral', turn: 0.3 + shake, look: [0.6, 0], talk: [T.no, T.no + 0.5] }); },
+          STAGE.call(c, (cc, r) => { STREET(cc, r, 1.9, 420); cc.fig('asker', { x: 1100, y: 975, s: 1, face: -1, hold: 'phone_ear', expr: t > T.sound ? 'stern' : 'surprised', talk: [T.sound, T.likeEnd], turn: -0.5, look: [-1, 0], faceOver: t > T.sound ? { eyes: { lid: 0.5, lidTilt: -0.1, pupil: 1 } } : null }); },
+            (cc, r) => { HOME(cc, r, 1.9, 420); YC.hero(cc, { x: 935, y: 1008, s: 1, face: 1, hold: 'phone_ear', expr: 'neutral', turn: -0.5 + shake, look: [-1, 0], talk: [T.no, T.no + 0.5] }); },
             { k: 1, badge: false });
         } },
       { at: T.itIs, name: '"You just haven\'t seen this feature": New You, calm; a NEW FEATURE pop-up beside him, the "No" toggle switching on', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.08, x: 900, y: 520 },

@@ -12,7 +12,7 @@
   const { W, Wend } = FILM.from(FILM.W('first'));
   const { seg, ease, lerp, clamp } = FILM;
   const T = {
-    first: W('first'), oldYou: W('old you'), reliable: W('reliable'), quick: W('quick question'), ring: W('ring'), ringEnd: Wend('ring'), yeah: W('yeah'),
+    first: W('first'), first2: W('first ring') - 0.05, oldYou: W('old you'), reliable: W('reliable'), quick: W('quick question'), ring: W('ring'), ringEnd: Wend('ring'), yeah: W('yeah'),
     eleven: W('eleven'), sleeping: W('were you sleeping'), wereYou: W('you were'), beach: W('beach'), dream: W('dream'), but: W('but you say'), no: W('no', { after: FILM.W('but you say') }), lying: W('lying'),
     great: W('great'), small: W('small problem'), problemEnd: Wend('problem'), small2: W('small problem', 2), thatIs: W('that is how'), big: W('big'), moving: W('moving'), house: W('house'),
     goes: W('this goes'), months: W('months'), request: W('request'), n17: W('17'), right: W('right when'), tired: W('tired'), sayIt: W('you say it'),
@@ -54,13 +54,14 @@
           c.setFront('office', {});
           STAGE.tag(c, 520, 200, 'OLD YOU', { t0: T.oldYou, size: 60 });
         } },
-      { at: T.quick, name: 'the phone rings once on the desk; he has it at his ear before the ring ends', in: 'cut', push: { from: 1.0, to: 1.05, x: 1100, y: 520 },
+      { at: T.quick, name: 'the phone in his hand buzzes and shakes on "first ring"; it is at his ear before the ring ends', in: 'cut', push: { from: 1.0, to: 1.05, x: 1100, y: 520 },
         draw(c) {
           const t = c.t; c.camera({ x: 1040, y: 470, zoom: 1.4 }); c.set('office', { clock: '5:47', t });
-          const d = c.anchor('office', 'deskPhone', [1265, 612]), got = t > T.ringEnd - 0.08, ringing = t > T.ring && !got;
+          const d = c.anchor('office', 'deskPhone', [1265, 612]), got = t > T.ringEnd - 0.08, ringing = t > T.first2 && !got;
           favourStack(c, d.x - 150, d.y - 30, 7, 1);
-          if (!got) { c.prop('phoneFlat', { x: d.x, y: d.y - 6, s: 1.3, glow: ringing ? 1 : 0.3 }); if (ringing) c.prop('buzz', { x: d.x, y: d.y - 10, s: 1.3, rx: 80, t }); }
-          YC.hero(c, { old: true, x: 800, y: 962, s: 1, face: 1, pose: 'slouch', hold: got ? 'phone_ear' : null, glow: got ? 0.6 : 0, expr: got ? 'tired' : 'tired', turn: 0.4, look: got ? [0.4, 0] : [1, 0.8], dx: got ? 0 : 20 * seg(t, T.ring, T.ringEnd), blinks: [T.quick + 0.5] });
+          const shake = ringing ? Math.sin(t * 70) * 5 : 0;
+          const h = YC.hero(c, { old: true, x: 800, y: 962, s: 1, face: 1, pose: 'slouch', hold: got ? 'phone_ear' : 'phone_front', glow: ringing ? 1 : 0.6, expr: ringing ? 'surprised' : 'tired', turn: 0.3, look: got ? [0.4, 0] : [0.3, 0.8], dx: got ? 0 : shake * 0.4, blinks: [T.quick + 0.5] });
+          if (ringing && h.A) { const p = h.A.handR; c.prop('buzz', { x: p[0] + shake, y: p[1] - 18, s: 1.3, rx: 46, t }); GFX.sparkles(c.g, p[0], p[1] - 20, 70, t * 4, 4, '#BFE3F2'); }
           c.setFront('office', {});
         } },
       { at: T.yeah, name: 'close: phone at his ear, a weak smile ("Yeah, I can tell")', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 420 },
@@ -90,16 +91,16 @@
       { at: T.great, name: 'split call: the asker, hopeful, "I have a small problem"; Old You in bed, sweating', in: 'cut',
         draw(c) {
           const t = c.t;
-          STAGE.call(c, (cc, r) => { STAGE.fit(cc, r, { x: 640, y: 560, zoom: 1.25 }); cc.set('street', { t }); cc.fig('asker', { x: 640, y: 975, s: 1, face: 1, hold: 'phone_ear', expr: 'sweet', talk: [T.great, T.problemEnd], turn: 0.3, look: [0.6, 0] }); },
-            (cc, r) => { STAGE.fit(cc, r, { x: 900, y: 560, zoom: 1.3 }); YC.bed(cc, Object.assign({}, NIGHT_HELD, { t }), { sit: true, old: true, fig: { hold: 'phone_ear', glow: 0.7, face: 1, expr: 'tired', turn: 0.2, look: [0.3, 0] } }); },
+          STAGE.call(c, (cc, r) => { STAGE.fit(cc, r, { x: 1100, y: 560, zoom: 1.25 }); cc.set('street', { t }); cc.fig('asker', Object.assign({ x: 1100, y: 975, s: 1, hold: 'phone_ear', expr: 'sweet', talk: [T.great, T.problemEnd] }, YC.CALL_L)); },
+            (cc, r) => { STAGE.fit(cc, r, { x: 900, y: 560, zoom: 1.3 }); YC.bed(cc, Object.assign({}, NIGHT_HELD, { t }), { sit: true, old: true, fig: Object.assign({ hold: 'phone_ear', glow: 0.7, expr: 'tired' }, YC.CALL_R) }); },
             { k: seg(t, T.great, T.great + 0.5) });
         } },
       { at: T.small2, name: '"Small problem": a huge box with two suitcases walks in through the front door and starts unpacking; Old You aghast', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.06, x: 1100, y: 560 },
         draw(c) {
           const t = c.t, so = { tod: 'evening', doorOpen: true, t }; c.set('home', so);
-          const w = FILM.walk(t, T.thatIs - 0.2, T.moving, 1800, 1260, { stride: 120 }); const sc = lerp(0.62, 0.8, seg(t, T.thatIs - 0.2, T.moving));
+          const w = FILM.walk(t, T.thatIs - 0.2, T.moving, 1820, 1400, { stride: 120 }); const sc = lerp(0.62, 0.8, seg(t, T.thatIs - 0.2, T.moving));
           YC.problem(c.g, w.x, lerp(960, 990, seg(t, T.thatIs, T.moving)), sc, { walk: w.moving ? w.walk : null, face: -1, open: seg(t, T.moving + 0.2, T.house + 0.4) });
-          if (t > T.moving + 0.3) { const k = seg(t, T.moving + 0.3, T.goes); [['#E37F78', -1], ['#F4BF54', 0], ['#77CC81', 1]].forEach(([col, i], j) => { const u = clamp(k * 3 - j * 0.6, 0, 1); if (u <= 0) return; const px = 1260 + i * 160 * u, py = 990 - 560 * sc - Math.sin(u * Math.PI) * 220 + u * 360; c.g.save(); c.g.translate(px, py); c.g.rotate(u * 3 * (i || 1)); GFX.rr(c.g, -40, -30, 80, 60, 10); GFX.inked(c.g, col, 4); c.g.restore(); }); }
+          if (t > T.moving + 0.3) { const k = seg(t, T.moving + 0.3, T.goes); [['#E37F78', -1], ['#F4BF54', 0], ['#77CC81', 1]].forEach(([col, i], j) => { const u = clamp(k * 3 - j * 0.6, 0, 1); if (u <= 0) return; const px = 1400 + i * 160 * u, py = 990 - 560 * sc - Math.sin(u * Math.PI) * 220 + u * 360; c.g.save(); c.g.translate(px, py); c.g.rotate(u * 3 * (i || 1)); GFX.rr(c.g, -40, -30, 80, 60, 10); GFX.inked(c.g, col, 4); c.g.restore(); }); }
           YC.hero(c, { old: true, x: 420, y: 990, s: 1, face: 1, hold: 'phone_ear', glow: 0.6, expr: t > T.big ? 'scared' : 'tired', turn: 0.5, look: [1, -0.2], blinks: [T.small2 + 0.6] });
           c.setFront('home', so);
         } },
@@ -113,15 +114,15 @@
         } },
       { at: T.right, name: 'slumped on the sofa at night, the phone glowing, a yawn ("right when you are tired")', in: { type: 'wipe', dir: 'right', color: '#7B7AA6' }, push: { from: 1.04, to: 1.12, x: 935, y: 560 },
         draw(c) {
-          const t = c.t; YC.sofa(c, { tod: 'night', t }, { old: true, seat_at: 'sofaM', pose: 'sit_sofa', hold: 'phone_front', expr: t > T.sayIt ? 'tired' : 'tired_closed', faceOver: { sweat: 1 }, dy: 14, look: [0.2, 0.7], blinks: [T.right + 1.4] });
+          const t = c.t; YC.sofa(c, { tod: 'night', t }, { old: true, seat_at: 'sofaL', pose: 'sit_sofa', hold: 'phone_front', expr: t > T.sayIt ? 'tired' : 'tired_closed', faceOver: { sweat: 1 }, dy: 14, look: [0.2, 0.7], blinks: [T.right + 1.4] });
         } },
       { at: T.seven, name: '"Seven words": seven ticks; he stands up straight, New You for the first time, and says it into the phone, a tick per word', in: 'cut', push: { from: 1.04, to: 1.12, x: 935, y: 480 },
         draw(c) {
           const t = c.t, up = t > T.i - 0.4, so = { tod: 'night', t };
-          if (!up) YC.sofa(c, so, { old: true, seat_at: 'sofaM', hold: 'phone_ear', expr: 'tired', faceOver: { sweat: 1 }, look: [0.3, -0.1] });
+          if (!up) YC.sofa(c, so, { old: true, seat_at: 'sofaL', hold: 'phone_ear', expr: 'tired', faceOver: { sweat: 1 }, look: [0.3, -0.1] });
           else { c.set('home', so); const lift = ease.outBack(seg(t, T.i - 0.4, T.i - 0.05), 1.6);
-            YC.hero(c, { x: 935, y: 990 + 40 * (1 - lift), s: 1.02, face: 1, hold: 'phone_ear', expr: 'firm', faceOver: { mouth: { k: 'smile', w: 0.18, c: 0.04 } }, turn: 0.25, look: [0.4, 0], talk: T.line, blinks: [T.sorryEnd + 0.3] });
             c.setFront('home', so);
+            YC.hero(c, { x: 935, y: 1008 + 30 * (1 - lift), s: 1.02, face: 1, hold: 'phone_ear', expr: 'firm', faceOver: { mouth: { k: 'smile', w: 0.18, c: 0.04 } }, turn: 0.25, look: [0.4, 0], talk: T.line, blinks: [T.sorryEnd + 0.3] });
             if (t < T.i + 0.4) GFX.sparkles(c.g, 935, 420, 260, (t - T.i) * 4, 8, '#FFE38A'); }
           YC.ticks(c.g, 1370, 150, 0.85, YC.count(t, SEVEN.map(x => x + 0.04)), t);
         } },
@@ -129,8 +130,8 @@
         draw(c) {
           const t0 = T.silence, frozen = { blink: 0, breath: false, mouth: 0.55 };
           const cc0 = Object.assign({}, c);
-          STAGE.call(c, (cc, r) => { STAGE.fit(cc, r, { x: 640, y: 500, zoom: 1.5 }); cc.set('street', { t: t0 }); cc.fig('asker', Object.assign({ x: 640, y: 975, s: 1, face: 1, hold: 'phone_ear', expr: 'sweet', turn: 0.3, look: [0.6, -0.1] }, frozen)); },
-            (cc, r) => { STAGE.fit(cc, r, { x: 935, y: 520, zoom: 1.4 }); cc.set('home', { tod: 'night', t: t0 }); YC.hero(cc, { x: 935, y: 990, s: 1.02, face: -1, hold: 'phone_ear', expr: 'neutral', turn: 0.25, look: [0.4, 0], blink: 0, breath: false }); cc.setFront('home', { tod: 'night' }); },
+          STAGE.call(c, (cc, r) => { STAGE.fit(cc, r, { x: 1100, y: 500, zoom: 1.5 }); cc.set('street', { t: t0 }); cc.fig('asker', Object.assign({ x: 1100, y: 975, s: 1, hold: 'phone_ear', expr: 'sweet' }, YC.CALL_L, frozen)); },
+            (cc, r) => { STAGE.fit(cc, r, { x: 935, y: 520, zoom: 1.4 }); cc.set('home', { tod: 'night', t: t0 }); cc.setFront('home', { tod: 'night' }); YC.hero(cc, Object.assign({ x: 935, y: 1008, s: 1.02, hold: 'phone_ear', expr: 'neutral', blink: 0, breath: false }, YC.CALL_R)); },
             { k: 1, badge: false });
           YC.drain(c, seg(c.t, T.silence, T.silence + 0.25));
         } },

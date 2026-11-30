@@ -37,14 +37,13 @@
           const t = c.t; c.set('home', { tod: 'day', t });
           const ask = t > T.politely - 0.2;
           c.fig('asker', { x: 1290, y: 990, s: 1, face: -1, pose: 'hold_box', expr: t > T.no + 0.3 ? 'surprised' : 'sweet', turn: 0.5, look: [1, 0.05], blinks: [1.2, 2.9] });
-          YC.hero(c, { x: 720, y: 990, s: 1, face: 1, pose: t > T.no - 0.05 ? 'polite_no' : 'stand', expr: 'polite', turn: 0.55, look: [1, 0], blinks: [0.6, 2.6], nod: t > T.politely ? 0.15 * Math.sin((t - T.politely) * 5) * (1 - seg(t, T.politely + 0.8, T.politely + 1.2)) : 0 });
-          c.setFront('home', { tod: 'day' });
+          c.setFront('home', { tod: 'day' });   // the coffee table; he stands downstage of it
+          YC.hero(c, { x: 720, y: 1006, s: 1, face: 1, pose: t > T.no - 0.05 ? 'polite_no' : 'stand', expr: 'polite', turn: 0.55, look: [1, 0], blinks: [0.6, 2.6], nod: t > T.politely ? 0.15 * Math.sin((t - T.politely) * 5) * (1 - seg(t, T.politely + 0.8, T.politely + 1.2)) : 0 });
         } },
       { at: T.and, name: 'wide: the cameos pop in around him one by one, each with a typing bubble; "You\'ve changed." every bubble flips to it; he blinks', in: { type: 'wipe', dir: 'right' }, push: { from: 1.0, to: 1.06, x: 960, y: 560 },
         draw(c) {
           const t = c.t; c.set('home', { tod: 'day', t });
           const look = CAMEOS.filter(q => t >= q[3]).pop(); const lx = look ? look[1] : 960;
-          const h = YC.hero(c, { x: 960, y: 990, s: 0.86, face: lx < 960 ? -1 : 1, expr: t > T.changed ? 'surprised' : 'neutral', turn: 0.4, look: [1, 0], blinks: [T.changed + 0.25, T.changed + 0.55], dx: 0 });
           const figs = CAMEOS.map(([who, x, face, t0], i) => {
             const st = FILM.pop(t, t0, 0.34); if (!st.on) return null;
             c.g.save(); c.g.translate(x, 990); c.g.scale(st.sx, st.sy); c.g.translate(-x, -990);
@@ -53,6 +52,7 @@
             c.g.restore(); return [f, t0, face];
           });
           c.setFront('home', { tod: 'day' });
+          YC.hero(c, { x: 960, y: 1008, s: 0.86, face: lx < 960 ? -1 : 1, expr: t > T.changed ? 'surprised' : 'neutral', turn: 0.4, look: [1, 0], blinks: [T.changed + 0.25, T.changed + 0.55] });
           figs.forEach((q, i) => { if (!q) return; const [f, t0, face] = q, x = CAMEOS[i][1], hd = ART.head(null, f);
             const st = FILM.pop(t, t0 + 0.12, 0.3); GFX.at(c.g, x + face * 30, hd.y - hd.r - 140, st, g => {
               GFX.flipBubble(g, 0, 0, 340, 170, '...', "YOU'VE CHANGED", seg(t, T.yc - 0.05 + i * 0.03, T.yc + 0.25 + i * 0.03), { size: 52, tailTo: [hd.x - (x + face * 30), hd.y - hd.r * 0.2 - (hd.y - hd.r - 140)], toFill: '#FFE3E8' }); }); });
@@ -60,7 +60,7 @@
       { at: T.stay, name: 'he drops onto the sofa: "Stay with me for five minutes"; a 5:00 timer pops', in: 'cut', push: { from: 1.08, to: 1.16, x: 1000, y: 560 },
         draw(c) {
           const t = c.t, drop = (1 - ease.outBack(seg(t, T.stay, T.stay + 0.45), 2)) * -60;
-          YC.sofa(c, { tod: 'day', t }, { seat_at: 'sofaM', expr: 'happy', dy: drop, look: [0.3, -0.1], turn: 0.2, blinks: [T.stay + 1.2] });
+          YC.sofa(c, { tod: 'day', t }, { seat_at: 'sofaL', expr: 'happy', dy: drop, look: [0.3, -0.1], turn: 0.2, blinks: [T.stay + 1.2] });
           const left = Math.max(0, 300 - Math.max(0, t - T.five) * 1);
           YC.timerPill(c.g, 1400, 420, 1, left, seg(t, T.five - 0.05, T.five + 0.35));
         } },
@@ -70,7 +70,7 @@
           const h = YC.hero(c, { x: 960, y: 990, s: 1, face: 1, expr: t > T.yesEnd + 0.2 ? 'happy' : 'neutral', turn: 0.08 * Math.sin(t * 0.8), look: t > T.stop ? [0, 0.7] : [0.2, 0], nod: t > T.stop ? 0.35 : 0, blinks: [T.willSee + 0.8, T.yesEnd + 0.4] });
           const hd = ART.head('hero', h), x = hd.x + 6, y = hd.y + hd.r * 2.75;
           const off = seg(t, T.yesEnd - 0.05, T.yesEnd + 0.1), flick = t > T.stop && t < T.yesEnd ? (Math.floor(t * 9) % 3 === 0 ? 0.7 : 0) : 0;
-          GFX.button(c.g, x, y, 280, 120, 'YES', { color: '#5FAF6E', lit: (1 - off) * (1 - flick), dim: Math.max(off, flick * 0.8), size: 68, press: off });
+          YC.yesButton(c.g, x, y, 1, off > 0.5 || flick > 0 ? 0 : 1, off, t);
         } },
       { at: T.what, name: 'a dictionary card: "you\'ve changed (phrase)", the definition hidden under a COMING UP sticker', in: { type: 'wipe', dir: 'left' }, push: { from: 1.0, to: 1.06 },
         draw(c) { const t = c.t; YC.ground(c, 'cream'); YC.dictCard(c.g, 960, 560 + FILM.slide(t, T.what, 500, 0.5), 1.1, { rot: -0.02, peel: 0.15 + 0.1 * Math.sin(t * 3) }); } },
