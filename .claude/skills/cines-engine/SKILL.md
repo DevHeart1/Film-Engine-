@@ -68,4 +68,6 @@ API keys live in the environment (`ELEVENLABS_API_KEY` and the Gemini key are pr
 
 - **One branch per production**, named after its slug (as `autopilot`, `one-too-many`, `crownfall-intro` were), branched from `main`. All of the production's commits go there; push it after each working session so nothing lives only in the container.
 - **Completed means the author said so.** Then the branch merges into `main` (open a pull request only when the author asks for one; otherwise merge and push `main` once they have signed off), and the skill update follows on `main` (way of working, step 8).
+- **Merge from a worktree on `main`,** guarded by a branch check: `test "$(git branch --show-current)" = main && git merge --no-ff origin/<slug>`. An unguarded command chain once ran a merge on a production branch; it was undone before pushing.
+- **Check "unchanged" with a colour-aware pixel diff.** A kit check that ignored colour reported old sheets as identical when they weren't.
 - Commit messages say what changed and why, in the README style: plain, specific prose. Large outputs stay ignored (`out/`, `audio/gen/`, renders); if a deliverable must be kept, send it to the author rather than committing it.

@@ -111,6 +111,47 @@ The director's cut stays untouched; the YouTube cut is a second edit list beside
   - The master: 242 MB for 6:50. The picture takes about 10 minutes to render on 4 workers.
 - **Thumbnails:** three posters drawn with the kits, each paired with a title from `publish/titles.md`: "CARRYING EVERYONE", "CAN'T RESIGN", "THE FAMILY BANK".
 
+### Cameos from the series' faces (*You've Changed*, *I Told One Person*)
+
+*You've Changed* (`claude-youtube/youve-changed/`, 4:39) and *I Told One Person* (`claude-youtube/i-told-one-person/`, 3:35) are the series' third and fourth videos. They were made with the same kits and agent team, the second built on the side while the first was finished.
+
+- **Cast from the series' faces, on a casting sheet first.**
+  - The author sends a list of roles. Draw every role with a face the kits already have, mark what must be drawn new, and send the sheet before building (`src/SHEET_cameos.html` in both).
+  - "Most of the comedy comes from the same few faces reacting": the recurring cast is a feature, so reuse it.
+  - If the author refers to something that isn't in the session or the repo ("your stickman", "your cameo sheet", "the secret video"), say so and offer the series' faces, rather than guessing.
+- **When the script makes "you" someone else, offer a counterpart.**
+  - *I Told One Person*'s narration makes "you" a woman ("one of our daughters", "a husband").
+  - The Characters agent drew `heroine`: the hero's face, line and teal hoodie, with three hair options, on a sheet beside him. The author picked one in a single question.
+  - Draw "you" only through a role (`ART.YOU` in `film/art.js`), so the choice is one line and the timeline can be built before it's made.
+- **A running gag is one card with one entrance.**
+  - The tracking card slides up the same way at every stop with the same ding, lights one more stop each time, and pays off on NOTHING TO TRACK.
+  - Fix its width from the first appearance (`wide: true`), so a later stamp can't push it off frame.
+- **More of what reviewers catch,** on top of the *Firstborn* list:
+  - A seated figure's legs through a glass coffee table: frame seated shots from the knees up.
+  - A hand over the eye in every phone call and whisper. `phone_ear` sits at the side of the head, and the `whisper` hand cups beside the mouth; check both in a close call panel.
+  - A cameo recognisable in two roles, such as the doorway silhouette and the stranger, by his hat: recast one of them.
+  - A red X across a parent's face reads as unkind. Strike the label and fade the portrait.
+  - Anything that turns see-through reads as crossfade ghosting: the YES button, a "freeze" overlay. Make it opaque, or make it plainly ice.
+  - Props that float: a hand places the parcel in the drawer.
+  - A mirror reflection must line up with the figure.
+  - A "tell" needs a face the viewer hasn't seen in another role.
+  - Signs and heads cut by the top of the frame.
+  - Vehicles idling before they move.
+  - Text that's only on screen for a few frames.
+  - Phones cropped through the status bar.
+  - The ring and the gavel must be seen as well as heard: shake the phone on "ring", and strike on the word.
+- **Reviews:** *You've Changed* scored 7.4 (fail), then 7.7. *I Told One Person* scored 7.55, then 7.7. Each round was followed by a fix pass before the master.
+- **Building two at once:** start the second production in its own git worktree (`git worktree add -b <slug> /home/user/cines-<x> origin/main`), so neither checkout disturbs the other.
+  - Transcribe at low priority (`nice`, 2 torch threads) while the other video renders.
+  - Watch memory: a render, a mix and an earshot batch must not run at the same time.
+- **Uncertain words in the captions.** When three Whisper models agree on a word that makes no sense ("so it is knockout"):
+  - check the phonemes and the speaker's habits (how they say "not" elsewhere);
+  - caption the best reading;
+  - record it in DECISIONS;
+  - ask the author to listen.
+- **Test & Compare:** name the title the three thumbnails run under, and pick one whose words none of them repeat.
+- **Masters:** 137 MB for 4:39 and 108 MB for 3:35, at CRF 18 capped at 12 Mbps. The picture renders in about 7–8 minutes on 4 workers.
+
 ## 4. Shorts and vertical versions
 
 - **Re-lay out, never crop**: same timeline and soundtrack, one composition per aspect. In code, re-render each scene with a vertical layout or camera; for footage, the Reframe model or `crop` with a keyed `x`. Never letterbox a 16:9 into a Short.

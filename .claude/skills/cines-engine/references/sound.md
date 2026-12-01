@@ -118,3 +118,10 @@ Voice early: take lengths fix subtitle holds and beat timing, so voice the scrip
   - Impacts sit about 9 dB under the voice as heard.
   - Where an impact falls on a stressed syllable, move it up to 0.16 s off the syllable rather than lowering it.
   - `build_mix.py` needs `pyloudnorm`, which the earshot venv lacks, so run it with `uv run`.
+- **Sounds that must read as themselves** (*You've Changed*, *I Told One Person*):
+  - A phone ring is a synthesised mobile ringtone burst; a doorbell-like ding read wrong.
+  - A gavel is one wooden bang with a short room tail; a rattle read as a typewriter.
+  - A bird's wing flutter pitched up reads as a record scratch. Keep the wings at their natural pitch and add short tweets on the landing.
+  - Chalk strokes and other textures go in the pauses, not under the words.
+- **Loudness after the encode:** a limiter at −1.5 dBTP came out at −1.2 after AAC. Set it to −2.0 so the uploaded file stays at or under −1.5.
+- **One key across a series:** keeping the Lyria takes in E-flat across videos keeps the effects library's pitched sounds in tune with no re-pitching.
