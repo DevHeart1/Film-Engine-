@@ -1,0 +1,120 @@
+# AUTEUR VIDEO PROMPT
+
+## THE FOREST ON THE WALL — SHOT 4: THE LAMP
+
+References: @Video 1 — the previous shot; this continues it forward from its last frame
+
+Video extension, forward · 10 s · 1 continuous shot · 16:9
+
+---
+
+## SCENE INTENT
+
+Straight on from the last frame of @Video 1: the girl peeking in at the doorway has had an idea. In one continuous shot she comes into the room, crosses to the windowsill, switches the brass desk lamp off, carries it back to the Christmas tree, sets it on the floor behind the tree and switches it on. The tree's huge shadow springs across the cream wall.
+
+---
+
+## GLOBAL LOCKS
+
+**Character identity** — the girl exactly as in @Video 1: 7 years old, dark curly hair to just above the shoulders, the same face.
+**Wardrobe override** — none: exactly as in @Video 1, red plaid flannel pajamas, grey wool socks, the cream knitted blanket around her shoulders.
+
+**Location / environment continuity** — the living room as in @Video 1. Left to right: the window in the left side wall with snow falling outside, the brass desk lamp lit on its deep sill; the long bare cream plaster wall; the open doorway at the wall's right end, where she stands; just past the doorway, in the corner, the decorated Christmas tree with small warm lights and presents; the rug in front of the wall. Night.
+
+**Props and temporal state** — the brass desk lamp starts lit on the windowsill, beside the small wooden reindeer, which stands there the whole time and never moves. The reindeer's shadow is on the wall beside the doorway, as at the end of @Video 1.
+
+---
+
+## MOVIE COLOR
+
+Warm amber lamplight on the cream wall; when the lamp is off, darkness, the tree's small warm lights and the blue-grey of the snowy window; then the lamp's light again from behind the tree. Deep warm blacks. The wall stays warm cream, not orange. Never neon.
+
+**Influences, each with its purpose** — Roger Deakins, *Prisoners*: light only from sources the audience can see, here one lamp the girl moves with her own hands. Steven Spielberg, *E.T. the Extra-Terrestrial*: a child crossing a dark house on a secret errand, filmed at her height. Influence is grammar, never imitation.
+
+**Camera package** — 35 mm film look, gentle film grain. The light changes twice, both times by her hand: the lamp on the sill lights the wall; she switches it off; she switches it on again behind the tree, and from then on it is the only light on the wall, shining up through the branches.
+
+---
+
+## VOICE DNA (immutable)
+
+No voices. The girl does not speak.
+
+---
+
+## AUDIO DESIGN
+
+Her soft footsteps on the floorboards; one click as the lamp goes off; the cord sliding on the floor; the soft knock of the lamp's brass base set down behind the tree; one click as it goes on; her small gasp. No music.
+
+---
+
+## FIRST-FRAME ANCHOR
+
+The last frame of @Video 1: the girl peeking in at the doorway, smiling toward the tree, the reindeer's shadow on the wall beside her.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1
+**[TIME]** 0.0–10.0 s
+**[CAM]** Continuing from the close framing of @Video 1, the camera pulls back as she steps into the room, to a low wide at the height of the rug; it pans left with her to the window, then back right with her to the tree, and settles on the tree and the cream wall for the click.
+**[BLOCK]** From the doorway at the right, across the rug to the windowsill at the left, then back to the tree in the right-hand corner; she kneels behind the tree, between the tree and the corner.
+**[ACT]** 0.0–1.5 s: she steps out of the doorway into the room, blanket at her shoulders. 1.5–3.5 s: she tiptoes across the rug to the windowsill and switches the lamp off with one click: the wall goes dark, and only the tree's small lights and the snowy window glow. 3.5–6.5 s: she lifts the lamp in both hands and carries it carefully back across the room to the tree, its long cord trailing across the floor. 6.5–8.5 s: she kneels behind the tree, sets the lamp on the floorboards between the tree and the corner and tilts its shade up at the wall. About 8.5 s: one click and it is on: warm light flares up through the branches and the tree's huge black shadow springs across the cream wall; the little reindeer's shadow is there again at the wall's right-hand end. 8.5–10.0 s: she looks up at the wall, lips parted, the lamp lighting her face from below.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** Footsteps; click off; the cord sliding; the lamp set down; click on; a small gasp.
+**[STATE OUT]** The tree's huge, crisp shadow across the cream wall; the girl kneeling behind the tree, looking up; the lamp lit on the floor behind the tree.
+
+---
+
+## PERFORMANCE ARC
+
+The girl: decided → quiet and careful on her secret errand → the click → wonder.
+
+---
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+
+She does not carry the shadow to the tree; she moves the light.
+
+---
+
+## PHYSICS LOCKS
+
+The lamp gives light only while it is on. The tree stands between the lamp and the wall, so its shadow on the wall matches the real tree. She holds the lamp with real grip and real weight; the cord trails with real weight; the blanket hangs from her shoulders; her steps are small and careful. The wooden reindeer on the sill never moves.
+
+---
+
+## AUDIO LOCKS
+
+No music of any kind: no melody, no chimes, no bells, no music box, no strings, no tune, no hum. No voices, no words.
+
+---
+
+## CONTINUITY LOCKS
+
+**[POSITIVE]**
+- The girl, her pajamas and blanket exactly as in @Video 1
+- The room exactly as in @Video 1
+- She is seen walking to the window, switching the lamp off, carrying it, setting it down behind the tree and switching it on, in one shot
+
+**[NEGATIVE]**
+- She is never by the tree with the lamp before she has fetched it from the windowsill
+- No cut
+- She never looks into the lens
+- No other people, no text, no captions, no logos
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. One continuous shot in which she fetches the lamp from the windowsill and carries it to the tree
+2. The click behind the tree throws the tree's huge, crisp shadow across the wall
+3. The girl exactly as in @Video 1
+4. The room exactly as in @Video 1
+5. Sound: footsteps, clicks, gasp; no music
+
+---
+
+## FINAL STATE
+
+Held breath: the tree's shadow is on the wall, and a girl who has just done something clever waits to see what it becomes.
