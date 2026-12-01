@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><title>Cameo casting · You've Changed</title>
+<script src="../kit/pov.js"></script>
+<script>
+/* YOU'VE CHANGED · CAMEO CASTING PROPOSAL (reference, labels allowed). 1920 x 1500.
+   The author's ten roles cast from the series' recurring faces (Seven Days of No and Firstborn kits), drawn with the poses the kit
+   already has. New pieces the video needs are marked NEW (arms folded, hand on chest, a back view, the ATM, the doorway silhouette).
+   Rendered with: node tools/shoot.js src/SHEET_cameos.html frames/SHEET_cameos.png 1920 1500 600 */
+window.addEventListener('load', () => {
+  const W = 1920, H = 1500;
+  document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const SH = '#E6E1D8', INK = '#1c1c1c';
+  const txt = (s, x, y, size, col, weight, align) => { g.fillStyle = col || INK; g.font = `${weight || 800} ${size}px "Nunito", "Inter", Arial, sans-serif`; g.textAlign = align || 'center'; g.fillText(s, x, y); };
+  const cellW = W / 5, rowH = 700;
+  const cell = (i, n, role, who, note, bg) => {
+    const c = i % 5, r = Math.floor(i / 5), x0 = c * cellW, y0 = 100 + r * rowH;
+    g.fillStyle = bg || (i % 2 ? '#FBF6EE' : '#FFFFFF'); g.fillRect(x0, y0, cellW, rowH);
+    g.strokeStyle = '#E3DCCF'; g.lineWidth = 2; g.strokeRect(x0, y0, cellW, rowH);
+    txt(n + '  ' + role, x0 + cellW / 2, y0 + 44, 26);
+    txt(who, x0 + cellW / 2, y0 + rowH - 62, 21, '#3A8594', 800);
+    if (note) txt(note, x0 + cellW / 2, y0 + rowH - 30, 18, '#C0504D', 700);
+    return { x: x0 + cellW / 2, y: y0 + rowH - 110, x0, y0 };
+  };
+  g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, 100);
+  txt("YOU'VE CHANGED  ·  CAMEO CASTING FROM THE SERIES' FACES", 40, 62, 34, INK, 900, 'left');
+  txt('proposal: drawn with the kits as they are; NEW = to be drawn', W - 40, 62, 22, '#6B6B6B', 700, 'right');
+
+  // 1 old you: tired, sweat, phone glowing at 11 pm
+  let p = cell(0, '1', 'OLD YOU', 'hero · tired, phone glowing', 'NEW: sweat drops');
+  g.save(); g.fillStyle = 'rgba(255,236,150,0.55)'; g.beginPath(); g.ellipse(p.x + 40, p.y - 330, 70, 60, 0, 0, 7); g.fill(); g.restore();
+  POV.figure(g, 'hero', { x: p.x, y: p.y, scale: 0.62, shadow: SH, holding: 'phone_front', expr: 'tired' });
+  // 2 new you: calm, upright
+  p = cell(1, '2', 'NEW YOU', 'hero · calm, upright, no sweat');
+  POV.figure(g, 'hero', { x: p.x, y: p.y, scale: 0.62, shadow: SH, pose: 'stand', expr: 'serene' });
+  // 3 the asker
+  p = cell(2, '3', 'THE ASKER', 'friend (Seven Days) · phone to ear');
+  POV.figure(g, 'friend', { x: p.x, y: p.y, scale: 0.62, shadow: SH, holding: 'phone_ear', expr: 'sweet', mouth: 0.4 });
+  // 4 guilt relative
+  p = cell(3, '4', 'GUILT RELATIVE', 'fb_auntie3 (Firstborn) · dramatic', 'NEW: hand on chest');
+  POV.figure(g, 'fb_auntie3', { x: p.x, y: p.y, scale: 0.62, shadow: SH, pose: 'praise', expr: 'happy_cry', mouth: 0.6 });
+  // 5 the committee: three at a table
+  p = cell(4, '5', 'THE COMMITTEE', 'fb_mum · fb_uncle1 · fb_auntie', 'NEW: arms folded, at a table');
+  const tY = p.y - 120;
+  POV.figure(g, 'fb_uncle1', { x: p.x - 110, y: p.y, scale: 0.42, shadow: SH, expr: 'stern' });
+  POV.figure(g, 'fb_mum', { x: p.x, y: p.y, scale: 0.42, shadow: SH, expr: 'stern', pose: 'akimbo' });
+  POV.figure(g, 'fb_auntie', { x: p.x + 110, y: p.y, scale: 0.42, shadow: SH, expr: 'stern' });
+  g.fillStyle = '#B9774A'; g.strokeStyle = INK; g.lineWidth = 3.4; g.fillRect(p.x - 175, tY, 350, 22); g.strokeRect(p.x - 175, tY, 350, 22);
+  g.fillStyle = '#F6EFE2'; g.fillRect(p.x - 165, tY + 22, 330, 98); g.strokeRect(p.x - 165, tY + 22, 330, 98);
+  // 6 the ATM (placeholder drawing)
+  p = cell(5, '6', 'THE ATM', 'a cash machine, no face', 'NEW: the ATM prop');
+  { const ax = p.x - 110, ay = p.y - 400; g.fillStyle = '#5B6B78'; g.strokeStyle = INK; g.lineWidth = 4;
+    g.beginPath(); g.roundRect(ax, ay, 220, 400, 14); g.fill(); g.stroke();
+    g.fillStyle = '#1E2A33'; g.beginPath(); g.roundRect(ax + 30, ay + 40, 160, 110, 8); g.fill(); g.stroke();
+    txt('OUT OF', ax + 110, ay + 88, 24, '#FF6B5E', 900); txt('SERVICE', ax + 110, ay + 120, 24, '#FF6B5E', 900);
+    g.fillStyle = '#3F4B55'; g.fillRect(ax + 40, ay + 180, 140, 12); g.fillStyle = '#C9D3DA';
+    for (let i = 0; i < 9; i++) { g.fillRect(ax + 62 + (i % 3) * 34, ay + 215 + Math.floor(i / 3) * 30, 26, 20); }
+    g.fillStyle = '#2A343C'; g.fillRect(ax + 50, ay + 330, 120, 14); }
+  // 7 quick adjusters
+  p = cell(6, '7', 'QUICK ADJUSTERS', 'coworker · fb_cousin2');
+  POV.figure(g, 'coworker', { x: p.x - 80, y: p.y, scale: 0.5, shadow: SH, pose: 'thumbs_up', expr: 'happy' });
+  POV.figure(g, 'fb_cousin2', { x: p.x + 85, y: p.y, scale: 0.5, shadow: SH, pose: 'thumbs_up', expr: 'happy', facing: -1 });
+  // 8 sulkers
+  p = cell(7, '8', 'THE SULKERS', 'fb_uncle2 · back turned', 'NEW: back view, arms folded');
+  POV.figure(g, 'fb_uncle2', { x: p.x, y: p.y, scale: 0.62, shadow: SH, expr: 'rude', turn: 0.8, facing: -1 });
+  // 9 disappearers
+  p = cell(8, '9', 'THE DISAPPEARERS', 'fb_cousin1 fading, or last seen');
+  g.save(); g.globalAlpha = 0.35; POV.figure(g, 'fb_cousin1', { x: p.x, y: p.y, scale: 0.62, expr: 'neutral' }); g.restore();
+  // 10 the secret fourth group: silhouette in a doorway, a small nod
+  p = cell(9, '10', 'THE SECRET FOURTH', 'a doorway silhouette, a nod', 'NEW: silhouette in a doorway');
+  { const dx = p.x - 120, dy = p.y - 470; g.fillStyle = '#FFE9B8'; g.fillRect(dx, dy, 240, 470); g.strokeStyle = '#7A4B2A'; g.lineWidth = 14; g.strokeRect(dx, dy, 240, 470);
+    const oc = document.createElement('canvas'); oc.width = 400; oc.height = 600; const og = oc.getContext('2d'); og.lineCap = 'round'; og.lineJoin = 'round';
+    POV.figure(og, 'stranger', { x: 200, y: 580, scale: 0.55, nod: 0.5 });
+    og.globalCompositeOperation = 'source-in'; og.fillStyle = '#2B2622'; og.fillRect(0, 0, 400, 600);
+    g.drawImage(oc, p.x - 200, p.y - 580); }
+  window.FRAME_READY = true;
+});
+</script>

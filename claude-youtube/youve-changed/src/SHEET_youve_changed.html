@@ -1,0 +1,173 @@
+<!doctype html><meta charset="utf-8"><title>You've Changed · kit additions</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* YOU'VE CHANGED · CHARACTER KIT ADDITIONS (reference, not part of the video; labels allowed). 1920 x 7460. The last band borrows the Sets kit's bedroom (kit/sets.js) to show sit_up_bed and lie where they are used.
+   Every addition on the cast member who uses it: sweat and the slouch (Old You), arms folded (the committee, the sulker), hand on chest
+   (the guilt aunty), the back view, lying asleep and the Zs, silhouette and fade layers, and the small acting pieces.
+   Rendered with: node tools/shoot.js src/SHEET_youve_changed.html frames/SHEET_youve_changed.png 1920 7460 900 */
+window.addEventListener('load', async () => {
+  const W = 1920, H = 7460;
+  document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const INK = '#1c1c1c', SH = '#E6E1D8', F = '"Inter", "Helvetica Neue", Arial, sans-serif';
+  const label = (txt, x, y, sub) => { g.fillStyle = INK; g.font = `800 ${txt.length > 15 ? 21 : 25}px ${F}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(txt, x, y);
+    if (sub) { g.fillStyle = '#6B6B6B'; g.font = `600 18px ${F}`; g.fillText(sub, x, y + 24); } };
+  const band = (y0, h, col, title) => { g.fillStyle = col; g.fillRect(0, y0, W, h); g.fillStyle = 'rgba(28,28,28,0.55)'; g.font = `800 22px ${F}`; g.textAlign = 'left'; g.fillText(title, 28, y0 + 38); };
+  const fig = (who, o) => POV.figure(g, who, Object.assign({ scale: 0.5, shadow: SH }, o));
+  const rect = (x, y, w, h, fill, lw) => { g.fillStyle = fill; g.fillRect(x, y, w, h); g.lineWidth = lw || 3.4; g.strokeStyle = INK; g.strokeRect(x, y, w, h); };
+
+  // ---- band 1: Old You and New You
+  let y0 = 0, base = y0 + 560;
+  band(y0, 660, '#FFFFFF', "OLD YOU: pose 'slouch', expr 'tired', opts.sweat 0..1 (2-4 drops), phoneGlow   ·   NEW YOU: the stand, 'serene' or 'firm'");
+  [[0.25, 'sweat 0.25'], [0.6, 'sweat 0.6'], [1, 'sweat 1']].forEach(([s, l], i) => {
+    const x = 150 + i * 230;
+    g.save(); g.fillStyle = 'rgba(255,236,150,0.5)'; g.beginPath(); g.ellipse(x + 34, base - 250, 56, 50, 0, 0, 7); g.fill(); g.restore();
+    fig('hero', { x, y: base, pose: 'slouch', holding: 'phone_front', expr: 'tired', sweat: s, phoneGlow: 0.9 });
+    label('OLD YOU', x, base + 44, l + ', phone_front');
+  });
+  fig('hero', { x: 840, y: base, pose: 'slouch', expr: 'tired', sweat: 0.8 });
+  label('SLOUCH', 840, base + 44, "no prop, sweat 0.8");
+  [0, 0.3, 0.6].forEach((ph, i) => { const x = 1040 + i * 150; POV.figure(g, 'hero', { x, y: base - 230, scale: 0.36, pose: 'slouch', expr: 'tired_closed', sweat: 1, phase: ph, shadow: SH }); });
+  label('THE DRIP', 1190, base - 190, 'sweat 1, phase 0 / 0.3 / 0.6');
+  fig('hero', { x: 1540, y: base, pose: 'stand', expr: 'serene' });
+  label('NEW YOU', 1540, base + 44, "stand, 'serene'");
+  fig('hero', { x: 1770, y: base, pose: 'stand', expr: 'firm' });
+  label('NEW YOU', 1770, base + 44, "stand, 'firm'");
+
+  // ---- band 2: arms folded
+  y0 = 660; base = y0 + 580;
+  band(y0, 700, '#F4EFE6', "ARMS FOLDED: pose 'arms_folded', or arms:'folded' over sit / stand / walk");
+  // the committee seated behind a table
+  { const tx = 470, ty = base - 128;
+    [['fb_uncle1', -230], ['fb_mum', 0], ['fb_auntie', 230]].forEach(([who, dx]) => fig(who, { x: tx + dx, y: base, pose: 'sit', view: 'front', arms: 'folded', expr: 'stern', shadow: null, look: [0.2, 0.2] }));
+    rect(tx - 370, ty, 740, 26, '#B9774A'); rect(tx - 350, ty + 26, 700, 130, '#F6EFE2');
+    label('THE COMMITTEE', tx, base + 60, "pose 'sit', view 'front', arms 'folded'"); }
+  fig('fb_uncle2', { x: 1060, y: base, pose: 'arms_folded', expr: 'rude' });
+  label('THE SULKER', 1060, base + 44, "fb_uncle2, pose 'arms_folded'");
+  fig('fb_mum', { x: 1290, y: base, pose: 'arms_folded', expr: 'stern' });
+  label('MUM', 1290, base + 44, "arms_folded");
+  fig('hero', { x: 1500, y: base, pose: 'walk', phase: 0.15, arms: 'folded', expr: 'deadpan' });
+  label('WALKING', 1500, base + 44, "walk + arms 'folded'");
+  fig('friend', { x: 1730, y: base, pose: 'stand', arms: 'folded', expr: 'smug' });
+  label('FRIEND', 1730, base + 44, "stand + arms 'folded'");
+
+  // ---- band 3: the back view
+  y0 = 1360; base = y0 + 560;
+  band(y0, 1300, '#FFFFFF', "BACK VIEW: view:'back' (or turn: 1). Hair, wraps and caps from behind, the back of the clothes, no face");
+  const backs = [['fb_uncle2', { arms: 'folded' }, 'THE SULKER', "arms 'folded'"], ['hero', {}, 'HERO', ''], ['fb_mum', {}, 'FB_MUM', ''], ['fb_uncle1', {}, 'FB_UNCLE1', ''],
+    ['fb_auntie', {}, 'FB_AUNTIE', ''], ['friend', {}, 'FRIEND', ''], ['fb_uncle2', {}, 'FB_UNCLE2', 'arms down'], ['coworker', {}, 'COWORKER', '']];
+  backs.forEach(([who, o, l, sub], i) => { const x = 130 + i * 237; fig(who, Object.assign({ x, y: base, view: 'back' }, o)); label(l, x, base + 44, sub); });
+  base = y0 + 1180;
+  const backs2 = [['boss', {}, 'BOSS'], ['mum', {}, 'MUM (7 DAYS)'], ['stranger', {}, 'STRANGER'], ['fb_dad', {}, 'FB_DAD'], ['fb_cousin1', {}, 'FB_COUSIN1'], ['fb_cousin2', {}, 'FB_COUSIN2'], ['fb_auntie2', {}, 'FB_AUNTIE2'], ['fb_auntie3', {}, 'FB_AUNTIE3']];
+  backs2.forEach(([who, o, l], i) => { const x = 130 + i * 237; fig(who, Object.assign({ x, y: base, view: 'back' }, o)); label(l, x, base + 44, ''); });
+
+  // ---- band 4: hand on chest, and seated from behind, the hero in front of the committee
+  y0 = 2660; base = y0 + 580;
+  band(y0, 700, '#F4EFE6', "HAND ON CHEST: pose 'hand_chest' (expr 'wounded', mouth 'sob'), phase sways, opts.fling 0..1   ·   SEATED FROM BEHIND: pose 'sit', view 'back'");
+  [[0, "phase 0"], [0.25, "phase 0.25"], [0.75, "phase 0.75"]].forEach(([ph, l], i) => { const x = 160 + i * 250; fig('fb_auntie3', { x, y: base, pose: 'hand_chest', phase: ph, expr: 'wounded', scale: 0.56, mouth: i === 1 ? 0.6 : 0 }); label('GUILT AUNTY', x, base + 44, l); });
+  fig('hero', { x: 900, y: base, pose: 'hand_chest', fling: 0, expr: 'sweet' });
+  label('HAND ON HEART', 900, base + 44, "hero, fling 0");
+  { const tx = 1440, ty = base - 160;
+    [['fb_uncle1', -170], ['fb_mum', 0], ['fb_auntie', 170]].forEach(([who, dx]) => POV.figure(g, who, { x: tx + dx, y: base - 120, scale: 0.36, pose: 'sit', view: 'front', arms: 'folded', expr: 'stern', look: [0, 0.3] }));
+    rect(tx - 290, ty - 60, 580, 20, '#B9774A'); rect(tx - 275, ty - 40, 550, 80, '#F6EFE2');
+    rect(tx - 70, base - 92, 140, 14, '#A0643C'); rect(tx - 64, base - 78, 12, 78, '#A0643C'); rect(tx + 52, base - 78, 12, 78, '#A0643C');
+    fig('hero', { x: tx, y: base, pose: 'sit', view: 'back', seat: 170, shadow: null });
+    [-62, 50].forEach(dx => rect(tx + dx, base - 196, 12, 110, '#B97A4E')); rect(tx - 72, base - 206, 144, 20, '#B97A4E');   // the chair back, in front of him
+    label('THE HERO, FACING THEM', tx, base + 44, "pose 'sit', view 'back' (chair back drawn over)"); }
+
+  // ---- band 5: lying down
+  y0 = 3360; base = y0 + 470;
+  band(y0, 620, '#FFFFFF', "LYING: pose 'lie' (on the back) / 'lie_side' or side:true; hands:'head'; anchors head, pillow, pillowW, chest, bed, toes; POV.zzz(g, x, y, t)");
+  { // asleep in bed, the blanket to the chest
+    const bx = 330, by = base - 40;
+    rect(bx - 290, by, 580, 110, '#8E6B55'); rect(bx - 280, by - 10, 560, 26, '#F4EEE6');
+    const A = fig('hero', { x: bx - 30, y: by - 4, pose: 'lie', shadow: null, scale: 0.5 });
+    g.fillStyle = '#FFFFFF'; g.strokeStyle = INK; g.lineWidth = 3.4; g.beginPath(); g.ellipse(A.pillow[0], A.pillow[1], A.pillowW / 2, A.pillowW * 0.17, 0, 0, 7); g.fill(); g.stroke();
+    POV.figure(g, 'hero', { x: bx - 30, y: by - 4, pose: 'lie', shadow: null, scale: 0.5 });   // over the pillow
+    const cx = A.chest[0] + 6, tx = A.toes[0], ty = Math.min(A.toes[1], by - 60) - 14; g.fillStyle = '#5E8FB0'; g.beginPath(); g.moveTo(cx, by + 24); g.lineTo(cx, by - 62); g.bezierCurveTo(cx - 60, by - 92, tx + 90, by - 76, tx + 30, ty + 10); g.quadraticCurveTo(tx, ty - 6, tx - 40, ty + 14); g.quadraticCurveTo(bx - 292, by - 30, bx - 292, by - 4); g.lineTo(bx - 292, by + 24); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#4C7A99'; g.fillRect(cx - 34, by - 70, 34, 94); g.strokeRect(cx - 34, by - 70, 34, 94);
+    POV.zzz(g, A.head[0] + 50, A.head[1] - 60, 0.8, { s: 0.9 });
+    label('ASLEEP', bx, base + 110, "pose 'lie', blanket + pillow from the anchors, POV.zzz"); }
+  { const x = 950; g.strokeStyle = '#C79A62'; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 300, base + 2); g.lineTo(x + 300, base + 2); g.stroke();
+    fig('hero', { x, y: base, pose: 'lie', hands: 'head', shadow: null });
+    label('THE BEACH DREAM', x, base + 110, "pose 'lie', hands 'head' (expr 'serene')"); }
+  { const x = 1560; g.strokeStyle = '#C79A62'; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 300, base + 2); g.lineTo(x + 300, base + 2); g.stroke();
+    const A = fig('hero', { x, y: base, pose: 'lie_side', shadow: null });
+    POV.zzz(g, A.head[0] + 40, A.head[1] - 70, 1.6, { s: 0.8 });
+    label('ON HIS SIDE', x, base + 110, "pose 'lie_side'"); }
+
+  // ---- band 6: silhouette, fade
+  y0 = 3980; base = y0 + 600;
+  band(y0, 700, '#F4EFE6', "SILHOUETTE: opts.silhouette (a colour; silhouetteMix 0..1), the nod dips the head   ·   FADE: opts.alpha as one layer (vs globalAlpha)");
+  [[0, 'nod 0'], [0.9, 'nod 0.9 (dips)'], [0.9, 'silhouetteMix 0.5', 0.5]].forEach(([n, l, m], i) => {
+    const x = 170 + i * 280, dx = x - 115, dy = base - 470;
+    g.fillStyle = '#FFE9B8'; g.fillRect(dx, dy, 230, 470); g.strokeStyle = '#7A4B2A'; g.lineWidth = 14; g.strokeRect(dx, dy, 230, 470);
+    POV.figure(g, 'stranger', { x, y: base - 6, scale: 0.52, nod: n, silhouette: '#2B2622', silhouetteMix: m == null ? 1 : m, shadow: 'rgba(120,70,30,0.25)' });
+    label('THE SECRET FOURTH', x, base + 44, l);
+  });
+  [[1, 'alpha 1'], [0.6, 'alpha 0.6'], [0.3, 'alpha 0.3']].forEach(([a, l], i) => { const x = 1010 + i * 210; fig('fb_cousin1', { x, y: base, alpha: a, expr: 'neutral' }); label('DISAPPEARING', x, base + 44, l); });
+  { const x = 1700; g.save(); g.globalAlpha = 0.45; fig('fb_cousin1', { x, y: base, expr: 'neutral' }); g.restore(); fig('fb_cousin1', { x: x + 120, y: base, alpha: 0.45, expr: 'neutral', scale: 0.5 });
+    label('globalAlpha vs alpha', x + 60, base + 44, 'left: overlaps show; right: one layer'); }
+
+  // ---- band 7 and 8: small acting pieces
+  y0 = 4680; base = y0 + 600;
+  band(y0, 720, '#FFFFFF', "SMALL ACTING: nod, money_out, apron, zip_mouth, glasses_clipboard, carry_pile, head_scratch, explain, polite_no");
+  const acts = [
+    ['coworker', { nod: 0, expr: 'happy' }, 'NOD 0', 'coworker'], ['coworker', { nod: 0.7, expr: 'happy', dip: 0.7 }, 'NOD 0.7', 'nod + dip 0.7'],
+    ['hero', { holding: 'money_out', expr: 'tired', sweat: 0.5 }, 'MONEY OUT', "holding 'money_out'"], ['hero', { holding: 'apron', expr: 'tired_closed', sweat: 0.4 }, 'APRON', "holding 'apron'"],
+    ['hero', { pose: 'zip_mouth', phase: 0.55 }, 'ZIP MOUTH', "phase 0.55"], ['fb_uncle1', { holding: 'glasses_clipboard', expr: 'worried' }, 'COUNSELLOR', "glasses_clipboard"],
+    ['fb_cousin2', { pose: 'head_scratch', marks: true }, 'HEAD SCRATCH', "fb_cousin2"], ['hero', { pose: 'explain', mouth: 0.4 }, 'EXPLAIN', "open palm"], ['hero', { pose: 'polite_no' }, 'POLITE NO', "palm out, small smile"],
+  ];
+  acts.forEach(([who, o, l, sub], i) => { const x = 110 + i * 212; fig(who, Object.assign({ x, y: base }, o)); label(l, x, base + 44, sub); });
+  // ---- band 8: more acting: the pile, the counsellors, the zip, the sulker walking off
+  y0 = 5400; base = y0 + 690;
+  band(y0, 780, '#F4EFE6', "MORE: carry_pile (default boxes or opts.pile(g, x, y, w)), glasses_clipboard at the table, zip_mouth phase 0 / 0.5 / 1, back + walk + arms folded");
+  fig('hero', { x: 150, y: base, pose: 'carry_pile', phase: 0.2, sweat: 0.9 });
+  label('UNDER THE PILE', 150, base + 44, 'default boxes');
+  fig('hero', { x: 400, y: base, pose: 'carry_pile', phase: 0.7, pile: (gg, x, y, w) => {   // a custom pile: a sofa, a box, a phone
+    gg.save(); gg.lineJoin = 'round'; gg.lineWidth = 2.6; gg.strokeStyle = INK;
+    gg.fillStyle = POV.C.sofa; gg.beginPath(); gg.roundRect(x - w * 0.62, y - w * 0.36, w * 1.24, w * 0.36, 10); gg.fill(); gg.stroke();
+    gg.fillStyle = POV.C.sofaMid; gg.beginPath(); gg.roundRect(x - w * 0.55, y - w * 0.62, w * 1.1, w * 0.28, 10); gg.fill(); gg.stroke(); gg.restore();
+    POV.box(gg, x + 6, y - w * 0.86, { s: w / 300 }); POV.phone(gg, x - 8, y - w * 1.3, { s: w / 240, a: 0.3 }); } });
+  label('UNDER THE PILE', 400, base + 44, 'opts.pile callback');
+  { const tx = 900, ty = base - 128;
+    [['fb_uncle1', -230], ['fb_mum', 0], ['fb_auntie', 230]].forEach(([who, dx], i) => fig(who, { x: tx + dx, y: base, pose: 'sit', view: 'front', holding: 'glasses_clipboard', expr: i === 1 ? 'worried' : 'stern', shadow: null }));
+    rect(tx - 370, ty, 740, 26, '#B9774A'); rect(tx - 350, ty + 26, 700, 130, '#F6EFE2');
+    label('EVERYONE IS A COUNSELLOR', tx, base + 60, "pose 'sit' + holding 'glasses_clipboard'"); }
+  [0, 0.5, 1].forEach((ph, i) => { const x = 1400 + i * 150; POV.figure(g, 'hero', { x, y: base - 260, scale: 0.36, pose: 'zip_mouth', phase: ph, shadow: SH }); });
+  label('ZIP MOUTH', 1550, base - 220, 'phase 0 / 0.5 / 1');
+  fig('fb_uncle2', { x: 1800, y: base, view: 'back', pose: 'walk', phase: 0.3, arms: 'folded' });
+  label('WALKING OFF', 1800, base + 44, 'back + walk + folded');
+
+  // ---- band 9: skirts and wrappers from behind, standing, walking, seated
+  y0 = 6180; base = y0 + 520;
+  band(y0, 640, '#FFFFFF', "SKIRTS FROM BEHIND (turn: 1): stand / walk / sit for each   ·   SIT UP BED out of bed: pose 'sit_up_bed'");
+  ['fb_mum', 'fb_auntie', 'fb_auntie3', 'fb_cousin2', 'mum'].forEach((who, i) => {
+    [{}, { pose: 'walk', phase: 0.25 }, { pose: 'sit', seat: 200 }].forEach((o, j) => POV.figure(g, who, Object.assign({ x: 70 + i * 300 + j * 92, y: base, scale: 0.34, turn: 1, shadow: SH }, o)));
+    label(who.toUpperCase(), 162 + i * 300, base + 44, '');
+  });
+  fig('hero', { x: 1560, y: base, pose: 'sit_up_bed', expr: 'surprised', scale: 0.46, shadow: null });
+  fig('fb_mum', { x: 1720, y: base, pose: 'sit_up_bed', expr: 'neutral', scale: 0.4, shadow: null });
+  label('SIT UP BED', 1700, base + 44, 'hero, fb_mum (the skirt drapes to the ankles)');
+
+  // ---- band 10: in the Sets kit's bedroom (half size): sitting up to answer at 11 pm; asleep, 'lately, I sleep'
+  y0 = 6820;
+  band(y0, 640, '#2A2633', '');
+  g.fillStyle = 'rgba(255,255,255,0.8)'; g.font = `800 22px ${F}`; g.textAlign = 'left'; g.fillText("IN THE BEDROOM (kit/sets.js): pose 'sit_up_bed' at anchors.sitUp + bedroomFront {sitUp: true}   ·   pose 'lie' at anchors.lie + bedroomFront, POV.zzz", 28, y0 + 38);
+  if (typeof SETS !== 'undefined' && SETS.bedroom) {
+    if (SETS.ready) await SETS.ready();
+    const tint = '#B9B4D6';
+    [[0, 'up'], [960, 'lie']].forEach(([dx, mode]) => {
+      g.save(); g.translate(dx, y0 + 70); g.scale(0.5, 0.5); g.beginPath(); g.rect(0, 0, 1920, 1080); g.clip();
+      const o = { tod: 'night', clock: mode === 'up' ? '11:00' : '2:00', t: 0.3, phone: mode === 'up' ? false : 'down' }, A = SETS.bedroom(g, o).anchors;
+      if (mode === 'up') POV.figure(g, 'hero', { x: A.sitUp.x, y: A.sitUp.y, scale: A.sitUp.s, facing: 1, pose: 'sit_up_bed', holding: 'phone_ear', expr: 'surprised', sweat: 0.7, phoneGlow: 0.8, tint });
+      else POV.figure(g, 'hero', { x: A.lie.x, y: A.lie.y, scale: A.lie.s, facing: A.lie.facing, pose: 'lie', shadow: false, tint });
+      SETS.bedroomFront(g, Object.assign({ duvet: 1, sitUp: mode === 'up' }, o));
+      if (mode === 'lie') POV.zzz(g, A.pillow.x + 40, A.pillow.y - 120, 0.9, { s: 1.1, dir: 1 });
+      g.restore();
+    });
+  }
+  window.FRAME_READY = true;
+});
+</script>

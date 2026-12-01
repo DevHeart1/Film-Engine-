@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><title>SETS · You've Changed · Cards</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* YOU'VE CHANGED · Sets kit test page: the cards this video adds, SETS.<card>(g, x, y, scale, o), over the plain ground.
+   ?p=1..12 picks the page: node tools/shoot.js 'src/SETS_youve_cards.html?p=N' frames/SET_youve_cardsN.png 1920 1080 300
+   1 stageMeter, featurePopup, translateCard · 2 memorySearch, memo · 3 vibesMeter · 4 groupsBoard · 5 subscription, permission
+   6 oldDeal (tearing), updateWindow · 7 stepCard x3 · 8 apologyScroll, invitation · 9 volumeMeter, loading, calendar
+   10 noLadder, counter, apologyScroll crumpled · 11 commentJar (with a sample comment), boundaryLine
+   12 memo and invitation at scale 0.45/0.4: top at their minimum, bottom with o.prop (no growth); updateWindow with o.tryRestart. Cards drawn small grow so titles stay >= 64 px and lines >= 48 px on screen.
+   Query: ?o={...} merged into every card · &anchors=1 mark the anchors a card returns · &bench=1 time 48 frames */
+function draw(g, o, q) {
+  const p = +(q.get('p') || 1), O = (x) => Object.assign({ time: 0.6 }, x, o, { t: x.t });
+  SETS.plain(g, { color: p === 4 ? '#E9C9A5' : undefined });
+  const mark = (pts) => { if (!q.get('anchors')) return; for (const k in pts) { const a = pts[k]; g.save(); g.fillStyle = '#E5534B'; g.beginPath(); g.arc(a.x, a.y, 9, 0, 6.283); g.fill(); g.font = '700 24px sans-serif'; g.fillStyle = '#1c1c1c'; g.fillText(k, a.x + 12, a.y - 8); g.restore(); } };
+  if (p === 1) { SETS.stageMeter(g, 960, 170, 1, O({ lit: 2.5 })); SETS.featurePopup(g, 470, 680, 0.84, O({ t: 0.7 })); SETS.translateCard(g, 1420, 680, 0.76, O({})); }
+  if (p === 2) { SETS.memorySearch(g, 560, 540, 1, O({ t: 0.9 })); SETS.memo(g, 1430, 560, 0.7, O({ state: 'unsent' })); }
+  if (p === 3) { SETS.vibesMeter(g, 960, 540, 1, O({ t: 1 })); }
+  if (p === 4) { const r = SETS.groupsBoard(g, 960, 540, 1, O({ lit: 2 })); mark(r.anchors);
+    if (q.get('fig') !== '0') { const A = r.anchors; const f = (who, a, dx, extra) => { g.save(); try { POV.figure(g, who, Object.assign({ x: a.x + dx, y: a.y, scale: a.s }, extra)); } catch (e) {} g.restore(); };
+      f('coworker', A.zone1, -70, { pose: 'thumbs_up', expr: 'happy' }); f('fb_cousin2', A.zone1, 80, { pose: 'thumbs_up', expr: 'happy', facing: -1 }); f('fb_uncle2', A.zone2, 0, { expr: 'rude' });
+      g.save(); g.globalAlpha = 0.35; f('fb_cousin1', A.zone3, 0, {}); g.restore(); SETS.silhouette(g, (sg) => POV.figure(sg, 'stranger', { x: A.zone4.x, y: A.zone4.y, scale: A.zone4.s, shadow: false }), '#2B2622'); } }
+  if (p === 5) { SETS.subscription(g, 520, 540, 0.8, O({ t: 1 })); SETS.permission(g, 1430, 540, 0.8, O({ t: 1 })); }
+  if (p === 6) { SETS.oldDeal(g, 430, 560, 0.8, O({ t: 0.45 })); SETS.updateWindow(g, 1370, 540, 0.86, O({ t: 1 })); }
+  if (p === 7) { [1, 2, 3].forEach((n, i) => SETS.stepCard(g, 400 + i * 560, 540, 0.85, O({ n, lit: n === 2 ? 1 : 0, dim: n === 3 ? 0.6 : 0 }))); }
+  if (p === 8) { SETS.apologyScroll(g, 420, 50, 0.75, O({ t: 0.5 })); SETS.invitation(g, 1380, 420, 0.7, O({})); }
+  if (p === 9) { SETS.volumeMeter(g, 520, 290, 0.6, O({ level: 0.75 })); SETS.loading(g, 560, 820, 0.8, O({})); SETS.calendar(g, 1460, 520, 0.85, O({ t: 0.6, label: '2 WEEKS LATER' })); }
+  if (p === 10) { const r = SETS.noLadder(g, 560, 540, 0.95, O({})); mark(Object.assign({}, r.slots)); SETS.counter(g, 1400, 300, 0.75, O({ n: 16.5 })); SETS.apologyScroll(g, 1400, 560, 0.8, O({ t: 1, crumple: 0.9 })); }
+  if (p === 11) { SETS.commentJar(g, 960, 470, 0.8, O({ n: 7.4, comment: 'My aunty said I changed because I bought a blender', name: 'viewer' })); SETS.boundaryLine(g, 960, 1000, 1, O({ t: 0.7 })); }
+  if (p === 12) { SETS.memo(g, 330, 300, 0.45, O({})); SETS.memo(g, 330, 800, 0.45, O({ prop: true })); SETS.invitation(g, 960, 300, 0.4, O({})); SETS.invitation(g, 960, 800, 0.4, O({ prop: true }));
+    SETS.updateWindow(g, 1500, 540, 0.5, O({ t: 1, tryRestart: 0.15, prop: true })); }
+  return null;
+}
+window.addEventListener('load', async () => {
+  const q = new URLSearchParams(location.search);
+  const g = POV.stage('#000'); await SETS.ready();
+  const o = Object.assign({ t: 0.3 }, JSON.parse(q.get('o') || '{}'));
+  if (q.get('bench')) {
+    const t0 = performance.now(); draw(g, o, q); const first = performance.now() - t0; const ms = [];
+    for (let i = 0; i < 48; i++) { g.setTransform(1, 0, 0, 1, 0, 0); const a = performance.now(); draw(g, Object.assign({}, o, { t: i / 24 }), q); g.getImageData(0, 0, 1, 1); ms.push(performance.now() - a); }
+    g.getImageData(0, 0, 1, 1);
+    window.BENCH = { first: +first.toFixed(1), mean: +(ms.reduce((s, v) => s + v, 0) / ms.length).toFixed(2), max: +Math.max(...ms).toFixed(2) };
+    window.FRAME_READY = true; return;
+  }
+  const S = draw(g, o, q);
+  if (S && S.anchors && q.get('anchors')) for (const k in S.anchors) { const a = S.anchors[k]; g.save(); g.fillStyle = '#E5534B'; g.beginPath(); g.arc(a.x, a.y, 8, 0, 6.283); g.fill(); g.font = '700 22px sans-serif'; g.fillStyle = '#1c1c1c'; g.fillText(k, a.x + 12, a.y - 6); g.restore(); }
+  window.FRAME_READY = true;
+});
+</script>

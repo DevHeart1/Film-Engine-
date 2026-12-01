@@ -1,0 +1,322 @@
+<!doctype html><meta charset="utf-8"><title>You've Changed thumbnails</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* YOU'VE CHANGED · YouTube thumbnails (Test & Compare), drawn as illustrated posters with the production's kits, in the idiom of
+   the series' earlier posters (firstborn/src/THUMB_youtube.html). One idea each, 2 to 4 words in heavy outlined type at the top,
+   nothing important in the bottom-right corner (the timestamp). Drawn at 1920x1080, delivered 1280x720. Concepts: publish/titles.md.
+     ?v=a  THE ATM WENT OFFLINE  the cash machine's screen a red OUT OF SERVICE, New You leaning beside it, calm, arms folded, his
+                                 phone face-down on the shelf; the family queue slumping toward it: the asker still holding his
+                                 phone up, the guilt aunty swooning with a hand on her chest, the committee uncle with his arms folded.
+                                                                     (pairs with title 1, "You Said No Once. Now Everyone Says...")
+     ?v=b  YOU'VE CHANGED.       New You in the middle, a hand politely raised, blinking at the camera, as the cameos crowd in
+                                 pointing, each with a speech bubble; behind them the four-step meter, VERDICT lit and flashing red.
+                                                                     (pairs with title 2, "The 4 Stages After You Say No...")
+     ?v=c  UPDATE INSTALLED      New You standing tall, eyes closed, content, an update window over his shoulder (full bar, a tick,
+                                 a greyed RESTART with a lock), Old You's pile tumbling away behind him, two cameos gasping.
+                                                                     (pairs with title 3, "What 'You've Changed' Really Means")
+   node tools/shoot.js "src/THUMB_youtube.html?v=a" thumbs/thumb_a.png 1280 720 1500, then JPG (quality 92) and delete the PNG.
+   ?guide=1 marks the timestamp corner. The other query numbers are the layout knobs used while composing; their defaults are the
+   delivered posters. Drawn here, not in the kits: the poster ATM cabinet, the face-down phone, the speech bubbles, the pile (sofa,
+   phones, bills, the "small problem" box). The cast, the ATM screen, the stage meter and the update window come live from the kits:
+   re-render after a change to them. Contact sheet: thumbs/SHEET_thumbs.jpg. */
+window.addEventListener('load', async () => {
+  const Q = new URLSearchParams(location.search);
+  const v = (Q.get('v') || 'a').toLowerCase();
+  if (SETS.ready) await SETS.ready();
+  const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
+  const C = POV.C, INK = POV.C.ink;
+  const work = document.createElement('canvas'); work.width = W; work.height = H;
+  const g = work.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const dryC = document.createElement('canvas'); dryC.width = W; dryC.height = H; const dry = dryC.getContext('2d');
+  const FLW = 7.6;                                       // figure outline at 1920 (the posters' heavier line)
+  const P = k => Q.get(k) != null ? +Q.get(k) : null;
+  const D = (k, d) => { const x = P(k); return x == null ? d : x; };
+
+  // ------------------------------------------------------------------ helpers
+  const rr = (x, y, w, h, r) => { const p = new Path2D(); p.roundRect(x, y, w, h, r); return p; };
+  const circ = (x, y, r) => { const p = new Path2D(); p.arc(x, y, r, 0, TAU); return p; };
+  const ellp = (x, y, rx, ry, a) => { const p = new Path2D(); p.ellipse(x, y, rx, ry, a || 0, 0, TAU); return p; };
+  const poly = (pts, close) => { const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (close !== false) p.closePath(); return p; };
+  const fs = (p, fill, lw, ink) => { if (fill) { g.fillStyle = fill; g.fill(p); } if (lw) { g.lineWidth = lw; g.strokeStyle = ink || INK; g.stroke(p); } };
+  const line = (pts, lw, col) => { const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); g.lineWidth = lw; g.strokeStyle = col || INK; g.stroke(p); };
+  const rgba = POV.rgba, mix = POV.mix;
+  function shade(p, fill, sh, shP, lw) { fs(p, fill); if (sh) { g.save(); g.clip(p); fs(shP, sh); g.restore(); } if (lw) fs(p, null, lw); }
+  function txt(s, x, y, size, col, o) { o = o || {}; g.save(); g.font = SETS.font(o.weight || 1000, size); g.fillStyle = col; g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; g.translate(x, y); if (o.rot) g.rotate(o.rot); g.fillText(s, 0, 0); g.restore(); }
+
+  function burst(cx, cy, c1, c2, n, rot) {
+    g.fillStyle = c1; g.fillRect(0, 0, W, H);
+    g.fillStyle = c2; const R = 3200, st = TAU / n;
+    for (let i = 0; i < n; i++) { const a = (rot || 0) + i * st; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.lineTo(cx + Math.cos(a + st / 2) * R, cy + Math.sin(a + st / 2) * R); g.closePath(); g.fill(); }
+  }
+  function glow(cx, cy, r, col, a) { const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, rgba(col, a)); gr.addColorStop(1, rgba(col, 0)); g.fillStyle = gr; g.fillRect(cx - r, cy - r, 2 * r, 2 * r); }
+  function vignette(col, a) { const gr = g.createRadialGradient(W / 2, H * 0.48, H * 0.42, W / 2, H * 0.5, H * 1.05); gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(1, rgba(col, a)); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+
+  // heavy hook type: the production's Nunito at its heaviest, a thick ink outline and a flat ink drop
+  function hookFont(size) { g.font = SETS.font(1000, size); if ('letterSpacing' in g) g.letterSpacing = Math.round(size * 0.015) + 'px'; }
+  function measure(str, size) { g.save(); hookFont(size); const w = g.measureText(str).width; g.restore(); return w; }
+  function hook(str, x, y, size, fill, o) {
+    o = o || {};
+    g.save(); g.translate(x, y); g.rotate(o.rot || 0); hookFont(size);
+    g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+    const lw = size * (o.stroke || 0.21), d = size * 0.085;
+    g.lineWidth = lw; g.strokeStyle = g.fillStyle = o.drop || 'rgba(50,20,10,0.5)'; g.strokeText(str, d * 0.25, d); g.fillText(str, d * 0.25, d);
+    g.strokeStyle = INK; g.strokeText(str, 0, 0);
+    g.fillStyle = fill; g.fillText(str, 0, 0);
+    g.restore();
+  }
+  function hookLine(parts, cx, y, size, o) {
+    const ws = parts.map(p => measure(p[0], size)), tw = ws.reduce((a, b) => a + b, 0);
+    let x = cx - tw / 2; parts.forEach((p, i) => { hook(p[0], x, y, size, p[1], o); x += ws[i]; });
+    return { x0: cx - tw / 2, x1: cx + tw / 2 };
+  }
+  function ticks(cx, cy, list, lw) { list.forEach(([a, r0, r1]) => line([[cx + Math.cos(a) * r0, cy + Math.sin(a) * r0], [cx + Math.cos(a) * r1, cy + Math.sin(a) * r1]], lw)); }
+  function sweat(x, y, r, a) {
+    g.save(); g.translate(x, y); g.rotate(a || 0);
+    const p = new Path2D(); p.moveTo(0, -r * 1.9); p.bezierCurveTo(r * 0.5, -r * 0.9, r * 1.05, -r * 0.3, r, r * 0.25); p.arc(0, r * 0.25, r, 0, PI); p.bezierCurveTo(-r * 1.05, -r * 0.3, -r * 0.5, -r * 0.9, 0, -r * 1.9); p.closePath();
+    fs(p, C.sweat, Math.max(3, r * 0.2)); g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.ellipse(-r * 0.35, -r * 0.05, r * 0.2, r * 0.34, 0.3, 0, TAU); g.fill();
+    g.restore();
+  }
+  function sparkle(x, y, r, col) {
+    const p = new Path2D(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU - PI / 2, q = i % 2 ? r * 0.32 : r; p.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } p.closePath();
+    fs(p, col || '#FFFFFF', Math.max(3, r * 0.14));
+  }
+  // a figure's IK target: world point -> body space (origin at the pelvis, 330 px * scale above the feet; mirrored when facing -1)
+  const ikW = (fx, fy, s, f, wx, wy) => [(wx - fx) * (f || 1) / s, (wy - (fy - 330 * s)) / s];
+  // a speech bubble: rounded body centred on (x, y), a tail pointing at (tx, ty), a glyph or word inside
+  function bubble(x, y, w, h, tx, ty, label, o) {
+    o = o || {}; const lw = o.lw || 8, r = Math.min(h / 2, o.r || 40);
+    const dx = tx - x, dy = ty - y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux, bw = Math.min(w, h) * 0.2;
+    const b0 = [x + ux * Math.min(w, h) * 0.3 + nx * bw, y + uy * Math.min(w, h) * 0.3 + ny * bw], b1 = [x + ux * Math.min(w, h) * 0.3 - nx * bw, y + uy * Math.min(w, h) * 0.3 - ny * bw];
+    g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.translate(-x, -y);
+    const body = rr(x - w / 2, y - h / 2, w, h, r), tail = poly([b0, [tx, ty], b1]);
+    g.save(); g.translate(6, 9); fs(body, 'rgba(40,30,60,0.22)'); fs(tail, 'rgba(40,30,60,0.22)'); g.restore();
+    fs(tail, o.fill || '#FFFFFF', lw); fs(body, o.fill || '#FFFFFF', lw); fs(tail, o.fill || '#FFFFFF');
+    if (label) txt(label, x, y + (o.dy || 4), o.size || h * 0.62, o.col || INK, { weight: 1000 });
+    g.restore();
+  }
+
+  // ================================================================== A · THE ATM WENT OFFLINE
+  function drawA() {
+    const AX = D('ax', 1490), AW = D('aw', 590), AT = D('at', 120);       // the ATM: centre x, width, top
+    burst(AX, D('by', 420), '#F4B13C', '#F7C35A', 28, 0.05);
+    glow(AX, 420, 900, '#FFF4D6', 0.5);
+    vignette('#8A4A10', 0.3);
+    const scr = atmCabinet(AX, AT, AW);
+
+    // the queue, slumping toward the machine (drawn back to front): the committee uncle, the guilt aunty, the asker
+    const QS = D('qs', 1.08), QY = D('qy', 1360);
+    const ux = D('ux', 470), kx = D('kx', 215), fx = D('fx', 740);
+    POV.figure(g, 'fb_uncle1', { x: ux, y: QY, scale: QS * 1.02, facing: 1, pose: 'stand', arms: 'folded', lw: FLW, look: [0.6, 0.1], turn: 0.15,
+      expr: { brows: { lift: -0.01, tilt: -0.06, arch: 0.06, thick: 1.3 }, eyes: { lid: 0.4, lidTilt: -0.04, pupil: 1 }, mouth: { k: 'frown', w: 0.15, c: 0.06 } } });
+    // the guilt aunty, swooning back with a hand on her chest
+    g.save(); g.translate(kx, QY - 40); g.rotate(D('kr', -0.09));
+    POV.figure(g, 'fb_auntie3', { x: 0, y: 0, scale: QS, facing: 1, pose: 'hand_chest', fling: 1, phase: 0.75, expr: 'wounded', lw: FLW, look: [0.2, -0.5] });
+    g.restore();
+    // the asker, first in line, still holding his phone up to the machine
+    const fy = QY + 10, fs1 = QS * 1.0;
+    POV.figure(g, 'friend', { x: fx, y: fy, scale: fs1, facing: 1, pose: 'stand', lw: FLW, look: [0.9, -0.3], turn: 0.2,
+      expr: { brows: { lift: 0.12, tilt: 0.24, arch: 0.08 }, eyes: { r: 1.12, pupil: 1.35, gloss: 1, pool: 1 }, mouth: { k: 'frown', w: 0.14, c: 0.05 } },
+      override: { armR: { ik: ikW(fx, fy, fs1, 1, fx + D('phx', 120), D('phy', 430)), bend: 1, ul: 1, fl: 1, hand: 'hold', flip: 1, hrot: D('phr', -0.6) },
+        prop: { k: 'phone', hand: 'R', along: D('pha', 34), off: [0, 0], a: D('ppa', 0.25), s: 1.2, screen: 1, over: true } } });
+
+    // New You, leaning on the machine's left side, arms folded, calm
+    const HS = D('hs', 1.4), HX = D('hx', AX - AW / 2 - 175), HY = D('hy', 1480), HR = D('hr', 0.06);
+    g.save(); g.translate(HX, HY); g.rotate(HR);
+    const hero = POV.figure(g, 'hero', { x: 0, y: 0, scale: HS, facing: -1, pose: 'stand', arms: 'folded', lw: FLW, look: [D('lx', -0.15), D('ly', 0.05)],
+      expr: Q.get('he') || { brows: { lift: 0.06, tilt: 0.04, arch: 0.3 }, eyes: { lid: D('el', 0.1), lidTilt: 0.04, pupil: 1 }, mouth: { k: 'smile', w: 0.27, c: 0.12 } } });
+    g.restore();
+    // his phone, face-down on the shelf, on silent
+    phoneDown(AX - AW / 2 + 120, AT + D('shy', 640));
+
+    // title, top-left in two lines
+    const ts = D('ts', 140);
+    hook('THE ATM', 60, 40 + ts * 0.86, ts, '#FFFFFF', { rot: -0.03 });
+    hook('WENT', 70, 40 + ts * 1.9, ts, '#FFFFFF', { rot: -0.03 });
+    hook('OFFLINE', 70 + measure('WENT ', ts), 40 + ts * 1.9 - measure('WENT ', ts) * 0.03, ts, '#FF5E52', { rot: -0.03 });
+  }
+  // the cash machine set in its niche: a hood with a light strip, a big screen (the kit's OUT OF SERVICE), side keys, slots, keypad
+  function atmCabinet(cx, top, w) {
+    const lw = FLW, x0 = cx - w / 2, cab = '#5B6B78', cabSh = '#4C5A66', cabLt = '#6E7E8B', bezel = '#3F4B55', key = '#D9E0E5';
+    // the stone surround
+    shade(rr(x0 - 50, top - 40, w + 100, H + 100, 34), '#E2B677', '#CC9E62', rr(x0 + w + 10, top - 40, 60, H + 100, 0), lw);
+    shade(rr(x0 - 16, top - 8, w + 32, H + 60, 20), '#3A434B', '#2E363D', rr(x0 - 16, top - 8, 30, H, 0), lw * 0.7);
+    shade(rr(x0, top, w, H + 40, 14), cab, cabSh, rr(x0 + w - 70, top, 70, H + 40, 0), lw);
+    // hood with a red-lit strip
+    shade(rr(x0, top, w, 80, [14, 14, 0, 0]), cabLt, cab, rr(x0, top + 58, w, 22, 0), lw * 0.8);
+    fs(rr(x0 + 40, top + 26, w - 80, 18, 9), '#FF8A7E', lw * 0.5); glow(cx, top + 35, 260, '#FF6B5E', 0.35);
+    // screen bezel and the screen
+    const sw = w - 90, sh = Math.round(sw * 236 / 384), sx = cx, sy = top + 130 + sh / 2;
+    glow(sx, sy, sw * 0.9, '#FF6B5E', 0.35);
+    shade(rr(sx - sw / 2 - 26, sy - sh / 2 - 26, sw + 52, sh + 52, 18), bezel, '#353F48', rr(sx - sw / 2 - 26, sy + sh / 2, sw + 52, 26, 0), lw * 0.8);
+    SETS.atmScreen(g, sx, sy, sw, sh, { screen: 'out', t: 0 });
+    g.lineWidth = lw * 0.8; g.strokeStyle = INK; g.strokeRect(sx - sw / 2, sy - sh / 2, sw, sh);
+    for (const bx of [x0 + 14, x0 + w - 14]) for (let i = 0; i < 3; i++) fs(rr(bx - 11, sy - sh * 0.32 + i * sh * 0.26, 22, 40, 7), key, lw * 0.5);
+    // slots
+    const ly = sy + sh / 2 + 56;
+    fs(rr(x0 + 50, ly, 170, 44, 10), cabLt, lw * 0.6); fs(rr(x0 + 70, ly + 16, 130, 10, 5), '#1E262C');
+    fs(rr(x0 + w - 220, ly, 170, 44, 10), cabLt, lw * 0.6); fs(rr(x0 + w - 202, ly + 16, 134, 12, 6), '#1E262C');
+    fs(circ(x0 + w - 242, ly + 22, 9), '#E5534B', lw * 0.4);
+    // keypad shelf
+    const ky = ly + 80;
+    shade(poly([[x0 + 30, ky], [x0 + w - 30, ky], [x0 + w - 6, ky + 110], [x0 + 6, ky + 110]]), cabLt, cab, rr(x0, ky + 92, w, 20, 0), lw * 0.7);
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) fs(rr(cx - 100 + c * 62 - (r - 1.5) * 4, ky + 12 + r * 23, 50, 16, 4), key, 2.4);
+    [['#E5534B', 0], ['#F4BF54', 1], ['#77CC81', 2]].forEach(([col, i]) => fs(rr(cx + 120, ky + 14 + i * 30, 76, 20, 5), col, 2.4));
+    // cash slot (empty)
+    fs(rr(cx - 170, ky + 150, 340, 46, 12), cabSh, lw * 0.6); fs(rr(cx - 150, ky + 166, 300, 14, 7), '#1E262C');
+    return { sx, sy, sw, sh, ky };
+  }
+  // a phone lying face-down: the dark back with a camera bump; a small badge over it, a bell struck through (on silent)
+  function phoneDown(x, y) {
+    g.save(); g.translate(x, y); g.rotate(-0.06);
+    fs(rr(-70, -20, 140, 34, 11), '#2E3038', 6); fs(rr(-46, -17, 38, 11, 4), '#4A4D57');
+    g.restore();
+    const bx = x + D('bdx', 10), by = y + D('bdy', -92), r = 44;
+    g.save(); g.translate(5, 7); fs(circ(bx, by, r), 'rgba(40,20,10,0.25)'); g.restore();
+    fs(circ(bx, by, r), '#FFFFFF', 6);
+    const b = new Path2D(); b.moveTo(bx - 20, by + 12); b.quadraticCurveTo(bx - 16, by + 6, bx - 16, by - 4); b.quadraticCurveTo(bx - 16, by - 24, bx, by - 24); b.quadraticCurveTo(bx + 16, by - 24, bx + 16, by - 4); b.quadraticCurveTo(bx + 16, by + 6, bx + 20, by + 12); b.closePath();
+    fs(b, '#F4BF54', 4.5); fs(circ(bx, by + 18, 6), '#F4BF54', 4);
+    line([[bx - 24, by + 22], [bx + 24, by - 26]], 11, INK); line([[bx - 24, by + 22], [bx + 24, by - 26]], 5, '#E5534B');
+  }
+
+  // ================================================================== B · YOU'VE CHANGED.
+  function drawB() {
+    burst(960, D('by', 560), '#86C5E0', '#9DD3EA', 30, 0.03);
+    glow(960, 560, 820, '#F4FCFF', 0.55);
+    vignette('#2A6A85', 0.32);
+    // the four-step meter, VERDICT lit and flashing red
+    const ms = D('ms', 0.56);
+    SETS.stageMeter(g, D('mx', 960), D('my', 312), ms, { lit: 4, flash: 1, time: 0.11, prop: true, minText: 0 });
+
+    // the cameos crowding in: the asker and Mum lean in pointing at him (a dry run finds his head first), the guilt aunty and
+    // the committee uncle at the edges
+    const HX = 960, HY = D('hy', 1520), HS = D('hs', 1.34);
+    const H0 = POV.figure(dry, 'hero', { x: HX, y: HY, scale: HS, pose: 'polite_no', lw: FLW });
+    // a figure drawn leaning (rotated r about its feet), its near arm pointing at a world point
+    // a figure drawn leaning (rotated r about its feet), its near arm straight out pointing at a world point T; it steps back
+    // (along x) until the pointing hand stops short of the hero's head, so no finger hides behind him or crosses his face
+    const leanPoint = (who, x, y, s, f, r, T, opts, gap) => {
+      const mk = (cx) => {
+        const dx = T[0] - cx, dy = T[1] - y, lx = dx * Math.cos(-r) - dy * Math.sin(-r), ly = dx * Math.sin(-r) + dy * Math.cos(-r);
+        const o = Object.assign({ x: 0, y: 0, scale: s, facing: f, pose: 'stand', lw: FLW, look: [0.9, -0.05], turn: 0.25 }, opts || {});
+        const t = [lx * f / s, (ly + 330 * s) / s], sh = [40, -250], far = [sh[0] + (t[0] - sh[0]) * 6, sh[1] + (t[1] - sh[1]) * 6];   // far along shoulder->T: the arm straight
+        o.override = { armR: { ik: far, bend: 1, ul: 1, fl: 1, hand: 'point', flip: D('pf', -1), hrot: D('hrot', 0) } };
+        return o;
+      };
+      const lim = H0.head[0] - f * (H0.headR + (gap || 95));
+      for (let k = 0; k < 4; k++) { dry.save(); dry.translate(x, y); dry.rotate(r); const a = POV.figure(dry, who, mk(x)); dry.restore(); const over = (a.handR[0] - lim) * f; if (over > 1) x -= f * over; else break; }
+      g.save(); g.translate(x, y); g.rotate(r); const a = POV.figure(g, who, mk(x)); g.restore();
+      return a;
+    };
+    const gasp = (lift, tilt) => ({ brows: { lift, tilt, arch: 0.26 }, eyes: { r: 1.12, pupil: 0.8 }, mouth: { k: 'o', w: 0.085, h: 0.11 } });
+    const U = POV.figure(g, 'fb_uncle1', { x: D('ux', 1790), y: D('uy', 1440), scale: 1.1, facing: -1, pose: 'stand', arms: 'folded', lw: FLW, look: [0.85, -0.05], turn: 0.25,
+      expr: { browL: { lift: 0.12, tilt: 0, arch: 0.34 }, browR: { lift: -0.05, tilt: -0.1, arch: 0.04, thick: 1.2 }, eyes: { lid: 0.3, lidTilt: -0.08, pupil: 1 }, mouth: { k: 'flat', w: 0.14 } } });
+    const A = POV.figure(g, 'fb_auntie3', { x: D('kx', 200), y: D('ky', 1470), scale: 1.08, facing: 1, pose: 'hand_chest', fling: 1, phase: 0.25, lw: FLW, expr: 'wounded', look: [0.4, -0.4] });
+    const M = leanPoint('fb_mum', D('mx2', 1400), D('my2', 1470), 1.06, -1, D('mr', -0.1), [H0.head[0], H0.head[1] + D('mty', -260)], { expr: gasp(0.08, 0.14) }, D('mgap', 190));
+    const F = leanPoint('friend', D('fx', 540), D('fy', 1450), 1.1, 1, D('fr', 0.08), [H0.head[0], H0.head[1] + D('fty', -60)], { expr: gasp(0.1, 0.03) });
+
+    // New You in the middle, a hand politely raised, blinking at the camera
+    const hero = POV.figure(g, 'hero', { x: HX, y: HY, scale: HS, pose: 'polite_no', lw: FLW, look: [0, 0.02],
+      expr: { brows: { lift: 0.13, tilt: 0.03, arch: 0.32 }, eyes: { r: 1.18, pupil: 0.7 }, mouth: { k: 'smile', w: 0.17, c: 0.06 } } });
+    const R = hero.headR, hx = hero.head[0], hy = hero.head[1];
+    ticks(hx, hy, [[PI * 1.12, R + 26, R + 66], [PI * 0.98, R + 28, R + 70], [PI * 1.88, R + 28, R + 70], [PI * 2.02, R + 26, R + 66]], 9);
+
+    // the bubbles, all at once, above the heads (never over a face)
+    const bub = (A0, dx, dy, w, h, label, col, rot) => { const top = A0.headTop[1] - (A0.headR * 0.5); bubble(A0.head[0] + dx, top - h / 2 + dy, w, h, A0.head[0] + dx * 0.25, top + 30, label, { col, rot }); };
+    bub(A, D('b1x', -70), D('b1y', -60), 180, 136, '!!', '#E5534B', -0.08);
+    bub(F, D('b2x', 20), D('b2y', 10), 180, 136, '?!', '#7B5EA7', 0.06);
+    bub(M, D('b3x', -10), D('b3y', -30), 180, 136, '!', '#E5534B', -0.05);
+    bub(U, D('b4x', 0), D('b4y', -40), 190, 140, '?!', '#2F4F5E', 0.07);
+
+    hookLine([["YOU'VE ", '#FFFFFF'], ['CHANGED.', '#FFD447']], 960, D('ty', 190), D('ts', 176));
+  }
+
+  // ================================================================== C · UPDATE INSTALLED
+  function drawC() {
+    burst(D('bx', 990), D('by', 520), '#8ACCC2', '#9FD8CF', 30, 0.02);
+    glow(990, 560, 760, '#F2FFFC', 0.6);
+    vignette('#2C6E68', 0.32);
+
+    // Old You's pile, tumbling away behind him
+    pileTumble(D('px', 600), D('py', 600));
+
+    // the update window over his shoulder
+    SETS.updateWindow(g, D('wx', 1525), D('wy', 520), D('ws', 0.58), { t: 1, title: Q.get('wb') || 'BOUNDARIES', text: Q.get('wt') || 'NEW YOU', prop: true, minText: 0, rot: D('wr', 0.03) });
+
+    // New You, standing tall: chest out, eyes closed, content
+    const HS = D('hs', 1.42), HX = D('hx', 990), HY = D('hy', 1450);
+    const hero = POV.figure(g, 'hero', { x: HX, y: HY, scale: HS, pose: o => Object.assign(POV.POSES.stand(o), { lean: -0.035, head: { tilt: -0.06, nod: -0.2 } }), arms: 'akimbo', lw: FLW,
+      expr: { brows: { lift: 0.1, tilt: 0.04, arch: 0.32 }, eyes: { k: 'closed' }, mouth: { k: 'smile', w: 0.27, c: 0.12 }, cheeks: 1 } });
+    const R = hero.headR, hx = hero.head[0], hy = hero.head[1];
+    sparkle(hx - R * 1.5, hy - R * 0.6, 30); sparkle(hx + R * 1.45, hy - R * 1.0, 24, '#FFE27A');
+
+    // two cameos gasping at the left edge
+    POV.figure(g, 'fb_uncle1', { x: D('ux', 390), y: D('uy', 1520), scale: 1.0, facing: 1, pose: 'hand_mouth', lw: FLW, look: [0.6, -0.2], turn: 0.2,
+      expr: { brows: { lift: 0.14, tilt: 0.04, arch: 0.3 }, eyes: { r: 1.18, pupil: 0.62 }, mouth: { k: 'o', w: 0.09, h: 0.12 } } });
+    POV.figure(g, Q.get('aunt') || 'fb_auntie', { x: D('kx', 150), y: D('ky', 1500), scale: 1.0, facing: 1, pose: 'hand_mouth', lw: FLW, look: [0.6, -0.3], turn: 0.2,
+      expr: { brows: { lift: 0.22, tilt: 0.1, arch: 0.3 }, eyes: { r: 1.22, pupil: 0.6 }, mouth: { k: 'o', w: 0.09, h: 0.12 } } });
+
+    hookLine([['UPDATE ', '#FFFFFF'], ['INSTALLED', '#FFD447']], 960, D('ty', 190), D('ts', 170));
+  }
+  // the pile Old You used to carry (the film's stack: the sofa, the SMALL box, a bill, a phone, a banknote, bottom to top), toppling
+  // over in an arc, each piece further along and further turned, coming apart as it goes; swooshes along the arc
+  function pileTumble(x, y) {
+    const sc = D('pls', 0.92), arc = D('pla', 1);
+    const it = (dx, dy, a, s, fn) => { g.save(); g.translate(x + dx * sc, y + dy * sc); g.rotate(a * arc); g.scale(s * sc, s * sc); fn(); g.restore(); };
+    // swooshes: arcs behind the pieces, centred near the stack's old base
+    [[560, -2.05, -1.35], [640, -2.25, -1.6], [720, -2.5, -1.85]].forEach(([r, a0, a1]) => { const p = new Path2D(); p.arc(x + 260 * sc, y + 470 * sc, r * sc, a0, a1); g.lineWidth = 12; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke(p); });
+    // speed lines trailing each piece (on the side it flew from: down and to the right, toward his back), drawn first
+    const trail = (dx, dy, r, ang) => { const cx = x + dx * sc, cy = y + dy * sc, ux = Math.cos(ang), uy = Math.sin(ang), nx = -uy, ny = ux;
+      [-1, 0, 1].forEach(k => { const o = k * 30 * sc, a0 = r * sc + 18 + Math.abs(k) * 14, a1 = a0 + (k ? 54 : 84) * sc;
+        line([[cx + ux * a0 + nx * o, cy + uy * a0 + ny * o], [cx + ux * a1 + nx * o, cy + uy * a1 + ny * o]], 8); }); };
+    trail(-60, -40, D('tr1', 185), D('ta1', 0.05)); trail(-250, -200, D('tr2', 125), D('ta2', -0.2)); trail(-150, -330, D('tr3', 130), D('ta3', -0.15));
+    it(150, 210, -0.45, 1, sofa);
+    it(-60, -40, -0.8, 1, problemBox);
+    it(-250, -200, -1.1, 0.95, () => bill('BILL', '#E37F78'));
+    it(-360, -330, -1.45, 1, phoneUp);
+    it(-150, -330, -0.6, 0.9, banknote);
+    it(-470, -150, -1.9, 0.85, () => bill('BILL', '#7BAFE1'));
+  }
+  function sofa() {
+    const lw = FLW;
+    shade(rr(-230, -60, 460, 150, 30), '#A9684C', '#915647', rr(-230, 50, 460, 50, 0), lw);
+    shade(rr(-200, -140, 400, 110, 30), '#915647', '#7E4A3D', rr(-200, -60, 400, 30, 0), lw);
+    [-1, 1].forEach(s => shade(rr(s * 230 - 45, -100, 90, 190, 30), '#A9684C', '#915647', rr(s * 230 - 45, 50, 90, 40, 0), lw));
+    fs(rr(-170, -40, 160, 60, 20), '#DA9855', lw * 0.7); fs(rr(10, -40, 160, 60, 20), '#DA9855', lw * 0.7);
+    [-180, 180].forEach(lx => fs(rr(lx - 12, 90, 24, 30, 6), '#6B4C36', lw * 0.7));
+  }
+  function problemBox() {
+    const lw = FLW;
+    shade(rr(-140, -130, 280, 260, 14), '#C9995F', '#B0834E', rr(80, -130, 60, 260, 0), lw);
+    g.fillStyle = '#E3C38E'; g.fillRect(-22, -126, 44, 252); fs(rr(-140, -130, 280, 260, 14), null, lw);
+    fs(rr(-100, 30, 200, 64, 10), '#FFF8EC', 5); txt('SMALL', 0, 64, 48, '#C0364A');
+    [-1, 1].forEach(s => { fs(ellp(s * 46, -46, 13, 15), INK); fs(circ(s * 46 - 4, -51, 4), '#FFFFFF'); });
+    const m = new Path2D(); m.arc(0, -2, 22, PI * 1.15, PI * 1.85); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(m);   // a worried little mouth
+    line([[-70, -82], [-30, -74]], 6); line([[70, -82], [30, -74]], 6);
+  }
+  function bill(title, col) {
+    const w = 190, h = 150, x0 = -w / 2, y0 = -h / 2;
+    const p = new Path2D(); p.moveTo(x0, y0); p.lineTo(x0 + w, y0); p.lineTo(x0 + w, y0 + h); for (let i = 0; i <= 8; i++) p.lineTo(x0 + w - i * w / 8, y0 + h + (i % 2 ? 12 : 0)); p.closePath();
+    fs(p, '#FFFCF4'); g.save(); g.clip(p); g.fillStyle = col; g.fillRect(x0, y0, w, 52); g.restore(); fs(p, null, 6);
+    txt(title, 0, y0 + 28, 38, '#FFFFFF');
+    for (let i = 0; i < 3; i++) line([[x0 + 26, y0 + 76 + i * 22], [x0 + w - 26 - i * 30, y0 + 76 + i * 22]], 6, '#C9C2B4');
+  }
+  function phoneUp() {
+    fs(rr(-48, -88, 96, 176, 16), '#3D3F48', 6); fs(rr(-38, -74, 76, 148, 8), '#BFE3F2', 4);
+    fs(circ(0, -10, 22), '#77CC81', 4); line([[-9, -16], [-2, -6], [10, -20]], 0);
+    [-1, 1].forEach(s => { const a = new Path2D(); a.arc(s * 74, -10, 22, s > 0 ? -0.7 : PI - 0.7, s > 0 ? 0.7 : PI + 0.7); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(a); });
+  }
+  function banknote() {
+    shade(rr(-110, -56, 220, 112, 10), '#B9DCA8', '#9CCB8A', rr(-110, 30, 220, 26, 0), 6);
+    fs(circ(0, 0, 30), '#9CCB8A', 4); fs(rr(-92, -40, 184, 80, 6), null, 3);
+  }
+
+  ({ a: drawA, b: drawB, c: drawC }[v] || drawA)();
+
+  if (Q.get('guide')) { g.save(); g.strokeStyle = '#FF00FF'; g.lineWidth = 4; g.setLineDash([16, 10]); g.strokeRect(W - 300, H - 110, 290, 100); g.restore(); }
+  const full = Q.get('full');
+  const out = document.createElement('canvas'); out.width = full ? W : 1280; out.height = full ? H : 720; document.body.appendChild(out);
+  const o = out.getContext('2d'); o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high'; o.drawImage(work, 0, 0, out.width, out.height);
+  window.FRAME_READY = true;
+});
+</script>
