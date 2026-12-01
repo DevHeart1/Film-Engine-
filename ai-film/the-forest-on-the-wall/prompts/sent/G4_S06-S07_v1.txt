@@ -1,0 +1,140 @@
+# AUTEUR VIDEO PROMPT
+
+## THE FOREST ON THE WALL — SHOTS 6 AND 7: THANK YOU, CHRISTMAS MORNING
+
+References: @Image 1 — prop: the wooden reindeer · @Image 2 — environment: the living room, Christmas Eve, night · @Image 3 — character sheet: the girl · @Image 4 — the last frame of the previous shot: the herd of shadow reindeer galloping through the shadow forest on the wall under the moon
+
+Reference mode · 11 s · 2 shots · 16:9
+
+---
+
+## SCENE INTENT
+
+Before it goes, the little reindeer shadow comes back to the girl who helped it: she raises her hand toward the wall, her own small silhouette appears at the edge of the shadow forest, and the reindeer presses its nose to her shadow hand, then bounds away to its herd. Then it is Christmas morning: the forest is gone, the girl is asleep on the rug, and the wooden reindeer stands under the tree beside her hand. Its shadow on the wall twitches one ear. It came back.
+
+---
+
+## GLOBAL LOCKS
+
+**Character identity** — the girl exactly as @Image 3: a 7-year-old with dark curly hair to just above the shoulders, the face, skin and proportions of @Image 3.
+**Wardrobe override** — the red plaid flannel pajamas and grey wool socks exactly as @Image 3, with the cream knitted blanket: around her shoulders in shot 1, over her as she sleeps in shot 2. Nothing else changes.
+
+**Location / environment continuity** — the living room exactly as @Image 2. Geography, left to right: the window in the left side wall with snow outside; the deep windowsill; the long bare cream plaster wall; at its right end the open doorway to the hall; just past the doorway, in the right-hand corner, the decorated Christmas tree with presents beneath it; the wool rug on the floorboards in front of the cream wall.
+
+**Props and temporal state** — shot 1, night: the brass desk lamp stands lit on the floor by the tree, its shade tilted up at the cream wall, and the shadow forest of @Image 4 fills the wall, with the moon above and the herd among the trees. The little reindeer of @Image 1 is the smallest of the herd and has a thread at its neck; the others are full-grown. Shot 2, morning: the lamp lies on the floor by the tree, switched off; the wall is bare cream plaster again; the wooden reindeer of @Image 1, with its red thread, stands on the floorboards under the tree, beside the girl's open hand.
+
+---
+
+## MOVIE COLOR
+
+Shot 1: the cream wall in warm amber light, the forest black silhouette and amber light only, the pale golden moon; the room around it dark. Shot 2: low golden winter sunrise, warm and soft, long sharp shadows, the room waking in gold; the tree's lights still glowing faintly. The wall stays warm cream, not orange. Never neon, never teal-and-orange.
+
+**Influences, each with its purpose** — Lotte Reiniger, *The Adventures of Prince Achmed*: the girl's silhouette and the reindeer's meeting in clean profile, every gesture readable from its outline. Steven Spielberg, *E.T. the Extra-Terrestrial*: the touch between a child and the creature she helped, quiet and simple. Roger Deakins, *Prisoners*: light only from sources the audience can see (the lamp at night, the low sun through the window in the morning). Influence is grammar, never imitation of shots, characters or frames.
+
+**Camera package** — 35 mm film look, gentle film grain, smooth highlight roll-off. Shot 1 light: the lamp on the floor by the tree is the only light on the wall, behind the girl, so her body and raised hand cast one crisp shadow onto the forest. Shot 2 light: the low sun through the window is the only light; it throws the toy's sharp shadow onto the cream plaster.
+
+---
+
+## VOICE DNA (immutable)
+
+No voices. The film is wordless. The girl does not speak.
+
+---
+
+## AUDIO DESIGN
+
+Shot 1: the hush of the winter wind in the shadow forest, the herd's muffled hoof beats far off, then one soft hoof tap close as the little reindeer comes to her. Shot 2: a quiet house in the morning; the clock ticking slowly; the girl's slow breathing as she sleeps; at the very end, one tiny soft creak of wood as the shadow's ear twitches. No music.
+
+---
+
+## FIRST-FRAME ANCHOR
+
+This sequence follows the moment in @Image 4 and opens on a straight cut from it to shot 1. Do not open on @Image 4 itself.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1
+**[TIME]** 0.0–5.0 s
+**[CAM]** Over-the-shoulder, low, from just behind the girl as she sits on the rug facing the cream wall; her head, curls and blanketed shoulders dark in the lower left foreground, the shadow forest filling the wall beyond. Locked off.
+**[BLOCK]** The girl sits cross-legged on the rug in front of the cream wall, in the lamp's beam, between the lamp and the wall, her back to us. Her shadow, small, falls at the lower edge of the forest.
+**[ACT]** 0.0–1.0 s: she raises one hand toward the wall, and its shadow rises at the edge of the forest. 1.0–3.0 s: the little reindeer with the thread at its neck turns back from the herd and trots out of the trees to her shadow hand. 3.0–4.0 s: it gently presses its nose to her shadow hand. 4.0–5.0 s: it turns and bounds away into the forest to the herd. Her hand stays raised.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** Wind in the forest; far hoof beats; one soft hoof tap close as it reaches her hand.
+**[STATE OUT]** The girl sitting on the rug, hand still raised, the forest on the wall, the little reindeer gone among the trees.
+
+### SHOT 2
+**[TIME]** 5.0–11.0 s
+**[CAM]** Christmas morning. It opens on a medium-wide of the corner by the tree, low, at the height of the rug, then slowly pushes in to a close shot that ends framed exactly like the film's first frame: the wooden reindeer's head and antlers soft and out of focus in the lower left foreground, its large, sharp shadow filling the cream plaster in the upper right two-thirds of the frame, in profile facing right, focus on the wall.
+**[BLOCK]** The girl lies asleep on the rug under the cream blanket, beside the tree, one hand open on the floorboards. The wooden reindeer stands under the tree beside her hand, facing right. The lamp lies on the floor by the tree, switched off. The sun comes low through the window at the left of the room.
+**[ACT]** 5.0–9.0 s: the girl sleeps, breathing slowly; the camera pushes in past her hand to the wooden reindeer. 9.0–10.5 s: the framing settles: the toy soft in the lower left, its shadow sharp on the wall. 10.5–11.0 s: the shadow twitches one ear, quick and small. The wooden toy does not move.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** The clock ticking; her slow breathing; one tiny soft creak of wood at the ear twitch.
+**[STATE OUT]** The film's first composition in morning light: the toy soft in the lower left, its shadow on the wall, one ear just twitched.
+
+---
+
+## PERFORMANCE ARC
+
+The girl: reaching out, quiet and patient → then asleep, peaceful, a small smile.
+The little reindeer's shadow: running with its herd → turning back to her → the touch → home again; and in the morning, one ear twitch: it came back.
+The wooden toy: none; it is an object and never moves.
+
+---
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+
+The last frame matches the first: the toy in the lower left, its shadow on the wall, an ear twitching, so the film begins again. The toy that stood alone on the windowsill now stands beside the girl's hand.
+
+---
+
+## PHYSICS LOCKS
+
+The shadows exist only on the cream wall. The girl's shadow matches her pose exactly; the reindeer's shadow keeps the proportions of @Image 1, crisp and hard-edged, four legs moving cleanly. In shot 2 the forest is gone: the wall is bare plaster with only the toy's shadow on it. The wooden toy is a rigid, lifeless object and never moves; only its shadow twitches an ear. The sunlight is steady; dust may drift slowly in it. The blanket lies over her with real weight; she breathes slowly and does not wake.
+
+---
+
+## AUDIO LOCKS
+
+No music of any kind: no melody, no chimes, no bells, no music box, no strings, no tune, no hum. No voices, no words, no singing. Only the wind, the hoof beats, the clock, her breathing and the tiny creak. Room acoustics close and quiet, as in @Image 2.
+
+---
+
+## CONTINUITY LOCKS
+
+**[POSITIVE]**
+- The girl's face, hair, pajamas and cream blanket exactly as @Image 3
+- The room exactly as @Image 2: window at the left, cream wall, doorway at the right, the tree just past it, the rug
+- The shadow forest, moon and herd of @Image 4 in shot 1
+- The little reindeer: the smallest, with the thread at its neck
+- The wooden reindeer of @Image 1, with its red thread, under the tree in shot 2
+- The last frame framed like the film's first: toy soft in the lower left, shadow on the wall in the upper right, profile facing right
+
+**[NEGATIVE]**
+- No music, melody, chimes or bells
+- The girl never looks into the lens, does not wake and does not speak
+- No movement of the wooden toy
+- No forest on the wall in the morning; no second shadow of the toy
+- No adults, no other people, no pets
+- No text, captions, logos or watermarks
+- No ceiling light, no orange wall, no glossy commercial look
+- No change to the girl's face, hair, pajamas or blanket
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. The little reindeer's shadow touches the girl's shadow hand, then returns to its herd
+2. Morning: the toy under the tree beside her hand, still; only its shadow twitches an ear
+3. The last frame framed like the film's first
+4. The girl's identity and wardrobe as @Image 3
+5. The room's geography as @Image 2
+6. Light: the lamp at night, the low sun in the morning
+7. Sound: no music; wind, hoof beats, clock, breathing
+
+---
+
+## FINAL STATE
+
+A quiet thank-you, and the warmth of a Christmas morning: the little reindeer has come back to her, and its shadow is still alive.
