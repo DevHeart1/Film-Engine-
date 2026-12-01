@@ -1,0 +1,138 @@
+# AUTEUR VIDEO PROMPT
+
+## THE FOREST ON THE WALL — SHOTS 2 AND 3: OUT OF REACH, THE GIRL SEES IT
+
+References: @Video 1 — the previous shot, which this continues from its last frame · @Image 1 — prop: the wooden reindeer · @Image 2 — environment: the living room, Christmas Eve, night · @Image 3 — character sheet: the girl
+
+Reference mode · 14 s · 2 shots · 16:9
+
+---
+
+## SCENE INTENT
+
+The reindeer's shadow, now alive, leaves the toy and trots along the cream wall toward the glowing Christmas tree, but the wall ends at an open doorway and a shadow cannot cross empty air. It stops at the edge, lowers its head, the tree twinkling just out of reach. Then a little girl in pajamas peeks around that same doorway, sees the shadow, and, looking from the lamp to the tree, gets an idea. By the last frame the audience knows she is going to help.
+
+---
+
+## GLOBAL LOCKS
+
+**Character identity** — the girl exactly as @Image 3: a 7-year-old with dark curly hair to just above the shoulders, the face, skin and proportions of @Image 3.
+**Wardrobe override** — the red plaid flannel pajamas and grey wool socks exactly as @Image 3, plus a cream knitted blanket held around her shoulders. Nothing else changes.
+
+**Location / environment continuity** — the living room exactly as @Image 2. Geography, left to right: the window in the left side wall with snow falling outside; the brass desk lamp on its deep sill, lit and aimed across at the long cream plaster wall; the long bare cream wall; at the wall's right end an open doorway into a dark hall; just past the doorway, in the right-hand corner, the decorated Christmas tree with small warm lights and presents beneath it. Night. The room is dark apart from the lamp and the tree.
+
+**Props and temporal state** — the wooden reindeer exactly as @Image 1, standing on the windowsill beside the lamp, frozen; it never moves. Its shadow is a living silhouette of the same reindeer: crisp, hard-edged, four legs, two ears, branching antlers, the thread at its neck. At the start, as at the end of @Video 1, the shadow stands large on the wall near the lamp with its head turned to face the camera.
+
+---
+
+## MOVIE COLOR
+
+Warm cream wall in amber tungsten light, falling away into deep warm-neutral blacks; the tree's small warm lights and red and gold baubles; the muted blue-grey of the snowy night in the window. The wall stays warm cream, not orange. Never neon, never teal-and-orange.
+
+**Influences, each with its purpose** — Lotte Reiniger, *The Adventures of Prince Achmed*: a silhouette that moves with weight and character in clean profile, every step readable from its outline. Roger Deakins, *Prisoners*: light only from sources the audience can see (here the lamp and the tree), darkness around them, the thing that must be read lit with care. Steven Spielberg, *E.T. the Extra-Terrestrial*: a child's face discovering something wonderful in a dark house, filmed at her eye height, lit by what she looks at. Influence is grammar, never imitation of shots, characters or frames.
+
+**Camera package** — 35 mm film look, gentle film grain, smooth highlight roll-off. One light plan for the whole sequence: the lamp on the windowsill at the left end of the room is the only light on the wall and throws crisp, hard-edged shadows; the tree's small warm lights glow at the right end, by the doorway; the faint cool glow of the snowy night comes through the window. The hall beyond the doorway is dark.
+
+---
+
+## VOICE DNA (immutable)
+
+No voices. The film is wordless. The girl does not speak.
+
+---
+
+## AUDIO DESIGN
+
+A silent house at night. Quiet room tone; the clock ticking slowly; snow faintly against the glass. In shot 1, small, soft, muffled hoof taps as the shadow trots, as if heard through felt; at its stop, silence and the clock. In shot 2, one creak of a floorboard as the girl leans in from the hall, then her small, soft breath of surprise. No music.
+
+---
+
+## FIRST-FRAME ANCHOR
+
+Continue directly from the last frame of @Video 1: the lamp on the windowsill at the left, the wooden toy's antlers soft in the lower left corner, and the reindeer's large shadow on the cream wall, its head turned to face the camera.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1
+**[TIME]** 0.0–8.0 s
+**[CAM]** From the opening close framing, the camera eases back to a medium-wide at the height of the rug, angled a little along the wall, then trucks right at the shadow's pace, low, the wall running across the frame; the out-of-focus lights of the tree glow in the right edge of the frame as it nears the doorway. The camera stops when the shadow stops, holding a medium-wide of the shadow at the wall's edge with the dark doorway beside it and the tree beyond.
+**[BLOCK]** The toy stays on the sill at the left and passes out of frame as the camera moves. The shadow moves left to right along the cream wall, at the height of the lamp's light, toward the doorway at the wall's right end. The tree stands just past the doorway, in the corner.
+**[ACT]** 0.0–1.5 s: the shadow turns its head back from the camera to profile, facing right. 1.5–2.5 s: it steps away from the place on the wall where the toy's shadow should be, leaving the wall behind it bare. The wooden toy does not move. 2.5–6.0 s: it trots along the wall toward the glowing tree, light and eager, legs moving in a clean, even trot. 6.0–8.0 s: it reaches the very edge of the wall, where the open doorway begins, and stops, front hooves at the edge: a shadow cannot cross empty air. It lowers its head. Beyond the dark doorway the real tree twinkles, out of reach.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** Soft, muffled hoof taps with each step, stopping when it stops; the clock ticking; snow faint against the glass.
+**[STATE OUT]** The shadow at the right-hand edge of the cream wall, in profile facing right, head lowered, beside the dark doorway; the tree's lights glowing beyond; the lamp still lighting the wall from the left.
+
+### SHOT 2
+**[TIME]** 8.0–14.0 s
+**[CAM]** Medium close-up, 85 mm, at the girl's eye height, from inside the room near the cream wall, looking toward the doorway; the girl sits off centre to the right of frame, the painted door frame beside her, the dark hall behind her. A very slow push-in of a few centimetres onto her face.
+**[BLOCK]** The girl stands in the dark hall and leans in around the door frame at the right end of the cream wall, just beside where the shadow stopped. The shadow is on the wall at her left, close to her. The lamp is far across the room to her left; the tree is beside her, to her right, just past the doorway.
+**[ACT]** 8.0–9.5 s: the girl leans into view around the door frame, holding the cream blanket closed under her chin, her eyes already on the shadow beside her. 9.5–11.5 s: her eyes widen in wonder and her lips part; she does not move closer. 11.5–13.0 s: her eyes go across the room to the lamp, then to the tree beside her. 13.0–14.0 s: a small smile: she has an idea.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** One soft creak of a floorboard as she leans in; her small breath of surprise; the clock.
+**[STATE OUT]** The girl half in the doorway, blanket at her chin, smiling, her eyes on the tree; the shadow still at the wall's edge beside her, head lowered.
+
+---
+
+## PERFORMANCE ARC
+
+The shadow: alert → eager, trotting toward the light → stopped at the edge, head low, disappointed.
+The girl: curious → wonder at what she sees → thought → the small smile of an idea. Every change is in her eyes; her body stays still and small.
+The wooden toy: none; it is an object and never moves.
+
+---
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+
+The doorway that stops the shadow is the same doorway the girl appears in: where the shadow cannot go, she can.
+
+---
+
+## PHYSICS LOCKS
+
+The shadow exists only on the cream wall: it never crosses the doorway, never leaves the wall, never rises off it. It keeps the reindeer's exact proportions and stays crisp and hard-edged while it trots; its legs move in a believable, even trot and never merge or multiply. When it leaves its place, the wall where it stood is bare. The wooden toy is a rigid, lifeless object and never moves. The lamp's light is steady, no flicker. The tree's lights twinkle softly. The girl's blanket hangs with real weight; her curls move only as her head moves.
+
+---
+
+## AUDIO LOCKS
+
+No music, no voices, no words, no singing. Only the room, the clock, the snow, the shadow's soft hoof taps, the floorboard and her breath. Room acoustics close and quiet, as in @Image 2.
+
+---
+
+## CONTINUITY LOCKS
+
+**[POSITIVE]**
+- The girl's face, hair and pajamas exactly as @Image 3, with the cream blanket at her shoulders
+- The room exactly as @Image 2: window and lamp at the left, cream wall, doorway at the right, tree just past it
+- The reindeer's design and its shadow's shape exactly as @Image 1
+- The shadow moves left to right in shot 1 and stays at the wall's right edge in shot 2
+- One light plan in both shots: the lamp from the left, the tree's lights at the right, darkness elsewhere
+
+**[NEGATIVE]**
+- No movement of the wooden toy
+- No second shadow, no shadow that crosses the doorway or leaves the wall
+- The girl never looks into the lens and does not speak
+- No adults, no other people, no pets
+- No text, captions, logos or watermarks
+- No ceiling light, no daylight, no orange wall, no glossy commercial look
+- No change to the girl's face, hair or pajamas between shots
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. The shadow moves on its own along the wall while the wooden toy stays still
+2. The shadow stops at the doorway's edge and cannot cross
+3. The girl's identity and wardrobe as @Image 3
+4. The room's geography as @Image 2
+5. Her performance: wonder, the glance to the lamp and the tree, the small smile
+6. One light plan: the lamp, the tree, darkness
+7. Sound: hoof taps, the floorboard, the clock; no music
+
+---
+
+## FINAL STATE
+
+Hope after disappointment: the little shadow stopped at the edge of its world, and a girl in the doorway who has just worked out how to help it.
