@@ -1,0 +1,130 @@
+# AUTEUR VIDEO PROMPT
+
+## THE FOREST ON THE WALL — SHOT 1: THE HOOK
+
+References: @Image 1 — prop: the wooden reindeer · @Image 2 — environment: the living room, Christmas Eve, night
+
+Reference mode · 6 s · 1 shot · 16:9
+
+---
+
+## SCENE INTENT
+
+The film's first image. A small wooden reindeer stands on a windowsill beside a lit desk lamp, and its shadow falls large on the cream wall. The toy never moves, but its shadow does: it turns its head and twitches one ear. By the last frame the audience knows the shadow is alive and wants to see what it does next.
+
+The whole trick of this shot: the wooden toy is a lifeless carved object and stays completely frozen; only its shadow is alive. When the shadow moves, the toy does not follow it, so by the end the toy and its shadow no longer match.
+
+---
+
+## GLOBAL LOCKS
+
+**Character identity** — no people in this shot.
+**Wardrobe override** — none.
+
+**Location / environment continuity** — the living room exactly as @Image 2: the window in the left side wall with snow falling outside and snow on the outer sill, the brass desk lamp with its small dome shade on the deep wooden sill, switched on and aimed across at the long cream plaster wall, the old radiator under the window. Night. The rest of the room is dark.
+
+**Props and temporal state** — the wooden reindeer exactly as @Image 1: hand-carved, light-to-mid brown wood with visible knife facets, four separate straight legs, two ears sticking out sideways, branching carved antlers, a short upturned tail. The toy is an ordinary, lifeless carved ornament: solid, rigid wood, frozen for the whole shot like an object in a photograph. Its head, ears, antlers, neck, body and legs hold exactly the pose of the first frame from 0 to 6 s; the head never turns, tilts, lifts or nods. It stands on the windowsill, in front of the lamp, facing right (toward the far end of the wall, where the tree is), side-on to the wall, so the lamp throws its shadow in clean profile onto the cream wall: four legs, both ears and the antlers clearly separate in the silhouette.
+
+---
+
+## MOVIE COLOR
+
+Warm cream wall in amber tungsten light, falling away into deep warm-neutral blacks; the muted blue-grey of the snowy night in the window glass. The wall stays warm cream, not orange. Never neon, never teal-and-orange.
+
+**Influences, each with its purpose** — Lotte Reiniger, *The Adventures of Prince Achmed*: a silhouette that moves with weight and character in clean profile, every gesture readable from its outline alone. Roger Deakins, *Prisoners*: one practical source the audience can see as the only light, darkness around it, and the one thing that must be read lit with care. Influence is grammar, never imitation of shots, characters or frames.
+
+**Camera package** — 35 mm film look, 50 mm lens, gentle film grain, smooth highlight roll-off. Light: the desk lamp's small warm bulb is the only light on the wall; it throws one crisp, hard-edged shadow of the reindeer. The faint cool glow of the snowy night through the window is the only other light.
+
+---
+
+## VOICE DNA (immutable)
+
+No voices. The film is wordless.
+
+---
+
+## AUDIO DESIGN
+
+A silent house at night. Close, quiet room tone; a clock ticking slowly somewhere in the room; the faint hiss of snow against the glass. Nothing else. No music.
+
+---
+
+## FIRST-FRAME ANCHOR
+
+Wide frame. The reindeer's head and antlers sit soft and out of focus in the lower left foreground, lit warm from behind by the lamp. Its large, sharp shadow fills the cream wall in the upper right two-thirds of the frame, in profile facing right, perfectly still. At this moment the toy and its shadow match exactly. A sliver of the dark window with falling snow at the left edge. Focus on the wall.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1
+**[TIME]** 0.0–6.0 s
+**[CAM]** Close-up, 50 mm, at the height of the windowsill, looking past the toy at the wall from the window side; focus held on the wall throughout. A very slow push-in of about 10 cm over the whole shot, past the toy toward its shadow, ending with the shadow's head, ear and antlers large in the frame and the toy's antler tips just leaving the lower left corner.
+**[BLOCK]** The toy on the sill in the foreground, the lamp just behind it to the left, the cream wall behind both. Nothing else in the beam.
+**[ACT]** 0.0–1.5 s: everything still; the toy and its shadow motionless. 1.5–3.5 s: only the shadow on the wall moves: it slowly lifts and turns its head a little, as if it has heard something. The wooden toy does NOT move with it: the toy's head stays exactly where it was in the first frame, so for the first time the shadow and the toy no longer match. About 4.0 s: the shadow twitches its near ear once, quick and small; the toy's ear does not move. 4.0–6.0 s: the shadow holds, alert, head raised; the toy is exactly as in the first frame, frozen.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** The clock ticking, slow and close; one tiny soft creak of wood as the shadow's ear twitches at about 4.0 s; snow against the glass, faint.
+**[STATE OUT]** The shadow large on the cream wall, head turned slightly, ear up, alert; the toy exactly as in the first frame, head in the same position, nothing on it moved; the lamp on; snow still falling outside.
+
+---
+
+## PERFORMANCE ARC
+
+The reindeer's shadow: still as any shadow → a slow turn of the head, as if listening → one ear twitch, alert and alive.
+The wooden toy: no performance. It is an object, frozen from the first frame to the last.
+
+---
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+
+This first frame is also the film's last: Shot 7 ends on the same composition, the toy soft in the lower left and its shadow on the wall twitching an ear, so the film loops.
+
+---
+
+## PHYSICS LOCKS
+
+The wooden toy is a rigid, lifeless object and never moves: its head, neck, ears, antlers, body and legs hold the first frame's pose for all 6 s, with no turn of the head, no tilt, no lift, no twitch and no change in its position. Only its shadow moves. The shadow moves on its own, independently of the toy: by the end its raised head no longer matches the toy's head, and that mismatch is the point of the shot. The shadow's legs and body stay where the lamp puts them; only its head and one ear move. The shadow stays crisp and hard-edged and keeps exactly the toy's proportions. The lamp's light is steady, no flicker. Snow falls slowly and evenly outside the glass.
+
+---
+
+## AUDIO LOCKS
+
+No music, no voices, no animal sounds. Only the clock, the room and the snow, plus the tiny creak at the ear twitch. Room acoustics close and quiet, as in @Image 2.
+
+---
+
+## CONTINUITY LOCKS
+
+**[POSITIVE]**
+- The reindeer's design exactly as @Image 1: wood colour, knife facets, four separate legs, ears out sideways, antler branching
+- The lamp, windowsill, window, snow and cream wall exactly as @Image 2
+- One warm lamp as the only light on the wall; light direction from the left
+- The shadow in profile facing right (the way it will trot in Shot 2), the same shape and size from start to end except the head and ear
+
+**[NEGATIVE]**
+- No hands, no people
+- No movement of the wooden toy at all: its head does not turn, tilt, lift or nod, its ears do not twitch, it does not come to life; only the shadow is alive
+- The toy does not copy the shadow's movement
+- No other shadows on the wall: no stray shapes, no shadow of the lamp, no second reindeer
+- No red nose, no glowing eyes, no cartoon expression, no animation of the wood itself
+- No text, captions, logos or watermarks
+- No orange wall, no colour cast beyond warm tungsten, no glossy commercial look
+- No ceiling light, no daylight
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. The wooden toy stays frozen in its first-frame pose while only its shadow moves; by the end they no longer match
+2. A crisp, readable reindeer silhouette on the wall
+3. The reindeer's design as @Image 1
+4. The room, lamp and window as @Image 2
+5. The slow push-in, focus on the wall
+6. Light and colour: one warm lamp, darkness around, cream wall
+7. Sound: clock, room, snow; no music
+
+---
+
+## FINAL STATE
+
+A small, delighted shock: in a quiet room on Christmas Eve, a toy's shadow has just come alive while the toy itself has not moved at all, and the viewer leans in to see what it will do.
