@@ -1,0 +1,120 @@
+# AUTEUR VIDEO PROMPT
+
+## THE FOREST ON THE WALL — SHOT 4, END: THE LAMP BEHIND THE TREE
+
+References: start frame — the girl in the dark living room carrying the switched-off brass desk lamp toward the doorway and the Christmas tree, its cord trailing · @Image 1 — environment: the living room, Christmas Eve, night · @Image 2 — character sheet: the girl
+
+Reference mode, with start frame · 8 s · 1 continuous shot · 16:9
+
+---
+
+## SCENE INTENT
+
+Straight on from the start frame: the girl carries the lamp to the Christmas tree, goes round behind it into the corner, kneels there, sets the lamp on the floor and switches it on. Because the tree now stands between the lamp and the cream wall, the tree's huge shadow springs across the wall.
+
+---
+
+## GLOBAL LOCKS
+
+**Character identity** — the girl exactly as in the start frame and @Image 2: 7 years old, dark curly hair to just above the shoulders.
+**Wardrobe override** — exactly as in the start frame: red plaid flannel pajamas, grey wool socks, the cream knitted blanket around her shoulders.
+
+**Location / environment continuity** — the living room exactly as in the start frame and @Image 1. Left to right: the window with snow outside and the small wooden reindeer on its sill; the long cream plaster wall; the open doorway to the dark hall; just past the doorway, in the right-hand corner of the room, the decorated Christmas tree with small warm lights and presents. Night.
+
+**Props and temporal state** — the brass desk lamp is switched off and in her hands, its cord trailing back across the floor. The room is dark: only the tree's small lights and the snowy window glow. The small wooden reindeer stays on the windowsill and never moves.
+
+---
+
+## MOVIE COLOR
+
+Darkness, the tree's small warm lights and the blue-grey of the snowy window; then, after the click, warm amber lamplight from behind the tree on the cream wall, crossed by the tree's black shadow. Deep warm blacks. The wall stays warm cream, not orange. Never neon.
+
+**Influences, each with its purpose** — Roger Deakins, *Prisoners*: light only from sources the audience can see, one lamp the girl places with her own hands. Steven Spielberg, *E.T. the Extra-Terrestrial*: a child on a secret errand in a dark house, filmed at her height. Influence is grammar, never imitation.
+
+**Camera package** — 35 mm film look, gentle film grain. Light: dark until the click; from the click, the lamp on the floor behind the tree is the only light on the wall, shining through the branches toward the cream wall.
+
+---
+
+## VOICE DNA (immutable)
+
+No voices. The girl does not speak.
+
+---
+
+## AUDIO DESIGN
+
+Her soft footsteps; the cord sliding on the floorboards; the rustle of pine needles as she squeezes behind the tree; the soft knock of the lamp's brass base set down; one click; her small gasp. No music.
+
+---
+
+## FIRST-FRAME ANCHOR
+
+Begin exactly on the start frame.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1
+**[TIME]** 0.0–8.0 s
+**[CAM]** The wide of the start frame, low, at the height of the rug; the camera pans slowly right with her as she goes to the tree, and settles so that the tree and the corner are at the right of the frame and the long cream wall fills the left.
+**[BLOCK]** She walks right, past the doorway, to the tree in the right-hand corner, and goes round it into the corner behind it, so that the tree stands between her and the cream wall. She kneels there, half hidden by the lower branches.
+**[ACT]** 0.0–2.0 s: she carries the lamp on toward the tree, its cord trailing. 2.0–3.5 s: she goes round the tree and squeezes in behind it, into the corner. 3.5–5.5 s: she kneels behind the tree, sets the lamp on the floor between the tree and the corner, and tilts its shade toward the cream wall, so the tree stands between the lamp and the wall. About 5.5 s: one click and the lamp is on: warm light shines out through the branches, and the tree's huge black shadow springs across the cream wall. 5.5–8.0 s: she peeps out between the branches at the wall, lips parted, the lamp lighting her face from below.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** Footsteps; the cord; pine needles; the lamp set down; the click; a small gasp.
+**[STATE OUT]** The tree's huge, crisp shadow across the cream wall; the girl kneeling behind the tree in the corner, peeping out; the lamp lit on the floor behind the tree.
+
+---
+
+## PERFORMANCE ARC
+
+The girl: careful, quiet, on her errand → hidden behind the tree → the click → wonder.
+
+---
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+
+She does not carry the shadow to the tree; she moves the light.
+
+---
+
+## PHYSICS LOCKS
+
+The lamp gives light only once it is switched on. The lamp is behind the tree and the tree is between the lamp and the cream wall, so the tree's shadow falls on the wall and matches the real tree's shape. She holds the lamp with real grip and weight; the cord trails with real weight; the branches move a little as she passes them; the blanket hangs from her shoulders.
+
+---
+
+## AUDIO LOCKS
+
+No music of any kind: no melody, no chimes, no bells, no music box, no strings, no tune, no hum. No voices, no words.
+
+---
+
+## CONTINUITY LOCKS
+
+**[POSITIVE]**
+- The girl, her pajamas and blanket exactly as in the start frame and @Image 2
+- The room exactly as in the start frame and @Image 1
+- The lamp ends behind the tree, in the corner, with the tree between it and the wall
+
+**[NEGATIVE]**
+- The lamp is never in front of the tree
+- No cut
+- She never looks into the lens
+- No other people, no animals, no text, no captions, no logos
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. She goes behind the tree and switches the lamp on there, with the tree between the lamp and the wall
+2. The tree's huge, crisp shadow springs across the cream wall at the click
+3. The girl exactly as in the start frame
+4. The room exactly as in the start frame
+5. Sound: footsteps, needles, click, gasp; no music
+
+---
+
+## FINAL STATE
+
+Held breath: the tree's shadow is on the wall, and a girl hidden behind the tree waits to see what it becomes.
