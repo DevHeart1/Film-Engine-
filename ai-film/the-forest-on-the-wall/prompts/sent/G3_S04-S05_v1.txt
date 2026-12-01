@@ -1,0 +1,146 @@
+# AUTEUR VIDEO PROMPT
+
+## THE FOREST ON THE WALL — SHOTS 4, 5A AND 5B: THE LAMP, THE FOREST, HOME
+
+References: @Video 1 — the previous shot, which this continues from · @Image 1 — prop: the wooden reindeer · @Image 2 — environment: the living room, Christmas Eve, night · @Image 3 — character sheet: the girl
+
+Reference mode · 15 s · 3 shots · 16:9
+
+---
+
+## SCENE INTENT
+
+The girl has had her idea. She sets the desk lamp on the floor behind the Christmas tree and switches it on, and the tree's huge shadow springs across the cream wall. On the wall the shadow of one tree becomes a whole forest, deep and snowy, its baubles turned to warm lights and its star to a moon. The little reindeer shadow leaps into the forest and, from deep among the trees, a herd of shadow reindeer comes to run beside it. By the last frame it is home.
+
+---
+
+## GLOBAL LOCKS
+
+**Character identity** — the girl exactly as @Image 3 and as in @Video 1: a 7-year-old with dark curly hair to just above the shoulders, the face, skin and proportions of @Image 3.
+**Wardrobe override** — the red plaid flannel pajamas and grey wool socks exactly as @Image 3, with the cream knitted blanket around her shoulders, as in @Video 1. Nothing else changes.
+
+**Location / environment continuity** — the living room exactly as @Image 2. Geography, left to right: the window in the left side wall with snow falling outside; the deep windowsill, where the wooden reindeer still stands; the long bare cream plaster wall; at its right end the open doorway to the dark hall; just past the doorway, in the right-hand corner, the decorated Christmas tree with small warm lights and presents beneath it. Night.
+
+**Props and temporal state** — the brass desk lamp from the windowsill in @Image 2, now in the girl's hands, switched off, its cord trailing; from shot 1 on it stands on the floorboards behind the tree, lit. The wooden reindeer stays on the windowsill, frozen, out of frame. Its living shadow waits at the right-hand end of the cream wall beside the doorway, head lowered, as at the end of @Video 1: crisp, hard-edged, the same reindeer as @Image 1, four legs, two ears, branching antlers, the thread at its neck.
+
+---
+
+## MOVIE COLOR
+
+Before the click: the room dark, only the tree's small warm lights glowing in the corner. After it: the cream wall in warm amber tungsten light from below, crossed by deep warm-neutral black shadow; the forest on the wall is black silhouette and amber light only, with small glowing amber points and one pale golden moon. The wall stays warm cream, not orange. Never neon, never teal-and-orange, no colours in the forest but amber, cream and black.
+
+**Influences, each with its purpose** — Lotte Reiniger, *The Adventures of Prince Achmed*: the forest and the herd as layered cut-paper silhouettes in a shadow theatre, every leg and antler readable from its outline. Roger Deakins, *Prisoners*: light only from sources the audience can see, one lamp that the girl herself places, darkness around it. Steven Spielberg, *E.T. the Extra-Terrestrial*: a child's face lit from below by the wonder she has made, filmed at her height. Influence is grammar, never imitation of shots, characters or frames.
+
+**Camera package** — 35 mm film look, gentle film grain, smooth highlight roll-off. One light plan, which changes once: until the click, only the tree's small lights; from the click, the brass lamp on the floor behind the tree is the only light on the wall, shining up through the branches and raking left across the cream wall, so the tree's shadow is crisp and huge. The snowy night shows faintly in the window.
+
+---
+
+## VOICE DNA (immutable)
+
+No voices. The film is wordless. The girl does not speak.
+
+---
+
+## AUDIO DESIGN
+
+The silent house. In shot 1: the soft knock of the lamp's brass base on the floorboards, one clear click of its switch, and her small, soft gasp. In shot 2: the hush of a winter wind deep in the shadow forest, rising gently. In shot 3: soft, muffled hoof beats of the herd, many at once, as if heard through snow, under the wind. No music.
+
+---
+
+## FIRST-FRAME ANCHOR
+
+Continue from @Video 1, cutting straight from the girl's smile in the doorway to shot 1.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1
+**[TIME]** 0.0–5.0 s
+**[CAM]** Low wide, at floor height, from the corner behind the Christmas tree, looking out along the room past the tree's lower branches toward the cream wall; the tree's branches and small lights soft in the right foreground, the girl kneeling beside the trunk in the middle ground, the long cream wall beyond. Locked off.
+**[BLOCK]** The girl kneels on the floorboards behind the tree, between the tree and the corner, facing the cream wall. The lamp ends on the floor beside her, its shade tilted up toward the wall, the tree between it and the wall. The reindeer's shadow is at the right-hand end of the wall, by the doorway.
+**[ACT]** 0.0–1.5 s: she kneels behind the tree holding the unlit brass lamp in both hands, its cord trailing, and sets it down on the floorboards. 1.5–2.5 s: she tilts its shade up toward the cream wall. About 2.5 s: she switches it on with one click: warm light flares up through the branches and the tree's huge shadow springs across the whole cream wall, branches, baubles and star in sharp silhouette. 2.5–5.0 s: she sits back on her heels and looks up at the wall, lips parted, the lamp lighting her face from below.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** The lamp's base knocking softly on the floorboards; the click; her small gasp.
+**[STATE OUT]** The tree's shadow across the whole cream wall; the girl kneeling behind the tree, looking up; the lamp lit on the floor; the reindeer's shadow at the right end of the wall, head lifting.
+
+### SHOT 2
+**[TIME]** 5.0–10.0 s
+**[CAM]** Wide on the cream wall, square to it, from the middle of the room at the girl's eye height; a very slow glide toward the wall, as if entering the forest. The real room falls away into darkness at the edges.
+**[BLOCK]** The whole wall is the frame. The reindeer's small shadow stands at the lower right edge of the forest, near the doorway, in profile facing left, toward the trees.
+**[ACT]** 5.0–10.0 s: on the wall, the silhouette of the Christmas tree slowly grows into a deep forest of layered pines, layer behind layer, the nearest dark and sharp, the farthest pale and soft. Snow drifts down through it as small flecks of warm light. The baubles become small glowing amber lights among the trees, and the tree's star becomes a full golden moon above them. The reindeer's shadow lifts its head and looks into the forest.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** A winter wind rising gently in the forest.
+**[STATE OUT]** A deep shadow forest across the whole wall, the moon above it, snow of light falling; the reindeer's shadow at its edge, head up, facing into it.
+
+### SHOT 3
+**[TIME]** 10.0–15.0 s
+**[CAM]** Inside the shadow forest on the wall, a medium-wide that trucks left at the herd's speed, layers of pines sliding past at different speeds.
+**[BLOCK]** All movement is right to left, across the wall, among the layered trees.
+**[ACT]** 10.0–11.0 s: the reindeer's shadow leaps from the forest's edge into the trees. 11.0–15.0 s: it gallops between the pines, and four more shadow reindeer emerge from the depths of the forest and run beside it, all in side profile, legs in a clean, even gallop, snow of light falling around them, the moon above.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** Soft, muffled hoof beats of the herd under the wind.
+**[STATE OUT]** Five shadow reindeer running together through the shadow forest, right to left, the small one among them.
+
+---
+
+## PERFORMANCE ARC
+
+The girl: decided → careful, setting the lamp down → the click → wonder at what she has made.
+The reindeer's shadow: waiting, head low → head lifting at the forest → the leap → running with the herd, home.
+
+---
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+
+The tree the shadow could not reach becomes a forest it can run into. The girl does not carry the shadow anywhere; she moves the light.
+
+---
+
+## PHYSICS LOCKS
+
+Everything in the forest is shadow and light on the cream wall: layered like cut-paper silhouettes in a shadow theatre, the plaster's texture faintly visible through it; never a real forest, never 3D trees, never leaving the wall. The tree's first shadow matches the real tree exactly. Every reindeer silhouette keeps the proportions of @Image 1, crisp and hard-edged, four legs moving in a clean, believable gallop that never merges or multiplies; exactly five reindeer in shot 3. The lamp's light is steady after the click, no flicker. The girl's hands hold the lamp with real grip; the cord hangs with real weight; the blanket hangs from her shoulders with real weight.
+
+---
+
+## AUDIO LOCKS
+
+No music, no voices, no words, no singing. Only the lamp's knock and click, her gasp, the wind and the muffled hoof beats. Room acoustics close and quiet, as in @Image 2.
+
+---
+
+## CONTINUITY LOCKS
+
+**[POSITIVE]**
+- The girl's face, hair, pajamas and cream blanket exactly as @Image 3 and @Video 1
+- The room exactly as @Image 2: window and sill at the left, cream wall, doorway at the right, the tree just past it
+- The brass desk lamp of @Image 2, now on the floor behind the tree
+- The reindeer's shadow exactly as @Image 1 in shape, waiting at the right end of the wall, then running right to left
+- After the click, the lamp behind the tree is the only light on the wall
+
+**[NEGATIVE]**
+- No real forest, no 3D trees, no colours in the forest but amber, cream and black
+- No more or fewer than five reindeer in shot 3; no extra legs, no merged bodies
+- The girl never looks into the lens and does not speak
+- No adults, no other people, no pets
+- No text, captions, logos or watermarks
+- No ceiling light, no daylight, no orange wall, no glossy commercial look
+- No change to the girl's face, hair, pajamas or blanket
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. The click: the lamp switched on behind the tree throws the tree's huge, crisp shadow across the wall
+2. The forest stays shadow and light on the wall, never a real forest
+3. The herd: five clean silhouettes galloping right to left, the small one among them
+4. The girl's identity and wardrobe as @Image 3 and @Video 1
+5. The room's geography as @Image 2
+6. One light plan: the tree's lights, then the lamp behind the tree
+7. Sound: knock, click, gasp, wind, hoof beats; no music
+
+---
+
+## FINAL STATE
+
+Wonder: a whole snowy forest on a living-room wall, and the little shadow that could not reach one tree running home with its herd.
