@@ -1,0 +1,123 @@
+# AUTEUR VIDEO PROMPT
+
+## THE FOREST ON THE WALL — SHOT 5: THE FOREST
+
+References: start frame — the last frame of the previous shot: the huge shadow of the Christmas tree on the cream wall, the girl sitting in the doorway at the right with the lit lamp, the real tree beside her · @Image 1 — the little reindeer's shadow, the only animal in this film
+
+Reference mode, with start frame · 10 s · 1 continuous shot · 16:9
+
+---
+
+## SCENE INTENT
+
+The girl has switched the lamp on, and the Christmas tree's shadow fills the cream wall. Now the little reindeer's shadow steps out of the dark beside it, and the one shadow tree grows into a whole forest, tree after tree rising up the wall, a moon rising over it. The little reindeer leaps in and runs through its forest, alone and free. One continuous shot, no cut.
+
+---
+
+## GLOBAL LOCKS
+
+**Character identity** — the girl exactly as in the start frame; she stays where she is, sitting in the doorway, and leaves the frame as the camera moves toward the wall.
+**Wardrobe override** — none.
+
+**Location / environment continuity** — the living room exactly as in the start frame: the window at the left, the long cream plaster wall with the tree's shadow on it, the doorway at the right, the real Christmas tree beside it. Night.
+
+**Props and temporal state** — the lamp stays lit on the floor by the tree, the only light on the wall. The tree's shadow starts exactly as in the start frame: the same size, the same place, the same shape. The little reindeer's shadow is exactly @Image 1: one small reindeer silhouette, crisp and hard-edged, four legs, two ears, short antlers, the thread at its neck. It is the only animal in the whole shot.
+
+---
+
+## MOVIE COLOR
+
+Everything on the wall is black silhouette and warm amber light on cream plaster: no other colours on the wall. A pale golden moon. Deep warm blacks at the edges of the room. Never neon, never teal-and-orange.
+
+**Influences, each with its purpose** — Lotte Reiniger, *The Adventures of Prince Achmed*: a world of layered cut-paper silhouettes in a shadow theatre, every branch, leg and antler readable from its outline. Influence is grammar, never imitation.
+
+**Camera package** — 35 mm film look, gentle film grain. The lamp on the floor by the tree is the only light on the wall, the whole shot.
+
+---
+
+## VOICE DNA (immutable)
+
+No voices.
+
+---
+
+## AUDIO DESIGN
+
+The hush of a winter wind rising gently as the forest grows; then the soft, muffled hoof beats of one small reindeer running, as if heard through snow. No music.
+
+---
+
+## FIRST-FRAME ANCHOR
+
+Begin exactly on the start frame.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1
+**[TIME]** 0.0–10.0 s
+**[CAM]** From the wide of the start frame, a slow, steady glide toward the wall, so that by about 6 s the wall fills the whole frame and the window, the girl and the real tree have left it; then the camera trucks left with the running reindeer, the layers of trees sliding past at different speeds.
+**[BLOCK]** The tree's shadow in the middle of the wall; the little reindeer's shadow appears just to its right, on the bare wall between it and the doorway; everything grows outward from the tree's shadow along the line where the wall meets the floor.
+**[ACT]** 0.0–1.5 s: the little reindeer's shadow, as in @Image 1, steps out of the darkness at the right-hand edge of the tree's shadow and stands looking up at it. 1.5–6.0 s: the tree's shadow grows into a forest. New pine silhouettes push up out of the line where the wall meets the floor, one after another, each growing from small to tall, spreading out to the left and right of the first tree, the nearest ones black and sharp, the ones behind them paler and softer, layer behind layer, until the forest fills the wall. The baubles in the shadow begin to glow as small amber lights. Snow begins to drift down as small flecks of warm light. A pale golden moon rises slowly from behind the treetops. 6.0–7.0 s: the little reindeer leaps into the forest. 7.0–10.0 s: it runs alone between the pines, right to left, legs in a clean, even gallop, snow of light falling around it, the moon above.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** Wind rising; one small reindeer's soft hoof beats.
+**[STATE OUT]** A deep shadow forest across the whole wall under the moon, and the little reindeer running through it alone, right to left.
+
+---
+
+## PERFORMANCE ARC
+
+The little reindeer's shadow: hiding in the dark → stepping out, looking up at the tree → the leap → running free, alone and happy.
+
+---
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+
+The tree it could not reach becomes a forest it can run into.
+
+---
+
+## PHYSICS LOCKS
+
+Everything in the forest is shadow and light on the cream wall, layered like cut-paper silhouettes in a shadow theatre, the plaster's texture faintly visible through it; it never becomes a real forest and never leaves the wall. Every new tree grows up out of the floor line; nothing fades in and nothing pops in. The moon rises; it does not appear. The first tree stays a black silhouette; it never turns into a coloured, lit tree. The reindeer keeps the shape of @Image 1, crisp and hard-edged, its four legs moving in a clean gallop that never merges or multiplies. The lamp's light is steady.
+
+---
+
+## AUDIO LOCKS
+
+No music of any kind: no melody, no chimes, no bells, no music box, no strings, no tune, no hum. No voices. Only the wind and one reindeer's hoof beats.
+
+---
+
+## CONTINUITY LOCKS
+
+**[POSITIVE]**
+- The room, the girl and the tree's shadow exactly as in the start frame
+- The little reindeer's shadow exactly as @Image 1
+- Only one animal in the whole shot: the little reindeer
+- One continuous shot
+
+**[NEGATIVE]**
+- No cut
+- No trees or moon that fade in or pop in
+- No coloured, lit tree on the wall; no colours on the wall but amber, cream and black
+- No real forest, no 3D trees
+- No text, captions, logos or watermarks
+- No people other than the girl
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. One continuous shot that begins exactly on the start frame
+2. The forest grows up out of the tree's shadow, tree by tree, and stays shadow and light on the wall
+3. Only the one little reindeer, as @Image 1, leaping in and running alone
+4. The moon rising
+5. Sound: wind and hoof beats; no music
+
+---
+
+## FINAL STATE
+
+Joy: a whole forest on a living-room wall, and one small shadow running free through it.
