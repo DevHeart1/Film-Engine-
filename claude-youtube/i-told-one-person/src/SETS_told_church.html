@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>SETS · I Told One Person · Church hall</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* I TOLD ONE PERSON · Sets kit test page: the church hall. The pastor's wife (fb_auntie) at the front, the prayer group in the front row
+   seen from behind, then churchFront (the chair backs). ?o={"view":"front"} the platform close from the third row; {"view":"group"} the
+   reverse shot (the group faces you, the pastor's wife's back in the foreground); {"glow":1} the warm glow of prayer.
+   node tools/shoot.js src/SETS_told_church.html frames/SET_told_church.png 1920 1080 300
+   Query: ?o={...} set options (JSON) · &fig=0 no figures · &anchors=1 mark the anchors · &bench=1 time 48 frames */
+function draw(g, o, q) {
+  const S = SETS.church(g, o), A = S.anchors, group = o.view === 'group';
+  const fig = (who, opts) => { if (q.get('fig') === '0') return; g.save(); try { POV.figure(g, who, opts); } catch (e) { console.log(e.message); } g.restore(); };
+  const cast = ['fb_auntie3', 'fb_uncle2', 'coworker'];
+  if (group) {
+    const s = A.row1.seats; cast.forEach((who, i) => { const c = s[i + 1]; fig(who, { x: c.x, y: c.y, scale: c.s, pose: 'pray', expr: 'serene', blink: 1 }); });
+    SETS.churchFront(g, o);
+    fig('fb_auntie', { x: A.front.x, y: A.front.y, scale: A.front.s, view: 'back', pose: 'praise', shadow: false });
+  } else {
+    fig('fb_auntie', { x: A.front.x, y: A.front.y, scale: A.front.s, pose: 'praise', expr: 'serene' });
+    const s = A.row1.seats; cast.forEach((who, i) => { const c = s[1 + i]; fig(who, { x: c.x, y: c.y, scale: c.s, view: 'back' }); });
+    SETS.churchFront(g, o);
+  }
+  return S;
+}
+window.addEventListener('load', async () => {
+  const q = new URLSearchParams(location.search);
+  const g = POV.stage('#000'); await SETS.ready();
+  const o = Object.assign({ t: 0.3 }, JSON.parse(q.get('o') || '{}'));
+  if (q.get('bench')) {
+    const t0 = performance.now(); draw(g, o, q); const first = performance.now() - t0; const ms = [];
+    for (let i = 0; i < 48; i++) { g.setTransform(1, 0, 0, 1, 0, 0); const a = performance.now(); draw(g, Object.assign({}, o, { t: i / 24 }), q); g.getImageData(0, 0, 1, 1); ms.push(performance.now() - a); }
+    g.getImageData(0, 0, 1, 1);
+    window.BENCH = { first: +first.toFixed(1), mean: +(ms.reduce((s, v) => s + v, 0) / ms.length).toFixed(2), max: +Math.max(...ms).toFixed(2) };
+    window.FRAME_READY = true; return;
+  }
+  const S = draw(g, o, q);
+  if (S && S.anchors && q.get('anchors')) for (const k in S.anchors) { const a = S.anchors[k]; g.save(); g.fillStyle = '#E5534B'; g.beginPath(); g.arc(a.x, a.y, 8, 0, 6.283); g.fill(); g.font = '700 22px sans-serif'; g.fillStyle = '#1c1c1c'; g.fillText(k, a.x + 12, a.y - 6); g.restore(); }
+  window.FRAME_READY = true;
+});
+</script>

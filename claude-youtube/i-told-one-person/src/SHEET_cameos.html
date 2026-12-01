@@ -1,0 +1,72 @@
+<!doctype html><meta charset="utf-8"><title>Cameo casting · I Told One Person</title>
+<script src="../kit/pov.js"></script>
+<script>
+/* I TOLD ONE PERSON · CAMEO CASTING PROPOSAL (reference, labels allowed). 1920 x 1500.
+   The roles the narration needs, cast from the series' recurring faces, drawn with the poses the kit already has.
+   NEW = to be drawn (the secret as a parcel, the tracking card, the bird).
+   Rendered with: node tools/shoot.js src/SHEET_cameos.html frames/SHEET_cameos.png 1920 1500 600 */
+window.addEventListener('load', () => {
+  const W = 1920, H = 1500;
+  document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const SH = '#E6E1D8', INK = '#1c1c1c';
+  const txt = (s, x, y, size, col, weight, align) => { g.fillStyle = col || INK; g.font = `${weight || 800} ${size}px "Nunito", "Inter", Arial, sans-serif`; g.textAlign = align || 'center'; g.fillText(s, x, y); };
+  const cols = 6, cellW = W / cols, rowH = 700;
+  const cell = (i, n, role, who, note) => {
+    const c = i % cols, r = Math.floor(i / cols), x0 = c * cellW, y0 = 100 + r * rowH;
+    g.fillStyle = (i + r) % 2 ? '#FBF6EE' : '#FFFFFF'; g.fillRect(x0, y0, cellW, rowH);
+    g.strokeStyle = '#E3DCCF'; g.lineWidth = 2; g.strokeRect(x0, y0, cellW, rowH);
+    txt(n + '  ' + role, x0 + cellW / 2, y0 + 44, 24);
+    txt(who, x0 + cellW / 2, y0 + rowH - 62, 19, '#3A8594', 800);
+    if (note) txt(note, x0 + cellW / 2, y0 + rowH - 32, 17, '#C0504D', 700);
+    return { x: x0 + cellW / 2, y: y0 + rowH - 110 };
+  };
+  const parcel = (x, y, s) => {   // the secret as a little parcel with a face (placeholder)
+    g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = INK; g.lineWidth = 5;
+    g.fillStyle = '#D9A066'; g.beginPath(); g.roundRect(-70, -110, 140, 110, 10); g.fill(); g.stroke();
+    g.fillStyle = '#C48A52'; g.fillRect(-12, -110, 24, 110); g.strokeRect(-12, -110, 24, 110);
+    g.fillStyle = '#FFFFFF'; g.beginPath(); g.roundRect(18, -95, 44, 30, 4); g.fill(); g.stroke();
+    g.fillStyle = INK; for (let i = 0; i < 5; i++) g.fillRect(23 + i * 7, -88, 3, 16);
+    g.beginPath(); g.arc(-38, -55, 6, 0, 7); g.arc(-8 - 0, -55, 0, 0, 0); g.fill();
+    g.beginPath(); g.arc(-38, -55, 6, 0, 7); g.fill(); g.beginPath(); g.arc(-22 + 30, -55, 6, 0, 7); g.fill();
+    g.beginPath(); g.arc(-15, -38, 9, 0.1 * Math.PI, 0.9 * Math.PI); g.stroke();
+    g.restore();
+  };
+  g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, 100);
+  txt('I TOLD ONE PERSON  ·  CAMEO CASTING FROM THE SERIES\' FACES', 40, 62, 34, INK, 900, 'left');
+  txt('proposal: drawn with the kits as they are; NEW = to be drawn', W - 40, 62, 22, '#6B6B6B', 700, 'right');
+  const s = 0.5;
+  let p = cell(0, '1', 'YOU', 'hero · the secret in his hands');
+  POV.figure(g, 'hero', { x: p.x, y: p.y, scale: s, shadow: SH, expr: 'worried', holding: 'box' });
+  p = cell(1, '2', 'THE BEST FRIEND', 'friend · "I am a vault"');
+  POV.figure(g, 'friend', { x: p.x, y: p.y, scale: s, shadow: SH, pose: 'hand_chest', fling: 0, expr: 'proud' });
+  p = cell(2, '3', "FRIEND'S SPOUSE", 'fb_auntie2 · whispers in bed');
+  POV.figure(g, 'fb_auntie2', { x: p.x, y: p.y, scale: s, shadow: SH, pose: 'hand_mouth', expr: 'smug' });
+  p = cell(3, '4', "SPOUSE'S SISTER", 'fb_cousin2 · phone to ear');
+  POV.figure(g, 'fb_cousin2', { x: p.x, y: p.y, scale: s, shadow: SH, holding: 'phone_ear', expr: 'surprised', mouth: 0.5 });
+  p = cell(4, '5', "PASTOR'S WIFE", 'fb_auntie · leads the prayer');
+  POV.figure(g, 'fb_auntie', { x: p.x, y: p.y, scale: s, shadow: SH, pose: 'praise', expr: 'serene' });
+  p = cell(5, '6', 'PRAYER GROUP', 'fb_auntie3 · fb_uncle2 · coworker');
+  POV.figure(g, 'fb_uncle2', { x: p.x - 70, y: p.y, scale: 0.36, shadow: SH, pose: 'pray', expr: 'serene' });
+  POV.figure(g, 'coworker', { x: p.x + 70, y: p.y, scale: 0.36, shadow: SH, pose: 'pray', expr: 'serene' });
+  POV.figure(g, 'fb_auntie3', { x: p.x, y: p.y + 10, scale: 0.38, shadow: SH, pose: 'pray', expr: 'serene' });
+  p = cell(6, '7', 'YOUR MOTHER', 'fb_mum · "My dear, I heard..."');
+  POV.figure(g, 'fb_mum', { x: p.x, y: p.y, scale: s, shadow: SH, holding: 'phone_ear', expr: 'sweet', mouth: 0.4 });
+  p = cell(7, '8', 'YOUR UNCLE', 'fb_uncle1 · "how\'s the business?"');
+  POV.figure(g, 'fb_uncle1', { x: p.x, y: p.y, scale: s, shadow: SH, pose: 'point', expr: 'happy', mouth: 0.5 });
+  p = cell(8, '9', 'FIRST CUSTOMER', 'stranger · six months later');
+  POV.figure(g, 'stranger', { x: p.x, y: p.y, scale: s, shadow: SH, pose: 'wave', expr: 'happy' });
+  p = cell(9, '10', 'THE SECRET', 'a parcel with a face', 'NEW: the parcel');
+  parcel(p.x, p.y - 120, 1.4);
+  p = cell(10, '11', 'TRACKING UPDATE', 'a delivery card, each stop', 'NEW: the tracking card');
+  { const x = p.x - 130, y = p.y - 330; g.fillStyle = '#FFFFFF'; g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.roundRect(x, y, 260, 300, 16); g.fill(); g.stroke();
+    g.fillStyle = '#3A8594'; g.beginPath(); g.roundRect(x, y, 260, 56, [16, 16, 0, 0]); g.fill(); txt('TRACKING', x + 130, y + 38, 26, '#fff', 900);
+    const stops = ['ACCEPTED', 'BEDROOM', 'SISTER', 'CHURCH', 'MUM']; stops.forEach((st, i) => { const yy = y + 90 + i * 44; g.fillStyle = i < 4 ? '#3A8594' : '#C0504D'; g.beginPath(); g.arc(x + 32, yy - 8, 10, 0, 7); g.fill(); txt(st, x + 56, yy, 22, INK, 800, 'left'); }); }
+  p = cell(11, '12', 'A BIRD', '"Nobody. A bird."', 'NEW: the bird');
+  { const x = p.x, y = p.y - 160; g.fillStyle = '#7FB3D5'; g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, 70, 52, 0, 0, 7); g.fill(); g.stroke();
+    g.beginPath(); g.arc(x + 55, y - 40, 34, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#F2B134'; g.beginPath(); g.moveTo(x + 86, y - 44); g.lineTo(x + 112, y - 36); g.lineTo(x + 86, y - 28); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = INK; g.beginPath(); g.arc(x + 64, y - 46, 5, 0, 7); g.fill(); }
+  window.FRAME_READY = true;
+});
+</script>

@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>SETS · I Told One Person · Street of houses</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* I TOLD ONE PERSON · Sets kit test page: the street of houses, windows and doors popping open, neighbours peeking (clipped to each
+   opening, then streetFront draws the frames and shutters over them).
+   node tools/shoot.js 'src/SETS_told_street.html?o={"windows":0.7}' frames/SET_told_street.png 1920 1080 300
+   Query: ?o={...} set options (JSON; default {"tod":"day","windows":0.7}) · &fig=0 no neighbours · &anchors=1 mark the anchors · &bench=1 time 48 frames
+   Variants: {"tod":"night","windows":1} every window lit and open; {"tod":"night","windows":0,"lit":0.6} lights coming on behind the shutters. */
+const WHO = ['fb_mum', 'fb_uncle1', 'fb_auntie3', 'coworker', 'fb_cousin2', 'stranger', 'fb_uncle2', 'fb_auntie', 'friend', 'fb_auntie2', 'hero', 'fb_cousin1', 'boss', 'fb_dad', 'mum'];
+function draw(g, o, q) {
+  o = Object.assign({ tod: 'day', windows: 0.7 }, o);
+  const S = SETS.street(g, o);
+  if (q.get('fig') !== '0') S.windows.concat(S.doors).forEach((a, i) => {
+    if (a.k < 0.35) return;
+    g.save(); g.beginPath(); g.rect(a.clip.x, a.clip.y, a.clip.w, a.clip.h); g.clip();
+    try { POV.figure(g, WHO[i % WHO.length], { x: a.x, y: a.y + (1 - Math.min(1, a.k)) * 60, scale: a.s, expr: i % 3 ? 'surprised' : 'happy', facing: i % 2 ? 1 : -1, shadow: false, tint: S.tint }); } catch (e) { console.log(e.message); }
+    g.restore();
+  });
+  SETS.streetFront(g, o);
+  return S;
+}
+window.addEventListener('load', async () => {
+  const q = new URLSearchParams(location.search);
+  const g = POV.stage('#000'); await SETS.ready();
+  const o = Object.assign({ t: 0.3 }, JSON.parse(q.get('o') || '{}'));
+  if (q.get('bench')) {
+    const t0 = performance.now(); draw(g, o, q); const first = performance.now() - t0; const ms = [];
+    for (let i = 0; i < 48; i++) { g.setTransform(1, 0, 0, 1, 0, 0); const a = performance.now(); draw(g, Object.assign({}, o, { t: i / 24, windows: i / 47 }), q); g.getImageData(0, 0, 1, 1); ms.push(performance.now() - a); }
+    g.getImageData(0, 0, 1, 1);
+    window.BENCH = { first: +first.toFixed(1), mean: +(ms.reduce((s, v) => s + v, 0) / ms.length).toFixed(2), max: +Math.max(...ms).toFixed(2) };
+    window.FRAME_READY = true; return;
+  }
+  const S = draw(g, o, q);
+  if (S && S.anchors && q.get('anchors')) for (const k in S.anchors) { const a = S.anchors[k]; g.save(); g.fillStyle = '#E5534B'; g.beginPath(); g.arc(a.x, a.y, 8, 0, 6.283); g.fill(); g.font = '700 22px sans-serif'; g.fillStyle = '#1c1c1c'; g.fillText(k, a.x + 12, a.y - 6); g.restore(); }
+  window.FRAME_READY = true;
+});
+</script>

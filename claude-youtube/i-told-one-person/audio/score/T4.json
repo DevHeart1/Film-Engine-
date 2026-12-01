@@ -1,0 +1,8 @@
+{
+ "id": "T4",
+ "role": "steady",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental background music for the calm, kind, practical advice part of a narrated video, about 90 seconds. A gentle fingerpicked acoustic guitar with a warm West African lilt playing a steady, even pattern, a soft kalimba playing a simple warm melody, a few soft marimba notes, warm low bass notes, and a very soft shaker keeping a steady pulse. Around 86 BPM. Calm, warm, steady and reassuring, wise and hopeful, not sad, not dramatic. Soft and even all the way through, leaving room for a voice speaking over it: no build, no drop. Purely instrumental: no vocals, no singing, no humming, no choir, no drum kit. In E-flat major, in tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]\n[[B3]]\n[[D4]]"
+}

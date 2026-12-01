@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>SETS · I Told One Person · Bedroom for two</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* I TOLD ONE PERSON · Sets kit test page: the bedroom (You've Changed) with two sleepers (Q03: the friend and his spouse).
+   SETS.bedroom(g, {two: true}) adds the second pillow; draw the far sleeper at anchors.lie2, then the near one at anchors.lie (both pose
+   'lie', facing -1), then SETS.bedroomFront(g, {two: true}): the duvet over both from the chest down.
+   node tools/shoot.js src/SETS_told_bedroom.html frames/SET_told_bedroom.png 1920 1080 300
+   Query: ?o={...} set options (JSON; default {"tod":"night","two":true,"lamp":true}) · &fig=0 no figures · &front=0 no duvet · &anchors=1 mark the anchors */
+function draw(g, o, q) {
+  o = Object.assign({ tod: "night", two: true, lamp: true, clock: "10:40", phoneGlow: 0 }, o);
+  const S = SETS.bedroom(g, o), A = S.anchors;
+  const fig = (who, a, extra) => { if (q.get('fig') === '0') return; g.save(); try { POV.figure(g, who, Object.assign({ x: a.x, y: a.y, scale: a.s, facing: a.facing, pose: 'lie', shadow: false, tint: S.tint }, extra)); } catch (e) { console.log(e.message); } g.restore(); };
+  if (o.two) fig('fb_auntie2', A.lie2, { expr: 'surprised' });
+  fig('friend', A.lie, { expr: 'smug' });
+  if (q.get('front') !== '0') SETS.bedroomFront(g, o);
+  return S;
+}
+window.addEventListener('load', async () => {
+  const q = new URLSearchParams(location.search);
+  const g = POV.stage('#000'); await SETS.ready();
+  const o = Object.assign({ t: 0.3 }, JSON.parse(q.get('o') || '{}'));
+  const S = draw(g, o, q);
+  if (S && S.anchors && q.get('anchors')) for (const k in S.anchors) { const a = S.anchors[k]; g.save(); g.fillStyle = '#E5534B'; g.beginPath(); g.arc(a.x, a.y, 8, 0, 6.283); g.fill(); g.font = '700 22px sans-serif'; g.fillStyle = '#1c1c1c'; g.fillText(k, a.x + 12, a.y - 6); g.restore(); }
+  window.FRAME_READY = true;
+});
+</script>
