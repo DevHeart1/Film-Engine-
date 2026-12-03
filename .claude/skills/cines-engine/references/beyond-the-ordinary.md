@@ -18,8 +18,13 @@
 - **Length:** 3–7 minutes, set by the narration, plus an 8 s end screen.
 - **Tone:**
   - warm, funny and recognisable, never bitter or mocking;
-  - everyday African (often Nigerian) family and social life, drawn with dignity, never caricatured;
+  - everyday family and social life, drawn with dignity, never caricatured;
   - the last third is sincere, practical and kind.
+- **Setting: international by default.**
+  - Since *Your Mum Discovers WhatsApp* (2026-12-03), the author has asked for the characters and setting to be international, not African or Nigerian.
+  - Use the Seven Days cast and sets, and draw any new characters in that contemporary, international style, with nothing region-specific (no gele, agbada or naira).
+  - The African family of *Firstborn* stays in the kit for an episode the author sets there; only use it when they ask.
+- **Real apps and brands:** a title or the narration may name one, as in "WhatsApp". On screen, though, the app is always a generic, original chat app: no real logo, icon, name or signature styling. The description notes the video isn't affiliated with the app's maker.
 - **The episodes so far** (each folder holds its README, DECISIONS, plan, reviews and packaging):
 
 | Episode | Folder | Length | Running gag |
@@ -55,8 +60,8 @@
 | Id | Who | Played so far |
 | --- | --- | --- |
 | `friend` | red tee, black cap | the friend (Seven Days), the asker (You've Changed), the best friend "I am a vault" (I Told One Person) |
-| `boss`, `coworker`, `stranger`, `mum` | the Seven Days cast | the boss, the coworker and quick adjuster, the stranger, the first customer; Seven Days' mum |
-| `fb_mum`, `fb_dad` | Firstborn's parents (`.young` for flashbacks) | Mum in every later video |
+| `boss`, `coworker`, `stranger`, `mum` | the Seven Days cast, international: the default cast now | the boss, the coworker and quick adjuster, the stranger, the first customer; `mum` (bun, round glasses, orange cardigan) is "your mum", the star of *Your Mum Discovers WhatsApp* |
+| `fb_mum`, `fb_dad` | Firstborn's parents (`.young` for flashbacks); the `fb_` family is the African family, used only when the author sets an episode there | Mum in *Firstborn*, *You've Changed* and *I Told One Person* |
 | `fb_sister`, `fb_brother` | the siblings (`.baby`/`.toddler`, `.kid`, `.grown`) | the doorway silhouette and the listener with the "tell" (`fb_sister.grown`) |
 | `fb_auntie`, `fb_auntie2`, `fb_auntie3` | three distinct aunties: pink gele, tall in emerald, short in purple with cat-eye glasses | the committee, the friend's spouse, the guilt aunty, the pastor's wife, the prayer group |
 | `fb_uncle1`, `fb_uncle2` | the maroon-cap uncle and the grey-bearded uncle | the committee, the uncle who asks about the business, the sulker |
