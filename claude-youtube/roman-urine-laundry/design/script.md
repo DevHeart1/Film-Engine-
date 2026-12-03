@@ -70,7 +70,7 @@ Where on earth do you get enough human urine to supply businesses across a city?
 
 You ask the public.
 
-Fullers set up public collection jars and latrines across the city—turning everyday waste into a steady supply chain.
+Fullers set up collection jars across the city and gathered from the public latrines, turning everyday waste into a steady supply chain.
 
 Something people normally discarded had become a useful commercial resource.
 

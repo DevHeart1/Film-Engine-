@@ -13,7 +13,7 @@ It drops:
 - "You could walk through ancient Rome…";
 - "The smell was famous" (the author's "The smell must have been something else!" now follows Martial).
 
-**One line is flagged.** Scene 5 says "Fullers set up public collection jars and latrines across the city". The jars are right. Public latrines, though, were public buildings that the fullers collected from; the fullers didn't build them. The suggested fix is in `DECISIONS.md`.
+**One line was corrected afterwards.** Scene 5 first said "Fullers set up public collection jars and latrines across the city". The fullers did set out the jars, but public latrines were public buildings they collected from, not buildings they put up. The author changed it to "Fullers set up collection jars across the city and gathered from the public latrines" (3 December).
 
 The review below is of the first draft, `script_original.md`.
 

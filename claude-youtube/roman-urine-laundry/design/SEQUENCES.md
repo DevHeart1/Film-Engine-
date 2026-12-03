@@ -56,8 +56,8 @@ Timecodes assume the narration at 140 wpm and move once the voice is recorded: t
 | # | Narration cue | Visual | On-screen text |
 |---|---|---|---|
 | 5.1 | "You ask the public." | ROMAN: a large clay pot against a street-corner wall, a passer-by glancing at it (cut before anything happens) | — |
-| 5.2 | "Fullers set up public collection jars…" | ROMAN: narrow alley lined with clay jars, laundry hanging overhead | — |
-| 5.3 | "…and latrines across the city" | ROMAN: an **empty** public latrine, a row of stone seats with marble surround (based on the latrines at Ostia); a worker carrying out jars | — |
+| 5.2 | "Fullers set up collection jars across the city…" | ROMAN: narrow alley lined with clay jars, laundry hanging overhead | — |
+| 5.3 | "…gathered from the public latrines" | ROMAN: an **empty** public latrine, a row of stone seats with marble surround (based on the latrines at Ostia); a worker carrying out jars | — |
 | 5.4 | "…a useful commercial resource" | Supply-chain graphic: jar → cart → fullonica → clean toga, with coin icons | — |
 | 5.5 | "…somebody at the top notices" | ROMAN: coins piling up on a table, a long shadow falling across them | — |
 | 5.6 | "…the emperor" | ROMAN: the imperial palace on the Palatine Hill at dusk | — |

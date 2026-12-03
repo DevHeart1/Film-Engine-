@@ -10,7 +10,7 @@ A narrator takes the viewer from a modern dry cleaner to the fullers of ancient 
 - how the clothes stopped smelling: rinsing, brushing, sulphur bleaching;
 - a closing question to the viewer.
 
-- **Script:** locked on 3 December: `script.md`, the author's final version of her draft (`script_original.md`) after the fact-check (`FACT_CHECK.md`). One Scene 5 line is flagged in `DECISIONS.md`.
+- **Script:** locked on 3 December: `script.md`, the author's final version of her draft (`script_original.md`) after the fact-check (`FACT_CHECK.md`).
 - **Tone:** wry, curious and conversational, like a friend telling you something gross and true. Every claim is sourced. The jokes stay in the words, and the pictures stay advertiser-friendly.
 - **Voice:** not chosen yet. It could be the author's own recording or a generated voice. Pronunciations and direction are in `../audio/README.md`.
 - **Look:** not chosen yet. One look is drafted in `look_a.md`: painterly cinematic realism, with real photos for the evidence beats. The way of working here is to draw two or three looks as the same three moments and let the author choose.

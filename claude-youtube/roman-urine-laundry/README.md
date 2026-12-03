@@ -21,7 +21,7 @@ In pre-production on the branch `roman-urine-laundry`.
 
 | Done | To do |
 | --- | --- |
-| Script locked (`design/script.md`), after a fact-check (`design/FACT_CHECK.md`) | Settle the one flagged Scene 5 line |
+| Script locked (`design/script.md`), after a fact-check (`design/FACT_CHECK.md`) | Screenplay (`design/screenplay.txt`) |
 | Nine scenes and 56 shots planned (`design/SEQUENCES.md`) | Choose the voice and record the narration |
 | Look A drafted (`design/look_a.md`) | Draw looks as the same three moments and choose one |
 | Sound plan and pronunciations (`audio/README.md`) | Generate pictures, edit, score, mix |
