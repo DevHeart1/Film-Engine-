@@ -1,6 +1,6 @@
 # Why Ancient Romans Washed Their Clothes in Human Urine
 
-*Why Ancient Romans Washed Their Clothes in Human Urine*: a narrative history video for YouTube, about 7:25 long.
+*Why Ancient Romans Washed Their Clothes in Human Urine*, by Obasi Peace. A narrative history video for YouTube, about 7:25 long.
 
 Rome's laundry workers, the fullones, trod other people's clothes clean in tubs of stale urine. A city supplied it through pots left in the streets and its public latrines. Then Emperor Vespasian taxed it, held the first coins under his son's nose and said, "Yet it comes from urine."
 
@@ -35,7 +35,7 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 
 ## How it is built
 
-- **Script:** the author's draft (`design/script_original.md`). It was checked against the ancient sources, and three fixes were proposed:
+- **Script:** Obasi Peace's draft (`design/script_original.md`). It was checked against the ancient sources, and three fixes were proposed:
   - Suetonius describes a tax on urine, not on "public conveniences";
   - the urine was collected by fullers' street pots and from latrines, not by a city-run system;
   - Suetonius says "money", not gold coins.
@@ -59,7 +59,7 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 
 ## Credits
 
-- **Script:** by the author.
+- **Script:** Obasi Peace.
 - **Fact-check, plan and packaging:** Claude.
 - **Historical sources:** Suetonius (*Life of Vespasian* 16, 23), Cassius Dio (*Roman History* 65(66).14), Martial (*Epigrams* 6.93), Macrobius (*Saturnalia* 3.16), Pliny the Elder (*Natural History* 35), Apuleius (*Metamorphoses* 9). Modern sources are in `design/FACT_CHECK.md`.
 - **Voices, music, sounds, fonts and images:** to be credited, with their licences, as they are made or chosen.

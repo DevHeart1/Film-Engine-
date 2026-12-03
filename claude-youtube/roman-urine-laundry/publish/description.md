@@ -16,6 +16,8 @@ Ancient Rome's laundry workers cleaned clothes with stale human urine, and Emper
 6:03 Did the clothes stink?
 6:52 Would you try it?
 
+A video by Obasi Peace.
+
 How it was made: [to fill in: how the pictures and the voice were made, and the credits for the real photos and their licences]
 
 Sources:
