@@ -1,6 +1,6 @@
-# cines-engine
+# Film Engine
 
-Films, trailers and videos made with Claude, by Osita Miles. Every production lives in its own folder inside one of six studios, with its own README, its design decisions, its tools and its sound.
+Films, trailers and videos made with Claude, by Obasi Peace. Every production lives in its own folder inside one of six studios, with its own README, its design decisions, its tools and its sound, and is made on its own branch.
 
 | Studio | Folder | What it makes |
 | --- | --- | --- |
@@ -13,9 +13,26 @@ Films, trailers and videos made with Claude, by Osita Miles. Every production li
 
 ## Working here
 
-- One branch per production, named after its slug and branched from `main`. The production stays on its branch until it is complete; then it merges into `main`, and the studio skill is updated with what it taught.
-- One folder per production: `<studio>/<slug>/`, with a `README.md` (what it is, how to watch it, how it is built), the design documents (`design/DECISIONS.md` records what the author settled), `tools/`, `audio/` and an ignored `out/` for renders.
-- The studio skill in `.claude/skills/cines-engine/` is the production handbook: how each studio works, from brief to delivery, what earlier productions learned, and the shared sound pipeline (Stable Audio, earshot, voices, score, mix). Claude Code loads it whenever a video job comes up here.
-- Renders, generated audio and other large outputs stay out of git (`out/`, `audio/gen/`); private game assets and client footage are never committed.
+- **`main` holds the engine and finished work:** the studios, the handbook and every production that has been signed off. Nothing is made directly on `main`.
+- **One branch per production**, named after its slug and branched from `main` (`git checkout -b <slug> origin/main`). The production stays on its branch until it is complete. Then it merges into `main`, and the studio skill is updated with what it taught.
+- **One folder per production:** `<studio>/<slug>/`, started with `python3 .claude/skills/cines-engine/scripts/new_production.py <studio> <slug> "<Title>"`. It holds:
+  - a `README.md`: what it is, how to watch it, how it is built, its layout and credits;
+  - the design documents (`design/brief.md` and `design/DECISIONS.md`, which records what the author settled);
+  - `tools/`, `audio/` and an ignored `out/` for renders.
+- **The handbook** in `.claude/skills/cines-engine/` is the production handbook. It covers:
+  - how each studio works, from brief to delivery;
+  - what earlier productions learned;
+  - the shared sound pipeline (Stable Audio, earshot, voices, score, mix).
+
+  Claude Code loads it whenever a video job comes up here.
+- Renders, generated audio and other large outputs stay out of git (`out/`, `audio/gen/`). Private game assets and client footage are never committed.
+
+## In production
+
+Productions in progress live on their own branches until they are signed off, then merge into `main` and leave this list.
+
+| Branch | Studio | Production | Status |
+| --- | --- | --- | --- |
+| [`roman-urine-laundry`](https://github.com/DevHeart1/Film-Engine-/tree/roman-urine-laundry/claude-youtube/roman-urine-laundry) | Claude YouTube | *Why Ancient Romans Washed Their Clothes in Human Urine* | Script fact-checked; look and voice to choose |
 
 Each production's README credits its sounds, voices and fonts.
