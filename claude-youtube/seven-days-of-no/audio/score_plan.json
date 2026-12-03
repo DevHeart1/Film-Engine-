@@ -1,0 +1,118 @@
+{
+ "note": "Seven Days of No: one light, cozy bed under the whole video, with variations by chapter. Every take shares one palette (plucked ukulele and nylon guitar, music box and glockenspiel, light pizzicato, a soft kick at most) and one key centre (C major, its relative A minor for the hush), so the beds crossfade into each other at chapter turns without a clash. Lyria returns 60-90 s whatever is asked; each bed span is a window of one take (from_s), looped with equal-power crossfades only if a span outgrows its take. tools/build_mix.py places the beds named in the cue sheet (music_main, music_hush, music_lift, music_end) using `beds` below; the cue sheet decides where each one plays. At most 8 Lyria requests in all (about USD 0.08 each).",
+ "budget_requests": 8,
+ "takes": [
+  {
+   "id": "T1",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a light, friendly animated explainer video, about 90 seconds. Warm, cozy and playful. A softly plucked ukulele and a fingerpicked nylon-string guitar keep a gentle, bouncy rhythm; a music box and a glockenspiel play a simple, catchy, sing-song melody; light pizzicato strings answer it; a very soft kick drum and a quiet shaker mark the beat. C major, moderate tempo around 100 BPM, steady from start to end with no big build. Unobtrusive and uncluttered, leaving room for a voice-over, nothing too loud in the middle range. No vocals, no singing, no humming, no choir, no electric guitar, no heavy drums. In tune at A = 440.",
+   "why": "the main bed: the reference animatic's cozy, playful register (music box, light pluck), under most of the video",
+   "rejected": "E major (the other beds are C/G), and less even under the voice (LRA 9 LU, a quiet patch at 30-45 s); T2, the same prompt, was chosen. The MP3 is deleted (disk); the sidecar T1.json stays."
+  },
+  {
+   "id": "T2",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a light, friendly animated explainer video, about 90 seconds. Warm, cozy and playful. A softly plucked ukulele and a fingerpicked nylon-string guitar keep a gentle, bouncy rhythm; a music box and a glockenspiel play a simple, catchy, sing-song melody; light pizzicato strings answer it; a very soft kick drum and a quiet shaker mark the beat. C major, moderate tempo around 100 BPM, steady from start to end with no big build. Unobtrusive and uncluttered, leaving room for a voice-over, nothing too loud in the middle range. No vocals, no singing, no humming, no choir, no electric guitar, no heavy drums. In tune at A = 440.",
+   "why": "a second take of the main prompt, to choose between",
+   "chosen_for": "music_main"
+  },
+  {
+   "id": "T3",
+   "role": "hush",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a quiet, reflective moment in a light animated explainer video, about 70 seconds. The same cozy world, hushed: a softly fingerpicked nylon-string guitar playing slow, gentle arpeggios, a music box playing a few sparse, slightly wistful notes, warm soft sustained low strings underneath. A little melancholic but still warm and kind, never dramatic. A minor, slow and calm, around 70 BPM. Soft and sparse throughout, no percussion at all. No vocals, no singing, no humming, no choir. In tune at A = 440.",
+   "why": "the hush: Tuesday's guilt (Q03) and the insight (Q09)",
+   "chosen_for": "music_hush"
+  },
+  {
+   "id": "T4",
+   "role": "lift",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a happy, uplifting moment in a light animated explainer video, about 70 seconds. Bright and cheerful: a strummed ukulele, bouncy pizzicato strings, a glockenspiel and a music box playing a sunny, playful melody, light hand claps and a soft kick drum. C major, around 104 BPM, joyful and buoyant from the first bar, lifting a little but staying light and uncluttered under a voice-over. No vocals, no singing, no humming, no choir, no electric guitar. In tune at A = 440.",
+   "why": "the lift: Friday's photo (Q06) and the advice (Q10)",
+   "chosen_for": "music_lift"
+  },
+  {
+   "id": "T5",
+   "role": "end",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental closing music for the end of a light, friendly animated explainer video, about 50 seconds. Warm and cozy: a plucked ukulele and a fingerpicked nylon-string guitar, a music box and a glockenspiel playing a simple, happy melody, light pizzicato strings, a soft kick drum. C major, around 100 BPM. It winds down gently at the end and finishes cleanly on a final held C major chord, with one music-box note ringing out to silence. No vocals, no singing, no humming, no choir. In tune at A = 440.",
+   "why": "the closing bed: the wrap (Q11) into the 8 s end screen, ending on its own final chord at 225.5 s",
+   "chosen_for": "music_end"
+  }
+ ],
+ "beds": {
+  "music_main": {
+   "take": "T2",
+   "level_db": -8,
+   "pitch_cents": 0,
+   "method": "resample",
+   "windows": [
+    0.6,
+    33.02,
+    9.38
+   ],
+   "loop": [
+    9.38,
+    81.0
+   ],
+   "why": "T2 over T1: C major (T1 came back in E), in tune (+0.3 c), and steadier (LRA 5 LU against 9: no quiet patch to fall into under the voice). Window 1 starts with the take, so the video opens on its first bar; window 2 (Wednesday to Friday) is its later, fuller half; window 3 (Saturday, Sunday) returns to its first phrase."
+  },
+  "music_hush": {
+   "take": "T3",
+   "level_db": -10,
+   "pitch_cents": -203,
+   "method": "resample",
+   "windows": [
+    0.91,
+    29.26
+   ],
+   "loop": [
+    1.0,
+    60.0
+   ],
+   "why": "T3 came back in A major (asked A minor) and 3 c sharp, but reads sad-and-melancholic (earshot z +3.2) and is only guitar and music box. Down 2 semitones by resampling (G major, next to the main bed's C major) it also slows from 80 to 71 BPM and darkens: hushed, still warm."
+  },
+  "music_lift": {
+   "take": "T4",
+   "level_db": -8,
+   "under_voice_db": 15,
+   "pitch_cents": -103,
+   "method": "rubberband",
+   "windows": [
+    27.85,
+    8.89
+   ],
+   "loop": [
+    28.0,
+    45.5
+   ],
+   "why": "T4 came back around C#/F# major, 3 c sharp; a semitone down with tempo kept (rubberband) it sits in C/F major with the main bed. Window 1 starts on the downbeat of its full section (27.89 s), so Friday's lift lands on \"So you run after them\" after the stop-down; window 2 starts in its mid section and its own break (27.0 s) and full entry (27.9 s) land on \"Yes, no, or yes, but not like that\" and \"You decide on purpose\". Avoid 45.7-55.5 s (a breakdown) and the hard stop at 73.3 s."
+  },
+  "music_end": {
+   "take": "T5",
+   "level_db": -2,
+   "pitch_cents": 0,
+   "method": "resample",
+   "align": "end",
+   "end_s": 59.5,
+   "why": "T5 ends as asked: its last chord at 56.3 s rings down to silence by 59.3 s. Aligned so that ending falls on the video's last frame: the wrap carries under the voice, the end screen hears it at full level (-2 LU re the voice: about 4 LU under the speech, measured), then the final chord dies away."
+  }
+ },
+ "bed_format": {
+  "take": "the take in `takes` this bed is cut from (audio/score/<take>.mp3)",
+  "level_db": "the bed's level where nothing competes (pauses, the end screen), in LU relative to the narration's integrated loudness; under the voice the mix holds it 12 dB under the voice (duck)",
+  "pitch_cents": "shift applied to the take: the measured detune (audio/score/check.json) removed plus any transposition into the shared key centre",
+  "method": "resample (pitch and tempo move together: the hush slows a little) or rubberband (pitch only)",
+  "windows": "where in the take (original seconds, before any shift) each occurrence starts, in order of the bed's spans on the clock; a later span reuses the last; all snapped to a beat of the take",
+  "align": "end: the span's end lands on the take's end_s (its final chord dies away by the video's last frame)",
+  "loop": "[a, b] original seconds: the section looped (0.6 s equal-power crossfades) if a span outruns the take",
+  "under_voice_db": "how far under the voice's level the bed is held while someone speaks (default: sound_map mix.music_under_voice_db, 12); the lift, the busiest take, sits deeper. Between lines and in the stop-downs the bed keeps level_db."
+ },
+ "stop_downs": [
+  "Q06 113.86-116.32 s: the music drops out for \"They look hurt. And you feel terrible.\" (the voice alone), and the lift enters on \"So you run after them\" (the cue sheet ends music_main and starts music_lift there; build_mix.py adds nothing)"
+ ],
+ "vocals_check": "No take has a voice: earshot finds no singing (find z <= +0.6, no match) and no AudioSet Singing/Speech tag in any 10 s window; against specific alternatives 'a person singing' is under 1 % in T4 and T5's full sections, the ukulele 70-96 %. (A forced choice against 'a pop song with vocals' alone pulls the bright ukulele sections to 35-53 %.) A human ear should confirm (audio/LISTEN.md)."
+}

@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><title>SETS · I Told One Person · Cards</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* I TOLD ONE PERSON · Sets kit test page: the cards this video adds, SETS.<card>(g, x, y, scale, o), over the plain ground.
+   ?p=1..13 picks the page: node tools/shoot.js 'src/SETS_told_cards.html?p=N' frames/SET_told_cardsN.png 1920 1080 300
+   1 tracking: stop 1 ACCEPTED with the 100% seal · 2 tracking: BEDROOM 10:40 PM arriving (lit 1.7) · 3 tracking: DELIVERED, CONTENTS CHANGED
+   4 tracking: NOTHING TO TRACK · 5 vault shutting (t 0.7) and spun open (spin 0.75) · 6 line-up wall with the five (placards)
+   7 bus stops (LAST STOP) and the warning sign · 8 newspaper and scales · 9 drawer open with the parcel, and locked (t 0.86)
+   10 van at speed with the parcel waving from the back door, scooter with the parcel on the rack · 11 name sign with the tumbleweed;
+   reused stepCard, calendar · 12 tracking, busStop, warningSign drawn small (scale 0.35-0.45): they grow to stay legible.
+   13 the reused stepCard with this video's icons (o.icon 'news' | 'moon' | 'scales').
+   Query: ?o={...} merged into every card · &anchors=1 mark the anchors a card returns · &bench=1 time 48 frames */
+function parcel(g, x, y, s) {   // a stand-in for the Characters kit's parcel: a box with dot eyes
+  g.save(); g.translate(x, y); g.scale(s, s); g.lineJoin = 'round';
+  g.fillStyle = '#C9995F'; g.strokeStyle = '#1c1c1c'; g.lineWidth = 5; g.beginPath(); g.rect(-60, -110, 120, 110); g.fill(); g.stroke();
+  g.fillStyle = '#E3C38E'; g.fillRect(-10, -110, 20, 110); g.strokeRect(-10, -110, 20, 110);
+  g.fillStyle = '#1c1c1c'; for (const ex of [-28, 28]) { g.beginPath(); g.arc(ex, -62, 7, 0, 6.283); g.fill(); }
+  g.beginPath(); g.arc(0, -46, 14, 0.2, Math.PI - 0.2); g.lineWidth = 4; g.stroke();
+  g.restore();
+}
+function draw(g, o, q) {
+  const p = +(q.get('p') || 1), O = (x) => Object.assign({ time: 0.6 }, x, o, { t: x.t });
+  SETS.plain(g, { color: p === 6 ? undefined : (p === 10 ? '#E9C9A5' : undefined) });
+  const mark = (pts) => { if (!q.get('anchors')) return; for (const k in pts) { const a = pts[k]; if (!a || a.x == null) continue; g.save(); g.fillStyle = '#E5534B'; g.beginPath(); g.arc(a.x, a.y, 9, 0, 6.283); g.fill(); g.font = '700 24px sans-serif'; g.fillStyle = '#1c1c1c'; g.fillText(k, a.x + 12, a.y - 8); g.restore(); } };
+  const fig = (who, opts) => { g.save(); try { POV.figure(g, who, opts); } catch (e) { console.log(e.message); } g.restore(); };
+  if (p === 1) { const r = SETS.tracking(g, 960, 540, 1, O({ lit: 1, seal: true })); mark(r.rows); }
+  if (p === 2) SETS.tracking(g, 960, 540, 1, O({ lit: 1.7 }));
+  if (p === 3) SETS.tracking(g, 960, 540, 1, O({ lit: 5, stamp: 'CONTENTS\nCHANGED' }));
+  if (p === 4) SETS.tracking(g, 960, 540, 1, O({ empty: true }));
+  if (p === 5) { SETS.vault(g, 500, 540, 0.82, O({ t: 0.7 })); SETS.vault(g, 1430, 540, 0.82, O({ t: 1, spin: 0.75, label: 'VAULT' })); }
+  if (p === 6) { const r = SETS.lineup(g, 960, 540, 1, O({})); mark(r.anchors); const A = r.anchors;
+    ['friend', 'fb_auntie2', 'fb_cousin2', 'fb_auntie', 'fb_mum'].forEach((who, i) => { const a = A['slot' + (i + 1)]; const f = POV.figure ? (() => { let an = null; g.save(); try { an = POV.figure(g, who, { x: a.x, y: a.y, scale: a.s, expr: i % 2 ? 'polite' : 'sweet' }); } catch (e) {} g.restore(); return an; })() : null;
+      SETS.placard(g, a.x, a.y - 280 * a.s, i + 1, a.s * 0.9); }); }
+  if (p === 7) { SETS.busStop(g, 300, 980, 0.8, O({})); SETS.busStop(g, 760, 980, 0.8, O({})); SETS.warningSign(g, 1420, 520, 0.95, O({})); }
+  if (p === 8) { const r = SETS.newspaper(g, 450, 540, 0.82, O({ headline: 'LOCAL SHOP OPENS', kicker: 'SIX MONTHS ON' })); mark({ picture: r.picture }); SETS.scales(g, 1390, 560, 0.78, O({ tilt: 0 })); }
+  if (p === 9) { const r = SETS.drawer(g, 520, 560, 0.75, O({ t: 0.25, content: (cg, x, y, s) => parcel(cg, x, y, s * 1.1) })); mark({ inside: r.inside }); SETS.drawer(g, 1420, 560, 0.75, O({ t: 0.86 })); }
+  if (p === 10) { const r = SETS.van(g, 640, 640, 0.9, O({ speed: 1, door: 1, time: 0.4, content: (cg, x, y, s) => parcel(cg, x + 6, y + 50, 0.6) })); mark({ door: r.door });
+    const r2 = SETS.scooter(g, 1500, 940, 0.85, O({ speed: 0.6, time: 0.4, content: (cg, x, y, s) => parcel(cg, x, y, 0.8) })); mark({ rack: r2.rack, seat: r2.seat }); }
+  if (p === 11) { SETS.nameSign(g, 470, 360, 0.62, O({ tumbleweed: 0.45 })); SETS.stepCard(g, 1080, 560, 0.62, O({ n: 1, title: 'RESULTS NOT PLANS' })); SETS.calendar(g, 1600, 560, 0.42, O({ t: 1, label: 'LATER', from: 1, to: 6, unit: 'MONTH' })); }
+  if (p === 13) { [['RESULTS NOT PLANS', 'news'], ['FINE BY TONIGHT?', 'moon'], ['NOTHING TO GAIN', 'scales']].forEach(([title, icon], i) => SETS.stepCard(g, 400 + i * 560, 540, 0.85, O({ n: i + 1, title, icon, lit: i === 1 ? 1 : 0 }))); }
+  if (p === 12) { SETS.tracking(g, 520, 540, 0.42, O({ lit: 3 })); SETS.busStop(g, 1200, 1000, 0.35, O({})); SETS.warningSign(g, 1600, 400, 0.35, O({})); }
+  return null;
+}
+window.addEventListener('load', async () => {
+  const q = new URLSearchParams(location.search);
+  const g = POV.stage('#000'); await SETS.ready();
+  const o = Object.assign({}, JSON.parse(q.get('o') || '{}'));
+  if (q.get('bench')) {
+    const t0 = performance.now(); draw(g, o, q); const first = performance.now() - t0; const ms = [];
+    for (let i = 0; i < 48; i++) { g.setTransform(1, 0, 0, 1, 0, 0); const a = performance.now(); draw(g, Object.assign({}, o, { time: i / 24 }), q); g.getImageData(0, 0, 1, 1); ms.push(performance.now() - a); }
+    g.getImageData(0, 0, 1, 1);
+    window.BENCH = { first: +first.toFixed(1), mean: +(ms.reduce((s, v) => s + v, 0) / ms.length).toFixed(2), max: +Math.max(...ms).toFixed(2) };
+    window.FRAME_READY = true; return;
+  }
+  draw(g, o, q);
+  window.FRAME_READY = true;
+});
+</script>

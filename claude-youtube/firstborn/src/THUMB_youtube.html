@@ -1,0 +1,374 @@
+<!doctype html><meta charset="utf-8"><title>Firstborn thumbnails</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* FIRSTBORN IN AN AFRICAN HOME · YouTube thumbnails (Test & Compare), drawn as illustrated posters with the production's kits,
+   in the idiom of the first video's (seven-days-of-no/src/THUMB_youtube.html). One idea each, 2 to 4 words in heavy outlined
+   type at the top, nothing important in the bottom-right corner (the timestamp). Drawn at 1920x1080, delivered 1280x720.
+     ?v=a  CARRYING EVERYONE  the hero bent under the whole house on his back (the "this is too heavy" pose), his sister and
+                              brother on the roof ridge waving, a pot of jollof rice and a ringing phone hanging off the eaves.
+                                                                                        (pairs with title 1, "POV: You're the Firstborn...")
+     ?v=b  CAN'T RESIGN       the newborn hero swaddled in teal in the maternity cot, wide-eyed, the FIRSTBORN badge on a
+                              lanyard round his neck, a job-offer card propped on the cot, young Mum and Dad beaming behind.
+                                                                                        (pairs with title 2, "Born, Hired, Promoted, Never Paid...")
+     ?v=c  THE FAMILY BANK    the grown hero behind a teller's counter, smiling through the glass (and through it all), the
+                              family queue reaching in at the window: Mum with her phone, a cousin with the school fees,
+                              an uncle with a hospital bill.                            (pairs with title 3, "Why the Firstborn... Always Tired")
+   node tools/shoot.js "src/THUMB_youtube.html?v=a" thumbs/thumb_a.png 1280 720 1500, then JPG (quality 92) and delete the PNG.
+   ?guide=1 marks the timestamp corner. The other query numbers (hs, hx, th, bs, top...) are the layout knobs used while
+   composing; their defaults are the delivered posters. ?v=a&kid=stand stands the siblings up; ?v=b&bunt=1 adds WELCOME-party bunting.
+   Drawn here, not in the kits: the big house, the rice pot, the cot, the bills, the bunting, the teller's glass and counter.
+   The cast comes live from kit/pov.js: re-render after a change to the characters. Contact sheet: thumbs/SHEET_thumbs.jpg. */
+window.addEventListener('load', async () => {
+  const Q = new URLSearchParams(location.search);
+  const v = (Q.get('v') || 'a').toLowerCase();
+  if (SETS.ready) await SETS.ready();
+  const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
+  const C = POV.C, INK = POV.C.ink;
+  const work = document.createElement('canvas'); work.width = W; work.height = H;
+  const g = work.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  // a scratch canvas for dry runs (a figure's anchors before it is drawn for real)
+  const dryC = document.createElement('canvas'); dryC.width = W; dryC.height = H; const dry = dryC.getContext('2d');
+  const FLW = 7.6;                                       // figure outline at 1920 (the posters' heavier line)
+
+  // ------------------------------------------------------------------ helpers
+  const rr = (x, y, w, h, r) => { const p = new Path2D(); p.roundRect(x, y, w, h, r); return p; };
+  const circ = (x, y, r) => { const p = new Path2D(); p.arc(x, y, r, 0, TAU); return p; };
+  const poly = (pts, close) => { const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (close !== false) p.closePath(); return p; };
+  const fs = (p, fill, lw, ink) => { if (fill) { g.fillStyle = fill; g.fill(p); } if (lw) { g.lineWidth = lw; g.strokeStyle = ink || INK; g.stroke(p); } };
+  const line = (pts, lw, col) => { const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); g.lineWidth = lw; g.strokeStyle = col || INK; g.stroke(p); };
+  const tube = (pts, w, col, lw) => { line(pts, w + 2 * lw); line(pts, w, col); };
+  const rgba = POV.rgba, mix = POV.mix;
+  // fill a shape, lay one flat shadow shape inside it, outline it
+  function shade(p, fill, sh, shP, lw) { fs(p, fill); if (sh) { g.save(); g.clip(p); fs(shP, sh); g.restore(); } if (lw) fs(p, null, lw); }
+
+  function burst(cx, cy, c1, c2, n, rot) {
+    g.fillStyle = c1; g.fillRect(0, 0, W, H);
+    g.fillStyle = c2; const R = 3200, st = TAU / n;
+    for (let i = 0; i < n; i++) { const a = (rot || 0) + i * st; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.lineTo(cx + Math.cos(a + st / 2) * R, cy + Math.sin(a + st / 2) * R); g.closePath(); g.fill(); }
+  }
+  function glow(cx, cy, r, col, a) { const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, rgba(col, a)); gr.addColorStop(1, rgba(col, 0)); g.fillStyle = gr; g.fillRect(cx - r, cy - r, 2 * r, 2 * r); }
+  function vignette(col, a) { const gr = g.createRadialGradient(W / 2, H * 0.48, H * 0.42, W / 2, H * 0.5, H * 1.05); gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(1, rgba(col, a)); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+
+  // heavy hook type: the production's Nunito at its heaviest, a thick ink outline and a flat ink drop
+  function hookFont(size) { g.font = SETS.font(1000, size); if ('letterSpacing' in g) g.letterSpacing = Math.round(size * 0.015) + 'px'; }
+  function measure(str, size) { g.save(); hookFont(size); const w = g.measureText(str).width; g.restore(); return w; }
+  function hook(str, x, y, size, fill, o) {
+    o = o || {};
+    g.save(); g.translate(x, y); g.rotate(o.rot || 0); hookFont(size);
+    g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+    const lw = size * (o.stroke || 0.21), d = size * 0.085;
+    g.lineWidth = lw; g.strokeStyle = g.fillStyle = o.drop || 'rgba(50,20,10,0.5)'; g.strokeText(str, d * 0.25, d); g.fillText(str, d * 0.25, d);
+    g.strokeStyle = INK; g.strokeText(str, 0, 0);
+    g.fillStyle = fill; g.fillText(str, 0, 0);
+    g.restore();
+  }
+  // a line of hook type in several colours, centred on cx: parts = [[text, fill], ...]
+  function hookLine(parts, cx, y, size, o) {
+    const ws = parts.map(p => measure(p[0], size)), tw = ws.reduce((a, b) => a + b, 0);
+    let x = cx - tw / 2; parts.forEach((p, i) => { hook(p[0], x, y, size, p[1], o); x += ws[i]; });
+    return { x0: cx - tw / 2, x1: cx + tw / 2 };
+  }
+  function ticks(cx, cy, list, lw) { list.forEach(([a, r0, r1]) => line([[cx + Math.cos(a) * r0, cy + Math.sin(a) * r0], [cx + Math.cos(a) * r1, cy + Math.sin(a) * r1]], lw)); }
+  function sweat(x, y, r, a) {
+    g.save(); g.translate(x, y); g.rotate(a || 0);
+    const p = new Path2D(); p.moveTo(0, -r * 1.9); p.bezierCurveTo(r * 0.5, -r * 0.9, r * 1.05, -r * 0.3, r, r * 0.25); p.arc(0, r * 0.25, r, 0, PI); p.bezierCurveTo(-r * 1.05, -r * 0.3, -r * 0.5, -r * 0.9, 0, -r * 1.9); p.closePath();
+    fs(p, C.sweat, Math.max(3, r * 0.2)); g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.ellipse(-r * 0.35, -r * 0.05, r * 0.2, r * 0.34, 0.3, 0, TAU); g.fill();
+    g.restore();
+  }
+  function sparkle(x, y, r, col) {
+    const p = new Path2D(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU - PI / 2, q = i % 2 ? r * 0.32 : r; p.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } p.closePath();
+    fs(p, col || '#FFFFFF', Math.max(3, r * 0.14));
+  }
+  // vibration arcs either side of a point (a ringing thing), half-width hw
+  function ringArcs(x, y, hw, lw, n) {
+    [-1, 1].forEach(s => { for (let k = 0; k < (n || 2); k++) { const p = new Path2D(), r = 36 + k * 22; p.arc(x + s * (hw + 8 + k * 26) - s * r, y, r, s > 0 ? -0.6 : PI - 0.6, s > 0 ? 0.6 : PI + 0.6); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(p); } });
+  }
+  // a hanging rope from a to b with a slight sag
+  function rope(a, b, lw) { const m = [(a[0] + b[0]) / 2 + 6, (a[1] + b[1]) / 2 + 10]; const p = new Path2D(); p.moveTo(a[0], a[1]); p.quadraticCurveTo(m[0], m[1], b[0], b[1]); g.lineWidth = lw + 7; g.strokeStyle = INK; g.stroke(p); g.lineWidth = lw; g.strokeStyle = '#D8B27A'; g.stroke(p); }
+
+  // a pot of jollof rice, (cx, by) = the bottom of the pot, s = size; returns the two handle points
+  function ricePot(cx, by, s) {
+    const w = 300 * s, h = 180 * s, top = by - h, lw = 7, pot = '#C9CED3', potSh = '#A3ABB5', rice = '#F08A3C', riceSh = '#D9712E';
+    const hs = [-1, 1].map(sx => [cx + sx * w * 0.56, top + h * 0.26]);
+    hs.forEach(q => { g.beginPath(); g.ellipse(q[0], q[1], 28 * s, 20 * s, 0, 0, TAU); g.lineWidth = 12 * s + 2 * lw; g.strokeStyle = INK; g.stroke(); g.lineWidth = 12 * s; g.strokeStyle = potSh; g.stroke(); });
+    const heap = new Path2D(); heap.moveTo(cx - w * 0.47, top + 6); heap.bezierCurveTo(cx - w * 0.42, top - h * 0.45, cx - w * 0.15, top - h * 0.7, cx + w * 0.02, top - h * 0.68);
+    heap.bezierCurveTo(cx + w * 0.22, top - h * 0.68, cx + w * 0.44, top - h * 0.45, cx + w * 0.47, top + 6); heap.closePath();
+    shade(heap, rice, riceSh, (() => { const p = new Path2D(); p.ellipse(cx + w * 0.32, top - h * 0.05, w * 0.3, h * 0.42, -0.4, 0, TAU); return p; })(), lw * 0.8);
+    const R = POV.rng(31); for (let i = 0; i < 22; i++) { const a = R() * PI, q = R(); g.beginPath(); g.ellipse(cx + Math.cos(a) * w * 0.38 * q, top - Math.sin(a) * h * 0.55 * q + 4, 6 * s, 3 * s, R() * 2, 0, TAU); g.fillStyle = R() < 0.18 ? '#77CC81' : R() < 0.2 ? '#E5534B' : '#FFD9A8'; g.fill(); }
+    const body = new Path2D(); body.moveTo(cx - w / 2, top); body.lineTo(cx + w / 2, top); body.lineTo(cx + w * 0.46, by - 16 * s); body.quadraticCurveTo(cx + w * 0.45, by, cx + w * 0.36, by); body.lineTo(cx - w * 0.36, by); body.quadraticCurveTo(cx - w * 0.45, by, cx - w * 0.46, by - 16 * s); body.closePath();
+    shade(body, pot, potSh, poly([[cx + w * 0.18, top], [cx + w * 0.6, top], [cx + w * 0.6, by + 10], [cx + w * 0.12, by + 10]]), lw);
+    fs(rr(cx - w * 0.54, top - 11 * s, w * 1.08, 24 * s, 11 * s), '#D6DADF', lw);
+    line([[cx - w * 0.34, top + h * 0.3], [cx - w * 0.34, by - h * 0.2]], 7 * s, 'rgba(255,255,255,0.6)');
+    // ladle
+    g.save(); g.translate(cx + w * 0.18, top - h * 0.5); g.rotate(0.5); fs(rr(-9 * s, -150 * s, 18 * s, 160 * s, 9 * s), '#B9772F', lw * 0.8); g.restore();
+    return hs;
+  }
+
+  // a bill: a torn-off slip with a coloured header (title) and an amount; centred at (x, y), rotated a, scale s
+  function bill(x, y, s, a, title, amount, col) {
+    g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s);
+    const w = 300, h = 220, x0 = -w / 2, y0 = -h / 2;
+    const p = new Path2D(); p.moveTo(x0, y0); p.lineTo(x0 + w, y0); p.lineTo(x0 + w, y0 + h);
+    for (let i = 0; i <= 10; i++) p.lineTo(x0 + w - i * w / 10, y0 + h + (i % 2 ? 16 : 0));
+    p.closePath();
+    g.save(); g.translate(8, 10); fs(p, 'rgba(60,25,10,0.28)'); g.restore();
+    shade(p, '#FFFCF4', '#F1E6D2', poly([[x0, y0 + h - 30], [x0 + w, y0 + h - 70], [x0 + w, y0 + h + 30], [x0, y0 + h + 30]]), 0);
+    g.save(); g.clip(p); g.fillStyle = col; g.fillRect(x0, y0, w, 78); g.restore();
+    line([[x0, y0 + 78], [x0 + w, y0 + 78]], 5);
+    fs(p, null, 8);
+    g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = SETS.font(1000, 46); g.fillText(title, 0, y0 + 41);
+    g.fillStyle = '#1c1c1c'; g.font = SETS.font(1000, 52);
+    // the naira sign as an N with two bars (the kit font has none)
+    const am = String(amount), wN = g.measureText('N').width, wR = g.measureText(am).width, tw = wN + wR, ax = -tw / 2, ay = y0 + 140;
+    g.textAlign = 'left'; g.fillText('N', ax, ay); g.fillText(am, ax + wN, ay);
+    [-0.13, 0.03].forEach(f => g.fillRect(ax - 4, ay + f * 52 - 2.5, wN + 8, 5));
+    g.restore();
+  }
+
+  // ================================================================== A · CARRYING EVERYONE
+  function drawA() {
+    burst(1240, 420, '#F6A637', '#F8B950', 28, 0.06);
+    glow(1240, 430, 860, '#FFF3D2', 0.55);
+    vignette('#8A4410', 0.3);
+
+    const P = k => Q.get(k) != null ? +Q.get(k) : null;
+    const HS = P('hs') || 1.36, HXh = P('hx') || 700, HYh = P('hy') || 585;   // the hero: scale, where the head goes
+    const noBack = o => { const p = POV.POSES.house(o); delete p.back; return p; };
+    const heroOpts = { x: 0, y: 0, scale: HS, facing: -1, pose: noBack, lw: FLW, look: [P('lx') != null ? P('lx') : 0.25, P('ly') != null ? P('ly') : -0.15],
+      expr: { brows: { lift: 0.05, tilt: 0.21, arch: 0.06, thick: 1.3 }, eyes: { r: 1.14, pupil: 0.66 }, sweat: 1, mouth: { k: 'grit', w: 0.25, h: 0.13 } }, face: {} };
+    const Z = POV.figure(dry, 'hero', heroOpts);
+    heroOpts.x = HXh - Z.head[0]; heroOpts.y = HYh - Z.head[1];
+    const A0 = POV.figure(dry, 'hero', heroOpts);
+    // the back: from the pelvis toward the head; the house rests across it
+    const P0 = A0.pelvis, Hd = A0.head, L = Math.hypot(Hd[0] - P0[0], Hd[1] - P0[1]), d = [(Hd[0] - P0[0]) / L, (Hd[1] - P0[1]) / L], n = [-d[1], d[0]];
+    const bt = P('bt') || 0.34, bn = P('bn') || 96;
+    const B = [P0[0] + d[0] * L * bt + n[0] * bn * HS, P0[1] + d[1] * L * bt + n[1] * bn * HS];
+    const th = P('th') || 0.42; if (P('phx')) PH_X = P('phx'); if (P('phl')) PH_L = P('phl');
+    house(B[0], B[1], th, P('s') || 0.84, P('ks') || 0.88, P('ky') || -488);
+    // the hero over it
+    POV.figure(g, 'hero', heroOpts);
+    // sweat flying off the head, strain marks
+    const hx = Hd[0], hy = Hd[1], R = A0.headR;
+    [[-1.18, -0.3, -0.9, 20], [-0.86, -0.92, -0.45, 18], [1.12, -0.62, 0.8, 16], [-1.3, 0.25, -1.2, 15]].forEach(([x, y, a, r]) => sweat(hx + x * R, hy + y * R, r, a));
+    ticks(hx, hy, [[PI * 1.08, R + 26, R + 62], [PI * 1.28, R + 30, R + 70], [PI * 0.9, R + 26, R + 58]], 7);
+
+    // title, top-left in two lines
+    const ts = P('ts') || 150;
+    hook('CARRYING', 60, 40 + ts * 0.86, ts, '#FFFFFF', { rot: -0.03 });
+    hook('EVERYONE', 78, 40 + ts * 1.9, ts, '#FFFFFF', { rot: -0.03 });
+  }
+  // the family house (a bungalow with a hip roof), base centre (x, y), rotated th, scale s; the siblings on its ridge,
+  // a pot of rice and a ringing phone hanging off its eaves
+  let PH_X = 196, PH_L = 262;
+  function house(x, y, th, s, ks, ky) {
+    const M = (px, py) => [x + (px * Math.cos(th) - py * Math.sin(th)) * s, y + (px * Math.sin(th) + py * Math.cos(th)) * s];
+    const lw = 8;
+    // what hangs (behind the walls? no: in front, drawn after) — positions first
+    const eL = M(-372, -318), eR = M(372, -318);
+    g.save(); g.translate(x, y); g.rotate(th); g.scale(s, s);
+    const wl = 1 / s * lw;
+    // walls
+    const walls = rr(-300, -330, 600, 330, 6);
+    shade(walls, '#F6DDAE', '#E8C68E', poly([[180, -340], [320, -340], [320, 10], [180, 10]]), 0);
+    g.save(); g.clip(walls); g.fillStyle = '#D9A86A'; g.fillRect(-310, -42, 620, 50); g.restore();
+    line([[-300, -42], [300, -42]], wl * 0.6);
+    fs(walls, null, wl);
+    // windows with burglar-proof bars
+    [-188, 188].forEach(wx => {
+      fs(rr(wx - 78, -262, 156, 132, 6), '#FFFFFF', wl);
+      const gl = rr(wx - 64, -248, 128, 104, 3); fs(gl, '#BFE3F2'); g.save(); g.clip(gl); g.fillStyle = 'rgba(255,255,255,0.6)'; g.fill(poly([[wx - 70, -170], [wx + 10, -250], [wx + 40, -250], [wx - 70, -140]])); g.restore(); fs(gl, null, wl * 0.6);
+      for (let i = -2; i <= 2; i++) line([[wx + i * 24, -248], [wx + i * 24, -144]], wl * 0.55);
+      line([[wx - 64, -196], [wx + 64, -196]], wl * 0.55);
+      fs(rr(wx - 88, -132, 176, 16, 4), '#E8C68E', wl * 0.8);
+    });
+    // the door
+    fs(rr(-58, -232, 116, 232, 6), '#8B5A3C', wl); line([[-58, -232], [58, -232]], wl);
+    fs(rr(-40, -212, 80, 90, 4), '#9E6A48', wl * 0.55); fs(rr(-40, -110, 80, 90, 4), '#9E6A48', wl * 0.55);
+    fs(circ(36, -116, 7), '#E6B54A', wl * 0.5);
+    fs(rr(-90, -14, 180, 18, 4), '#C9B9A6', wl * 0.8);   // the step
+    // the hip roof: a fascia board, then the roof sheet up to the ridge
+    const roof = poly([[-372, -318], [372, -318], [196, -492], [-196, -492]]);
+    shade(roof, '#C65A3E', '#A84A33', poly([[196, -492], [372, -318], [230, -318], [120, -492]]), 0);
+    g.save(); g.clip(roof); for (let k = 1; k <= 4; k++) { const yy = -318 - k * 35; line([[-400, yy], [400, yy]], wl * 0.5, '#9C3F2B'); } g.restore();
+    fs(roof, null, wl);
+    fs(rr(-382, -330, 764, 26, 6), '#F4EBDD', wl);
+    g.restore();
+
+    // the siblings on the ridge, waving (in the house's frame)
+    g.save(); g.translate(x, y); g.rotate(th); g.scale(s, s);
+    const ry = ky, kl = FLW / s, KA = Q.get('ka') ? +Q.get('ka') : 1.75, KE = Q.get('ke') ? +Q.get('ke') : 1.1, KH = Q.get('kh') || 'stop', KF = Q.get('kf') ? +Q.get('kf') : -1, KR = Q.get('kr') ? +Q.get('kr') : 0;
+    if (Q.get('kid') !== 'stand') {
+      POV.figure(g, 'fb_sister.kid', { seatAt: [-96, ry], y: ry + 124, scale: ks, facing: -1, pose: 'sit_sofa', q: 0.7, lw: kl, expr: 'happy', look: [0, 0],
+        override: { armR: { ik: null, a: KA, e: KE, hand: KH, flip: KF, hrot: KR }, head: { turn: 0.1 } } });
+      POV.figure(g, 'fb_brother.kid', { seatAt: [104, ry], y: ry + 124, scale: ks, facing: 1, pose: 'sit_sofa', q: 0.7, lw: kl, expr: 'happy', look: [0, 0],
+        override: { armR: { ik: null, a: KA, e: KE, hand: KH, flip: KF, hrot: KR }, head: { turn: 0.1 } } });
+    } else {
+      POV.figure(g, 'fb_sister.kid', { seatAt: [-92, ry], y: ry + 150, scale: ks, pose: 'sit', view: 'front', lw: kl, expr: 'happy', look: [0, 0],
+        override: { armR: { ik: null, a: 2.62, e: 0.42, hand: 'open', flip: 1 }, armL: { ik: [-70, 10], bend: 1, ul: 0.85, hand: 'flat', flip: 1 } } });
+      POV.figure(g, 'fb_brother.kid', { seatAt: [96, ry], y: ry + 150, scale: ks, pose: 'sit', view: 'front', lw: kl, expr: 'happy', look: [0, 0],
+        override: { armL: { ik: null, a: -2.62, e: -0.42, hand: 'open', flip: -1 }, armR: { ik: [70, 10], bend: -1, ul: 0.85, hand: 'flat', flip: -1 } } });
+    }
+    g.restore();
+
+    // the rice pot off the right eave; the phone on its cord off a hook on the fascia, nearer the middle
+    const potTop = [eR[0] + 10, eR[1] + 150];
+    const hs = ricePot(potTop[0], potTop[1] + 180 * 0.62, 0.62);
+    rope(eR, hs[0], 6); rope(eR, hs[1], 6);
+    fs(circ(eR[0], eR[1], 9), '#9AA0A6', 5);
+    const hk = M(PH_X, -306), ph = [hk[0] + 4, hk[1] + PH_L];
+    rope(hk, [ph[0], ph[1] - 112], 6); fs(circ(hk[0], hk[1], 9), '#9AA0A6', 5);
+    SETS.phoneScreen(g, { mode: 'call', contact: 'Mum', bg: false, x: ph[0], y: ph[1], scale: 0.22, rot: 0.1 });
+    ringArcs(ph[0], ph[1] - 10, 80, 7, 2);
+  }
+
+  // ================================================================== B · CAN'T RESIGN
+  function drawB() {
+    const P = k => Q.get(k) != null ? +Q.get(k) : null;
+    burst(960, 600, '#8FCBE2', '#A6D8EA', 30, 0.03);
+    glow(960, 640, 780, '#F4FCFF', 0.6);
+    vignette('#2A6A85', 0.3);
+    if (Q.get('bunt')) bunting(230, 1690, P('buy') || 292, P('bsag') || 70, P('bfl') || 92);
+
+    // young Mum and Dad behind the cot, beaming
+    const PS = P('ps') || 1.25;
+    POV.figure(g, 'fb_mum.young', { x: P('mx') || 410, y: 1395, scale: PS, pose: 'pray', expr: 'happy', lw: FLW, look: [0.6, 0.4], face: { mouth: { k: 'grin', w: 0.36 } } });
+    POV.figure(g, 'fb_dad.young', { x: P('dx') || 1445, y: 1395, scale: PS, facing: -1, pose: 'thumbs_up', expr: 'happy', lw: FLW, look: [0.6, 0.4] });
+
+    // the cot (a clear bassinet), the baby sitting up in it
+    const cx = 960, rimY = P('rim') || 905, cw = P('cw') || 900;
+    cotBack(cx, rimY, cw);
+    const bs = P('bs') || 4.0;
+    const baby = POV.figure(g, 'hero.newborn', { x: cx, y: P('by') || 1010, scale: bs, pose: 'held', rot: 0.0, lw: FLW, fists: true, look: [0, 0.05],
+      expr: { brows: { lift: 0.14, tilt: 0.2, arch: 0.12, thick: 1.15 }, eyes: { r: 1.2, pupil: 0.56 }, mouth: { k: 'o', w: 0.07, h: 0.09 } } });
+    cotFront(cx, rimY, cw);
+    // the FIRSTBORN badge on its lanyard round his neck, hanging over the rim
+    const k = baby.scale, bx = cx + 6, by = baby.head[1] + (P('bdy') || 150) * k, bsc = P('bsc') || 0.8;
+    SETS.badge(g, bx, by, { text: 'FIRSTBORN', lanyard: true, strap: (P('st') || 88), swing: -0.05, scale: bsc });
+    // sweat drop and surprise ticks on the baby
+    const hx = baby.head[0], hy = baby.head[1], R = baby.headR;
+    sweat(hx + R * 0.86, hy - R * 0.5, 28, 0.5);
+    ticks(hx, hy, [[PI * 1.24, R + 22, R + 70], [PI * 1.06, R + 26, R + 70], [PI * 0.9, R + 26, R + 62]], 9);
+    // the job offer, propped against the cot
+    SETS.jobCard(g, { x: P('jx') || 1630, y: P('jy') || 790, scale: P('js') || 0.42, rot: 0.1, badge: false, sign: true,
+      lines: ['No interview', 'No contract', { text: 'No salary', strike: 1 }] });
+    // sparkles round the badge
+    const bh = 432 * bsc;
+    sparkle(bx - 190, by + bh * 0.5, 30, '#FFFFFF'); sparkle(bx + 178, by + bh * 0.78, 24, '#FFE27A'); sparkle(bx + 168, by + bh * 0.18, 16, '#FFFFFF');
+
+    hookLine([["CAN'T ", '#FFFFFF'], ['RESIGN', '#FFD447']], 960, 205, 190);
+  }
+  // a string of plain triangle flags across the frame (no letters), x0..x1 at height y
+  function bunting(x0, x1, y, sag, fl) {
+    const n = 11, cols = ['#E37F78', '#F4BF54', '#77CC81', '#7BAFE1', '#B58BD1', '#F5A454'];
+    const pt = t => [x0 + (x1 - x0) * t, y + sag * Math.sin(t * PI)];
+    const p = new Path2D(); for (let i = 0; i <= 40; i++) { const q = pt(i / 40); i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]); } g.lineWidth = 6; g.strokeStyle = INK; g.stroke(p);
+    for (let i = 0; i < n; i++) { const a = pt((i + 0.15) / n), b = pt((i + 0.85) / n), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + fl];
+      fs(poly([a, b, m]), cols[i % cols.length], 6); }
+  }
+  function cotBack(cx, rimY, cw) {
+    const lw = 8;
+    // trolley legs and the drawer box, below the tub
+    [-1, 1].forEach(s => fs(rr(cx + s * cw * 0.36 - 16, rimY + 230, 32, 200, 8), '#C9CED3', lw));
+    fs(rr(cx - cw * 0.42, rimY + 236, cw * 0.84, 34, 10), '#B9C0C8', lw);
+    // the back wall of the clear tub
+    const tub = poly([[cx - cw / 2, rimY], [cx + cw / 2, rimY], [cx + cw * 0.44, rimY + 236], [cx - cw * 0.44, rimY + 236]]);
+    fs(tub, '#E3F3F7'); fs(tub, null, lw * 0.6);
+    // the mattress inside
+    fs(rr(cx - cw * 0.43, rimY + 168, cw * 0.86, 60, 20), '#FFFFFF', lw * 0.6);
+  }
+  function cotFront(cx, rimY, cw) {
+    const lw = 8;
+    const tub = poly([[cx - cw / 2, rimY], [cx + cw / 2, rimY], [cx + cw * 0.44, rimY + 236], [cx - cw * 0.44, rimY + 236]]);
+    g.save(); g.globalAlpha = 0.55; fs(tub, '#DDF1F6'); g.restore();
+    g.save(); g.clip(tub); g.fillStyle = 'rgba(255,255,255,0.7)';
+    g.fill(poly([[cx + cw * 0.18, rimY], [cx + cw * 0.25, rimY], [cx + cw * 0.12, rimY + 240], [cx + cw * 0.05, rimY + 240]]));
+    g.fill(poly([[cx + cw * 0.29, rimY], [cx + cw * 0.32, rimY], [cx + cw * 0.19, rimY + 240], [cx + cw * 0.16, rimY + 240]]));
+    // little stars printed on the tub band
+    g.fillStyle = '#F4BF54'; [-0.3, -0.12, 0.06, 0.24].forEach((f, i) => { g.beginPath(); g.arc(cx + cw * f, rimY + 150 + (i % 2) * 22, 9, 0, TAU); g.fill(); });
+    g.restore();
+    fs(tub, null, lw);
+    fs(rr(cx - cw / 2 - 16, rimY - 14, cw + 32, 30, 15), '#F2F8FA', lw);
+    // the name card on the front
+    fs(rr(cx - cw * 0.4, rimY + 60, 150, 70, 10), '#FFFFFF', lw * 0.7);
+    fs(poly([[cx - cw * 0.4 + 22, rimY + 80], [cx - cw * 0.4 + 52, rimY + 80], [cx - cw * 0.4 + 37, rimY + 104]]), '#7FC4C9');
+    line([[cx - cw * 0.4 + 66, rimY + 84], [cx - cw * 0.4 + 130, rimY + 84]], 5, '#B9C0C8'); line([[cx - cw * 0.4 + 66, rimY + 104], [cx - cw * 0.4 + 112, rimY + 104]], 5, '#B9C0C8');
+  }
+
+  // ================================================================== C · THE FAMILY BANK
+  function drawC() {
+    const P = k => Q.get(k) != null ? +Q.get(k) : null;
+    burst(1330, 470, '#EE6A3C', '#F4874B', 26, 0.08);
+    glow(1330, 470, 700, '#FFD9A0', 0.5);
+    vignette('#5A1A0C', 0.4);
+    const TOP = P('top') || 880;                                       // the counter top
+
+    // behind the counter: the hero, smiling through it all (tired eyes, the customer-service grin)
+    const TX = P('tx') || 1330, HS = P('hs') || 1.6, TY = P('ty') || 1600;
+    const ikH = (wx, wy) => [(wx - TX) / HS, (wy - (TY - 330 * HS)) / HS];
+    const hero = POV.figure(g, 'hero', { x: TX, y: TY, scale: HS, pose: 'stand', lw: FLW, look: [-0.3, 0.1],
+      override: { armL: { ik: ikH(TX - 175, TOP - 18), bend: 1, ul: 0.95, fl: 0.9, hand: 'flat', flip: 1, hrot: 0.9 }, armR: { ik: ikH(TX + 175, TOP - 18), bend: -1, ul: 0.95, fl: 0.9, hand: 'flat', flip: -1, hrot: -0.9 } },
+      expr: { brows: { lift: P('bl') != null ? P('bl') : 0.12, tilt: P('bt') != null ? P('bt') : 0.24, arch: 0.14, thick: 1.15 }, eyes: { r: 1.1, lid: P('el') != null ? P('el') : 0.3, lidTilt: P('et') != null ? P('et') : 0.32, lower: 0.08, pupil: 0.95 }, circles: 1, mouth: { k: 'none' } } });
+    const R = hero.headR, hx = hero.head[0], hy = hero.head[1];
+    grin(hx - R * 0.06, hy + R * 0.42, R);
+    sweat(hx + R * 0.92, hy - R * 0.4, 24, 0.5);
+    counter(TX, TOP, P('aw') || 560, P('at') || 290);
+
+    // the queue, reaching in at the window, in depth: Mum at the window (farthest), the cousin, then the uncle (nearest);
+    // each reaches past the one ahead, and holds the edge of what they bring
+    const ikQ = (fx, fy, qs, wx, wy) => [(wx - fx) / qs, (wy - (fy - 330 * qs)) / qs];
+    const M = [P('mx') || 770, P('my') || 1230, P('ms') || 0.98], K = [P('kx') || 480, P('ky') || 1270, P('ks') || 1.04], U = [P('ux') || 160, P('uy') || 1320, P('us') || 1.1];
+    const mB = [P('mbx') || 1080, P('mby') || 650], kB = [P('kbx') || 790, P('kby') || 790], uB = [P('ubx') || 480, P('uby') || 830];
+    POV.figure(g, 'fb_mum', { x: M[0], y: M[1], scale: M[2], pose: 'stand', lw: FLW, expr: 'sweet', look: [1, -0.1], turn: 0.25,
+      override: { armR: { ik: ikQ(M[0], M[1], M[2], mB[0] - 62, mB[1] + 70), bend: 1, ul: 1, fl: 1, hand: 'hold', flip: 1, hrot: -0.5 } } });
+    SETS.phoneScreen(g, { mode: 'bank', bg: false, x: mB[0], y: mB[1], scale: 0.27, rot: 0.22, app: 'Send money', balanceLabel: 'To', balance: 'My first son',
+      title: 'Just a small thing', amount: '₦30,000', creditK: 1 });
+    POV.figure(g, 'fb_cousin1', { x: K[0], y: K[1], scale: K[2], pose: 'stand', lw: FLW, expr: 'neutral', look: [1, -0.05], turn: 0.2,
+      face: { brows: { lift: 0.1, tilt: 0.1, arch: 0.3 }, mouth: { k: 'grin', w: 0.3 } },
+      override: { armR: { ik: ikQ(K[0], K[1], K[2], kB[0] - 128, kB[1] + 26), bend: 1, ul: 1, fl: 1, hand: 'hold', flip: 1, hrot: -0.3 } } });
+    bill(kB[0], kB[1], 0.82, 0.07, 'School fees', '85,000', '#7BAFE1');
+    POV.figure(g, 'fb_uncle1', { x: U[0], y: U[1], scale: U[2], pose: 'stand', lw: FLW, expr: 'happy', look: [1, -0.1], turn: 0.2,
+      override: { armR: { ik: ikQ(U[0], U[1], U[2], uB[0] - 128, uB[1] + 26), bend: 1, ul: 1, fl: 1, hand: 'hold', flip: 1, hrot: -0.3 } } });
+    bill(uB[0], uB[1], 0.82, -0.08, 'Hospital', '45,000', '#E37F78');
+
+    hookLine([['THE FAMILY ', '#FFFFFF'], ['BANK', '#FFD447']], 960, 190, 172);
+  }
+  // a big strained grin with teeth, centred at (x, y) for a head of radius R
+  function grin(x, y, R) {
+    const k = R / 100, mw = 56 * k, lw = 8;
+    const m = new Path2D(); m.moveTo(x - mw, y - 14 * k); m.quadraticCurveTo(x, y + 2 * k, x + mw, y - 14 * k); m.quadraticCurveTo(x + mw * 0.86, y + 36 * k, x, y + 38 * k); m.quadraticCurveTo(x - mw * 0.86, y + 36 * k, x - mw, y - 14 * k); m.closePath();
+    fs(m, '#FFFFFF'); g.save(); g.clip(m); line([[x - mw, y + 13 * k], [x + mw, y + 13 * k]], lw * 0.5); [-36, -18, 0, 18, 36].forEach(dx => line([[x + dx * k, y - 20 * k], [x + dx * k, y + 46 * k]], lw * 0.45)); g.restore();
+    fs(m, null, lw * 0.9);
+    [-1, 1].forEach(s => line([[x + s * (mw + 4), y - 20 * k], [x + s * (mw + 10), y - 6 * k]], lw * 0.6));
+  }
+  function counter(TX, top, aw, aTop) {
+    const lw = 8, gx0 = 860, gTop = 250;
+    // the glass screen with an arched window over the teller
+    const ax = TX, aBot = top;
+    const glass = new Path2D(); glass.rect(gx0, gTop, W - gx0 + 20, top - gTop);
+    const arch = new Path2D(); arch.moveTo(ax - aw / 2, aBot); arch.lineTo(ax - aw / 2, aTop + aw / 2); arch.arc(ax, aTop + aw / 2, aw / 2, PI, 0); arch.lineTo(ax + aw / 2, aBot); arch.closePath();
+    g.save(); g.beginPath(); g.rect(gx0, gTop, W - gx0 + 20, top - gTop); g.moveTo(ax - aw / 2, aBot); g.lineTo(ax + aw / 2, aBot); g.lineTo(ax + aw / 2, aTop + aw / 2); g.arc(ax, aTop + aw / 2, aw / 2, 0, PI, true); g.closePath();
+    g.clip('evenodd');
+    g.fillStyle = 'rgba(220,240,240,0.5)'; g.fillRect(gx0, gTop, W - gx0 + 20, top - gTop);
+    g.fillStyle = 'rgba(255,255,255,0.5)'; g.fill(poly([[gx0 + 60, top], [gx0 + 150, gTop], [gx0 + 210, gTop], [gx0 + 120, top]])); g.fill(poly([[1700, top], [1790, gTop], [1820, gTop], [1730, top]]));
+    g.restore();
+    fs(arch, null, lw * 0.8);
+    // frame: posts and a top rail
+    fs(rr(gx0 - 14, gTop - 6, 28, top - gTop + 10, 6), '#C9CED3', lw);
+    fs(rr(gx0 - 20, gTop - 26, W - gx0 + 40, 30, 6), '#C9CED3', lw);
+    // the counter: a pale top and teal panels
+    fs(rr(gx0 - 60, top, W - gx0 + 80, 44, 10), '#F3EDE4', lw);
+    fs(rr(gx0 - 40, top + 44, W - gx0 + 60, H - top, 4), '#3A8594', lw);
+    for (let i = 0; i < 4; i++) { const px = gx0 + 10 + i * 270; fs(rr(px, top + 90, 240, 300, 6), '#4F96A3', lw * 0.8); fs(rr(px + 24, top + 116, 192, 12, 4), '#F4BF54', lw * 0.5); }
+    // the money tray under the window
+    fs(rr(ax - 130, top - 22, 260, 26, 10), '#9AA3AA', lw * 0.8);
+  }
+
+  ({ a: drawA, b: drawB, c: drawC }[v] || drawA)();
+
+  if (Q.get('guide')) { g.save(); g.strokeStyle = '#FF00FF'; g.lineWidth = 4; g.setLineDash([16, 10]); g.strokeRect(W - 300, H - 110, 290, 100); g.restore(); }
+  const out = document.createElement('canvas'); out.width = 1280; out.height = 720; document.body.appendChild(out);
+  const o = out.getContext('2d'); o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high'; o.drawImage(work, 0, 0, 1280, 720);
+  window.FRAME_READY = true;
+});
+</script>

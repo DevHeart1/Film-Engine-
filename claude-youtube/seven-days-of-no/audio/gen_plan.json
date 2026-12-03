@@ -1,0 +1,120 @@
+{
+ "door_a": {
+  "prompt": "a wooden interior door closing gently, a soft thud and a clean latch click, small quiet carpeted room, close",
+  "dur": 3,
+  "seed": 7,
+  "match": "a door closing",
+  "alts": [
+   "a gunshot",
+   "a door knock",
+   "a drum hit",
+   "footsteps"
+  ],
+  "chosen": false
+ },
+ "door_b": {
+  "prompt": "a wooden interior door closing gently, a soft thud and a clean latch click, small quiet carpeted room, close",
+  "dur": 3,
+  "seed": 1007,
+  "match": "a door closing",
+  "alts": [
+   "a gunshot",
+   "a door knock",
+   "a drum hit",
+   "footsteps"
+  ],
+  "chosen": "door"
+ },
+ "run_a": {
+  "prompt": "quick light running footsteps of sneakers on a pavement, a person running past, close, clean and dry",
+  "dur": 3,
+  "seed": 11,
+  "match": "a person running",
+  "alts": [
+   "a person walking",
+   "a horse galloping",
+   "a drum roll",
+   "clapping"
+  ],
+  "chosen": "run"
+ },
+ "run_b": {
+  "prompt": "quick light running footsteps of sneakers on a pavement, a person running past, close, clean and dry",
+  "dur": 3,
+  "seed": 1011,
+  "match": "a person running",
+  "alts": [
+   "a person walking",
+   "a horse galloping",
+   "a drum roll",
+   "clapping"
+  ],
+  "chosen": false
+ },
+ "typing_sa": {
+  "prompt": "a thumb typing quickly on a smartphone touchscreen, soft light taps on glass, close, quiet room",
+  "dur": 3,
+  "seed": 21,
+  "match": "typing on a phone",
+  "alts": [
+   "a clock ticking",
+   "typing on a keyboard",
+   "rain",
+   "footsteps"
+  ],
+  "chosen": "typing"
+ },
+ "shutter_sa": {
+  "prompt": "a camera shutter click, a single photo being taken with a small digital camera, crisp mechanical click, close, quiet room",
+  "dur": 2,
+  "seed": 31,
+  "match": "a camera shutter",
+  "alts": [
+   "a gunshot",
+   "a stapler",
+   "typing on a keyboard",
+   "a door closing"
+  ],
+  "chosen": "camera_shutter"
+ },
+ "rain_sa": {
+  "prompt": "light gentle rain falling softly, a few soft drops, calm, close, quiet",
+  "dur": 3,
+  "seed": 71,
+  "match": "light rain",
+  "alts": [
+   "frying bacon",
+   "applause",
+   "a stream of water",
+   "static noise"
+  ],
+  "chosen": false,
+  "rejected": "read as static noise (98 %); the synthesised rain is used"
+ },
+ "plate_sa": {
+  "prompt": "a ceramic plate pushed and sliding across a wooden table, short scrape, close, quiet room",
+  "dur": 2,
+  "seed": 73,
+  "match": "something sliding across a table",
+  "alts": [
+   "a door closing",
+   "footsteps",
+   "paper tearing",
+   "a whoosh"
+  ],
+  "chosen": "plate_slide"
+ },
+ "pile_sa": {
+  "prompt": "a tall stack of paper sheets and cards toppling over and sliding onto a wooden desk, papers fluttering, close, quiet room",
+  "dur": 3,
+  "seed": 81,
+  "match": "a stack of papers falling over",
+  "alts": [
+   "a door closing",
+   "applause",
+   "a book dropped on a table",
+   "rain"
+  ],
+  "chosen": "pile_topple"
+ }
+}

@@ -1,0 +1,8 @@
+claude-film/autopilot/audio/gen/*.wav
+claude-film/autopilot/audio/gen/check.log
+claude-film/autopilot/audio/gen/gen.log
+claude-film/autopilot/audio/gen/gen2.log
+claude-film/autopilot/audio/gen/var/
+claude-film/autopilot/audio/gen/variants.log
+claude-film/autopilot/out/
+__pycache__/

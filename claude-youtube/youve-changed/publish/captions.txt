@@ -1,0 +1,121 @@
+# Caption text for youve_changed.en.srt and .vtt. Rebuild with: python3 tools/make_captions.py
+#
+# One caption per line, in spoken order; " / " forces the line break (otherwise lines over 42 characters
+# are broken automatically). The words must match the narration's words (audio/vo/words.json, after the
+# tool applies FIXES and SPOKEN, its list of corrections), ignoring case and punctuation: the tool takes each
+# caption's times from its words, so a re-timed narration re-times them. Changed words stop the tool with the
+# place to fix here.
+#
+# Style: one voice speaks everything, so there are no speaker names; the lines the narrator speaks for the
+# asker, the aunty, the committee, the groups and "you" are in quotation marks, and so is the phrase
+# "you've changed" when it is quoted. Typographic quotes and apostrophes are applied on output. British
+# (Nigerian) spelling: counsellor, cancelled. Numbers one to ten in words ("Stage one", "ten-paragraph");
+# "request number 17" and "2016" stay figures. "chai" and "abeg" are Nigerian Pidgin interjections, written
+# as spoken and in lower case: the aunty's line runs straight into the retort "abeg, which everything?" (a
+# 50 ms gap and a jump in pitch), so the sentence carries on across the two captions.
+#
+# Corrected by ear (Whisper small.en heard otherwise; checked with medium.en and large-v3-turbo):
+# "No wahala, respect." (not "Now, wahala"), "Said like a judge" (not "Set"), "sulkers" (not "Sulkers").
+
+You said no once, politely.
+And now everyone is saying / the same two words to you.
+"You've changed."
+Stay with me for five minutes.
+You will see exactly what happens / when you stop being everybody's yes.
+What "you've changed" really means.
+And the three steps that keep you sane.
+And stage four. / Stage four gets everyone.
+First, meet the old you.
+The reliable one.
+Quick question. / Do you pick up on the first ring?
+Yeah, I can tell.
+Eleven at night.
+"Were you sleeping?" / You were.
+You were on a beach in your dream.
+But you say, "No, no, / I was just lying down."
+"Great. I have a small problem."
+"Small problem." That is how / a big problem introduces itself
+before moving into your house.
+This goes on for months / until request number 17 arrives
+right when you are tired / and you say it.
+Seven words.
+"I can't do that this time. Sorry."
+Silence. / Now the show begins.
+Stage one. Shock.
+"Are you okay? / Did someone hack your phone?"
+"No. This does not sound like you."
+"It is me. / You just haven't seen this feature."
+Stage two, guilt.
+"After everything I did for you, / chai, everything,"
+abeg, which everything? / You search your memory.
+There is one lift in 2016 / and you still feel guilty
+because guilt runs on vibes, not evidence.
+Stage three, the committee.
+The group chat has a new topic: you.
+"We are just worried about you."
+Suddenly everyone is a counsellor.
+"You've been different lately."
+"Yes, lately, I sleep."
+And now, stage four.
+The verdict.
+"You've changed."
+Said like a judge reading your sentence.
+But notice something. / Nobody said that
+when you were lending money, / or covering their shifts,
+or answering calls / at two in the morning.
+Only when you said no.
+You did not change.
+The ATM went offline.
+So what does "you've changed" really mean?
+Let me translate.
+"You've changed" means / "you used to be easier for me."
+"You think you're better than us now" / means "you used to say yes."
+"This is not like you"
+means "this is not like the version / of you that was good for me."
+One fair note. / Not everyone is a villain.
+Some people love you / and are just confused
+because you changed the rules / and sent no memo.
+They get a kind explanation.
+Everyone else gets a kind no.
+Two weeks later, / people sort themselves into four groups.
+One, the quick adjusters.
+"No wahala, respect."
+Two, the sulkers.
+Cold shoulder, / one dramatic status about loyalty,
+and then they find / another way to move that sofa.
+Three, the disappearers.
+It stings because / you liked some of them,
+but they were attached to what you did, / not to who you are.
+That is not a loss.
+That is a subscription / you finally cancelled.
+And four, the secret group.
+They text you privately, / "I wish I could do that."
+Your one sentence / just gave somebody permission.
+So yes, you changed.
+That is the point.
+When you carry everything for everyone,
+growth looks like betrayal / to anyone who loved the old deal.
+"Update installed. / Please do not restart me."
+Now, how do you do it / without starting a war?
+Three steps.
+One. Start kind.
+"I would love to help."
+Two. Say the line.
+"I can't do that."
+Three, stop talking.
+This is the hard one.
+No essay, no ten-paragraph apology.
+Every extra sentence / is an invitation to negotiate.
+And a warning: / it gets louder before it gets quieter.
+When something that always worked / stops working, people try it harder.
+More calls, more guilt, more voice notes.
+That is not proof you were wrong.
+That is the old system / struggling to load.
+Start small. / Not your mother. Not your boss.
+The smallest, safest no / you can find this week.
+So, one boundary.
+Everyone says "you've changed."
+And you, with your phone / finally on silent, say, "Finally."
+Now tell me, what is the funniest / "you've changed" you have ever heard?
+Drop it below, I am collecting them.
+See you in the next one.

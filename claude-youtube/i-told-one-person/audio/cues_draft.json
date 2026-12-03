@@ -1,0 +1,1450 @@
+{
+ "about": "audio/cues_draft.json, written by tools/cues_draft.py from design/SEQUENCES.md until the Engine writes out/cuesheet.json",
+ "total": 214.5,
+ "narration_end": 206.5,
+ "seqs": [
+  {
+   "id": "Q01",
+   "title": "Just one person",
+   "start": 0.0,
+   "end": 13.4
+  },
+  {
+   "id": "Q02",
+   "title": "How a secret travels",
+   "start": 13.4,
+   "end": 38.28
+  },
+  {
+   "id": "Q03",
+   "title": "The bedroom",
+   "start": 38.28,
+   "end": 56.78
+  },
+  {
+   "id": "Q04",
+   "title": "The sister and the church",
+   "start": 56.78,
+   "end": 79.52
+  },
+  {
+   "id": "Q05",
+   "title": "The secret changes",
+   "start": 79.52,
+   "end": 118.2
+  },
+  {
+   "id": "Q06",
+   "title": "Who is the villain?",
+   "start": 118.2,
+   "end": 144.36
+  },
+  {
+   "id": "Q07",
+   "title": "Three steps",
+   "start": 144.36,
+   "end": 184.54
+  },
+  {
+   "id": "Q08",
+   "title": "Six months later",
+   "start": 184.54,
+   "end": 206.52
+  },
+  {
+   "id": "END",
+   "title": "End screen",
+   "start": 206.52,
+   "end": 214.5
+  }
+ ],
+ "beds": [
+  {
+   "seq": "Q01",
+   "name": "music",
+   "t0": 0.0,
+   "t1": 13.4,
+   "p": {}
+  },
+  {
+   "seq": "Q02",
+   "name": "music",
+   "t0": 13.4,
+   "t1": 38.28,
+   "p": {}
+  },
+  {
+   "seq": "Q03",
+   "name": "music",
+   "t0": 38.28,
+   "t1": 56.78,
+   "p": {}
+  },
+  {
+   "seq": "Q04",
+   "name": "music",
+   "t0": 56.78,
+   "t1": 79.52,
+   "p": {}
+  },
+  {
+   "seq": "Q05",
+   "name": "music",
+   "t0": 79.52,
+   "t1": 118.2,
+   "p": {}
+  },
+  {
+   "seq": "Q06",
+   "name": "music",
+   "t0": 118.2,
+   "t1": 144.36,
+   "p": {}
+  },
+  {
+   "seq": "Q07",
+   "name": "music_steady",
+   "t0": 144.36,
+   "t1": 184.54,
+   "p": {}
+  },
+  {
+   "seq": "Q08",
+   "name": "music_close",
+   "t0": 184.54,
+   "t1": 206.52,
+   "p": {}
+  },
+  {
+   "seq": "END",
+   "name": "music_close",
+   "t0": 206.52,
+   "t1": 214.5,
+   "p": {}
+  },
+  {
+   "seq": "Q03",
+   "name": "crickets_loop",
+   "t0": 38.28,
+   "t1": 50.0,
+   "p": {}
+  }
+ ],
+ "cues": [
+  {
+   "t": 0.25,
+   "name": "whisper",
+   "seq": "Q01",
+   "x": 0.42,
+   "word": "told",
+   "word_t": 0.2,
+   "p": {}
+  },
+  {
+   "t": 2.1,
+   "name": "pop",
+   "seq": "Q01",
+   "x": 0.4,
+   "word": "just",
+   "word_t": 2.1,
+   "p": {}
+  },
+  {
+   "t": 3.38,
+   "name": "clock_tick",
+   "seq": "Q01",
+   "x": 0.5,
+   "word": "nine",
+   "word_t": 3.38,
+   "p": {}
+  },
+  {
+   "t": 5.06,
+   "name": "clock_spin",
+   "seq": "Q01",
+   "x": 0.5,
+   "word": "six",
+   "word_t": 5.06,
+   "p": {}
+  },
+  {
+   "t": 6.38,
+   "name": "door",
+   "seq": "Q01",
+   "x": 0.78,
+   "word": "your",
+   "word_t": 6.58,
+   "p": {}
+  },
+  {
+   "t": 7.44,
+   "name": "thumbs_up",
+   "seq": "Q01",
+   "x": 0.76,
+   "word": "ask",
+   "word_t": 7.44,
+   "p": {}
+  },
+  {
+   "t": 9.3,
+   "name": "frost",
+   "seq": "Q01",
+   "x": 0.43,
+   "word": "business",
+   "word_t": 9.2,
+   "p": {}
+  },
+  {
+   "t": 11.92,
+   "name": "sign_drop",
+   "seq": "Q01",
+   "x": 0.5,
+   "word": "business",
+   "word_t": 11.92,
+   "p": {}
+  },
+  {
+   "t": 12.12,
+   "name": "tumbleweed",
+   "seq": "Q01",
+   "x": 0.78,
+   "word": "yet.",
+   "word_t": 12.12,
+   "p": {
+    "after_speech": 0.8
+   }
+  },
+  {
+   "t": 13.45,
+   "name": "unroll",
+   "seq": "Q02",
+   "x": 0.5,
+   "word": "Let",
+   "word_t": 13.4,
+   "p": {}
+  },
+  {
+   "t": 14.48,
+   "name": "pen_route",
+   "seq": "Q02",
+   "x": 0.5,
+   "word": "secret",
+   "word_t": 14.48,
+   "p": {}
+  },
+  {
+   "t": 14.68,
+   "name": "pop",
+   "seq": "Q02",
+   "x": 0.32,
+   "word": "travels.",
+   "word_t": 14.78,
+   "p": {}
+  },
+  {
+   "t": 14.96,
+   "name": "pop",
+   "seq": "Q02",
+   "x": 0.48,
+   "word": "travels.",
+   "word_t": 14.78,
+   "p": {}
+  },
+  {
+   "t": 15.24,
+   "name": "pop",
+   "seq": "Q02",
+   "x": 0.62,
+   "word": "travels.",
+   "word_t": 14.78,
+   "p": {}
+  },
+  {
+   "t": 15.52,
+   "name": "pop",
+   "seq": "Q02",
+   "x": 0.75,
+   "word": "You",
+   "word_t": 16.24,
+   "p": {}
+  },
+  {
+   "t": 15.8,
+   "name": "pop",
+   "seq": "Q02",
+   "x": 0.86,
+   "word": "You",
+   "word_t": 16.24,
+   "p": {}
+  },
+  {
+   "t": 17.78,
+   "name": "dream_in",
+   "seq": "Q02",
+   "x": 0.43,
+   "word": "to",
+   "word_t": 17.7,
+   "p": {}
+  },
+  {
+   "t": 19.44,
+   "name": "peek",
+   "seq": "Q02",
+   "x": 0.33,
+   "word": "Nobody",
+   "word_t": 19.34,
+   "p": {}
+  },
+  {
+   "t": 21.63,
+   "name": "shh",
+   "seq": "Q02",
+   "x": 0.69,
+   "word": "mirror.",
+   "word_t": 21.58,
+   "p": {}
+  },
+  {
+   "t": 23.48,
+   "name": "strain",
+   "seq": "Q02",
+   "x": 0.5,
+   "word": "heavy,",
+   "word_t": 23.48,
+   "p": {}
+  },
+  {
+   "t": 23.73,
+   "name": "thud",
+   "seq": "Q02",
+   "x": 0.5,
+   "word": "so",
+   "word_t": 23.9,
+   "p": {}
+  },
+  {
+   "t": 24.24,
+   "name": "phone_ring",
+   "seq": "Q02",
+   "x": 0.75,
+   "word": "call",
+   "word_t": 24.24,
+   "p": {}
+  },
+  {
+   "t": 24.91,
+   "name": "pickup",
+   "seq": "Q02",
+   "x": 0.75,
+   "word": "friend.",
+   "word_t": 24.76,
+   "p": {}
+  },
+  {
+   "t": 32.56,
+   "name": "vault_shut",
+   "seq": "Q02",
+   "x": 0.5,
+   "word": "vault.",
+   "word_t": 32.56,
+   "p": {
+    "after_speech": 0.9
+   }
+  },
+  {
+   "t": 33.96,
+   "name": "track_slide",
+   "seq": "Q02",
+   "x": 0.66,
+   "word": "Tracking",
+   "word_t": 33.96,
+   "p": {}
+  },
+  {
+   "t": 34.9,
+   "name": "track_ding",
+   "seq": "Q02",
+   "x": 0.66,
+   "word": "accepted,",
+   "word_t": 34.9,
+   "p": {}
+  },
+  {
+   "t": 35.35,
+   "name": "catch",
+   "seq": "Q02",
+   "x": 0.22,
+   "word": "accepted,",
+   "word_t": 34.9,
+   "p": {}
+  },
+  {
+   "t": 36.55,
+   "name": "stamp",
+   "seq": "Q02",
+   "x": 0.83,
+   "word": "100%.",
+   "word_t": 36.5,
+   "p": {}
+  },
+  {
+   "t": 41.62,
+   "name": "tick",
+   "seq": "Q03",
+   "x": 0.38,
+   "word": "little",
+   "word_t": 41.62,
+   "p": {}
+  },
+  {
+   "t": 41.82,
+   "name": "tick",
+   "seq": "Q03",
+   "x": 0.44,
+   "word": "words.",
+   "word_t": 41.88,
+   "p": {}
+  },
+  {
+   "t": 42.02,
+   "name": "tick",
+   "seq": "Q03",
+   "x": 0.5,
+   "word": "words.",
+   "word_t": 41.88,
+   "p": {}
+  },
+  {
+   "t": 42.22,
+   "name": "tick",
+   "seq": "Q03",
+   "x": 0.56,
+   "word": "words.",
+   "word_t": 41.88,
+   "p": {}
+  },
+  {
+   "t": 42.42,
+   "name": "tick",
+   "seq": "Q03",
+   "x": 0.62,
+   "word": "words.",
+   "word_t": 41.88,
+   "p": {}
+  },
+  {
+   "t": 43.33,
+   "name": "whisper",
+   "seq": "Q03",
+   "x": 0.51,
+   "word": "Just",
+   "word_t": 43.28,
+   "p": {}
+  },
+  {
+   "t": 44.84,
+   "name": "gasp",
+   "seq": "Q03",
+   "x": 0.4,
+   "word": "repeat",
+   "word_t": 44.84,
+   "p": {
+    "after_speech": 0.5
+   }
+  },
+  {
+   "t": 47.62,
+   "name": "tiptoe",
+   "seq": "Q03",
+   "x": 0.57,
+   "word": "that",
+   "word_t": 47.62,
+   "p": {}
+  },
+  {
+   "t": 49.2,
+   "name": "door",
+   "seq": "Q03",
+   "x": 0.88,
+   "word": "building.",
+   "word_t": 49.2,
+   "p": {}
+  },
+  {
+   "t": 51.36,
+   "name": "badge_pin",
+   "seq": "Q03",
+   "x": 0.47,
+   "word": "promoted.",
+   "word_t": 51.26,
+   "p": {}
+  },
+  {
+   "t": 51.76,
+   "name": "fanfare_small",
+   "seq": "Q03",
+   "x": 0.5,
+   "word": "promoted.",
+   "word_t": 51.26,
+   "p": {}
+  },
+  {
+   "t": 52.82,
+   "name": "track_slide",
+   "seq": "Q03",
+   "x": 0.66,
+   "word": "Tracking",
+   "word_t": 52.82,
+   "p": {}
+  },
+  {
+   "t": 54.52,
+   "name": "track_ding",
+   "seq": "Q03",
+   "x": 0.66,
+   "word": "bedroom,",
+   "word_t": 54.52,
+   "p": {}
+  },
+  {
+   "t": 57.18,
+   "name": "phone_ring",
+   "seq": "Q04",
+   "x": 0.75,
+   "word": "calls",
+   "word_t": 57.18,
+   "p": {}
+  },
+  {
+   "t": 58.08,
+   "name": "pickup",
+   "seq": "Q04",
+   "x": 0.75,
+   "word": "sister.",
+   "word_t": 57.68,
+   "p": {}
+  },
+  {
+   "t": 60.72,
+   "name": "gasp",
+   "seq": "Q04",
+   "x": 0.75,
+   "word": "sister,",
+   "word_t": 60.62,
+   "p": {
+    "after_speech": 0.5
+   }
+  },
+  {
+   "t": 63.12,
+   "name": "footsteps",
+   "seq": "Q04",
+   "x": 0.5,
+   "word": "sister",
+   "word_t": 63.18,
+   "p": {
+    "n": 5
+   }
+  },
+  {
+   "t": 63.88,
+   "name": "chairs",
+   "seq": "Q04",
+   "x": 0.5,
+   "word": "prayer",
+   "word_t": 63.88,
+   "p": {}
+  },
+  {
+   "t": 67.98,
+   "name": "hands_raise",
+   "seq": "Q04",
+   "x": 0.5,
+   "word": "Let",
+   "word_t": 68.08,
+   "p": {}
+  },
+  {
+   "t": 71.58,
+   "name": "amen_murmur",
+   "seq": "Q04",
+   "x": 0.5,
+   "word": "for",
+   "word_t": 71.56,
+   "p": {}
+  },
+  {
+   "t": 74.44,
+   "name": "beam",
+   "seq": "Q04",
+   "x": 0.22,
+   "word": "are",
+   "word_t": 74.42,
+   "p": {}
+  },
+  {
+   "t": 74.72,
+   "name": "warm_chord",
+   "seq": "Q04",
+   "x": 0.43,
+   "word": "prayed",
+   "word_t": 74.72,
+   "p": {}
+  },
+  {
+   "t": 76.26,
+   "name": "track_slide",
+   "seq": "Q04",
+   "x": 0.66,
+   "word": "Tracking",
+   "word_t": 76.26,
+   "p": {}
+  },
+  {
+   "t": 76.6,
+   "name": "track_ding",
+   "seq": "Q04",
+   "x": 0.66,
+   "word": "departed",
+   "word_t": 76.6,
+   "p": {}
+  },
+  {
+   "t": 79.52,
+   "name": "arrows_scatter",
+   "seq": "Q05",
+   "x": 0.75,
+   "word": "Destination",
+   "word_t": 79.52,
+   "p": {}
+  },
+  {
+   "t": 81.57,
+   "name": "sign_swing",
+   "seq": "Q05",
+   "x": 0.5,
+   "word": "Now",
+   "word_t": 81.52,
+   "p": {}
+  },
+  {
+   "t": 82.78,
+   "name": "alarm_soft",
+   "seq": "Q05",
+   "x": 0.5,
+   "word": "warns",
+   "word_t": 82.78,
+   "p": {}
+  },
+  {
+   "t": 84.06,
+   "name": "footsteps",
+   "seq": "Q05",
+   "x": 0.36,
+   "word": "The",
+   "word_t": 84.06,
+   "p": {
+    "n": 8
+   }
+  },
+  {
+   "t": 84.76,
+   "name": "grow",
+   "seq": "Q05",
+   "x": 0.45,
+   "word": "changes",
+   "word_t": 84.58,
+   "p": {}
+  },
+  {
+   "t": 85.37,
+   "name": "grow",
+   "seq": "Q05",
+   "x": 0.58,
+   "word": "while",
+   "word_t": 85.18,
+   "p": {}
+  },
+  {
+   "t": 85.98,
+   "name": "grow",
+   "seq": "Q05",
+   "x": 0.72,
+   "word": "travels.",
+   "word_t": 85.9,
+   "p": {}
+  },
+  {
+   "t": 86.59,
+   "name": "grow",
+   "seq": "Q05",
+   "x": 0.85,
+   "word": "Your",
+   "word_t": 87.22,
+   "p": {}
+  },
+  {
+   "t": 87.22,
+   "name": "mobile_ring",
+   "seq": "Q05",
+   "x": 0.5,
+   "word": "Your",
+   "word_t": 87.22,
+   "p": {}
+  },
+  {
+   "t": 89.38,
+   "name": "pickup",
+   "seq": "Q05",
+   "x": 0.5,
+   "word": "My",
+   "word_t": 89.58,
+   "p": {}
+  },
+  {
+   "t": 95.45,
+   "name": "bird",
+   "seq": "Q05",
+   "x": 0.37,
+   "word": "A",
+   "word_t": 95.4,
+   "p": {
+    "after_speech": 0.8
+   }
+  },
+  {
+   "t": 96.74,
+   "name": "track_slide",
+   "seq": "Q05",
+   "x": 0.66,
+   "word": "Tracking",
+   "word_t": 96.74,
+   "p": {}
+  },
+  {
+   "t": 97.04,
+   "name": "scooter",
+   "seq": "Q05",
+   "x": 0.22,
+   "word": "out",
+   "word_t": 97.16,
+   "p": {}
+  },
+  {
+   "t": 97.16,
+   "name": "track_ding",
+   "seq": "Q05",
+   "x": 0.66,
+   "word": "out",
+   "word_t": 97.16,
+   "p": {}
+  },
+  {
+   "t": 100.94,
+   "name": "tick",
+   "seq": "Q05",
+   "x": 0.52,
+   "word": "quit",
+   "word_t": 100.94,
+   "p": {}
+  },
+  {
+   "t": 102.37,
+   "name": "box_open",
+   "seq": "Q05",
+   "x": 0.68,
+   "word": "bought",
+   "word_t": 102.52,
+   "p": {}
+  },
+  {
+   "t": 102.82,
+   "name": "pop",
+   "seq": "Q05",
+   "x": 0.6,
+   "word": "shop",
+   "word_t": 102.82,
+   "p": {}
+  },
+  {
+   "t": 104.6,
+   "name": "ring_sparkle",
+   "seq": "Q05",
+   "x": 0.76,
+   "word": "marrying",
+   "word_t": 104.5,
+   "p": {}
+  },
+  {
+   "t": 105.12,
+   "name": "boing",
+   "seq": "Q05",
+   "x": 0.68,
+   "word": "supplier.",
+   "word_t": 105.02,
+   "p": {}
+  },
+  {
+   "t": 106.28,
+   "name": "paper",
+   "seq": "Q05",
+   "x": 0.57,
+   "word": "You",
+   "word_t": 106.18,
+   "p": {}
+  },
+  {
+   "t": 110.52,
+   "name": "grow",
+   "seq": "Q05",
+   "x": 0.47,
+   "word": "and",
+   "word_t": 110.46,
+   "p": {}
+  },
+  {
+   "t": 111.18,
+   "name": "grow",
+   "seq": "Q05",
+   "x": 0.68,
+   "word": "you",
+   "word_t": 111.14,
+   "p": {}
+  },
+  {
+   "t": 111.72,
+   "name": "pop",
+   "seq": "Q05",
+   "x": 0.68,
+   "word": "shop",
+   "word_t": 111.72,
+   "p": {}
+  },
+  {
+   "t": 112.36,
+   "name": "ring_sparkle",
+   "seq": "Q05",
+   "x": 0.68,
+   "word": "husband.",
+   "word_t": 112.36,
+   "p": {}
+  },
+  {
+   "t": 113.78,
+   "name": "track_slide",
+   "seq": "Q05",
+   "x": 0.66,
+   "word": "Tracking",
+   "word_t": 113.78,
+   "p": {}
+  },
+  {
+   "t": 114.14,
+   "name": "track_ding",
+   "seq": "Q05",
+   "x": 0.66,
+   "word": "delivered.",
+   "word_t": 114.14,
+   "p": {}
+  },
+  {
+   "t": 116.05,
+   "name": "stamp",
+   "seq": "Q05",
+   "x": 0.67,
+   "word": "changed",
+   "word_t": 116.0,
+   "p": {}
+  },
+  {
+   "t": 118.25,
+   "name": "camera_shutter",
+   "seq": "Q06",
+   "x": 0.5,
+   "word": "So",
+   "word_t": 118.2,
+   "p": {}
+  },
+  {
+   "t": 119.16,
+   "name": "sting_1",
+   "seq": "Q06",
+   "x": 0.5,
+   "word": "villain",
+   "word_t": 119.16,
+   "p": {}
+  },
+  {
+   "t": 120.38,
+   "name": "shrug",
+   "seq": "Q06",
+   "x": 0.17,
+   "word": "Nobody?",
+   "word_t": 120.38,
+   "p": {}
+  },
+  {
+   "t": 120.5,
+   "name": "shrug",
+   "seq": "Q06",
+   "x": 0.34,
+   "word": "Nobody?",
+   "word_t": 120.38,
+   "p": {}
+  },
+  {
+   "t": 120.62,
+   "name": "shrug",
+   "seq": "Q06",
+   "x": 0.5,
+   "word": "Nobody?",
+   "word_t": 120.38,
+   "p": {}
+  },
+  {
+   "t": 120.74,
+   "name": "shrug",
+   "seq": "Q06",
+   "x": 0.66,
+   "word": "Nobody?",
+   "word_t": 120.38,
+   "p": {}
+  },
+  {
+   "t": 120.86,
+   "name": "shrug",
+   "seq": "Q06",
+   "x": 0.83,
+   "word": "Nobody?",
+   "word_t": 120.38,
+   "p": {}
+  },
+  {
+   "t": 122.36,
+   "name": "halo_ting",
+   "seq": "Q06",
+   "x": 0.17,
+   "word": "lied.",
+   "word_t": 122.44,
+   "p": {}
+  },
+  {
+   "t": 122.96,
+   "name": "halo_ting",
+   "seq": "Q06",
+   "x": 0.34,
+   "word": "Nobody",
+   "word_t": 123.4,
+   "p": {}
+  },
+  {
+   "t": 123.56,
+   "name": "halo_ting",
+   "seq": "Q06",
+   "x": 0.5,
+   "word": "said,",
+   "word_t": 123.58,
+   "p": {}
+  },
+  {
+   "t": 124.16,
+   "name": "halo_ting",
+   "seq": "Q06",
+   "x": 0.66,
+   "word": "let",
+   "word_t": 124.28,
+   "p": {}
+  },
+  {
+   "t": 124.76,
+   "name": "halo_ting",
+   "seq": "Q06",
+   "x": 0.83,
+   "word": "this.",
+   "word_t": 124.76,
+   "p": {}
+  },
+  {
+   "t": 125.64,
+   "name": "whisper",
+   "seq": "Q06",
+   "x": 0.25,
+   "word": "Everyone",
+   "word_t": 125.64,
+   "p": {}
+  },
+  {
+   "t": 126.62,
+   "name": "whisper",
+   "seq": "Q06",
+   "x": 0.41,
+   "word": "one",
+   "word_t": 126.48,
+   "p": {}
+  },
+  {
+   "t": 127.6,
+   "name": "whisper",
+   "seq": "Q06",
+   "x": 0.58,
+   "word": "person.",
+   "word_t": 127.44,
+   "p": {}
+  },
+  {
+   "t": 128.58,
+   "name": "whisper",
+   "seq": "Q06",
+   "x": 0.74,
+   "word": "that",
+   "word_t": 128.46,
+   "p": {}
+  },
+  {
+   "t": 129.88,
+   "name": "pop",
+   "seq": "Q06",
+   "x": 0.23,
+   "word": "Every",
+   "word_t": 129.78,
+   "p": {}
+  },
+  {
+   "t": 130.1,
+   "name": "pop",
+   "seq": "Q06",
+   "x": 0.4,
+   "word": "person",
+   "word_t": 130.12,
+   "p": {}
+  },
+  {
+   "t": 130.32,
+   "name": "pop",
+   "seq": "Q06",
+   "x": 0.56,
+   "word": "believes",
+   "word_t": 130.46,
+   "p": {}
+  },
+  {
+   "t": 130.54,
+   "name": "pop",
+   "seq": "Q06",
+   "x": 0.73,
+   "word": "believes",
+   "word_t": 130.46,
+   "p": {}
+  },
+  {
+   "t": 130.76,
+   "name": "pop",
+   "seq": "Q06",
+   "x": 0.89,
+   "word": "they",
+   "word_t": 130.82,
+   "p": {}
+  },
+  {
+   "t": 133.94,
+   "name": "window_open",
+   "seq": "Q06",
+   "x": 0.31,
+   "word": "tells",
+   "word_t": 133.94,
+   "p": {
+    "n": 12,
+    "spread": 3.9
+   }
+  },
+  {
+   "t": 136.46,
+   "name": "chatter",
+   "seq": "Q06",
+   "x": 0.5,
+   "word": "the",
+   "word_t": 136.46,
+   "p": {}
+  },
+  {
+   "t": 138.48,
+   "name": "drum_roll",
+   "seq": "Q06",
+   "x": 0.5,
+   "word": "And",
+   "word_t": 138.48,
+   "p": {}
+  },
+  {
+   "t": 142.2,
+   "name": "van_doors",
+   "seq": "Q06",
+   "x": 0.47,
+   "word": "shipped.",
+   "word_t": 142.2,
+   "p": {}
+  },
+  {
+   "t": 143.18,
+   "name": "van_zoom",
+   "seq": "Q06",
+   "x": 0.73,
+   "word": "Express.",
+   "word_t": 143.18,
+   "p": {}
+  },
+  {
+   "t": 145.44,
+   "name": "hand_up",
+   "seq": "Q07",
+   "x": 0.22,
+   "word": "stop",
+   "word_t": 145.44,
+   "p": {}
+  },
+  {
+   "t": 146.4,
+   "name": "tile",
+   "seq": "Q07",
+   "x": 0.47,
+   "word": "Three",
+   "word_t": 146.4,
+   "p": {}
+  },
+  {
+   "t": 146.53,
+   "name": "tile",
+   "seq": "Q07",
+   "x": 0.65,
+   "word": "steps.",
+   "word_t": 146.46,
+   "p": {}
+  },
+  {
+   "t": 146.66,
+   "name": "tile",
+   "seq": "Q07",
+   "x": 0.83,
+   "word": "steps.",
+   "word_t": 146.46,
+   "p": {}
+  },
+  {
+   "t": 147.58,
+   "name": "card_slide",
+   "seq": "Q07",
+   "x": 0.6,
+   "word": "1.",
+   "word_t": 147.68,
+   "p": {}
+  },
+  {
+   "t": 152.28,
+   "name": "car_pass",
+   "seq": "Q07",
+   "x": 0.68,
+   "word": "for",
+   "word_t": 152.26,
+   "p": {}
+  },
+  {
+   "t": 153.53,
+   "name": "page_flip",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "A",
+   "word_t": 153.48,
+   "p": {}
+  },
+  {
+   "t": 155.8,
+   "name": "ding",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "share.",
+   "word_t": 155.8,
+   "p": {
+    "after_speech": 0.6
+   }
+  },
+  {
+   "t": 156.72,
+   "name": "card_slide",
+   "seq": "Q07",
+   "x": 0.6,
+   "word": "2.",
+   "word_t": 156.82,
+   "p": {}
+  },
+  {
+   "t": 160.72,
+   "name": "lights_on",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "reached",
+   "word_t": 160.72,
+   "p": {
+    "n": 10,
+    "spread": 1.44
+   }
+  },
+  {
+   "t": 162.92,
+   "name": "drawer_open",
+   "seq": "Q07",
+   "x": 0.65,
+   "word": "the",
+   "word_t": 162.86,
+   "p": {}
+  },
+  {
+   "t": 165.57,
+   "name": "drawer_close",
+   "seq": "Q07",
+   "x": 0.65,
+   "word": "it.",
+   "word_t": 165.54,
+   "p": {}
+  },
+  {
+   "t": 165.76,
+   "name": "lock",
+   "seq": "Q07",
+   "x": 0.65,
+   "word": "it.",
+   "word_t": 165.54,
+   "p": {}
+  },
+  {
+   "t": 166.12,
+   "name": "card_slide",
+   "seq": "Q07",
+   "x": 0.6,
+   "word": "3.",
+   "word_t": 166.22,
+   "p": {}
+  },
+  {
+   "t": 169.44,
+   "name": "scales_creak",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "a",
+   "word_t": 169.44,
+   "p": {}
+  },
+  {
+   "t": 171.96,
+   "name": "ding",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "from",
+   "word_t": 171.92,
+   "p": {}
+  },
+  {
+   "t": 175.21,
+   "name": "vault_spin",
+   "seq": "Q07",
+   "x": 0.63,
+   "word": "too",
+   "word_t": 175.26,
+   "p": {}
+  },
+  {
+   "t": 175.68,
+   "name": "vault_open",
+   "seq": "Q07",
+   "x": 0.63,
+   "word": "fast.",
+   "word_t": 175.68,
+   "p": {}
+  },
+  {
+   "t": 175.78,
+   "name": "papers",
+   "seq": "Q07",
+   "x": 0.63,
+   "word": "fast.",
+   "word_t": 175.68,
+   "p": {}
+  },
+  {
+   "t": 178.12,
+   "name": "warm_chord",
+   "seq": "Q07",
+   "x": 0.4,
+   "word": "This",
+   "word_t": 178.12,
+   "p": {}
+  },
+  {
+   "t": 182.4,
+   "name": "sparkle",
+   "seq": "Q07",
+   "x": 0.52,
+   "word": "truth",
+   "word_t": 182.4,
+   "p": {}
+  },
+  {
+   "t": 183.22,
+   "name": "gulp",
+   "seq": "Q07",
+   "x": 0.52,
+   "word": "mouth",
+   "word_t": 183.22,
+   "p": {}
+  },
+  {
+   "t": 184.64,
+   "name": "calendar_flips",
+   "seq": "Q08",
+   "x": 0.5,
+   "word": "Six",
+   "word_t": 184.54,
+   "p": {}
+  },
+  {
+   "t": 185.74,
+   "name": "warm_chord",
+   "seq": "Q08",
+   "x": 0.5,
+   "word": "you",
+   "word_t": 185.74,
+   "p": {}
+  },
+  {
+   "t": 188.36,
+   "name": "door",
+   "seq": "Q08",
+   "x": 0.78,
+   "word": "first",
+   "word_t": 188.4,
+   "p": {}
+  },
+  {
+   "t": 188.46,
+   "name": "shop_bell",
+   "seq": "Q08",
+   "x": 0.78,
+   "word": "first",
+   "word_t": 188.4,
+   "p": {}
+  },
+  {
+   "t": 188.68,
+   "name": "footsteps",
+   "seq": "Q08",
+   "x": 0.68,
+   "word": "customer",
+   "word_t": 188.68,
+   "p": {
+    "n": 4
+   }
+  },
+  {
+   "t": 192.0,
+   "name": "coins",
+   "seq": "Q08",
+   "x": 0.52,
+   "word": "until",
+   "word_t": 192.0,
+   "p": {}
+  },
+  {
+   "t": 193.08,
+   "name": "ka_ching",
+   "seq": "Q08",
+   "x": 0.52,
+   "word": "ready.",
+   "word_t": 192.88,
+   "p": {
+    "after_speech": 0.6
+   }
+  },
+  {
+   "t": 194.38,
+   "name": "track_slide",
+   "seq": "Q08",
+   "x": 0.66,
+   "word": "Tracking",
+   "word_t": 194.38,
+   "p": {}
+  },
+  {
+   "t": 195.18,
+   "name": "snore",
+   "seq": "Q08",
+   "x": 0.22,
+   "word": "Status?",
+   "word_t": 195.58,
+   "p": {}
+  },
+  {
+   "t": 196.18,
+   "name": "track_ding",
+   "seq": "Q08",
+   "x": 0.66,
+   "word": "Nothing",
+   "word_t": 196.18,
+   "p": {}
+  },
+  {
+   "t": 198.0,
+   "name": "typing",
+   "seq": "Q08",
+   "x": 0.5,
+   "word": "tell",
+   "word_t": 197.9,
+   "p": {}
+  },
+  {
+   "t": 201.42,
+   "name": "notify",
+   "seq": "Q08",
+   "x": 0.78,
+   "word": "traveled?",
+   "word_t": 201.42,
+   "p": {}
+  },
+  {
+   "t": 202.56,
+   "name": "tiptoe",
+   "seq": "Q08",
+   "x": 0.68,
+   "word": "Mine",
+   "word_t": 202.56,
+   "p": {}
+  },
+  {
+   "t": 204.14,
+   "name": "whoosh",
+   "seq": "Q08",
+   "x": 0.05,
+   "word": "video.",
+   "word_t": 204.14,
+   "p": {}
+  },
+  {
+   "t": 205.22,
+   "name": "wave",
+   "seq": "Q08",
+   "x": 0.5,
+   "word": "See",
+   "word_t": 205.22,
+   "p": {}
+  },
+  {
+   "t": 208.12,
+   "name": "wave",
+   "seq": "END",
+   "x": 0.17,
+   "word": "one.",
+   "word_t": 205.94,
+   "p": {}
+  }
+ ],
+ "silences": [],
+ "ducks": []
+}

@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>SETS · You've Changed · Dream bubble</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* YOU'VE CHANGED · Sets kit test page: Dream bubble. Over the bedroom: the beach, the hero in the deckchair (the Engine draws him inside the clip); ?o={"grow":0.5}, {"pop":0.6}.
+   node tools/shoot.js src/SETS_youve_dream.html frames/SET_youve_dream.png 1920 1080 300
+   Query: ?o={...} options (JSON) · &fig=0 no figures · &anchors=1 mark the anchors · &bench=1 time 48 frames */
+function draw(g, o, q) {
+  const fig = (who, opts) => { if (q.get('fig') === '0') return null; g.save(); let a = null; try { a = POV.figure(g, who, opts); } catch (e) { console.log(e.message); } g.restore(); return a; };
+  const A = SETS.bedroom(g, { tod: "night", clock: "11:00" }).anchors;
+  fig("hero", { x: A.lie.x, y: A.lie.y, scale: A.lie.s, facing: -1, pose: "lie", shadow: false, tint: "#B9B4D6" });
+  SETS.bedroomFront(g, {});
+  const B = SETS.dreamBubble(g, 1260, 300, 260, Object.assign({ from: [690, 400], time: 1.2 }, o, { t: o.grow == null ? 1 : o.grow }));
+  if (B.anchors.chair) { const c = B.anchors.chair; g.save(); B.clip(g); g.translate(c.x, c.y); g.rotate(c.rot); fig("hero", { x: 0, y: 0, scale: c.s, facing: c.facing, pose: "lie", hands: "head", shadow: false }); g.restore(); B.outline(g); }
+  return null;
+}
+window.addEventListener('load', async () => {
+  const q = new URLSearchParams(location.search);
+  const g = POV.stage('#000'); await SETS.ready();
+  const o = Object.assign({ t: 0.3 }, JSON.parse(q.get('o') || '{}'));
+  if (q.get('bench')) {
+    const t0 = performance.now(); draw(g, o, q); const first = performance.now() - t0; const ms = [];
+    for (let i = 0; i < 48; i++) { g.setTransform(1, 0, 0, 1, 0, 0); const a = performance.now(); draw(g, Object.assign({}, o, { t: i / 24 }), q); g.getImageData(0, 0, 1, 1); ms.push(performance.now() - a); }
+    g.getImageData(0, 0, 1, 1);
+    window.BENCH = { first: +first.toFixed(1), mean: +(ms.reduce((s, v) => s + v, 0) / ms.length).toFixed(2), max: +Math.max(...ms).toFixed(2) };
+    window.FRAME_READY = true; return;
+  }
+  const S = draw(g, o, q);
+  if (S && S.anchors && q.get('anchors')) for (const k in S.anchors) { const a = S.anchors[k]; g.save(); g.fillStyle = '#E5534B'; g.beginPath(); g.arc(a.x, a.y, 8, 0, 6.283); g.fill(); g.font = '700 22px sans-serif'; g.fillStyle = '#1c1c1c'; g.fillText(k, a.x + 12, a.y - 6); g.restore(); }
+  window.FRAME_READY = true;
+});
+</script>

@@ -1,0 +1,100 @@
+{
+ "note": "You've Changed's music: the series' warm, playful bed with a light Afro-pop touch (a bright clean highlife guitar, kalimba and marimba, a round bass, a shaker and a soft talking drum, no drum kit, no vocals), cheeky for the four stages and the four groups; a gentler, steadier fingerpicked guitar and kalimba bed for 'What it means', 'Yes, you changed' and the three steps; two comic stop-downs ('Silence.' and 'The ATM went offline.'); and a closing take that ends on its own chord on the end screen. Four Lyria 3.5 takes (tools/lyria.py; 4 of 8 requests used, audio/score/requests.json), heard with tools/score_check.py (audio/score/check.json). Lyria ignored the key asked for (E-flat major): the takes came back in C major, F major, A minor (C major's relative) and C-sharp major. Every bed is moved into one key centre, E-flat major (C minor), the centre with the smallest shifts that also keeps the effects library in tune (its tonal sounds are in E-flat since Firstborn): +3, -2, +3 and +2 semitones. D major would have needed at most 3 too, but would have meant re-pitching every tonal effect. Shifts use rubberband (tempo kept) and remove each take's measured tuning (librosa, x1200/36 cents per bin fraction). Beds: take, pitch_cents (key move plus tuning), windows (take seconds where each fresh span starts; chosen so a downbeat lands on the span's turn), loop (whole bars of the take's full section, for spans longer than what is left), level_db (the bed's integrated loudness re the narration's, heard where nobody speaks), under_voice_db (the ducker's target under the voice: 12.5 dB against the speech region's loudness and the music's louder 1 s reading, which measures about 15 dB under in 3 s windows). Which bed plays when, the stop-downs and the softer passages are the music timeline in audio/sound_map.json (beds.music.timeline), anchored to spoken words.",
+ "budget_requests": 8,
+ "takes": [
+  {
+   "id": "T1",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a warm, funny narrated video about saying no to people, about 90 seconds. Light Afro-pop and West African highlife colour: a bright clean electric guitar picking a bouncy, cheeky highlife pattern, a kalimba answering in short playful phrases, soft marimba, a round warm bass, a gentle shaker and a soft talking drum tapping lightly; no drum kit. Mid-tempo, around 100 BPM, playful, cheeky and warm, gently comic, like a knowing smile. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+   "why": "the main bed: the cold open and the old you (Q01-Q02), then the four groups and 'Yes, you changed' (Q08-Q09)"
+  },
+  {
+   "id": "T2",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a cheeky, comic narrated video about family drama, about 90 seconds. A marimba playing a light, bouncy, sneaky repeating figure, a plucked round bass walking under it, a bright clean electric guitar adding little highlife licks between its phrases, kalimba sparkles, a shaker and soft hand percussion (a talking drum played lightly, a small hand drum); no drum kit. Around 104 BPM, mischievous, playful and warm, gently comic, like a sitcom scene where everyone overreacts. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+   "why": "the stages bed: shock, guilt, the committee and the verdict (Q03-Q06), in the same palette as T1 but its own figure, so the comedy does not loop one take"
+  },
+  {
+   "id": "T3",
+   "role": "steady",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for the calm, kind, practical part of a narrated video, about 90 seconds. A gentle fingerpicked acoustic guitar with a warm West African lilt playing a steady, even pattern, a soft kalimba playing a simple warm melody, a few soft marimba notes, warm low bass notes, and a very soft shaker keeping a steady pulse. Around 84 BPM. Calm, warm, steady and reassuring, encouraging and hopeful, not sad, not dramatic. Soft and even all the way through, leaving room for a voice speaking over it: no build, no drop. Purely instrumental: no vocals, no singing, no humming, no choir, no drum kit. In E-flat major, in tune at A = 440.",
+   "why": "the gentler, steadier bed: 'What it means' (Q07, 125.5-156.7 s) and the three steps (Q10, 207.2-250.8 s)"
+  },
+  {
+   "id": "T4",
+   "role": "end",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental closing music for the end of a warm, funny narrated video, about 60 seconds. Light Afro-pop and highlife colour: a bright clean electric guitar picking a sweet pattern, kalimba and marimba, a round bass, a gentle shaker and a soft talking drum; no drum kit. Around 100 BPM, warm, smiling, relaxed and content, like finally sitting back on the sofa. It grooves gently, then winds down and ends cleanly on a final held major chord that rings out and stops. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+   "why": "one boundary (Q11) into the 8 s end screen: ends on its own final chord at 278.6 s"
+  }
+ ],
+ "beds": {
+  "main_a": {
+   "take": "T1",
+   "pitch_cents": 297.0,
+   "method": "rubberband",
+   "windows": [
+    0.0,
+    58.76
+   ],
+   "loop": [
+    5.67,
+    87.21
+   ],
+   "level_db": -11.0,
+   "under_voice_db": 12.5,
+   "why": "C major up 3 semitones (less its +3.0 c). The cold open and the old you from the take's start (its soft 5 s intro grows under \"You said no once, politely\"), stopping dead after \"Sorry.\"; the four groups (Q08) from 58.76 s, so its downbeat at 59.26 s lands on \"Two weeks later\", looping inside the full section (35 bars)"
+  },
+  "main_b": {
+   "take": "T2",
+   "pitch_cents": -202.3,
+   "method": "rubberband",
+   "windows": [
+    13.17
+   ],
+   "loop": [
+    13.17,
+    81.57
+   ],
+   "level_db": -11.0,
+   "under_voice_db": 12.5,
+   "why": "F major down 2 semitones (and its +2.3 c). The four stages (Q03-Q06): it comes back on a downbeat (13.17 s) on \"Stage 1\", out of the Engine's drum roll on \"Now the show begins\", after the silence; 5 dB softer for \"Yes, lately, I sleep\"; stops dead after \"You did not change.\""
+  },
+  "steady": {
+   "take": "T3",
+   "pitch_cents": 300.7,
+   "method": "rubberband",
+   "windows": [
+    0.0,
+    31.2
+   ],
+   "loop": [
+    31.18,
+    82.41
+   ],
+   "level_db": -12.0,
+   "under_voice_db": 12.5,
+   "why": "A minor (C major's relative) up 3 semitones to C minor / E-flat major (and its -0.7 c). The gentler, steadier bed: 'What it means' (Q07) from its quiet start, softer again from \"One fair note\"; 'Yes, you changed' and the three steps (Q09-Q10) from 31.2 s, so its fuller section (from 35.6 s) arrives under \"When you carry everything\" and its natural wind-down (from about 82 s) eases under \"Start small\" before the closing take"
+  },
+  "end": {
+   "take": "T4",
+   "pitch_cents": 197.0,
+   "method": "rubberband",
+   "align": "end",
+   "end_s": 62.75,
+   "level_db": -0.5,
+   "under_voice_db": 12.5,
+   "why": "C-sharp major up 2 semitones (less its +3.0 c). One boundary (Q11) into the end screen, aligned so its final chord (57.75 s in the take) lands at 273.6 s and rings out to the last frame (278.6 s); level_db -0.5 puts the end screen about 4 LU under the speech, as the take is quiet as it ends"
+  }
+ },
+ "key_centre": "E-flat major (C minor) at A = 440",
+ "takes_heard": {
+  "T1": "main: C major, 103 BPM, +3.0 c; soft intro to 5.4 s, full to 89 s, ends at 90 s. earshot: >99 % warm, playful Afro-pop (guitar, kalimba, marimba, shaker), no singing (AudioSet Music, Vibraphone, Marimba)",
+  "T2": "main: F major, 103 BPM, +2.3 c; builds to 13 s, full to 83 s, ends at 87 s. earshot: >99 %, no singing",
+  "T3": "steady: A minor / C major, about 81 BPM (librosa reads 161), -0.7 c; quiet fingerpicked part to 34.5 s, fuller and steady 35.6-82 s, winds down to 89 s. earshot: >99 % gentle, steady fingerpicked guitar and kalimba, no singing",
+  "T4": "end: C-sharp major, 99 BPM, +3.0 c; grows to 20 s, full groove to the final chord at 57.75 s, which rings out (-30 dB at 60 s, gone by 64 s). earshot: >99 % warm, playful music ending on a final chord, no singing (AudioSet Music, Guitar, Vibraphone)"
+ }
+}

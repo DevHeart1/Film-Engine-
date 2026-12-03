@@ -1,0 +1,124 @@
+{
+ "note": "I Told One Person's music: the series' warm, playful bed with a light Afro-pop touch, sly and sneaky for the secret's journey (a tiptoeing marimba figure over a walking bass, highlife guitar licks, kalimba, a shaker and a soft talking drum; no drum kit, no vocals), a lighter church colour under the prayer group (a warm organ, a light guitar and a tambourine; no voices), a steadier fingerpicked bed for the three steps, and a satisfied closing take that ends on its own chord on the end screen. Three comic stop-downs (after \"you do not have a business yet\", after \"Nobody. A bird.\", and on \"Express.\") are null segments of the music timeline in audio/sound_map.json. Five Lyria 3.5 takes (tools/lyria.py; 5 of 8 requests used, audio/score/requests.json), heard with tools/score_check.py (audio/score/check.json). Lyria returned T1 in E-flat major / C minor as asked (a Gm-Ab-Bb-Cm loop), but T2 in C major, T3 and T5 in G major and T4 in D major. Every bed is moved into one key centre, E-flat major (C minor), the centre with the smallest shifts (0, +3, -4, +1, -4 semitones; B-flat major would also need at most 4 but would move T1, the sly bed, by 5 and put the library's tonal effects, all in E-flat since Firstborn, out of key). Shifts use rubberband (tempo kept) and remove each take's measured tuning (librosa, x1200/36 cents per bin fraction). Voices: Demucs (htdemucs, two stems) and earshot found a voice-like part in T2 at 26-42 s and 82-94 s (vocal stem -2 to -14 dB re the accompaniment, AudioSet Speech 0.74, Whisper hears gibberish words) and in T3 at 32-42 s (Speech 0.77); every window and loop below stays outside them (elsewhere the vocal stem sits 25-39 dB under). Beds: take, pitch_cents (key move plus tuning), windows (take seconds where each fresh span starts, chosen so a downbeat lands on the span's turn), loop (whole bars, for spans longer than what is left), level_db (the bed's integrated loudness re the narration's, heard where nobody speaks), under_voice_db (the ducker's target under the voice: 12.5 dB against the speech region's loudness and the music's louder 1 s reading, which measures about 15 dB under in 3 s windows).",
+ "budget_requests": 8,
+ "key_centre": "E-flat major (C minor) at A = 440",
+ "takes": [
+  {
+   "id": "T1",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a warm, funny narrated video about a secret travelling from one person to the next, about 90 seconds. Light Afro-pop and West African highlife colour: a marimba playing a sly, sneaky, tiptoeing staccato figure, a plucked round bass walking softly under it, a bright clean electric guitar adding little cheeky highlife licks between its phrases, kalimba sparkles, a gentle shaker and a soft talking drum tapping lightly; no drum kit. Around 100 BPM, playful, sly and warm, a little mischievous, like someone sneaking past on tiptoe with a grin. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+   "why": "the secret's journey: the cold open, the friend and the vault, the bedroom (Q01-Q03)"
+  },
+  {
+   "id": "T2",
+   "role": "main",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a cheeky, comic narrated video about news spreading through a family and a whole street, about 90 seconds. A bright clean electric guitar picking a bouncy, cheeky highlife pattern, a kalimba answering in short playful phrases, soft marimba, a round warm bass, a gentle shaker and a soft talking drum tapping lightly; no drum kit. Around 104 BPM, playful, knowing and warm, gently comic and a little sly, like a story passed from house to house with raised eyebrows. Steady and uncluttered, leaving room for a voice speaking over it: no lead melody that competes, no big build, no drops. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+   "why": "a second sly bed in the same palette, so the journey does not loop one take: the secret changes, Mum's call and who is the villain (Q05-Q06)"
+  },
+  {
+   "id": "T3",
+   "role": "church",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for a light, warm, funny scene at a small Sunday church meeting in a narrated video, about 75 seconds. A soft warm electric organ holding gentle, hymn-like chords, a bright clean highlife guitar picking lightly over it, a round bass, a soft shaker and a tambourine tapped gently on the off-beats; no drum kit. Around 92 BPM, warm, sweet and uplifting with a little knowing smile. Soft and steady, leaving room for a voice speaking over it: no lead melody, no big build. Purely instrumental: no vocals, no singing, no humming, no choir, no clapping. In E-flat major, in tune at A = 440.",
+   "why": "the prayer group (Q04, from \"Her sister is in a prayer group\" to \"Destination everywhere\"): a lighter church colour, no voices"
+  },
+  {
+   "id": "T4",
+   "role": "steady",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental background music for the calm, kind, practical advice part of a narrated video, about 90 seconds. A gentle fingerpicked acoustic guitar with a warm West African lilt playing a steady, even pattern, a soft kalimba playing a simple warm melody, a few soft marimba notes, warm low bass notes, and a very soft shaker keeping a steady pulse. Around 86 BPM. Calm, warm, steady and reassuring, wise and hopeful, not sad, not dramatic. Soft and even all the way through, leaving room for a voice speaking over it: no build, no drop. Purely instrumental: no vocals, no singing, no humming, no choir, no drum kit. In E-flat major, in tune at A = 440.",
+   "why": "the three steps (Q07, 144.4-184.5 s): steadier, the same colour"
+  },
+  {
+   "id": "T5",
+   "role": "end",
+   "model": "lyria-3.5",
+   "prompt": "Instrumental closing music for the end of a warm, funny narrated video, about 60 seconds. Light Afro-pop and highlife colour: a bright clean electric guitar picking a sweet pattern, kalimba and marimba, a round bass, a gentle shaker and a soft talking drum; no drum kit. Around 100 BPM, warm, satisfied and content, like opening your own little shop on a sunny morning. It grooves gently, then winds down and ends cleanly on a final held major chord that rings out and stops. Purely instrumental: no vocals, no singing, no chanting, no choir. In E-flat major, in tune at A = 440.",
+   "why": "six months later (Q08) into the 8 s end screen: ends on its own final chord, ringing out by 214.5 s"
+  }
+ ],
+ "beds": {
+  "main_a": {
+   "take": "T1",
+   "pitch_cents": -2.7,
+   "method": "rubberband",
+   "windows": [
+    0.0,
+    11.82,
+    57.02
+   ],
+   "loop": [
+    2.39,
+    82.66
+   ],
+   "level_db": -11.0,
+   "under_voice_db": 12.5,
+   "why": "E-flat major / C minor as asked (less its +2.7 c). The sly bed: the cold open from the take's soft start (it grows under \"You told only one person\"), stopping dead after \"yet\"; back on a downbeat (11.82 s) on \"Let me show you how a secret travels\" through the friend, the vault, the bedroom and the spouse's call (Q02-Q04) to the prayer group; and who is the villain (Q06) from 57.02 s, so its downbeat at 57.52 s lands on \"So who is the villain\", 3 dB softer for \"Nobody lied\", stopping dead on \"Express.\""
+  },
+  "church": {
+   "take": "T3",
+   "pitch_cents": -400.0,
+   "method": "rubberband",
+   "windows": [
+    6.98
+   ],
+   "loop": [
+    2.25,
+    30.95
+   ],
+   "level_db": -12.0,
+   "under_voice_db": 12.5,
+   "why": "G major down 4 semitones (its tuning 0 c). The prayer group (Q04): from \"Her sister is in a prayer group\" through the pastor's wife, the prayer that finds you on the sofa and \"departed after church fellowship\", a downbeat (7.48 s) on the turn; its loop stays clear of the voice-like part at 32-42 s"
+  },
+  "main_b": {
+   "take": "T2",
+   "pitch_cents": 301.0,
+   "method": "rubberband",
+   "windows": [
+    44.45,
+    58.68
+   ],
+   "loop": [
+    44.95,
+    81.53
+   ],
+   "level_db": -11.0,
+   "under_voice_db": 12.5,
+   "why": "C major up 3 semitones (and its -1.0 c). The secret changes (Q05): from \"Destination everywhere\" (its downbeat at 44.95 s on the turn), stopping dead after \"Nobody. A bird.\"; back on a downbeat (58.68 s) on \"Tracking update, out for delivery\" through Mum's shop and husband to CONTENTS CHANGED. Only its clean 44.95-81.53 s section plays: the take has a voice-like part at 26-42 s and 82-94 s"
+  },
+  "steady": {
+   "take": "T4",
+   "pitch_cents": 98.3,
+   "method": "rubberband",
+   "windows": [
+    1.16
+   ],
+   "loop": [
+    3.95,
+    87.66
+   ],
+   "level_db": -12.0,
+   "under_voice_db": 12.5,
+   "why": "D major up 1 semitone (less its +1.7 c). The three steps (Q07, 144.4-184.5 s): from its soft start on a downbeat after the \"Express.\" stop-down, so it grows under \"So here is how to stop it\" and is steady by \"Tell results, not plans\""
+  },
+  "end": {
+   "take": "T5",
+   "pitch_cents": -400.3,
+   "method": "rubberband",
+   "align": "end",
+   "end_s": 57.85,
+   "level_db": 1.0,
+   "under_voice_db": 12.5,
+   "why": "G major down 4 semitones (less its +0.3 c). Six months later (Q08) into the end screen: aligned so a downbeat (27.89 s) lands on \"Six months later\" and its final chord (53.1 s in the take) lands at 209.75 s, 3.3 s into the end screen, ringing out to the last frame; level_db +1 (about 4 LU under the speech on the end screen) because the take is quiet as it ends"
+  }
+ },
+ "takes_heard": {
+  "T1": "main: E-flat major / C minor (a Gm-Ab-Bb-Cm loop; Krumhansl reads G minor 0.63), 103 BPM, +2.7 c; soft intro to about 15 s, full 20-84 s, ends at 89 s. earshot >99 % warm, playful Afro-pop; vocal stem 25-37 dB under",
+  "T2": "main: C major, 103 BPM, -1.0 c; full from 10 s. A voice-like part at 26-42 s and 82-94 s (Demucs vocal stem -2 to -14 dB, AudioSet Speech 0.74, earshot 'a person talking' 48 % on the stem): not used. Elsewhere the vocal stem is 27-36 dB under",
+  "T3": "church: G major, 92 BPM, 0.0 c; organ, guitar, tambourine; steady -14 dB from 5 s, ends at 73 s. A voice-like part at 32-42 s (vocal stem -5 to -10 dB, Speech 0.77): not used. earshot >99 % 'warm, light church organ music', no choir",
+  "T4": "steady: D major, 86 BPM, +1.7 c; quiet start to 10 s, steady 15-89 s. earshot 94 % gentle, steady fingerpicked guitar and kalimba; vocal stem 20-33 dB under",
+  "T5": "end: G major, 103 BPM, +0.3 c; grows to 15 s, full groove to the final chord at 53.1 s, which rings out (-20 dB at 54 s, -45 dB at 58 s, gone by 59.5 s). earshot >99 % 'ends on a final chord'; vocal stem 30-39 dB under"
+ }
+}

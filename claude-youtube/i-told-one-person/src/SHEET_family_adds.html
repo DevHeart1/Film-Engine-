@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><title>Family additions · Firstborn</title>
+<script src="../kit/pov.js"></script>
+<script>
+/* FIRSTBORN · FAMILY ADDITIONS (reference, labels allowed). 1920 x 2060.
+   Row 1: the three aunties, the grown brother beside his kid self.  Row 2: Mum and Dad now and young; the young pair with the baby;
+   the headset.  Row 3: the faces, close.
+   Rendered with: node tools/shoot.js src/SHEET_family_adds.html frames/SHEET_family_adds.png 1920 2060 600 */
+window.addEventListener('load', () => {
+  const W = 1920, H = 2060;
+  document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const label = (txt, x, y, size, sub) => { g.fillStyle = '#1c1c1c'; g.font = `800 ${size || 26}px "Inter", "Helvetica Neue", Arial, sans-serif`; g.textAlign = 'center'; g.fillText(txt, x, y);
+    if (sub) { g.fillStyle = '#6B6B6B'; g.font = `600 ${Math.round((size || 26) * 0.66)}px "Inter", Arial, sans-serif`; g.fillText(sub, x, y + (size || 26) * 0.9); } };
+  const band = (y0, h, col, title) => { g.fillStyle = col; g.fillRect(0, y0, W, h); if (title) { g.fillStyle = 'rgba(28,28,28,0.55)'; g.font = '800 22px "Inter", Arial, sans-serif'; g.textAlign = 'left'; g.fillText(title, 28, y0 + 40); } };
+  const SH = '#E6E1D8';
+
+  band(0, 760, '#FFFFFF', 'THE AUNTIES AND THE GROWN BROTHER');
+  const r1 = 680;
+  [['fb_auntie', 'AUNTIE', 'fb_auntie', 200], ['fb_auntie2', 'AUNTIE 2', 'fb_auntie2', 470], ['fb_auntie3', 'AUNTIE 3', 'fb_auntie3', 750]].forEach(([who, n, id, x]) => {
+    POV.figure(g, who, { x, y: r1, scale: 0.6, shadow: SH, expr: 'sweet' }); label(n, x, r1 + 50, 26, id); });
+  POV.figure(g, 'fb_auntie2', { x: 1060, y: r1, scale: 0.6, shadow: SH, pose: 'point', expr: 'smug', mouth: 0.4, facing: -1 }); label('AUNTIE 2, ASKING', 1040, r1 + 50, 22, "'point', facing -1");
+  POV.figure(g, 'fb_auntie3', { x: 1280, y: r1, scale: 0.6, shadow: SH, pose: 'akimbo', expr: 'stern' }); label('AUNTIE 3, WAITING', 1290, r1 + 50, 22, "'akimbo'");
+  POV.figure(g, 'fb_brother.grown', { x: 1560, y: r1, scale: 0.6, shadow: SH }); label('BROTHER, GROWN', 1560, r1 + 50, 22, 'fb_brother.grown');
+  POV.figure(g, 'fb_brother', { x: 1800, y: r1, scale: 0.6, shadow: SH, expr: 'happy' }); label('BROTHER, KID', 1800, r1 + 50, 22, 'fb_brother');
+
+  band(760, 760, '#F4EFE6', 'THE PARENTS, NOW AND YOUNG  ·  THE HEADSET');
+  const r2 = 1440;
+  POV.figure(g, 'fb_mum', { x: 150, y: r2, scale: 0.6, shadow: SH }); label('MUM', 150, r2 + 50, 26, 'fb_mum');
+  POV.figure(g, 'fb_mum.young', { x: 360, y: r2, scale: 0.6, shadow: SH }); label('MUM, YOUNG', 360, r2 + 50, 26, "fb_mum.young / young: true");
+  POV.figure(g, 'fb_dad', { x: 580, y: r2, scale: 0.6, shadow: SH }); label('DAD', 580, r2 + 50, 26, 'fb_dad');
+  POV.figure(g, 'fb_dad.young', { x: 800, y: r2, scale: 0.6, shadow: SH }); label('DAD, YOUNG', 800, r2 + 50, 26, 'fb_dad.young');
+  POV.figure(g, 'fb_dad', { x: 1020, y: r2, scale: 0.6, shadow: SH, young: true, expr: 'scared', look: [0.6, 0.6] });
+  POV.figure(g, 'fb_mum', { x: 1200, y: r2, scale: 0.6, shadow: SH, young: true, holding: 'baby', expr: 'worried', babyExpr: 'neutral', facing: -1 });
+  label('"THEY WERE SCARED"', 1110, r2 + 50, 26, 'young: true  + holding baby');
+  POV.figure(g, 'hero', { x: 1460, y: r2, scale: 0.6, shadow: SH, holding: 'headset', expr: 'tired', mouth: 0.3 }); label('HEADSET', 1460, r2 + 50, 26, "holding 'headset'");
+  POV.figure(g, 'fb_mum.headset', { x: 1700, y: r2, scale: 0.6, shadow: SH, holding: 'phone_front', expr: 'sweet', mouth: 0.4, turn: 0.4 }); label('HEADSET + PHONE', 1700, r2 + 50, 26, "fb_mum.headset (token)");
+
+  band(1520, 540, '#D6D6D6', 'FACES');
+  const faces = [['fb_auntie', 'AUNTIE', {}], ['fb_auntie2', 'AUNTIE 2', {}], ['fb_auntie3', 'AUNTIE 3', {}], ['fb_mum', 'MUM', {}], ['fb_mum.young', 'MUM, YOUNG', {}], ['fb_dad', 'DAD', {}], ['fb_dad.young', 'DAD, YOUNG', {}], ['hero', 'HEADSET', { holding: 'headset', turn: 0.35 }]];
+  faces.forEach(([who, n, o], i) => {
+    const cx = 120 + i * 240, top = 1730, sc = 0.72, feetY = top + 860 * sc;
+    g.save(); g.beginPath(); g.rect(cx - 120, top - 170, 240, (860 - 520) * sc + 170); g.clip();
+    POV.figure(g, who, Object.assign({ x: cx, y: feetY, scale: sc, expr: 'neutral' }, o));
+    g.restore();
+    label(n, cx, top + 290, 24, who);
+  });
+  window.FRAME_READY = true;
+});
+</script>

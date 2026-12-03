@@ -1,0 +1,100 @@
+<!doctype html><meta charset="utf-8"><title>Heroine · I Told One Person</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* I TOLD ONE PERSON · "YOU" AS A WOMAN: the candidate 'heroine' beside the series hero (reference for the author's choice; labels allowed).
+   1920 x 3460. The same round head, face, line weight, proportions and clothes as the hero (teal zip hoodie, white trousers, teal trainers),
+   her own hair in three options ('heroine.puffs' default, 'heroine.twists', 'heroine.wrap'), lashes and small gold studs.
+   Band 2: the six poses the video needs; band 3: expressions; band 4: in the series' shop and bedroom sets; band 5: the rest of the hero's poses.
+   Rendered with: node tools/shoot.js src/SHEET_heroine.html frames/SHEET_heroine.png 1920 3460 900 */
+window.addEventListener('load', async () => {
+  const W = 1920, H = 3460;
+  document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const INK = '#1c1c1c', SH = '#E6E1D8', F = '"Inter", "Helvetica Neue", Arial, sans-serif';
+  const label = (txt, x, y, sub, big) => { g.fillStyle = INK; g.font = `800 ${big ? 34 : txt.length > 15 ? 21 : 25}px ${F}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(txt, x, y);
+    if (sub) { g.fillStyle = '#6B6B6B'; g.font = `600 ${big ? 24 : 18}px ${F}`; g.fillText(sub, x, y + (big ? 34 : 24)); } };
+  const band = (y0, h, col, title) => { g.fillStyle = col; g.fillRect(0, y0, W, h); if (title) { g.fillStyle = 'rgba(28,28,28,0.55)'; g.font = `800 22px ${F}`; g.textAlign = 'left'; g.fillText(title, 28, y0 + 38); } };
+  const fig = (who, o) => POV.figure(g, who, Object.assign({ scale: 0.56, shadow: SH }, o));
+  const rect = (x, y, w, h, fill, lw) => { g.fillStyle = fill; g.fillRect(x, y, w, h); g.lineWidth = lw || 3.4; g.strokeStyle = INK; g.strokeRect(x, y, w, h); };
+  const HER = 'heroine';
+
+  // ---- band 1: the choice
+  let y0 = 0, base = 900;
+  band(y0, 1060, '#FFFFFF', '');
+  g.fillStyle = INK; g.font = `900 40px ${F}`; g.textAlign = 'left'; g.fillText('"YOU": THE SERIES HERO, OR A WOMAN "YOU" (\'heroine\')', 40, 64);
+  g.fillStyle = '#6B6B6B'; g.font = `600 24px ${F}`; g.fillText('the narration: "one of our daughters... she is leaving her job", "a shop and a husband". Same head, face, line and clothes as the hero; her own hair, three options.', 40, 104);
+  [['hero', 'THE HERO', 'as he is (unchanged)'], ['heroine.puffs', "'heroine.puffs'", 'two high puffs (the default)'], ['heroine.twists', "'heroine.twists'", 'neat twists in a bun'], ['heroine.wrap', "'heroine.wrap'", 'a headwrap, knotted at the side']].forEach(([who, l, sub], i) => {
+    const x = 250 + i * 470;
+    if (i === 1) { g.fillStyle = '#F4EFE6'; g.fillRect(x - 220, 150, 1380, 860); }
+    POV.figure(g, who, { x, y: base, scale: 0.86, expr: 'neutral', shadow: SH, look: [0.1, 0] });
+    label(l, x, base + 58, sub, true);
+  });
+
+  // ---- band 2: the six poses the video needs
+  y0 = 1060; base = y0 + 610;
+  band(y0, 760, '#F4EFE6', "SIX POSES: standing · holding the parcel (heavy) · on the phone · waving · at her own shop counter · in bed (all 'heroine', puffs)");
+  fig(HER, { x: 140, y: base, expr: 'neutral' }); label('STANDING', 140, base + 50, 'pose stand');
+  fig(HER, { x: 395, y: base, holding: 'parcel', heavy: true, parcel: { expr: 'sly' } }); label('THE SECRET', 395, base + 50, "holding 'parcel', heavy");
+  fig(HER, { x: 645, y: base, holding: 'phone_ear', expr: 'surprised', mouth: 0.5 }); label('ON THE PHONE', 645, base + 50, "holding 'phone_ear'");
+  fig(HER, { x: 885, y: base, pose: 'wave', phase: 0.2, expr: 'happy' }); label('WAVING', 885, base + 50, "pose 'wave'");
+  { const x = 1160, top = base - 238;   // behind her own counter: the counter's front drawn over her, no feet below
+    g.fillStyle = '#FBE7C6'; g.fillRect(x - 170, base - 560, 340, 560);
+    { const aw = [x - 180, base - 560, 360, 56]; g.save(); g.beginPath(); g.rect(aw[0], aw[1], aw[2], aw[3]); g.clip(); for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#FFF8EC' : '#E5534B'; g.fillRect(aw[0] + i * 45, aw[1], 45, aw[3]); } g.restore(); g.lineWidth = 3.4; g.strokeStyle = INK; g.strokeRect(aw[0], aw[1], aw[2], aw[3]); }
+    fig(HER, { x, y: base - 30, expr: 'hopeful', shadow: null });
+    rect(x - 175, top, 350, 22, '#C98E5A'); rect(x - 165, top + 22, 330, base - top - 22, '#3A8594');
+    g.fillStyle = '#FFF8EC'; g.font = `900 34px ${F}`; g.textAlign = 'center'; g.fillText('OPEN', x, top + 120);
+    POV.mug(g, x + 110, top - 26, { s: 0.7 });
+    label('AT HER SHOP', x, base + 50, 'counter front drawn after her'); }
+  { const bx = 1655, by = base - 96;   // asleep: the pillow and the blanket from the lying anchors
+    rect(bx - 255, by, 510, 96, '#8E6B55'); rect(bx - 247, by - 10, 494, 24, '#F4EEE6');
+    const A = POV.figure(g, HER, { x: bx - 60, y: by - 4, pose: 'lie', scale: 0.46, shadow: null });
+    g.fillStyle = '#FFFFFF'; g.strokeStyle = INK; g.lineWidth = 3.4; g.beginPath(); g.ellipse(A.pillow[0], A.pillow[1], A.pillowW / 2, A.pillowW * 0.17, 0, 0, 7); g.fill(); g.stroke();
+    POV.figure(g, HER, { x: bx - 60, y: by - 4, pose: 'lie', scale: 0.46, shadow: null });
+    const cx = A.chest[0] + 6, tx = A.toes[0], ty = Math.min(A.toes[1], by - 50) - 12; g.fillStyle = '#E37F78'; g.beginPath(); g.moveTo(cx, by + 22); g.lineTo(cx, by - 56); g.bezierCurveTo(cx - 50, by - 84, tx + 80, by - 70, tx + 26, ty + 10); g.quadraticCurveTo(tx, ty - 6, tx - 36, ty + 12); g.quadraticCurveTo(bx - 257, by - 28, bx - 257, by - 4); g.lineTo(bx - 257, by + 22); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#C9675F'; g.fillRect(cx - 30, by - 62, 30, 84); g.strokeRect(cx - 30, by - 62, 30, 84);
+    POV.zzz(g, A.head[0] + 40, A.head[1] - 50, 0.8, { s: 0.8 });
+    label('IN BED', bx, base + 50, "pose 'lie' (pillow, blanket from anchors)"); }
+
+  // ---- band 3: expressions (head and shoulders)
+  y0 = 1820;
+  band(y0, 400, '#FFFFFF', "EXPRESSIONS: every one the hero has, with her lashes and studs (heroine.twists shown)");
+  ['neutral', 'happy', 'surprised', 'worried', 'sad', 'angry', 'scared', 'tired', 'smug', 'serene', 'gossip', 'innocent'].forEach((e, i) => {
+    const x = 90 + i * 158, hy = y0 + 200;
+    g.save(); g.beginPath(); g.rect(x - 78, y0 + 60, 156, 270); g.clip();
+    POV.figure(g, 'heroine.twists', { x, y: hy + 0.62 * 700 * 0.97 - 0, scale: 0.62, expr: e, sweat: e === 'tired' ? 0.6 : 0 });
+    g.restore(); label(e.toUpperCase(), x, y0 + 360, '');
+  });
+
+  // ---- band 4: in the series' sets (half size)
+  y0 = 2220;
+  band(y0, 600, '#2A2633', '');
+  g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = `800 22px ${F}`; g.textAlign = 'left'; g.fillText("IN THE SETS (kit/sets.js, half size): six months later, behind her own counter (SETS.shop seller + shopFront) · in bed, the phone rings (sit_up_bed, sweat)", 28, y0 + 38);
+  if (typeof SETS !== 'undefined' && SETS.shop && SETS.bedroom) {
+    if (SETS.ready) await SETS.ready();
+    g.save(); g.translate(0, y0 + 56); g.scale(0.5, 0.5); g.beginPath(); g.rect(0, 0, 1920, 1080); g.clip();
+    { const A = SETS.shop(g, {}).anchors; POV.figure(g, 'heroine.wrap', { x: A.sellerFloor.x, y: A.sellerFloor.y, scale: A.seller.s, expr: 'happy', facing: -1, lookAt: [A.customer.x, A.customer.y - 600] });
+      SETS.shopFront(g, {}); POV.figure(g, 'stranger', { x: A.customer.x - 120, y: A.customer.y, scale: A.customer.s, facing: 1, pose: 'wave', expr: 'happy' }); }
+    g.restore();
+    g.save(); g.translate(960, y0 + 56); g.scale(0.5, 0.5); g.beginPath(); g.rect(0, 0, 1920, 1080); g.clip();
+    { const o = { tod: 'night', clock: '10:40', t: 0.3, phone: false }, A = SETS.bedroom(g, o).anchors;
+      POV.figure(g, HER, { x: A.sitUp.x, y: A.sitUp.y, scale: A.sitUp.s, facing: 1, pose: 'sit_up_bed', holding: 'phone_ear', expr: 'surprised', sweat: 0.7, phoneGlow: 0.8, tint: '#B9B4D6' });
+      SETS.bedroomFront(g, Object.assign({ duvet: 1, sitUp: true }, o)); }
+    g.restore();
+  }
+
+  // ---- band 5: the rest of the hero's poses on her
+  y0 = 2820; base = y0 + 520;
+  band(y0, 640, '#F4EFE6', "AND THE REST: slouch + sweat · from behind (all three hairs) · walk · whisper · finger_lips · thumbs_up · arms folded · think · sit · run · hand on heart");
+  const rest = [
+    [HER, { pose: 'slouch', expr: 'tired', sweat: 0.8, holding: 'phone_front', phoneGlow: 0.8 }, 'SLOUCH', 'sweat 0.8'],
+    ['heroine.puffs', { view: 'back' }, 'BACK', 'puffs'], ['heroine.twists', { view: 'back' }, 'BACK', 'twists'], ['heroine.wrap', { view: 'back' }, 'BACK', 'wrap'],
+    [HER, { pose: 'walk', phase: 0.2, expr: 'neutral' }, 'WALK', ''], [HER, { pose: 'whisper', mouth: 0.3 }, 'WHISPER', ''], [HER, { pose: 'finger_lips' }, 'SHH', ''],
+    ['heroine.twists', { pose: 'thumbs_up', expr: 'happy' }, 'THUMBS', ''], ['heroine.wrap', { pose: 'arms_folded', expr: 'smug' }, 'FOLDED', ''], [HER, { pose: 'think', expr: 'confused' }, 'THINK', ''],
+    ['heroine.twists', { pose: 'sit', seat: 190, expr: 'neutral' }, 'SIT', 'on a stool'], ['heroine.wrap', { pose: 'run', phase: 0.3, expr: 'scared' }, 'RUN', ''], [HER, { pose: 'hand_chest', fling: 0, expr: 'sweet' }, 'HEART', 'hand_chest'],
+  ];
+  { const x = 80 + 10 * 147; rect(x - 46, base - 84, 92, 14, '#C98E5A'); rect(x - 40, base - 70, 10, 70, '#A8723F'); rect(x + 30, base - 70, 10, 70, '#A8723F'); }
+  rest.forEach(([who, o, l, sub], i) => { const x = 80 + i * 147; POV.figure(g, who, Object.assign({ x, y: base, scale: 0.44, shadow: SH }, o)); label(l, x, base + 46, sub); });
+  window.FRAME_READY = true;
+});
+</script>
