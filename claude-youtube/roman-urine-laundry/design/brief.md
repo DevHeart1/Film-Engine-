@@ -1,6 +1,6 @@
 # Brief: Why Ancient Romans Washed Their Clothes in Human Urine
 
-A narrative history video for the author's YouTube channel: long-form, 16:9, about 7:25 with the end screen.
+A narrative history video for the author's YouTube channel: long-form, 16:9, about 7:11 with the end screen.
 
 A narrator takes the viewer from a modern dry cleaner to the fullers of ancient Rome:
 - who the fullers were, and how they trod laundry in tubs with their feet;
@@ -10,7 +10,7 @@ A narrator takes the viewer from a modern dry cleaner to the fullers of ancient 
 - how the clothes stopped smelling: rinsing, brushing, sulphur bleaching;
 - a closing question to the viewer.
 
-- **Script:** the author's draft is `script_original.md`. A fact-checked revision is proposed in `script.md`, and every change is listed with its reason in `FACT_CHECK.md`. The author has not accepted it yet.
+- **Script:** locked on 3 December: `script.md`, the author's final version of her draft (`script_original.md`) after the fact-check (`FACT_CHECK.md`). One Scene 5 line is flagged in `DECISIONS.md`.
 - **Tone:** wry, curious and conversational, like a friend telling you something gross and true. Every claim is sourced. The jokes stay in the words, and the pictures stay advertiser-friendly.
 - **Voice:** not chosen yet. It could be the author's own recording or a generated voice. Pronunciations and direction are in `../audio/README.md`.
 - **Look:** not chosen yet. One look is drafted in `look_a.md`: painterly cinematic realism, with real photos for the evidence beats. The way of working here is to draw two or three looks as the same three moments and let the author choose.

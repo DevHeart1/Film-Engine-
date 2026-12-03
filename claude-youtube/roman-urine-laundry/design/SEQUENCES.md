@@ -1,10 +1,10 @@
 # Why Ancient Romans Washed Their Clothes in Human Urine: sequences
 
-Nine scenes, 56 shots and the end screen, planned beat by beat from `script.md`. About 7:25 at 140 wpm, a new picture every 6–8 seconds.
+Nine scenes, 56 shots and the end screen, planned beat by beat from the locked `script.md`. About 6:51 of narration at 140 wpm plus a 20 s end screen (7:11), a new picture every 6–8 seconds.
 
 Timecodes assume the narration at 140 wpm and move once the voice is recorded: then every shot is anchored to a word of the narration, as in the series productions. The ROMAN and MODERN style blocks are in `look_a.md`; add the matching one to every image prompt. **REAL PHOTO** marks the evidence beats, where a real image of the site or object replaces a generated one.
 
-## Scene 1 — The hook (0:00–0:44)
+## Scene 1 — The hook (0:00–0:43)
 
 | # | Narration cue | Visual | On-screen text |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Timecodes assume the narration at 140 wpm and move once the voice is recorded: t
 | 1.5 | "…the Roman state found a way to tax it" | ROMAN: exterior of a laundry workshop on a busy street, clay jars by the door, a tax official with a wax tablet | — |
 | 1.6 | "…what the emperor behind that tax said to his own son" | ROMAN: silhouette of an older emperor holding up a coin to a younger man, palace hall, dramatic rim light | **What did he say?** |
 
-## Scene 2 — The Romans had a clothing problem (0:44–1:29)
+## Scene 2 — The Romans had a clothing problem (0:43–1:28)
 
 | # | Narration cue | Visual | On-screen text |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Timecodes assume the narration at 140 wpm and move once the voice is recorded: t
 | 2.6 | "Enter the fullones…" | ROMAN: the lead fuller in a workshop doorway, arms crossed, a painted shop sign above | **FULLONES** = laundry workers · **FULLONICA** = their workshop |
 | 2.7 | "…about to get deeply uncomfortable" | Slow push-in through the doorway into a dim, steamy interior | — |
 
-## Scene 3 — The washing process (1:29–2:31)
+## Scene 3 — The washing process (1:28–2:25)
 
 | # | Narration cue | Visual | On-screen text |
 |---|---|---|---|
@@ -37,9 +37,10 @@ Timecodes assume the narration at 140 wpm and move once the voice is recorded: t
 | 3.4 | "…the ruins of Pompeii…" | **REAL PHOTO:** treading stalls at the Fullonica of Stephanus, Pompeii | **Fullonica of Stephanus, Pompeii** |
 | 3.5 | "…urine that had been collected and left to stand" | ROMAN: row of clay jars of stale yellow liquid in a corner, flies, a worker wrinkling his nose | — |
 | 3.6 | "The Roman poet Martial…" | ROMAN: a poet at a writing table with a stylus, smirking | *"Thais smells worse than a stingy fuller's old pot." · Martial, Epigrams 6.93* |
-| 3.7 | "…actual chemistry behind the madness" | Zoom into the liquid in a tub, transitioning into a molecular graphic | — |
+| 3.7 | "The smell must have been something else!" | ROMAN: comic beat: a passer-by in the doorway pinches her nose and backs away; the treaders carry on, unbothered | — |
+| 3.8 | "…actual chemistry behind the madness" | Zoom into the liquid in a tub, transitioning into a molecular graphic | — |
 
-## Scene 4 — Why urine? (2:31–3:20)
+## Scene 4 — Why urine? (2:25–3:14)
 
 | # | Narration cue | Visual | On-screen text |
 |---|---|---|---|
@@ -50,31 +51,30 @@ Timecodes assume the narration at 140 wpm and move once the voice is recorded: t
 | 4.5 | "…practical cleaning technique" | ROMAN: wide shot of a busy, efficient workshop, workers at different stations | — |
 | 4.6 | "Where on earth do you get enough…" | Map of Rome with a giant question mark and little jar icons | **How much pee does a city need?** |
 
-## Scene 5 — Rome's strangest supply chain (3:20–4:11)
+## Scene 5 — Rome's strangest supply chain (3:14–3:38)
 
 | # | Narration cue | Visual | On-screen text |
 |---|---|---|---|
 | 5.1 | "You ask the public." | ROMAN: a large clay pot against a street-corner wall, a passer-by glancing at it (cut before anything happens) | — |
-| 5.2 | "…pots and jars out in the streets and alleys" | ROMAN: narrow alley lined with clay jars, laundry hanging overhead | — |
-| 5.3 | "…gathered from public latrines" | ROMAN: an **empty** public latrine, a row of stone seats with marble surround (based on the latrines at Ostia); a worker carrying out jars | — |
-| 5.4 | *(optional)* "…jurors who spent their lunch break drinking…" | ROMAN: toga-clad men drinking in a tavern, then a cut to them weaving down an alley towards the jars | *Gaius Titius, quoted by Macrobius* |
-| 5.5 | "…a useful commercial resource" | Supply-chain graphic: jar → cart → fullonica → clean toga, with coin icons | — |
-| 5.6 | "…somebody at the top notices" | ROMAN: coins piling up on a table, a long shadow falling across them | — |
-| 5.7 | "…the emperor" | ROMAN: the imperial palace on the Palatine Hill at dusk | — |
+| 5.2 | "Fullers set up public collection jars…" | ROMAN: narrow alley lined with clay jars, laundry hanging overhead | — |
+| 5.3 | "…and latrines across the city" | ROMAN: an **empty** public latrine, a row of stone seats with marble surround (based on the latrines at Ostia); a worker carrying out jars | — |
+| 5.4 | "…a useful commercial resource" | Supply-chain graphic: jar → cart → fullonica → clean toga, with coin icons | — |
+| 5.5 | "…somebody at the top notices" | ROMAN: coins piling up on a table, a long shadow falling across them | — |
+| 5.6 | "…the emperor" | ROMAN: the imperial palace on the Palatine Hill at dusk | — |
 
-## Scene 6 — The emperor who taxed urine (4:11–5:12)
+## Scene 6 — The emperor who taxed urine (3:38–4:38)
 
 | # | Narration cue | Visual | On-screen text |
 |---|---|---|---|
 | 6.1 | "Meet Emperor Vespasian." | ROMAN: portrait reveal of Vespasian (character reference), slow push-in | **VESPASIAN** · Emperor, AD 69–79 |
-| 6.2 | "…a brutal civil war… treasury drained" | ROMAN: smoke over the city, then an open, nearly empty treasury chest | — |
+| 6.2 | "…a brutal civil war… treasury badly depleted" | ROMAN: smoke over the city, then an open, nearly empty treasury chest | — |
 | 6.3 | "According to… Suetonius" | ROMAN: a scholar writing on a scroll by lamplight | *Suetonius, Life of Vespasian 23* |
-| 6.4 | "Historians usually think it fell on… public latrines" | ROMAN: a tax collector with a wax tablet takes coins from the lead fuller beside a cart of jars | — |
+| 6.4 | "Historians generally believe the tax concerned urine gathered from public latrines…" | ROMAN: a tax collector with a wax tablet takes coins from the lead fuller beside a cart of jars | — |
 | 6.5 | "A literal pee tax." | Comic graphic: a red wax-seal stamp slamming down | **PEE TAX** |
 | 6.6 | "His son, Titus, was not impressed." | ROMAN: Titus (character reference), frowning, arms folded | **TITUS** · his son, and a future emperor |
 | 6.7 | "…your father's latest revenue idea…" | ROMAN: Titus arguing with Vespasian in a marble hall, Vespasian unbothered | — |
 
-## Scene 7 — The coin moment (5:12–6:03)
+## Scene 7 — The coin moment (4:38–5:29)
 
 | # | Narration cue | Visual | On-screen text |
 |---|---|---|---|
@@ -85,7 +85,7 @@ Timecodes assume the narration at 140 wpm and move once the voice is recorded: t
 | 7.5 | "…vespasiennes and vespasiani" | **REAL PHOTO:** a green cast-iron 19th-century Paris vespasienne, then an Italian vespasiano | **Paris: vespasienne** · **Italy: vespasiano** |
 | 7.6 | "Not exactly the legacy…" | Comic: a Vespasian bust "looking" at a modern urinal sign, unimpressed | — |
 
-## Scene 8 — Did the clothes actually smell? (6:03–6:52)
+## Scene 8 — Did the clothes actually smell? (5:29–6:18)
 
 | # | Narration cue | Visual | On-screen text |
 |---|---|---|---|
@@ -97,7 +97,7 @@ Timecodes assume the narration at 140 wpm and move once the voice is recorded: t
 | 8.6 | "The customer got their cleaned clothes…" | ROMAN: the customer receives a bright white toga and smiles; coins change hands | — |
 | 8.7 | "Business as usual." | ROMAN: back to the treading tubs, the lead fuller winks at the camera | — |
 
-## Scene 9 — The final twist (6:52–7:24)
+## Scene 9 — The final twist (6:18–6:51)
 
 | # | Narration cue | Visual | On-screen text |
 |---|---|---|---|

@@ -1,5 +1,24 @@
 # Fact-check: Why Ancient Romans Washed Their Clothes in Human Urine
 
+## The locked script (3 December)
+
+`script.md` is the author's final version. It keeps:
+- the Scene 6 correction: Suetonius describes a tax on urine;
+- "money", not gold, in Scene 7;
+- Pompeii and Martial in Scene 3;
+- the reworded Scene 1 and Scene 9.
+
+It drops:
+- the jurors line (so Macrobius is no longer a source);
+- "You could walk through ancient Rome…";
+- "The smell was famous" (the author's "The smell must have been something else!" now follows Martial).
+
+**One line is flagged.** Scene 5 says "Fullers set up public collection jars and latrines across the city". The jars are right. Public latrines, though, were public buildings that the fullers collected from; the fullers didn't build them. The suggested fix is in `DECISIONS.md`.
+
+The review below is of the first draft, `script_original.md`.
+
+---
+
 **Verdict:** The core story holds up. Fullers did clean clothes with stale urine. Vespasian did tax urine. The "Yet it comes from urine" exchange with Titus is in Suetonius. Three things needed fixing:
 
 1. **Scene 6:** the script says Suetonius describes a "tax on public conveniences". He doesn't. Suetonius calls it a tax on urine (*urinae vectigal*). The link to public latrines is how modern historians think it worked.

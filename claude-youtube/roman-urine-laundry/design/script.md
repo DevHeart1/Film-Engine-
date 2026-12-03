@@ -1,8 +1,8 @@
-# WHY ANCIENT ROMANS WASHED THEIR CLOTHES IN HUMAN URINE
+# Why Ancient Romans Washed Their Clothes in Human Urine
 
-_Narration-ready version. Every change from the author's draft (`script_original.md`) is listed with its reason in `FACT_CHECK.md`. Lines marked **(optional)** add detail and can be cut for time._
+_The locked narration, as approved by Obasi Peace on 3 December 2026. Her first draft is `script_original.md`, and the fact-check behind this version is in `FACT_CHECK.md`._
 
-## SCENE 1 — THE HOOK
+## Scene 1 — The Hook
 
 You drop your favorite clothes off at the dry cleaner, pay your bill, and expect them back spotless and smelling fresh.
 
@@ -16,7 +16,7 @@ Even urine was pulling its weight in the Roman economy.
 
 And wait until you hear what the emperor behind that tax said to his own son when he complained about it.
 
-## SCENE 2 — THE ROMANS HAD A CLOTHING PROBLEM
+## Scene 2 — The Romans Had a Clothing Problem
 
 Rewind nearly two thousand years.
 
@@ -32,7 +32,7 @@ Enter the fullones—the professional laundry workers of ancient Rome. Their wor
 
 Except their cleaning process was about to get deeply uncomfortable.
 
-## SCENE 3 — THE WASHING PROCESS
+## Scene 3 — The Washing Process
 
 Inside a fullonica, workers placed piles of dirty garments into washing tubs filled with water and cleaning agents.
 
@@ -42,13 +42,15 @@ Hour after hour, they stomped, pressed, and trampled other people's filthy laund
 
 We don't have to guess about this. In the ruins of Pompeii, archaeologists have found the workshops themselves, with rows of small treading tubs still in place.
 
-And some of the cleaning mixtures included urine that had been collected and left to stand. Imagine working with that strong, decomposing smell while standing inside the tub, trampling clothes all day.
+And some of the cleaning mixtures included urine that had been collected and left to stand.
 
-The smell was famous. The Roman poet Martial once insulted a woman by saying she smelled worse than a stingy fuller's old pot.
+The Roman poet Martial once insulted a woman by saying she smelled worse than a stingy fuller's old pot.
+
+The smell must have been something else!
 
 And yet, there was actual chemistry behind the madness.
 
-## SCENE 4 — WHY URINE?
+## Scene 4 — Why Urine?
 
 Fresh urine contains a compound called urea. Leave it sitting long enough, and bacteria break that urea down into ammonia.
 
@@ -64,31 +66,27 @@ Which brings up an obvious logistical problem.
 
 Where on earth do you get enough human urine to supply businesses across a city?
 
-## SCENE 5 — ROME'S STRANGEST SUPPLY CHAIN
+## Scene 5 — Rome's Strangest Supply Chain
 
 You ask the public.
 
-Fullers left pots and jars out in the streets and alleys for passers-by to use, and urine was also gathered from public latrines—turning everyday waste into a steady supply chain.
-
-**(optional)** One Roman politician even complained about jurors who spent their lunch break drinking, then filled every jar in the alley on their way back to court.
+Fullers set up public collection jars and latrines across the city—turning everyday waste into a steady supply chain.
 
 Something people normally discarded had become a useful commercial resource.
-
-You could walk through ancient Rome, contribute something you didn't need, and somewhere down the line, somebody could put it to work.
 
 And in business, there's one universal rule: the moment something starts making money, somebody at the top notices.
 
 In Rome, that somebody was the emperor.
 
-## SCENE 6 — THE EMPEROR WHO TAXED URINE
+## Scene 6 — The Emperor Who Taxed Urine
 
 Meet Emperor Vespasian.
 
-He took power in AD 69, at the end of a brutal civil war that had left the treasury drained, and he became famous for finding money anywhere he could.
+He took power in AD 69, after a brutal civil war that had left Rome's treasury badly depleted. And he became famous for finding money wherever he could.
 
 According to the Roman historian Suetonius, that included a tax on urine itself.
 
-Exactly how it was collected isn't recorded. Historians usually think it fell on the urine gathered from public latrines, and was paid by the trades that bought it, like the fullers.
+Exactly how it was collected isn't recorded. Historians generally believe the tax concerned urine gathered from public latrines and the commercial trades that used it, such as the fullers.
 
 A literal pee tax. Even the imperial treasury wanted a cut!
 
@@ -100,7 +98,7 @@ You can almost imagine the embarrassment. You're the prince of Rome, and your fa
 
 But Vespasian had a response that would become famous.
 
-## SCENE 7 — THE COIN MOMENT
+## Scene 7 — The Coin Moment
 
 According to Suetonius, Vespasian took some money from the first payment of the tax, held it up to Titus's nose and asked whether its smell offended him.
 
@@ -120,7 +118,7 @@ And here's another interesting detail: centuries later, public urinals in France
 
 Not exactly the legacy most emperors would hope to leave behind!
 
-## SCENE 8 — DID THE CLOTHES ACTUALLY SMELL?
+## Scene 8 — Did the Clothes Actually Smell?
 
 Wait—there's one burning question left.
 
@@ -138,7 +136,7 @@ The customer got their cleaned clothes, the shop owner got paid, and the fullone
 
 Business as usual.
 
-## SCENE 9 — THE FINAL TWIST
+## Scene 9 — The Final Twist
 
 They took something people normally discarded, found a practical use for it, and turned it into part of an established commercial industry.
 
