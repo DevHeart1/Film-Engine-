@@ -35,6 +35,8 @@ The director's cut stays untouched; the YouTube cut is a second edit list beside
 
 ### POV explainers animated in code (the *Seven Days of No* method)
 
+This is the style of the author's channel **Beyond the Ordinary**. Its look, recurring cast, recipe and episode list are in `beyond-the-ordinary.md`; read that first for any video for the channel.
+
 *What If You Said No to Everyone for 7 Days?* (`claude-youtube/seven-days-of-no/`) is a 3:45 narrated POV explainer: "you" are the hero. It is drawn in the author's flat-cartoon references on the Claude Film engine. Later videos in the same look copy its kits and engine.
 
 - **The narration is the clock.**
