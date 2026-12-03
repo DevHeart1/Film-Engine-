@@ -14,7 +14,7 @@ A narrator takes the viewer from a modern dry cleaner to the fullers of ancient 
 - **Tone:** wry, curious and conversational, like a friend telling you something gross and true. Every claim is sourced. The jokes stay in the words, and the pictures stay advertiser-friendly.
 - **Voice:** not chosen yet. It could be the author's own recording or a generated voice. Pronunciations and direction are in `../audio/README.md`.
 - **Look:** not chosen yet. One look is drafted in `look_a.md`: painterly cinematic realism, with real photos for the evidence beats. The way of working here is to draw two or three looks as the same three moments and let the author choose.
-- **Plan:** nine scenes and 56 shots in `SEQUENCES.md`.
+- **Plan:** the screenplay (`screenplay.txt`), and nine scenes and 56 shots in `SEQUENCES.md`.
 - **Deliverables:**
   - the 1080p video with a mixed soundtrack (voice, music, effects);
   - captions (.srt and .vtt);

@@ -21,7 +21,8 @@ In pre-production on the branch `roman-urine-laundry`.
 
 | Done | To do |
 | --- | --- |
-| Script locked (`design/script.md`), after a fact-check (`design/FACT_CHECK.md`) | Screenplay (`design/screenplay.txt`) |
+| Script locked (`design/script.md`), after a fact-check (`design/FACT_CHECK.md`) | Obasi Peace reads and approves the screenplay |
+| Screenplay written (`design/screenplay.txt`): every scene, action, on-screen text and sound cue around the narration | |
 | Nine scenes and 56 shots planned (`design/SEQUENCES.md`) | Choose the voice and record the narration |
 | Look A drafted (`design/look_a.md`) | Draw looks as the same three moments and choose one |
 | Sound plan and pronunciations (`audio/README.md`) | Generate pictures, edit, score, mix |
@@ -50,6 +51,7 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 | `design/DECISIONS.md` | What the author has settled, and what is still open |
 | `design/script_original.md` | The author's draft, as submitted |
 | `design/script.md` | The locked narration |
+| `design/screenplay.txt` | The screenplay: sluglines, action, supers, inserts and the narrator's lines, word for word from the script |
 | `design/FACT_CHECK.md` | Every change with its reason, claims checked, claims to avoid, bonus facts, sources |
 | `design/SEQUENCES.md` | Nine scenes, 56 shots: narration cue, picture, on-screen text |
 | `design/look_a.md` | Draft look: style prompts, characters, real-image beats, honesty notes |

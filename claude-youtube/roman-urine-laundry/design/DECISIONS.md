@@ -6,7 +6,7 @@ Settled with the author. Started 2026-12-03.
 | --- | --- |
 | Format | Long-form YouTube, 1920×1080: a narrative history video for the author's channel, about 7:11: 6:51 of narration and a 20 s end screen. |
 | Studio and branch | Claude YouTube, in `claude-youtube/roman-urine-laundry/`, on its own branch `roman-urine-laundry` cut from `main`. The author asked for every project to be a branch of its own with its own README (2026-12-03). |
-| Script | Locked (3 December): `script.md`, the author's final version, written from her draft (`script_original.md`) and the fact-check (`FACT_CHECK.md`). 959 words, about 6:51 at 140 wpm. It keeps the Scene 6 correction (Suetonius: a tax on urine), the coin as "money", Pompeii and Martial; the jurors line and "You could walk through ancient Rome…" are out. Scene 5 reads "Fullers set up collection jars across the city and gathered from the public latrines": the fullers set out the jars but did not build the latrines (the author's change, 3 December). |
+| Script | Locked (3 December): `script.md`, the author's final version, written from her draft (`script_original.md`) and the fact-check (`FACT_CHECK.md`). 963 words, about 6:52 at 140 wpm. It keeps the Scene 6 correction (Suetonius: a tax on urine), the coin as "money", Pompeii and Martial; the jurors line and "You could walk through ancient Rome…" are out. Scene 5 reads "Fullers set up collection jars across the city and gathered from the public latrines": the fullers set out the jars but did not build the latrines (the author's change, 3 December). |
 | Credit | Obasi Peace: "by Obasi Peace" on the README and in the description (the author's request, 2026-12-03). |
 
 ## Open: to settle with the author
