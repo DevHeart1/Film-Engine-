@@ -38,7 +38,7 @@ def main():
         os.makedirs(os.path.join(root, d))
     today = datetime.date.today().isoformat()
     files = {
-        'README.md': f'# {title}\n\n*{title}*, by Osita Miles. One paragraph: what it is, for whom, how long.\n\n'
+        'README.md': f'# {title}\n\n*{title}*, by Obasi Peace. One paragraph: what it is, for whom, how long.\n\n'
                      '## Watch\n\nWhere the finished file or player is, and the command that renders it.\n\n'
                      '## How it is built\n\nThe look, the pipeline, the sound. Point to `design/DECISIONS.md`.\n\n'
                      '## Layout\n\n| Path | What it is |\n| --- | --- |\n\n## Credits\n\nVoices, music, sounds, fonts, footage, with licences.\n',
