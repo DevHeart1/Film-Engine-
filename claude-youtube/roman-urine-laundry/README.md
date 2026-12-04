@@ -23,7 +23,7 @@ In pre-production on the branch `roman-urine-laundry`.
 | --- | --- |
 | Script locked (`design/script.md`), after a fact-check (`design/FACT_CHECK.md`) | Choose the voice and record the narration |
 | Storyboard: Obasi Peace's own (`design/storyboard.pdf`) | Obasi Peace reads and approves the revised screenplay and shot list |
-| Screenplay and shot list rewritten to follow it: 62 shots (`design/screenplay.txt`, `design/SEQUENCES.md`) | Test the video model on the priority shots |
+| Screenplay and shot list rewritten to follow it: 62 shots (`design/screenplay.txt`, `design/SEQUENCES.md`) | A proof shot: an approved plate animated in code |
 | Look set: cinematic illustrated history (`design/look.md`), from her art direction and reference pictures | Key frames for the priority shots, built from `refs/` |
 | Reference images approved (`refs/`, prompts in `prompts/refs/`): six characters with their sheets, eleven places, four props | |
 | Sound plan and pronunciations (`audio/README.md`) | Key frames, animation, edit, score, mix |
@@ -44,7 +44,7 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 - **Picture:** Obasi Peace's storyboard (`design/storyboard.pdf`), planned shot by shot in `design/SEQUENCES.md`, in the look `design/look.md`. The order of work is hers:
   - reference sheets for the characters and places;
   - the key frames, priority shots first;
-  - image-to-video with parallax and environmental movement;
+  - animation in code from those stills, with no video model: layers moving for depth, camera moves, environmental movement and painted key poses;
   - the edit.
 
   It has one real photograph: Pompeii's surviving treading tubs.

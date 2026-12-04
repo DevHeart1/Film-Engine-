@@ -62,9 +62,13 @@ The modern dry cleaner (1.1 and 1.2a) keeps the same painterly finish in cool sh
 
 ## Motion
 
-- Animate every shot with image-to-video. Add parallax and environmental movement: cloth, water, steam, smoke, dust, crowds, flame.
-- The story should motivate each camera move: a push towards the reveal, a track with the jar, a rise to the palace. Don't repeat slow zooms.
-- A clip runs 5–10 s. Make a longer shot from clips chained end to start, so the move never stops: the last frame of one clip is the first frame of the next.
+No video model: the author's decision, 4 December 2026. Every shot is animated in code from painted stills, as a motion comic that never stops moving.
+
+- **Layers:** each key frame is split into background, middle and foreground. The approved empty plates in `refs/` are the backgrounds; characters and near props are painted in place and cut out; a depth map fills the gaps, so the layers can move apart.
+- **Camera:** a move on every shot that the story motivates: a push towards the reveal, a track with the jar, a rise to the palace. The layers move at different speeds, for depth. Don't repeat slow zooms.
+- **Environmental movement, drawn in code:** steam, smoke, dust in shafts of light, flame flicker, ripples and pouring water, cloth swaying on the lines, crowds shimmering in the haze.
+- **Characters:** small life within a pose: breathing, a slight sway, a blink or a turn of the head (a second painted pose blended in). Actions such as treading, pouring, carrying the jar or handing over the coin are told in two to four painted key poses, cut on the action, motion-comic style.
+- **Length:** a move drawn in code lasts as long as the line needs; a long shot gets a second pose or a cut on the action to keep it alive.
 
 ## Reference sheets
 

@@ -4,7 +4,7 @@ Nine scenes and 62 shots, following Obasi Peace's storyboard (`storyboard.pdf`) 
 
 - **Shot numbers are hers:** 3.4 is Scene 3, shot 4, and the shot names are her titles. Where one of her shots holds two different pictures, its set-ups are lettered (1.2a, 1.2b).
 - **Times** are at 140 wpm and move once the narration is recorded: then every shot is anchored to its first word.
-- **Long shots:** an image-to-video clip runs 5–10 s. A longer shot is made of clips chained end to start, so the camera keeps moving.
+- **Long shots:** every shot is animated in code from painted stills (`look.md`, Motion), so a move lasts as long as the line needs. A long shot gets a second key pose or a cut on the action to keep it alive.
 - **Look:** every image prompt starts with the STYLE block in `look.md` (the modern shots use MODERN). Characters, places and props come from the reference sheets listed there.
 - **PHOTO** marks the one real photograph (3.4). **Text** is the only writing on screen, as in her storyboard.
 - This file and `screenplay.txt` are written by `../tools/plan.py`, which also checks the narration against `script.md` word for word.
