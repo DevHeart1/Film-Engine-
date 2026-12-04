@@ -405,7 +405,7 @@ vo('And the Roman state even found a way to tax it.')
 slug('EXT. ROMAN STREET - A DOORWAY - SUNSET')
 shot('9.3', 'The final visual',
      "A citizen opens his door to find the fuller there, holding out a jar of the laundry solution.")
-act('A quiet street at sunset. A door opens. THE CITIZEN, an ordinary Roman with a stained tunic over one arm, finds the fuller on his step, holding out a stoppered clay jar.')
+act('A quiet street at sunset. A door opens. THE CITIZEN, an ordinary Roman with a stained tunic over one arm, finds the fuller on his step, holding out a clay jar.')
 vo('So be honest:')
 vo('If an ancient Roman knocked on your door today holding a bottle of their special laundry solution,')
 shot('9.4', 'The question',
