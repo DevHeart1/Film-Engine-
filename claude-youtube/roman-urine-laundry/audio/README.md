@@ -31,24 +31,32 @@ If the voice is generated, put the respellings straight into its text.
 
 ## Music
 
-- A light, plucky "mischievous history" bed: pizzicato strings, lyre or harp, hand percussion.
-- Stop the music for the two big beats: "Yes. Somebody's pee." and "Yet it comes from urine."
-- Use a closing take whose last chord lands on the end screen.
+The sound notes in her storyboard set the cues.
+
+- **The score:** cinematic and warm, with strings, lyre or harp and frame drums. Light and curious under the narration, with room for small playful accents. Not a comedy bed.
+- **1.3:** a sudden sting on the reveal.
+- **3.6b:** a brief comic accent after Martial's joke.
+- **Scene 4:** restrained.
+- **6.2:** military drums for the civil war, then quieter palace music from 6.4.
+- **7.2–7.4:** the music drops almost completely during the exchange.
+- **7.5a:** a subtle accent after the punchline.
+- **9.5:** let the last question land. The music resolves under the end screen, with nothing after the last line.
 
 ## Effects
 
-| Shot | Effect |
+Her sound notes, scene by scene. Shot numbers are from `../design/SEQUENCES.md`.
+
+| Scene | Sounds |
 | --- | --- |
-| 1.1 | Dry-cleaner bell |
-| 1.3 | Record scratch |
-| 2.2 | Crowd and street ambience |
-| 3.2 | Squelching and sloshing water |
-| 3.5 | Flies buzzing |
-| 5.6, 7.1 | Coin clink |
-| 6.5 | Stamp thud |
-| 7.2 | Sniff |
-| 8.4 | Sulphur sizzle and hiss |
-| 9.3 | Door creak and click |
+| 1 | Modern shop ambience: a till, a radio far off (1.1–1.2a). Then an ancient marketplace (from 1.4a). |
+| 2 | Market chatter, footsteps, carts, animals and distant conversations. |
+| 3 | Water splashing and squelching under the feet (3.3), footsteps, liquid pouring (3.5), workshop ambience. |
+| 4 | Subtle liquid and bubbling textures under the narration. Keep it restrained. |
+| 5 | Street ambience, footsteps, ceramic jars clinking (5.5), workshop sounds. |
+| 6 | The drums of 6.2, then quiet palace ambience, and the strongbox set down (6.5a). |
+| 7 | Near silence for the exchange: a sniff (7.3), the coin dropped back in the box (7.5b). A 19th-century street for 7.6a. |
+| 8 | Running water (8.2), fabric movement, brushes (8.3), fire crackling under the sulphur (8.5), gentle workshop ambience. |
+| 9 | An evening street, the workshop winding down, a door opening (9.3). |
 
 ## Mix
 

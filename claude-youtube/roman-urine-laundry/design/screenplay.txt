@@ -7,16 +7,17 @@ Written by
 
 Obasi Peace
 
-3rd December 2026
+Revised draft, 4th December 2026,
+following her storyboard
 
 
 FADE IN:
 
 INT. DRY CLEANER - DAY (PRESENT)
 
-Bright, modern, spotless. Plastic garment bags hang in neat rows. A BELL dings over the door.
+Cool, clean light. Freshly pressed shirts and jackets hang in a neat row under thin plastic. The hum of a shop: a till drawer, a radio somewhere in the back.
 
-A CUSTOMER's hands slide a folded white shirt across the counter to the ATTENDANT, who smiles and takes it.
+A HAND reaches in and lifts one garment from the rail.
 
                     NARRATOR (V.O.)
           You drop your favorite clothes off at
@@ -24,29 +25,29 @@ A CUSTOMER's hands slide a folded white shirt across the counter to the ATTENDAN
           expect them back spotless and smelling
           fresh.
 
-The attendant sets a glass jug of cloudy yellow liquid on the counter, right beside the shirt. Smiles, innocent as anything.
+We drift in towards the garment. Its pale folds fill the frame...
 
                     NARRATOR (V.O.)
           Now imagine discovering that one of
           their secret cleaning ingredients is
+
+                                        MATCH CUT TO:
+
+INT. FULLONICA - DAY (ROME, 1ST CENTURY AD)
+
+...and the same pale shape, in the same place, becomes a clay jar, held in two strong hands. Warm light. Dust in the air.
+
+THE FULLER (30s), a working-class laundry worker in a faded ochre tunic, holds the jar against his chest.
+
+                    NARRATOR (V.O.)
           human urine.
 
-RECORD SCRATCH. The picture freezes on the jug.
-
-SUPER: "YES. PEE."
+A sudden MUSICAL STING. Close on the jar: cloudy amber liquid, a crust of residue at the rim. The fuller glances down into it, matter-of-fact, the way a baker looks at flour.
 
                     NARRATOR (V.O.)
           Yes. Somebody's pee.
 
-The rack of garment bags slides past the lens...
-
-                                        MATCH CUT TO:
-
-EXT. ROMAN COURTYARD - DAY
-
-...and becomes lines of woollen tunics and togas, drying across a sunlit courtyard.
-
-SUPER: "ANCIENT ROME"
+We pull back. The fuller turns and walks into a busy workshop: workers bent over stone tubs, wet cloth hanging from lines, light pouring in from the street. The SOUNDS OF A ROMAN MARKET rise outside.
 
                     NARRATOR (V.O.)
           Before you write that off as an internet
@@ -55,113 +56,108 @@ SUPER: "ANCIENT ROME"
           clean clothes, and eventually the Roman
           state found a way to tax it.
 
-EXT. ROMAN STREET - OUTSIDE A FULLONICA - DAY
-
-Clay jars stand by a workshop door. A TAX OFFICIAL with a wax tablet eyes them and makes a careful mark.
+At the counter on the street front, CUSTOMERS hand in bundles of dirty clothes. Coins are counted out on the wood.
 
                     NARRATOR (V.O.)
           Even urine was pulling its weight in the
           Roman economy.
 
-INT. PALACE HALL - DUSK
+INT. IMPERIAL CHAMBER - NIGHT
 
-Two silhouettes against a bright doorway. An older man holds a small coin up to a younger man's face. We do not see their faces yet.
+Lamplight in a dark, painted room. A heavy figure sits in a high-backed chair, half in shadow: the edge of a purple-bordered toga, a broad, lined profile. He turns his head slowly. We do not see his face.
 
-SUPER: "What did he say?"
+This is VESPASIAN. We will meet him properly later.
 
                     NARRATOR (V.O.)
           And wait until you hear what the emperor
           behind that tax said to his own son when
           he complained about it.
 
-The picture REWINDS: the city spins backwards into a painted map of Rome.
+                                        CUT TO:
 
-SUPER: "ROME · 1ST CENTURY AD"
+EXT. ROME - AERIAL - MORNING
+
+Rome from above, in morning haze: a sea of terracotta roofs, temples on the hills, thin smoke from a thousand cooking fires. We descend towards one busy street.
 
                     NARRATOR (V.O.)
           Rewind nearly two thousand years.
 
 EXT. ROMAN STREET - DAY
 
-Packed. MERCHANTS shout over their stalls. A column of LEGIONARIES marches through the dust. A SENATOR in a bright white toga with a purple stripe passes, and heads turn to look.
+Street level, in the crush. MERCHANTS call out from open shopfronts. A file of SOLDIERS tramps through the dust. CITIZENS shoulder past carts and a braying mule. We track through it all.
 
                     NARRATOR (V.O.)
           Rome was packed. Merchants crowded the
           streets, soldiers marched through the
-          dust, and everyone dressed to be seen.
-          Your clothes weren't just fabric—they
+          dust,
+
+Through the crowd comes THE CUSTOMER (40s), a well-to-do Roman in a bright white wool toga, an ATTENDANT at his side. Ordinary citizens in plain, patched tunics step aside and look.
+
+                    NARRATOR (V.O.)
+          and everyone dressed to be seen. Your
+          clothes weren't just fabric—they
           announced your wealth, your status, and
           your place in society.
 
-CLOSE ON the hem of a wool tunic: a dark grease stain, caked mud.
+Close on the hem of his toga as it brushes the street: grey with dust, flecked with mud, and a dark grease stain the size of a palm. The camera moves slowly along the heavy wool.
 
                     NARRATOR (V.O.)
           Keeping them clean was a completely
           different story.
-
-EXT. BACK ALLEY - DAY
-
-A SERVANT wrings out a heavy, sodden wool cloak by hand. It barely gives. She strains.
-
-                    NARRATOR (V.O.)
           There were no washing machines, no
           modern detergents. Pulling stubborn
           grease and street grime out of heavy
           wool took serious physical labour.
 
-EXT. FULLONICA - DAY
+EXT. FULLONICA - STREET FRONT - DAY
 
-A painted sign over a workshop door. In the doorway, arms crossed, stands the LEAD FULLER: 30s, muscular, short tunic tied at the waist, bare legs, cropped hair.
+A workshop open to the street: cloth hanging across the front, clay jars by the door, the smell of wet wool. The attendant hands the bundled toga across the counter.
 
                     NARRATOR (V.O.)
           Where there's a problem, there's a
           business.
-
-SUPER: "FULLONES = laundry workers"
-
-SUPER: "FULLONICA = their workshop"
-
-                    NARRATOR (V.O.)
           Enter the fullones—the professional
           laundry workers of ancient Rome. Their
           workshops, called fullonicae, were
           basically the ancient world's dry
           cleaners.
 
-He steps aside. We PUSH IN through the doorway, into steam and shadow.
+INT. FULLONICA - DAY
+
+Inside, WORKERS sort dirty garments into baskets by colour and cloth, and fill the stone tubs from jars. The toga goes into a basket.
 
                     NARRATOR (V.O.)
           Except their cleaning process was about
           to get deeply uncomfortable.
 
-INT. FULLONICA - DAY
+INT. FULLONICA - TREADING ROOM - DAY
 
-A row of small, waist-high stone tubs, side by side. A WORKER stands in each one. Piles of wool garments wait beside them.
+A long room. A row of waist-high stone tubs stands in stalls with low walls between them, a WORKER in each. Piles of garments wait in baskets. Light falls in from an opening in the roof and catches the steam.
 
                     NARRATOR (V.O.)
           Inside a fullonica, workers placed piles
           of dirty garments into washing tubs
           filled with water and cleaning agents.
 
-LOW ANGLE: bare feet tread wool cloth in murky water. Squelch. Splash.
+The fuller steps up and into a tub of garments and murky liquid, and braces his hands on the low walls either side.
 
                     NARRATOR (V.O.)
           They didn't just scrub the clothes by
           hand. They climbed right into the tubs
           and used their feet.
 
-TIME-LAPSE: sunlight slides across the floor. Sweat on brows. The treading never stops.
+Low and close: bare feet press down, lift, press down, trampling the white toga under the cloudy water. Splash. Squelch. Splash.
 
                     NARRATOR (V.O.)
           Hour after hour, they stomped, pressed,
           and trampled other people's filthy
           laundry to loosen the dirt and grease.
 
-INSERT - PHOTOGRAPH
+EXT. POMPEII - THE RUINS OF A FULLONICA - DAY (PRESENT)
 
-The treading stalls of the Fullonica of Stephanus, Pompeii, as they stand today.
+A real photograph: the small treading tubs of a Pompeii fullonica, still in place, open to the sky. We move slowly across the worn stone.
 
-SUPER: "Fullonica of Stephanus, Pompeii"
+The photograph dissolves, from the same angle, into the same stalls two thousand years ago: walls rebuilt, workers treading.
 
                     NARRATOR (V.O.)
           We don't have to guess about this. In
@@ -170,70 +166,67 @@ SUPER: "Fullonica of Stephanus, Pompeii"
           with rows of small treading tubs still
           in place.
 
-INT. FULLONICA - CORNER - DAY
+INT. FULLONICA - TREADING ROOM - DAY
 
-A row of clay jars, filled with stale, yellow liquid. Flies circle. The lead fuller wrinkles his nose and tips one into a tub.
+A WORKER tips a clay jar over a tub. Cloudy amber liquid glugs out and spreads through the water. LIQUID POURING.
 
                     NARRATOR (V.O.)
           And some of the cleaning mixtures
           included urine that had been collected
           and left to stand.
 
-INT. POET'S ROOM - NIGHT
+EXT. STREET OUTSIDE THE FULLONICA - DAY
 
-Lamplight. MARTIAL, a poet, sits at a writing table with a stylus, smirking at his own line.
-
-SUPER: "Thais smells worse than a stingy fuller's old pot." · Martial, Epigrams 6.93
+A respectable ROMAN WOMAN in a long stola walks past the workshop door. Two steps on, the smell reaches her. She lifts the edge of her palla over her nose and walks a little faster.
 
                     NARRATOR (V.O.)
           The Roman poet Martial once insulted a
           woman by saying she smelled worse than a
           stingy fuller's old pot.
 
-INT. FULLONICA - DOORWAY - DAY
-
-A PASSER-BY looks in, pinches her nose and backs straight out. Behind her, the treaders carry on, entirely unbothered.
+CUT TO the fuller in the doorway, his old clay pot beside him, crusted and chipped. He hasn't noticed a thing. A brief COMIC ACCENT in the music.
 
                     NARRATOR (V.O.)
           The smell must have been something else!
 
-PUSH IN on the liquid in a tub, closer and closer, until it dissolves into a drawing of molecules.
+INSERT - THE CLAY POT
+
+We push in over the rim of the pot, close on the still, cloudy surface. The liquid dissolves into a clean scientific illustration of a urea molecule, drawn in the same warm palette.
 
                     NARRATOR (V.O.)
           And yet, there was actual chemistry
           behind the madness.
+          Fresh urine contains a compound called
+          urea.
 
-GRAPHIC - THE CHEMISTRY
-
-A urea molecule. Tiny bacteria nibble at it, and it turns into ammonia.
-
-SUPER: "UREA → AMMONIA"
+Stylised and microscopic: BACTERIA drift among the urea molecules and break them apart. SOFT BUBBLING.
 
                     NARRATOR (V.O.)
-          Fresh urine contains a compound called
-          urea. Leave it sitting long enough, and
-          bacteria break that urea down into
-          ammonia.
+          Leave it sitting long enough, and
+          bacteria break that urea down
 
-Droplets of grease lift away from fibres of wool.
+The fragments become ammonia and rise through the liquid.
+
+                    NARRATOR (V.O.)
+          into ammonia.
+
+A simplified cross-section of wool fibres, coated in grease and dirt. The ammonia works in, and the grease loosens and lifts away from the fibres.
 
                     NARRATOR (V.O.)
           Ammonia is useful for breaking down
           grease and oily dirt that plain water
           struggles to remove.
 
-INT. FULLONICA - DAY
+INT. FULLONICA - TREADING ROOM - DAY
 
-The lead fuller holds a cloth up to the light. It is visibly cleaner. He nods, satisfied.
+We pull back out of the water. The fuller lifts a dripping length of cloth, holds it to the light and nods, satisfied.
 
                     NARRATOR (V.O.)
           The Romans didn't have modern chemistry
           textbooks explaining the reaction, but
           they understood the results.
 
-CLOSE ON hands rubbing pale grey clay into cloth on a stone slab. Bowls of clay and ash stand nearby.
-
-SUPER: "Fuller's earth (creta fullonia)"
+A worker tips alkaline powder from a bowl into a tub, then a scoop of pale grey FULLER'S EARTH, and stirs it in with his foot.
 
                     NARRATOR (V.O.)
           Urine wasn't working alone, either.
@@ -242,113 +235,103 @@ SUPER: "Fuller's earth (creta fullonia)"
           fuller's earth to help remove grease and
           impurities.
 
-WIDE: the whole workshop at work. Treading, rubbing, rinsing, every station busy.
+In the tub, the customer's toga is worked over and over, and the dark stain on its hem fades.
 
                     NARRATOR (V.O.)
           It sounds disgusting today, but it was a
           practical cleaning technique using the
           materials available to them.
 
-GRAPHIC - MAP OF ROME
-
-Little jar icons spread across the city. A giant question mark lands in the middle.
+By the door, the fuller tips a collection jar towards him and peers in. Almost empty. He frowns.
 
                     NARRATOR (V.O.)
           Which brings up an obvious logistical
           problem.
-
-SUPER: "How much pee does a city need?"
-
-                    NARRATOR (V.O.)
           Where on earth do you get enough human
           urine to supply businesses across a
           city?
 
-EXT. STREET CORNER - DAY
+EXT. ROMAN STREET - DAY
 
-A large clay pot stands against a wall. A PASSER-BY glances at it, and turns towards it. We CUT before anything happens.
+A narrow street of shops and doorways. Along it, at corners and by doors, stand the same plain clay jars. Passers-by go about their day around them.
 
                     NARRATOR (V.O.)
           You ask the public.
-
-EXT. NARROW ALLEY - DAY
-
-An alley lined with clay jars, laundry hanging overhead.
-
-                    NARRATOR (V.O.)
           Fullers set up collection jars across
           the city
 
 INT. PUBLIC LATRINE - DAY
 
-Empty. A long row of stone seats with a marble surround. A WORKER carries two full jars out through the door.
+A public latrine, empty: a long communal stone bench along three walls, water running in the channel beneath it, light from high windows. By the doorway stand the fullers' clay jars.
 
                     NARRATOR (V.O.)
           and gathered from the public latrines,
+
+EXT. ROMAN STREET - DAY
+
+The fuller hoists a full jar onto his shoulder and carries it through the crowd. We track with him, all the way to his workshop door.
+
+                    NARRATOR (V.O.)
           turning everyday waste into a steady
           supply chain.
 
-GRAPHIC - THE SUPPLY CHAIN
+INT. FULLONICA - DAY
 
-Jar, to cart, to fullonica, to a clean white toga, with coins dropping in at every step.
+Inside, WORKERS pass jars hand to hand down a line. CERAMIC CLINKS. The last one tips, and the round mouth of the jar...
+
+                                        MATCH CUT TO:
+
+...becomes the round water of a washing tub.
 
                     NARRATOR (V.O.)
           Something people normally discarded had
           become a useful commercial resource.
 
-INT. COUNTING ROOM - DAY
+EXT. ROME - ROOFTOPS - DAY
 
-Coins pile up on a wooden table. A long shadow falls across them.
+We rise up out of the busy workshop, over its roof and the roofs beyond, towards the imperial buildings on the Palatine Hill, far off in the haze.
 
                     NARRATOR (V.O.)
           And in business, there's one universal
           rule: the moment something starts making
           money, somebody at the top notices.
-
-EXT. PALATINE HILL - DUSK
-
-The imperial palace, lamps coming on against the evening sky.
-
-                    NARRATOR (V.O.)
           In Rome, that somebody was the emperor.
 
-INT. IMPERIAL PALACE - DAY
+INT. IMPERIAL CHAMBER - DAY
 
-SLOW PUSH IN on VESPASIAN: about 60, broad and weathered, balding, with deep creases in his forehead and a slightly strained, amused expression. A plain white toga with a purple border.
-
-SUPER: "VESPASIAN · Emperor, AD 69–79"
+Low angle. Daylight now. VESPASIAN (60) sits in his chair: a broad, deeply lined face, short grey hair, a purple-bordered toga, the look of a man who has counted every coin he owns.
 
                     NARRATOR (V.O.)
           Meet Emperor Vespasian.
 
-EXT. ROME - NIGHT
+EXT. BATTLEFIELD - DAY (AD 69)
 
-Smoke over the city: the last of a civil war.
-
-INT. TREASURY - NIGHT
-
-An iron-bound chest swings open. It is nearly empty.
+MILITARY DRUMS. Ranks of Roman SOLDIERS under their standards, dust and smoke drifting across a darkened sky. No blood.
 
                     NARRATOR (V.O.)
           He took power in AD 69, after a brutal
-          civil war that had left Rome's treasury
-          badly depleted. And he became famous for
-          finding money wherever he could.
+          civil war
 
-INT. LIBRARY - NIGHT
+INT. TREASURY - DAY
 
-Lamplight. SUETONIUS writes on a scroll.
-
-SUPER: "Suetonius, Life of Vespasian 23"
+A strongroom of open, near-empty chests. OFFICIALS bend over a table: a few coins, stacks of wax tablets, worried faces.
 
                     NARRATOR (V.O.)
+          that had left Rome's treasury badly
+          depleted.
+
+INT. IMPERIAL CHAMBER - DAY
+
+The drums give way to a quiet palace. Vespasian studies a wax tablet of accounts. ADVISERS stand by. One leans in and points to a line.
+
+                    NARRATOR (V.O.)
+          And he became famous for finding money
+          wherever he could.
           According to the Roman historian
           Suetonius, that included a tax on urine
           itself.
 
-EXT. PUBLIC LATRINE - DAY
-
-A TAX COLLECTOR with a wax tablet holds out his hand. Beside a cart of jars, the lead fuller counts coins into it, unhappily.
+An OFFICIAL carries in an iron-bound box and sets it down on the table before Vespasian and his advisers.
 
                     NARRATOR (V.O.)
           Exactly how it was collected isn't
@@ -358,29 +341,25 @@ A TAX COLLECTOR with a wax tablet holds out his hand. Beside a cart of jars, the
           trades that used it, such as the
           fullers.
 
-A red wax seal STAMPS down on the screen. THUD.
-
-SUPER: "PEE TAX"
+He lifts the lid: silver coins. Vespasian looks quietly pleased. The advisers exchange a glance.
 
                     NARRATOR (V.O.)
           A literal pee tax. Even the imperial
           treasury wanted a cut!
 
-INT. PALACE HALL - DAY
-
-TITUS: about 30, round face, short curly dark hair, clean-shaven, fastidious. Arms folded. Frowning.
-
-SUPER: "TITUS · his son, and a future emperor"
+TITUS (30), his son, enters: round-faced, fastidious, in a fine toga. He looks at the box, and his mouth tightens.
 
                     NARRATOR (V.O.)
           His son, Titus, was not impressed.
 
-Titus argues, hands moving. Vespasian lounges, completely unbothered.
+He speaks low and sharp to his father, one hand towards the box, as if it might be catching.
 
                     NARRATOR (V.O.)
           According to Suetonius, Titus criticised
           his father for coming up with a tax on
           something as unpleasant as urine.
+
+Close on Titus. He glances at the advisers, and they look anywhere but at him.
 
                     NARRATOR (V.O.)
           You can almost imagine the
@@ -388,57 +367,45 @@ Titus argues, hands moving. Vespasian lounges, completely unbothered.
           Rome, and your father's latest revenue
           idea involves the public toilets.
 
-Vespasian raises one finger. He has an answer.
+Father and son face each other across the table. Vespasian leans back and considers his son, unbothered.
 
                     NARRATOR (V.O.)
           But Vespasian had a response that would
           become famous.
 
-INT. PALACE HALL - CONTINUOUS
-
-Vespasian takes a silver denarius from a pouch, the first payment of the tax, and holds it under Titus's nose.
+THE MUSIC FALLS AWAY. Vespasian reaches into the box and picks out a single silver coin.
 
                     NARRATOR (V.O.)
           According to Suetonius, Vespasian took
           some money from the first payment of the
-          tax, held it up to Titus's nose and
-          asked whether its smell offended him.
+          tax,
 
-Titus sniffs. A small shake of the head.
+He holds it up under Titus's nose. Titus hesitates, sniffs, frowns, and shakes his head.
 
                     NARRATOR (V.O.)
+          held it up to Titus's nose and asked
+          whether its smell offended him.
           Titus said no.
 
-Vespasian's slow, satisfied smirk. The MUSIC STOPS.
+Close on Vespasian. A long beat.
 
                     NARRATOR (V.O.)
           Vespasian replied:
-
-                    NARRATOR (V.O.)
-               (quietly)
           "Yet it comes from urine."
 
-SUPER: "Atqui e lotio est." · "Yet it comes from urine."
+A soft MUSICAL ACCENT. The coin fills the frame and we push in slowly on it.
 
-GRAPHIC - THE COIN
-
-The denarius spins in black space.
-
-SUPER: "PECUNIA NON OLET · Money doesn't smell"
+SUPER: "PECUNIA NON OLET"
 
                     NARRATOR (V.O.)
           That single exchange gave rise to the
           famous expression Pecunia non
           olet—"Money doesn't smell."
-
-                    NARRATOR (V.O.)
           In other words, money doesn't lose its
           value simply because of where it comes
           from.
 
-INT. PALACE HALL - DAY
-
-Vespasian pockets the coin, very pleased with himself. Titus stares.
+Vespasian drops the coin back into the box. Clink. Titus opens his mouth, finds nothing to say, and closes it.
 
                     NARRATOR (V.O.)
           Imagine going down in history for taxing
@@ -446,11 +413,11 @@ Vespasian pockets the coin, very pleased with himself. Titus stares.
           sharpest business lessons of the ancient
           world.
 
-INSERT - PHOTOGRAPH
+EXT. PARIS STREET - DAY (19TH CENTURY)
 
-A green cast-iron vespasienne on a 19th-century Paris street. Then an Italian vespasiano.
+Centuries later. A Paris street of the 1800s: gas lamps, cobbles, and a round cast-iron public urinal on the corner.
 
-SUPER: "Paris: vespasienne" · "Italy: vespasiano"
+SUPER: "vespasiennes"
 
                     NARRATOR (V.O.)
           And here's another interesting detail:
@@ -459,49 +426,48 @@ SUPER: "Paris: vespasienne" · "Italy: vespasiano"
           derived from Vespasian's
           name—vespasiennes and vespasiani.
 
-A marble bust of Vespasian faces a modern urinal sign. Somehow, it looks unimpressed.
+EXT. ITALIAN STREET - DAY (20TH CENTURY)
+
+An Italian street, and its own public urinal.
+
+SUPER: "vespasiani"
 
                     NARRATOR (V.O.)
           Not exactly the legacy most emperors
           would hope to leave behind!
 
-INT. WEALTHY ROMAN HOUSE - DAY
+INT. FULLONICA - STREET FRONT - DAY
 
-A well-dressed CUSTOMER holds her returned toga at arm's length and sniffs it, warily.
+At the counter, the customer takes back his folded white toga. He hesitates, then lifts it, slowly, cautiously, towards his nose.
 
                     NARRATOR (V.O.)
           Wait—there's one burning question left.
-
-                    NARRATOR (V.O.)
           After washing clothes in mixtures that
           included urine, did Romans walk around
           smelling like public toilets?
 
-INT. FULLONICA - RINSING BASIN - DAY
+INT. FULLONICA - DAY
 
-Clean water runs into a large basin. Workers rinse cloth in it, again and again.
+Back in the workshop, earlier. The toga is lifted out of the treading tub and carried to a basin of clean running water, where two workers rinse it through. RUNNING WATER.
 
                     NARRATOR (V.O.)
           Thankfully, the cleaning process didn't
           end in the washing tub.
-
-A worker brushes the nap of the wool. Garments dry on poles in the sun.
-
-                    NARRATOR (V.O.)
           Workers rinsed the garments with clean
           water to remove the cleaning mixture and
-          loosened dirt. Then came brushing,
+          loosened dirt.
+
+Close: a stiff brush draws across the damp wool, raising its nap. BRUSH STROKES.
+
+                    NARRATOR (V.O.)
+          Then came brushing,
+
+The toga hangs to dry among other garments, light glowing through the cloth.
+
+                    NARRATOR (V.O.)
           drying and other finishing processes.
 
-INSERT - PHOTOGRAPH
-
-The Pompeii fresco of a fuller carrying a domed wicker frame, an owl perched on top.
-
-EXT. FULLONICA COURTYARD - DAY
-
-The same frame, for real: white cloth stretched over it, a pot of burning sulphur beneath, pale smoke rising. Hiss.
-
-SUPER: "Sulphur bleaching"
+In a corner, the white toga is stretched over a domed wicker frame. Beneath it, sulphur burns in a pot, and pale fumes rise through the wool. FIRE CRACKLING.
 
                     NARRATOR (V.O.)
           For white fabrics, the cloth could be
@@ -509,32 +475,26 @@ SUPER: "Sulphur bleaching"
           burning sulphur, letting the fumes
           bleach the wool.
 
-A wooden screw press turns down onto folded cloth.
+INT. FULLONICA - STREET FRONT - DAY
+
+Back at the counter. The customer breathes in. Clean wool. He smiles.
 
                     NARRATOR (V.O.)
           By the time the garments were ready to
           return to their owners, they had gone
           through quite a journey.
 
-EXT. FULLONICA - DAY
-
-The customer receives her toga, bright white now. She smiles. Coins change hands.
+Coins go down on the counter. Behind, the fuller steps back into his tub and gets on with it.
 
                     NARRATOR (V.O.)
           The customer got their cleaned clothes,
           the shop owner got paid, and the
           fullones got back to work.
-
-INT. FULLONICA - DAY
-
-Back at the tubs, the treading goes on. The lead fuller catches our eye and winks.
-
-                    NARRATOR (V.O.)
           Business as usual.
 
-MONTAGE
+EXT. FULLONICA - SUNSET
 
-A jar. A tub. A coin. Vespasian's smirk.
+The workshop at sunset, seen from across the street: workers busy at the tubs, cloth on the lines, customers collecting their bundles, jars by the door. Long golden light.
 
                     NARRATOR (V.O.)
           They took something people normally
@@ -542,34 +502,35 @@ A jar. A tub. A coin. Vespasian's smirk.
           and turned it into part of an
           established commercial industry.
 
+Close: a clean bundle passes over the counter; coins pass back.
+
                     NARRATOR (V.O.)
           And the Roman state even found a way to
           tax it.
 
-EXT. SUBURBAN HOUSE - FRONT DOOR - DAY (PRESENT)
+EXT. ROMAN STREET - A DOORWAY - SUNSET
 
-A modern doorstep. The lead fuller, still in his tunic, beams at us and holds up a glass bottle of yellow liquid.
+A quiet street at sunset. A door opens. THE CITIZEN, an ordinary Roman with a stained tunic over one arm, finds the fuller on his step, holding out a stoppered clay jar.
 
                     NARRATOR (V.O.)
           So be honest:
-
-                    NARRATOR (V.O.)
           If an ancient Roman knocked on your door
           today holding a bottle of their special
-          laundry solution, would you be curious
-          enough to test it on a stain?
+          laundry solution,
 
-REVERSE: the door slowly closes on him. In the foreground, a full laundry basket.
+The citizen looks at the jar. Then at the stain on his tunic. Then at the jar again.
+
+                    NARRATOR (V.O.)
+          would you be curious enough to test it
+          on a stain?
+
+Hold on the three of them: the citizen, the fuller, the jar. Nobody moves.
 
                     NARRATOR (V.O.)
           Or would you suddenly decide your
           laundry can wait another week?
 
-SUPER: "Would you try it? 🧺 or 🚪"
-
-END SCREEN
-
-Twenty seconds on a quiet, clean frame: the subscribe button and two next-video slots. A last chord from the music lands.
+We hold on the frame as the music resolves, under the end screen.
 
                                         FADE OUT.
 

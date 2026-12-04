@@ -1,6 +1,6 @@
 # Description (draft)
 
-The chapter times are estimates at 140 wpm; rebuild them from the word times once the voice is recorded. The "How it was made" line gets filled in once the look is chosen.
+The chapters start where the scenes of the storyboard start (`../design/SEQUENCES.md`). The times are estimates at 140 wpm; rebuild them from the word times once the voice is recorded. The "How it was made" line gets filled in once the pictures and the voice are made.
 
 ---
 
@@ -9,16 +9,16 @@ Ancient Rome's laundry workers cleaned clothes with stale human urine, and Emper
 0:00 The secret ingredient
 0:43 Rome's clothing problem
 1:28 Inside a Roman laundry
-2:25 Why urine actually works
-3:14 Rome's strangest supply chain
-3:38 The emperor who taxed pee
-4:38 "Money doesn't smell"
-5:29 Did the clothes stink?
-6:18 Would you try it?
+2:21 Why urine actually works
+3:04 Rome's strangest supply chain
+3:40 The emperor who taxed pee
+4:36 "Money doesn't smell"
+5:31 Did the clothes stink?
+6:20 Would you try it?
 
 A video by Obasi Peace.
 
-How it was made: [to fill in: how the pictures and the voice were made, and the credits for the real photos and their licences]
+How it was made: [to fill in: how the pictures and the voice were made, and the credit and licence for the Pompeii photograph]
 
 Sources:
 Suetonius, Life of Vespasian 16, 23

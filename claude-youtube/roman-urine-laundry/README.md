@@ -1,6 +1,6 @@
 # Why Ancient Romans Washed Their Clothes in Human Urine
 
-*Why Ancient Romans Washed Their Clothes in Human Urine*, by Obasi Peace. A narrative history video for YouTube, about 7:11 long.
+*Why Ancient Romans Washed Their Clothes in Human Urine*, by Obasi Peace. A narrative history video for YouTube, about 7:13 long, in the cinematic illustrated history style of her channel.
 
 Rome's laundry workers, the fullones, trod other people's clothes clean in tubs of stale urine. A city supplied it through pots left in the streets and its public latrines. Then Emperor Vespasian taxed it, held the first coins under his son's nose and said, "Yet it comes from urine."
 
@@ -21,11 +21,11 @@ In pre-production on the branch `roman-urine-laundry`.
 
 | Done | To do |
 | --- | --- |
-| Script locked (`design/script.md`), after a fact-check (`design/FACT_CHECK.md`) | Obasi Peace reads and approves the screenplay |
-| Screenplay written (`design/screenplay.txt`): every scene, action, on-screen text and sound cue around the narration | |
-| Nine scenes and 56 shots planned (`design/SEQUENCES.md`) | Choose the voice and record the narration |
-| Look A drafted (`design/look_a.md`) | Draw looks as the same three moments and choose one |
-| Sound plan and pronunciations (`audio/README.md`) | Generate pictures, edit, score, mix |
+| Script locked (`design/script.md`), after a fact-check (`design/FACT_CHECK.md`) | Choose the voice and record the narration |
+| Storyboard: Obasi Peace's own (`design/storyboard.pdf`) | Obasi Peace reads and approves the revised screenplay and shot list |
+| Screenplay and shot list rewritten to follow it: 62 shots (`design/screenplay.txt`, `design/SEQUENCES.md`) | Test image and video models on the priority shots |
+| Look set: cinematic illustrated history (`design/look.md`), from her art direction and reference pictures | Reference sheets: Vespasian, Titus, the fuller, the places, the props |
+| Sound plan and pronunciations (`audio/README.md`) | Key frames, animation, edit, score, mix |
 | Titles, thumbnail ideas, chapters and description drafted (`publish/`) | Thumbnails, captions, master |
 
 What is still open is listed in `design/DECISIONS.md`.
@@ -40,8 +40,14 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
   - Suetonius describes a tax on urine, not on "public conveniences";
   - the urine was collected by fullers' street pots and from latrines, not by a city-run system;
   - Suetonius says "money", not gold coins.
-- **Picture:** planned shot by shot in `design/SEQUENCES.md`, in the draft look `design/look_a.md`. Real photos are used for the evidence beats: Pompeii's fullonicae, the sulphur-frame fresco, a Paris vespasienne.
-- **Sound:** narration as the clock, a plucky history bed, story effects, mixed to −14 LUFS (`audio/README.md`).
+- **Picture:** Obasi Peace's storyboard (`design/storyboard.pdf`), planned shot by shot in `design/SEQUENCES.md`, in the look `design/look.md`. The order of work is hers:
+  - reference sheets for the characters and places;
+  - the key frames, priority shots first;
+  - image-to-video with parallax and environmental movement;
+  - the edit.
+
+  It has one real photograph: Pompeii's surviving treading tubs.
+- **Sound:** narration as the clock, a cinematic score and the sound cues in her storyboard, mixed to −14 LUFS (`audio/README.md`).
 
 ## Layout
 
@@ -51,17 +57,20 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 | `design/DECISIONS.md` | What the author has settled, and what is still open |
 | `design/script_original.md` | The author's draft, as submitted |
 | `design/script.md` | The locked narration |
-| `design/screenplay.txt` | The screenplay: sluglines, action, supers, inserts and the narrator's lines, word for word from the script |
+| `design/storyboard.pdf` | Obasi Peace's storyboard and visual production guide: the master for the picture |
+| `design/screenplay.txt` | The screenplay: sluglines, action, sound cues and the narrator's lines, word for word from the script |
 | `design/FACT_CHECK.md` | Every change with its reason, claims checked, claims to avoid, bonus facts, sources |
-| `design/SEQUENCES.md` | Nine scenes, 56 shots: narration cue, picture, on-screen text |
-| `design/look_a.md` | Draft look: style prompts, characters, real-image beats, honesty notes |
+| `design/SEQUENCES.md` | Nine scenes, 62 shots in her numbering: the narration cue, time, picture and on-screen text, plus the threads and priority shots |
+| `design/look.md` | The look: her art direction, her reference pictures, prompt blocks, motion, reference sheets, honesty notes |
 | `audio/README.md` | Voice direction, pronunciation, music, effects, mix targets |
 | `publish/` | Titles and thumbnail pairs, chapters, description |
-| `film/`, `tools/`, `thumbs/` | Empty until the build starts |
+| `tools/plan.py` | Writes the screenplay and the shot list from one shot list, and checks the narration against the script |
+| `film/`, `thumbs/` | Empty until the build starts |
 
 ## Credits
 
 - **Script:** Obasi Peace.
-- **Fact-check, plan and packaging:** Claude.
+- **Storyboard and art direction:** Obasi Peace.
+- **Fact-check, screenplay, shot plan and packaging:** Claude.
 - **Historical sources:** Suetonius (*Life of Vespasian* 16, 23), Cassius Dio (*Roman History* 65(66).14), Martial (*Epigrams* 6.93) and Pliny the Elder (*Natural History* 35). Modern sources are in `design/FACT_CHECK.md`.
 - **Voices, music, sounds, fonts and images:** to be credited, with their licences, as they are made or chosen.

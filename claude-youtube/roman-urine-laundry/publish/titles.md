@@ -1,6 +1,6 @@
 # Titles and thumbnails
 
-Drafts. The thumbnails get drawn once the look is chosen.
+Drafts. The thumbnails are drawn in the episode's look (`../design/look.md`), with the same characters.
 
 ## Titles
 
