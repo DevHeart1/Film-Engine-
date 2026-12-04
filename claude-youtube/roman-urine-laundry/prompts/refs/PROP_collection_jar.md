@@ -58,4 +58,6 @@ No alternative designs between views, no colour or proportion changes, no duplic
 
 ## Takes
 
-- (job ids, cost and verdicts are added as they land)
+Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
+
+- **A** `nano_banana_pro`, job `1813b80b-46e1-4539-9b8c-530c1ba78f6b`: Right: plain terracotta, two handles, wide mouth, a chipped rim. The side view came out as a flat half-jar; the other views are fine. Usable as it is.

@@ -18,4 +18,7 @@ No text, labels, logos, frame or border. No other people. No props except those 
 
 ## Takes
 
-- (job ids, cost and verdicts are added as they land)
+Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
+
+- **A** `nano_banana_pro`, job `c73b1174-82d6-46d7-bc4a-bd9c15301f53`: Cleaner: a sea-green stola, very readable.
+- **B** `gpt_image_2_6`, job `b0f7c368-a7d1-4c95-98e8-247dfff7474b`: A palla with a red border, softer painting. Either works; B matches the rest of the cast.

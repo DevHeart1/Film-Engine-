@@ -77,4 +77,7 @@ No text, letters, signage, inscriptions, logos or watermarks. No modern objects.
 
 ## Takes
 
-- (job ids, cost and verdicts are added as they land)
+Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
+
+- **A** `nano_banana_pro`, job `f1498d0c-14f8-4685-8763-57002147a2a0`: Counter, cloth hanging, a small painted panel, jars at the door.
+- **B** `gpt_image_2_6`, job `3d5636bf-b656-4cd9-951d-4d40ed6d3591`: Richer: a painted fullers' frieze over the shop, a fountain at the left, jars at the door. **Recommended.**

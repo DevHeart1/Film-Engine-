@@ -58,4 +58,6 @@ No alternative designs between views, no colour or proportion changes, no duplic
 
 ## Takes
 
-- (job ids, cost and verdicts are added as they land)
+Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
+
+- **A** `nano_banana_pro`, job `65df3c16-bee5-4414-b597-c007588120b4`: A laureate head facing right and Pax with a branch on the back (a real Vespasian type). But the legend is garbled ("VESPASIN … VESPASIANA") and the sheet printed view labels. Redo, asking for the real legend IMP CAESAR VESPASIANVS AVG with `gpt_image_2_6`, which spells better.

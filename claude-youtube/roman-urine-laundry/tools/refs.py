@@ -362,12 +362,18 @@ req = {'chars': [], 'places': [], 'props': []}
 
 
 def write(kind, ident, title, scenes, prompt, models, aspect):
-    with open(f'{OUT}/{kind}_{ident}.md', 'w') as f:
+    path = f'{OUT}/{kind}_{ident}.md'
+    takes = '- (job ids, cost and verdicts are added as they land)\n'
+    if os.path.exists(path):  # keep the takes recorded by hand
+        old = open(path).read()
+        if '\n## Takes\n\n' in old:
+            takes = old.split('\n## Takes\n\n', 1)[1]
+    with open(path, 'w') as f:
         f.write(f'# {title}\n\n')
         f.write(f'Round 1 {"casting image" if kind == "CHAR" else "reference"}. Appears in: {scenes}.\n\n')
         f.write('Models: ' + ', '.join(f'`{m}` ({", ".join(f"{k} {v}" for k, v in p.items())})' for m, p in models)
                 + f', {aspect}. Written by `../../tools/refs.py`.\n\n')
-        f.write('## Prompt\n\n```text\n' + prompt + '\n```\n\n## Takes\n\n- (job ids, cost and verdicts are added as they land)\n')
+        f.write('## Prompt\n\n```text\n' + prompt + '\n```\n\n## Takes\n\n' + takes)
 
 
 i = 0

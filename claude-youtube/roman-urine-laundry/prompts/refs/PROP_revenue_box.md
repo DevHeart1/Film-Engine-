@@ -58,4 +58,6 @@ No alternative designs between views, no colour or proportion changes, no duplic
 
 ## Takes
 
-- (job ids, cost and verdicts are added as they land)
+Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
+
+- **A** `nano_banana_pro`, job `30f97d96-be48-443a-a2b1-89240b35ea45`: Reads at once, but looks like a pirate's treasure chest and repeats views, with printed labels. Redo with Roman strongbox details: wood sheathed in iron plates, bronze studs and ring handles.

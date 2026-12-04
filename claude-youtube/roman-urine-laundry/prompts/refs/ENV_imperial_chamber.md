@@ -75,4 +75,7 @@ No text, letters, signage, inscriptions, logos or watermarks. No modern objects.
 
 ## Takes
 
-- (job ids, cost and verdicts are added as they land)
+Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
+
+- **A** `nano_banana_pro`, job `ce817c95-940a-49eb-aa43-b51fdbd4daa2`: Red-and-black walls, the table with scales and tablets, lamp stand, chair; calm and readable.
+- **B** `gpt_image_2_6`, job `1347680c-fb15-462a-99a8-0dba808a0f36`: The same, more dramatic: curtain, brazier smoke, sun across the marble. **Recommended.** A night version is still needed for 1.5.

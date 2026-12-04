@@ -18,4 +18,7 @@ No text, labels, logos, frame or border. No other people. No props except those 
 
 ## Takes
 
-- (job ids, cost and verdicts are added as they land)
+Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
+
+- **A** `nano_banana_pro`, job `bbf95955-798e-4d33-ae4d-176b62b81656`: A clean, fit worker; tidier than the brief.
+- **B** `gpt_image_2_6`, job `07ea1985-4f2a-4488-9262-91ba5e204698`: Grittier: a hitched, stained tunic, bare legs and feet. **Recommended.**
