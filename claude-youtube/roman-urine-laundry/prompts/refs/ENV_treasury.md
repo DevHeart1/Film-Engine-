@@ -74,4 +74,6 @@ No text, letters, signage, inscriptions, logos or watermarks. No modern objects.
 
 ## Takes
 
-- (job ids, cost and verdicts are added as they land)
+Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
+
+- **Round 2**, `gpt_image_2_6`, job `f00dd207-271e-4bb9-84c4-fa710b522d6a`: Vaulted tufa room, a shaft of light from the barred opening across an open, empty chest, shelves of scrolls and tablets, the table with scales, a few coins and a counting board, the iron-banded door. **Proposed for approval.**

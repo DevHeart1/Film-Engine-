@@ -40,4 +40,6 @@ No text, labels, typography, logos, measurements, props, furniture, environmenta
 
 ## Takes
 
-- (job ids, cost and verdicts are added as they land)
+Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
+
+- **Round 2**, `gpt_image_2_6`, job `a3baf37e-3ca0-4bc1-917f-8c33981c9ed0`: True to the casting image: bald crown, heavy jowls, white toga with a purple border over a striped tunic, red calcei. A slight knowing smile in panel 3. **Proposed for approval.**

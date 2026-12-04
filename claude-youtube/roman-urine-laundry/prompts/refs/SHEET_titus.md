@@ -40,4 +40,6 @@ No text, labels, typography, logos, measurements, props, furniture, environmenta
 
 ## Takes
 
-- (job ids, cost and verdicts are added as they land)
+Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
+
+- **Round 2**, `gpt_image_2_6`, job `10f4b7f3-3c7b-4f74-a4b5-bb7b1365e1d4`: Round face, short curled dark hair, toga with a purple border, red calcei, a gold ring. **Proposed for approval.**

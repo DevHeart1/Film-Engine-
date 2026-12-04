@@ -24,8 +24,8 @@ In pre-production on the branch `roman-urine-laundry`.
 | Script locked (`design/script.md`), after a fact-check (`design/FACT_CHECK.md`) | Choose the voice and record the narration |
 | Storyboard: Obasi Peace's own (`design/storyboard.pdf`) | Obasi Peace reads and approves the revised screenplay and shot list |
 | Screenplay and shot list rewritten to follow it: 62 shots (`design/screenplay.txt`, `design/SEQUENCES.md`) | Test the video model on the priority shots |
-| Look set: cinematic illustrated history (`design/look.md`), from her art direction and reference pictures | Pick from round 1, then the character sheets, the remaining places (treasury, battlefield, the later urinals, the modern dry cleaner) and the toga |
-| Reference designs, round 1: six characters, five places, three props, two models (`prompts/refs/`) | |
+| Look set: cinematic illustrated history (`design/look.md`), from her art direction and reference pictures | Approve round 2, then copy the approved images into `refs/` |
+| Reference designs, rounds 1 and 2 (`prompts/refs/`): six characters with their sheets, eleven places, four props | Key frames for the priority shots |
 | Sound plan and pronunciations (`audio/README.md`) | Key frames, animation, edit, score, mix |
 | Titles, thumbnail ideas, chapters and description drafted (`publish/`) | Thumbnails, captions, master |
 

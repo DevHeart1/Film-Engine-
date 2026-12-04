@@ -40,4 +40,6 @@ No text, labels, typography, logos, measurements, props, furniture, environmenta
 
 ## Takes
 
-- (job ids, cost and verdicts are added as they land)
+Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
+
+- **Round 2**, `gpt_image_2_6`, job `25442e6f-6791-4b83-a82f-44202302a5fc`: Sea-green stola, cream palla with a red border, gold earrings and shoulder brooches, hair parted and pinned low with curls. **Proposed for approval.**

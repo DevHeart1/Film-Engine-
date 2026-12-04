@@ -12,13 +12,16 @@ Settled with the author. Started 2026-12-03.
 | Look | Cinematic illustrated history (`look.md`): the art direction in her storyboard and the five reference pictures she sent on 4 December. A semi-realistic painterly finish, a warm earth palette, one strong motivated light, haze and layered depth. It replaced the draft Look A. |
 | Build | Her production priorities: reference sheets for the characters and places first, then the key frames (the priority shots first), then image-to-video with parallax and environmental movement, then the edit with narration, music and effects. Every shot moves; nothing is a still. |
 | Reference designs | Round 1 (4 December), `prompts/refs/`, written by `tools/refs.py`: a full-length casting image for each of the six characters and an empty plate for five places, each from Nano Banana Pro (A) and GPT Image 2.6 (B), plus a four-view sheet for the jar, the coin and the revenue box. That made 25 images at 2 credits each, 50 credits in all. The author's AI Film templates (`character-sheet.md`, `environment-reference.md`, `prop-reference.md`) were written for a photoreal film. Here their structure is kept and the realism lock is swapped for the painterly look. The three-panel character sheets come in round 2, built from the casting images she picks. |
+| Round 1 picks | Approved by the author on 4 December ("Proceed" on the recommendations): B for the cast and the places, except the citizen (A, for the brown tunic); the jar as it is; the coin and the revenue box redone. |
+| Image model | GPT Image 2.6 at 2K, quality high, for the reference designs from round 2 on: it paints closest to her reference pictures and spells the coin's legends correctly. |
+| Reference designs, round 2 | 4 December, within the 40-credit budget she set: 16 images, 32 credits. Six three-panel character sheets on her template, built from the approved casting images; the chamber at night, the treasury, the battlefield, the dry cleaner (retaken once, as the first came out photographic), and the urinals of Paris around 1870 and Rome around 1900; the coin with its real legends (IMP CAESAR VESPASIANVS AVG / COS ITER TR POT), the revenue box as a Roman strongbox, and the toga before and after. |
 
 ## Open: to settle with the author
 
 | Question | Options on the table |
 | --- | --- |
 | Voice | The author's own recording, or a generated voice. Either way it becomes the clock. |
-| Picks from round 1 | For each character, place and prop: A, B or redo (the boards were sent on 4 December; verdicts are in each file's Takes). Recommended: B for the cast and the places, except the citizen (A, for the brown tunic); the jar as it is; the coin and the revenue box redone. B paints closer to her reference pictures; A draws cleaner, more readable layouts. |
+| Round 2 approval | The sheets, places and props of round 2 (verdicts in each file's Takes). Approved images are copied into `refs/` and become the references for every frame they appear in. |
 | Video model | Which image-to-video model to use. Test it on her priority shots first: the opening reveal, Pompeii, the collection system, the coin moment and the final shot. |
 | On-screen text | Her storyboard has only *Pecunia non olet* and the urinal names. The alternative is to add a few small labels: Vespasian's name and dates, Titus, Pompeii, the Martial quote. |
 | End screen | Proposed: hold her closing frame (9.5) for 20 s under the end-screen elements, so nothing new happens after the last line. |

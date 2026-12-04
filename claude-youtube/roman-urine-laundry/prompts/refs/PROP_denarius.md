@@ -58,3 +58,4 @@ No alternative designs between views, no colour or proportion changes, no duplic
 Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
 - **A** `nano_banana_pro`, job `65df3c16-bee5-4414-b597-c007588120b4`: A laureate head facing right and Pax with a branch on the back (a real Vespasian type). But the legend is garbled ("VESPASIN … VESPASIANA") and the sheet printed view labels. Redo, asking for the real legend IMP CAESAR VESPASIANVS AVG with `gpt_image_2_6`, which spells better.
+- **Round 2**, `gpt_image_2_6`, job `e22da53a-956f-4af9-adc7-579773b091a7`: Legends now right: IMP CAESAR VESPASIANVS AVG round the laureate head, COS ITER TR POT round Pax with branch and caduceus (Rome, AD 70). No captions. **Proposed for approval.**
