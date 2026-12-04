@@ -21,4 +21,4 @@ No text, labels, logos, frame or border. No other people. No props except those 
 Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
 - **A** `nano_banana_pro`, job `d0b2e404-012e-41e8-92b6-a9f927906812`: Fuller hair and a smile: a kindly older man, not the busts.
-- **B** `gpt_image_2_6`, job `93da2780-82a9-4223-8a6c-d7cf3048ee99`: Balding, heavy jowls, the dry strained look of the busts. **Recommended.**
+- **B** `gpt_image_2_6`, job `93da2780-82a9-4223-8a6c-d7cf3048ee99`: Balding, heavy jowls, the dry strained look of the busts. **Approved** by Obasi Peace, 4 December 2026: `refs/CHAR_vespasian.jpg`.

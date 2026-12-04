@@ -42,4 +42,4 @@ No text, labels, typography, logos, measurements, props, furniture, environmenta
 
 Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
-- **Round 2**, `gpt_image_2_6`, job `77494436-8b19-454d-9678-178b35a3201b`: Fleshy face, double chin, greying curls, plain white toga with no border. **Proposed for approval.**
+- **Round 2**, `gpt_image_2_6`, job `77494436-8b19-454d-9678-178b35a3201b`: Fleshy face, double chin, greying curls, plain white toga with no border. **Approved** by Obasi Peace, 4 December 2026: `refs/SHEET_customer.jpg`.

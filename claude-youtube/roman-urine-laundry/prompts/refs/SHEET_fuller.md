@@ -42,4 +42,4 @@ No text, labels, typography, logos, measurements, props, furniture, environmenta
 
 Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
-- **Round 2**, `gpt_image_2_6`, job `27a9da51-ea9f-4446-9807-001dc3d1f4e6`: Faded ochre tunic, rope belt, hitched up on one side, stained and damp at the hem, bare legs and feet; stubble and crow's feet. **Proposed for approval.**
+- **Round 2**, `gpt_image_2_6`, job `27a9da51-ea9f-4446-9807-001dc3d1f4e6`: Faded ochre tunic, rope belt, hitched up on one side, stained and damp at the hem, bare legs and feet; stubble and crow's feet. **Approved** by Obasi Peace, 4 December 2026: `refs/SHEET_fuller.jpg`.

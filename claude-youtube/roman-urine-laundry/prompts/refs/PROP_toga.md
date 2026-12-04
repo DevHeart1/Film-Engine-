@@ -30,4 +30,4 @@ No people, no hands, no mannequin or dress form, no hangers, no furniture. No ca
 
 Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
-- **Round 2**, `gpt_image_2_6`, job `86e0af46-cdca-437b-aa4c-e9edd4f8c77b`: Half-moon toga spread flat with the stain near the curved hem; the bundle with the stain on the outer fold; a detail of the stain; the clean bundle. **Proposed for approval.**
+- **Round 2**, `gpt_image_2_6`, job `86e0af46-cdca-437b-aa4c-e9edd4f8c77b`: Half-moon toga spread flat with the stain near the curved hem; the bundle with the stain on the outer fold; a detail of the stain; the clean bundle. **Approved** by Obasi Peace, 4 December 2026: `refs/PROP_toga.jpg`.

@@ -21,4 +21,4 @@ No text, labels, logos, frame or border. No other people. No props except those 
 Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
 - **A** `nano_banana_pro`, job `084f6a5f-a315-44ff-a740-bd20bb04e0b5`: Well dressed but lean.
-- **B** `gpt_image_2_6`, job `49cc069e-92a1-4475-80e0-c2a100d97a0d`: Fleshier, with a double chin: reads at once as well-off. **Recommended.**
+- **B** `gpt_image_2_6`, job `49cc069e-92a1-4475-80e0-c2a100d97a0d`: Fleshier, with a double chin: reads at once as well-off. **Approved** by Obasi Peace, 4 December 2026: `refs/CHAR_customer.jpg`.

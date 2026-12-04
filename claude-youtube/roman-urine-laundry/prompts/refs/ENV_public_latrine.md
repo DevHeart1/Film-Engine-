@@ -74,4 +74,4 @@ No text, letters, signage, inscriptions, logos or watermarks. No modern objects.
 Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
 - **A** `nano_banana_pro`, job `81cc3b30-0490-4684-88f8-b17aa964ae5e`: Empty, jars by the door; rather clean and bare.
-- **B** `gpt_image_2_6`, job `08292ce5-4ab2-481f-b5a2-f038a4a8c12d`: Empty, lit from high windows, jars by the basin, a wet floor. **Recommended.**
+- **B** `gpt_image_2_6`, job `08292ce5-4ab2-481f-b5a2-f038a4a8c12d`: Empty, lit from high windows, jars by the basin, a wet floor. **Approved** by Obasi Peace, 4 December 2026: `refs/ENV_public_latrine.jpg`.

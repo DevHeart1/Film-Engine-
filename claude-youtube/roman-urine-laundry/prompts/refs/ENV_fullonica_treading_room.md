@@ -81,4 +81,4 @@ No text, letters, signage, inscriptions, logos or watermarks. No modern objects.
 Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
 - **A** `nano_banana_pro`, job `2ec73afc-ca4f-43d0-ab57-d3e259f07be7`: Clear geography: the stalls with their tubs, rinsing basins, the wicker sulphur frame, jars, the door to the street.
-- **B** `gpt_image_2_6`, job `c6e3c0dc-016e-4a7e-bcc8-9949111a57e9`: The same elements with light shafts, steam and water running into the basins: closer to her pictures. **Recommended.**
+- **B** `gpt_image_2_6`, job `c6e3c0dc-016e-4a7e-bcc8-9949111a57e9`: The same elements with light shafts, steam and water running into the basins: closer to her pictures. **Approved** by Obasi Peace, 4 December 2026: `refs/ENV_fullonica_treading_room.jpg`.

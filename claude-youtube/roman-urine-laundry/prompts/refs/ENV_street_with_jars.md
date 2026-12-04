@@ -76,4 +76,4 @@ No text, letters, signage, inscriptions, logos or watermarks. No modern objects.
 Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
 - **A** `nano_banana_pro`, job `8a58f9c5-e760-4fa3-8734-df5c575147dd`: Clean one-point street, jars along both pavements, a fountain in the middle.
-- **B** `gpt_image_2_6`, job `d195ba75-c15c-43bf-a5cb-b97cf2e5c9d2`: Hazy backlight and pots in the foreground, very like her picture 4. **Recommended.**
+- **B** `gpt_image_2_6`, job `d195ba75-c15c-43bf-a5cb-b97cf2e5c9d2`: Hazy backlight and pots in the foreground, very like her picture 4. **Approved** by Obasi Peace, 4 December 2026: `refs/ENV_street_with_jars.jpg`.

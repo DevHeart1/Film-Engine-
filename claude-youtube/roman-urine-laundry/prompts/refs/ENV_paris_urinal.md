@@ -73,4 +73,4 @@ No text, letters, signage, posters, advertisements, logos or watermarks. No cars
 
 Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
-- **Round 2**, `gpt_image_2_6`, job `691933b1-74ec-4867-8c0b-c3297a717a0b`: A round, dark-green cast-iron urinal with a roof and lantern on a wet Paris corner, a gas lamp, 1870s figures and a cab far off; no lettering. **Proposed for approval.**
+- **Round 2**, `gpt_image_2_6`, job `691933b1-74ec-4867-8c0b-c3297a717a0b`: A round, dark-green cast-iron urinal with a roof and lantern on a wet Paris corner, a gas lamp, 1870s figures and a cab far off; no lettering. **Approved** by Obasi Peace, 4 December 2026: `refs/ENV_paris_urinal.jpg`.

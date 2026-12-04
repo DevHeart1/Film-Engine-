@@ -78,4 +78,4 @@ No text, letters, signage, logos, brand names or watermarks. No people. No histo
 Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
 - **Round 2**, `gpt_image_2_6`, job `d1441fc7-dece-4525-9a7d-e714daf059fb`: Right content and no readable text (the tags are blank), but it came out as a photograph, against `look.md`. Retaken.
-- **Round 2 retake**, `gpt_image_2_6`, job `3ababdce-c452-4351-ac58-81e8e0d5bb48`, with the round 1 treading room as a style reference: the same shop, now clearly painted (brushwork on walls, floor and ceiling), cool neutral light, blank tags. **Proposed for approval.**
+- **Round 2 retake**, `gpt_image_2_6`, job `3ababdce-c452-4351-ac58-81e8e0d5bb48`, with the round 1 treading room as a style reference: the same shop, now clearly painted (brushwork on walls, floor and ceiling), cool neutral light, blank tags. **Approved** by Obasi Peace, 4 December 2026: `refs/ENV_dry_cleaner.jpg`.

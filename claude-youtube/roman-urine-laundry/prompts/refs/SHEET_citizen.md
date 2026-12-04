@@ -42,4 +42,4 @@ No text, labels, typography, logos, measurements, props, furniture, environmenta
 
 Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
-- **Round 2**, `gpt_image_2_6`, job `61134610-4296-41d8-8852-d83d91466198`: Brown tunic, leather belt, sandals, short beard; the stained off-white tunic over his left forearm in both full-length views. The grey ground is cooler than the other sheets, because the casting image came from the other model. **Proposed for approval.**
+- **Round 2**, `gpt_image_2_6`, job `61134610-4296-41d8-8852-d83d91466198`: Brown tunic, leather belt, sandals, short beard; the stained off-white tunic over his left forearm in both full-length views. The grey ground is cooler than the other sheets, because the casting image came from the other model. **Approved** by Obasi Peace, 4 December 2026: `refs/SHEET_citizen.jpg`.

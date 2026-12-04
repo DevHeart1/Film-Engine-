@@ -27,4 +27,4 @@ Unoccupied: nobody in the room. No text, letters, signage, inscriptions, logos o
 
 Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
-- **Round 2**, `gpt_image_2_6`, job `89ecdd70-e23d-47d7-ad3a-78573aab623d`: The same room as the day plate, object for object, now lit only by the lamps and the brazier, with a night sky in the window. **Proposed for approval.**
+- **Round 2**, `gpt_image_2_6`, job `89ecdd70-e23d-47d7-ad3a-78573aab623d`: The same room as the day plate, object for object, now lit only by the lamps and the brazier, with a night sky in the window. **Approved** by Obasi Peace, 4 December 2026: `refs/ENV_imperial_chamber_night.jpg`.

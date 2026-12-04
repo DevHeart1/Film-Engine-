@@ -20,5 +20,5 @@ No text, labels, logos, frame or border. No other people. No props except those 
 
 Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
-- **A** `nano_banana_pro`, job `fa013ef8-4ea8-4fa2-a713-1f2b7d6ef81d`: The brown tunic of the brief. **Recommended** for the colour.
+- **A** `nano_banana_pro`, job `fa013ef8-4ea8-4fa2-a713-1f2b7d6ef81d`: The brown tunic of the brief. Picked for the colour. **Approved** by Obasi Peace, 4 December 2026: `refs/CHAR_citizen.jpg`.
 - **B** `gpt_image_2_6`, job `97c39f4a-e717-4d14-9957-82a14d97d9d1`: Good, but the tunic came out rust, close to the fuller's ochre; the sheet would fix it to brown.

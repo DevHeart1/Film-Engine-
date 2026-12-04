@@ -15,13 +15,13 @@ Settled with the author. Started 2026-12-03.
 | Round 1 picks | Approved by the author on 4 December ("Proceed" on the recommendations): B for the cast and the places, except the citizen (A, for the brown tunic); the jar as it is; the coin and the revenue box redone. |
 | Image model | GPT Image 2.6 at 2K, quality high, for the reference designs from round 2 on: it paints closest to her reference pictures and spells the coin's legends correctly. |
 | Reference designs, round 2 | 4 December, within the 40-credit budget she set: 16 images, 32 credits. Six three-panel character sheets on her template, built from the approved casting images; the chamber at night, the treasury, the battlefield, the dry cleaner (retaken once, as the first came out photographic), and the urinals of Paris around 1870 and Rome around 1900; the coin with its real legends (IMP CAESAR VESPASIANVS AVG / COS ITER TR POT), the revenue box as a Roman strongbox, and the toga before and after. |
+| Reference images | Approved by the author on 4 December 2026: 27 images (six casting images and their character sheets, eleven places, four props), in `refs/` with an index (`refs/README.md`). Every frame a character, place or prop appears in is built from them. The copies are JPEGs at quality 95 (40 MB); the PNG originals stay on Higgsfield under their job ids, which are what a generation takes as its reference. |
 
 ## Open: to settle with the author
 
 | Question | Options on the table |
 | --- | --- |
 | Voice | The author's own recording, or a generated voice. Either way it becomes the clock. |
-| Round 2 approval | The sheets, places and props of round 2 (verdicts in each file's Takes). Approved images are copied into `refs/` and become the references for every frame they appear in. |
 | Video model | Which image-to-video model to use. Test it on her priority shots first: the opening reveal, Pompeii, the collection system, the coin moment and the final shot. |
 | On-screen text | Her storyboard has only *Pecunia non olet* and the urinal names. The alternative is to add a few small labels: Vespasian's name and dates, Titus, Pompeii, the Martial quote. |
 | End screen | Proposed: hold her closing frame (9.5) for 20 s under the end-screen elements, so nothing new happens after the last line. |

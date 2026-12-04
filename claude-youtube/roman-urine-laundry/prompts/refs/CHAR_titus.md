@@ -21,4 +21,4 @@ No text, labels, logos, frame or border. No other people. No props except those 
 Round 1, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
 - **A** `nano_banana_pro`, job `c2af0b8a-6b0a-40d8-8615-06c5a55d2781`: Round face, short dark hair combed forward, as asked.
-- **B** `gpt_image_2_6`, job `bd956b61-0192-4094-ad51-12984dcd7356`: As asked, and painted in the same hand as the other B images. **Recommended** if the cast is all B.
+- **B** `gpt_image_2_6`, job `bd956b61-0192-4094-ad51-12984dcd7356`: As asked, and painted in the same hand as the other B images. **Approved** by Obasi Peace, 4 December 2026: `refs/CHAR_titus.jpg`.

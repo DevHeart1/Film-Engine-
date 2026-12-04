@@ -73,4 +73,4 @@ No text, letters, signage, posters, advertisements, logos or watermarks. No cars
 
 Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
-- **Round 2**, `gpt_image_2_6`, job `c0f1a933-f536-4a0f-8ad4-2b6f1c181d77`: A dark-green cast-iron urinal on a Roman side street, ochre walls, green shutters, a wall fountain, a dome at the end. It is freestanding and round, close to the Paris one, rather than the screen against a wall that was asked for; it still reads. **Proposed for approval.**
+- **Round 2**, `gpt_image_2_6`, job `c0f1a933-f536-4a0f-8ad4-2b6f1c181d77`: A dark-green cast-iron urinal on a Roman side street, ochre walls, green shutters, a wall fountain, a dome at the end. It is freestanding and round, close to the Paris one, rather than the screen against a wall that was asked for; it still reads. **Approved** by Obasi Peace, 4 December 2026: `refs/ENV_italy_urinal.jpg`.

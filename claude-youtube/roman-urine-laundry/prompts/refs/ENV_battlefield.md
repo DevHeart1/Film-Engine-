@@ -71,4 +71,4 @@ No text, letters, signage, inscriptions, logos or watermarks. No modern objects.
 
 Round 2, 4 December 2026, 2 credits each at 2K. Candidates only: approved images go to `refs/`.
 
-- **Round 2**, `gpt_image_2_6`, job `029e1916-cc82-4ed0-8a00-1d9d8f172eaa`: Legionaries in banded armour with red curved shields, seen from behind; the eagle, a standard with discs, a red banner, a horn-player; smoke and a low sun; no fighting or blood. **Proposed for approval.**
+- **Round 2**, `gpt_image_2_6`, job `029e1916-cc82-4ed0-8a00-1d9d8f172eaa`: Legionaries in banded armour with red curved shields, seen from behind; the eagle, a standard with discs, a red banner, a horn-player; smoke and a low sun; no fighting or blood. **Approved** by Obasi Peace, 4 December 2026: `refs/ENV_battlefield.jpg`.
