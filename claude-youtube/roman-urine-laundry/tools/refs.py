@@ -533,6 +533,12 @@ PLACES2 = [
          true_to='Rome around 1900', negative=NEG_LATER),
 ]
 
+DRY_STYLE_REF = 'c6e3c0dc-016e-4a7e-bcc8-9949111a57e9'  # ENV_fullonica_treading_room, B
+DRY_STYLE_LEAD = ('STYLE REFERENCE: the uploaded image shows the painting style of this documentary. Match its brushwork, '
+                  'painterly finish, soft painted edges and texture exactly, so this frame is clearly a painting from the '
+                  'same film and not a photograph. Take nothing else from it: none of its place, objects, colours or light. '
+                  'This is a different place, today, in cool neutral light.\n\n')
+
 CHAMBER_NIGHT = f"""ENVIRONMENT REFERENCE: the emperor's chamber at night
 
 Use the uploaded reference image as the exact source for this room: keep the same camera position, framing, architecture, walls, ceiling, floor, doorway, curtain, window, table, chair, lamp stand, brazier, bust, chest and every object exactly where it is. Change only the time of day.
@@ -700,7 +706,8 @@ if ROUND == '1':
     i = 40
     for pr in PROPS:
         p = prop_prompt(pr)
-        write('PROP', pr['id'], pr['name'][0].upper() + pr['name'][1:], pr['scenes'], p, MODELS[:1], '16:9', 'Round 1 reference')
+        if pr['id'] not in {q['id'] for q in PROPS2}:  # redone in round 2: its file shows the newer prompt
+            write('PROP', pr['id'], pr['name'][0].upper() + pr['name'][1:], pr['scenes'], p, MODELS[:1], '16:9', 'Round 1 reference')
         req['props'].append(request(i, MODELS[0], p, '16:9'))
         i += 1
 else:
@@ -723,6 +730,13 @@ else:
         write('PROP', pr['id'], pr['name'][0].upper() + pr['name'][1:], pr['scenes'], p, one, '16:9',
               "Round 2 reference, redone (round 1's prompt is in `round1.json`)")
         req['props'].append(request(i, SHEET_MODEL, p, '16:9'))
+    # retake: the first dry cleaner came out photographic; look.md keeps the painted finish for the modern opening
+    dry = next(e for e in PLACES2 if e['id'] == 'dry_cleaner')
+    p = DRY_STYLE_LEAD + env_prompt(dry)
+    write('ENV', 'dry_cleaner', 'A modern dry cleaner', dry['scenes'], p, one, '16:9',
+          'Round 2 reference, retaken with a style reference (the first prompt is in `round2.json` under places)',
+          f'style only, `ENV_fullonica_treading_room` B, job `{DRY_STYLE_REF}`')
+    req['retakes'] = [request(126, SHEET_MODEL, p, '16:9', [DRY_STYLE_REF])]
     write('PROP', 'toga', "The customer's toga", '2.3–2.5a, 3.3, 4.6, 8.1–8.6', TOGA, one, '16:9', 'Round 2 reference',
           f"the customer's casting image, job `{PICKS['customer']}`")
     req['props'].append(request(142, SHEET_MODEL, TOGA, '16:9', [PICKS['customer']]))

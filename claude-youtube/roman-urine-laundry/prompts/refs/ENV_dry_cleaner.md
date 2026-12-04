@@ -1,12 +1,16 @@
 # A modern dry cleaner
 
-Round 2 reference. Appears in: 1.1, 1.2a.
+Round 2 reference, retaken with a style reference (the first prompt is in `round2.json` under places). Appears in: 1.1, 1.2a.
 
 Models: `gpt_image_2_6` (resolution 2k, quality high), 16:9. Written by `../../tools/refs.py`.
+
+Reference image: style only, `ENV_fullonica_treading_room` B, job `c6e3c0dc-016e-4a7e-bcc8-9949111a57e9`.
 
 ## Prompt
 
 ```text
+STYLE REFERENCE: the uploaded image shows the painting style of this documentary. Match its brushwork, painterly finish, soft painted edges and texture exactly, so this frame is clearly a painting from the same film and not a photograph. Take nothing else from it: none of its place, objects, colours or light. This is a different place, today, in cool neutral light.
+
 ENVIRONMENT REFERENCE: a modern dry cleaner
 
 Create a cinematic environment reference painting of a modern dry cleaner, for an illustrated history documentary; this is its modern opening, just before it cuts to ancient Rome. This is a FILM PRODUCTION LOCATION REFERENCE, not loose concept art, not an architectural visualisation, not advertising imagery. The place must feel physically real, inhabited, spatially coherent, and usable again and again as a continuity reference for many shots. It should feel like a place that existed before the camera arrived.
