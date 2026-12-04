@@ -23,9 +23,10 @@ In pre-production on the branch `roman-urine-laundry`.
 | --- | --- |
 | Script locked (`design/script.md`), after a fact-check (`design/FACT_CHECK.md`) | Choose the voice and record the narration |
 | Storyboard: Obasi Peace's own (`design/storyboard.pdf`) | Obasi Peace reads and approves the revised screenplay and shot list |
-| Screenplay and shot list rewritten to follow it: 62 shots (`design/screenplay.txt`, `design/SEQUENCES.md`) | A proof shot: an approved plate animated in code |
+| Screenplay and shot list rewritten to follow it: 62 shots (`design/screenplay.txt`, `design/SEQUENCES.md`) | Obasi Peace's verdict on the proof shot |
 | Look set: cinematic illustrated history (`design/look.md`), from her art direction and reference pictures | Key frames for the priority shots, built from `refs/` |
 | Reference images approved (`refs/`, prompts in `prompts/refs/`): six characters with their sheets, eleven places, four props | |
+| Proof shot, no video model: the treading room animated in code (`film/proof_treading_room.py`), 8 s, 0 credits | |
 | Sound plan and pronunciations (`audio/README.md`) | Key frames, animation, edit, score, mix |
 | Titles, thumbnail ideas, chapters and description drafted (`publish/`) | Thumbnails, captions, master |
 
@@ -69,7 +70,11 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 | `publish/` | Titles and thumbnail pairs, chapters, description |
 | `tools/refs.py` | Writes the reference-design prompts and requests, one round at a time |
 | `tools/plan.py` | Writes the screenplay and the shot list from one shot list, and checks the narration against the script |
-| `film/`, `thumbs/` | Empty until the build starts |
+| `film/motion.py` | The motion library: depth parallax, camera moves and effects (cloth, water, light shafts, smoke, dust, drips), frame by frame from a painted still |
+| `film/depth/` | Depth maps of the plates, made by `tools/depth.py` |
+| `film/proof_treading_room.py` | The proof shot: renders `out/proof_treading_room.mp4` (`out/` is not kept in git) |
+| `tools/depth.py` | Makes a depth map with Depth Anything V2 Small, run in the Higgsfield sandbox |
+| `thumbs/` | Empty until the thumbnails are made |
 
 ## Credits
 
