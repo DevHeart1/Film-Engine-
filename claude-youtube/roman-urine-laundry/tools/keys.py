@@ -49,6 +49,14 @@ REFS = {
 
 # The job ids of the approved takes from batch 1, for batch 2. Filled in by hand as they are approved.
 TAKES = {
+    'K2': '644f65b2-dd73-40ae-ba88-e302a84ad07b', 'K3': 'c6d8cd17-33f7-43fa-8810-dd13840105a3',
+    'K4': '8f7b79cb-c5f1-4df5-868a-f01e8ce3e1b4', 'K5': '40114620-263d-41bd-988c-1356508f7707',
+    'K6': 'ca7ce5aa-b6af-49ac-a7b2-5002af8a50d6', 'K7': '423bd299-dde1-44e5-b71e-fa007a116ad2',
+    'K8': '55b287b9-2e37-4d1e-a9da-946579b51acf', 'K9': 'a019981c-8d95-4f55-b50f-aae674e75b5f',
+    'K10': '94c34b88-4ec0-4238-925f-c9c0febb1428', 'K11': '01f46e21-212c-463e-8303-b2a53f50f0f9',
+    'K13': 'abf14465-813c-48ab-bfeb-b4ae183ecbcd', 'K15': '4b4754b5-2fc3-44e0-92fd-b9a7a6bc7054',
+    'K17': '4d3142e2-4d16-4706-ab5b-31676575bb77', 'K19': '8b2e9be3-88fe-4a2d-8b35-5bad94b132ab',
+    'K20': '1ca3f6a5-ec7f-4e05-a863-c0a3dbed1466', 'K22': 'cc46446a-02d4-4145-9194-1361b08d25ac',
 }
 
 # ---------------------------------------------------------------- the film bible (design/look.md)
@@ -94,6 +102,8 @@ TAKE_ROLE = {  # how a batch 1 frame is described when it is a reference in batc
     'K13': 'the first pose of this shot: keep everything in it except what is described',
     'K15': 'the first pose of this shot: keep everything in it except what is described',
     'K20': 'the first pose of this shot: keep everything in it except what is described',
+    'K19': 'the reverse shot of this same moment: the same street at the same sunset, the same fuller with the same jar, '
+           'and the same doorway',
 }
 
 # ---------------------------------------------------------------- the key frames
@@ -222,14 +232,16 @@ KEYS = [
                  'lower edge; the chamber behind dark and soft, a lamp a warm blur.',
          light='Warm lamplight raking across the coin from the left, so the portrait and the letters stand out in relief.'),
     # 9.3–9.5: the final shot
-    dict(id='K18', batch=1, shot='9.3, the final visual: the door opens', refs=['citizen', 'street_jars', 'jar'],
-         picture='At sunset, in a narrow street of the same town (Image 2, now in evening light), the citizen has just pulled open '
-                 'the wooden door of his house and stands in the doorway, surprised: eyebrows up, his right hand still on the edge '
-                 'of the door, the stained tunic over his left forearm. In the lower left foreground, out of focus, the shoulder of '
-                 'someone on the doorstep and the collection jar he holds out.',
-         framing='Medium shot from the street at eye level, 35 mm, as if from just behind the visitor: the citizen centre right in '
-                 'his doorway.',
-         light='Low golden sunset light along the street from the left, warm on his face; the house inside dark.'),
+    # retaken in batch 2: in take 1 the visitor in the foreground had a full beard and a grey tunic (not the fuller)
+    dict(id='K18', batch=2, shot='9.3, the final visual: the door opens', refs=['citizen', 'fuller', 'jar', 'K19'],
+         picture='At sunset, in the street of Image 4, the citizen has just pulled open the wooden door of his house and stands '
+                 'in the doorway, surprised: eyebrows up, his right hand still on the edge of the door, the stained tunic over '
+                 'his left forearm. In the lower left foreground, out of focus, we see from behind the shoulder and the back of '
+                 'the head of THE FULLER (Image 2: faded ochre work tunic, cropped dark hair, only stubble, no beard) and the '
+                 'collection jar he holds out in both hands.',
+         framing='Medium shot from the street at eye level, 35 mm, from just behind the fuller: the citizen centre right in his '
+                 'doorway, the fuller a soft shape filling the lower left third.',
+         light='Low golden sunset light along the street from the left, warm on his face, as in Image 4; the house inside dark.'),
     dict(id='K19', batch=1, shot='9.3, the final visual: the fuller', refs=['fuller', 'citizen', 'jar', 'street_jars'],
          picture='The reverse: from inside the doorway, over the citizen\'s shoulder, the fuller stands on the doorstep holding out a '
                  'full collection jar towards him in both hands, with a friendly, matter-of-fact half-smile. Behind him the street '

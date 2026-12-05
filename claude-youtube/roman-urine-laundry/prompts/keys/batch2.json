@@ -1,0 +1,125 @@
+{
+ "requests": [
+  {
+   "index": 212,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "KEY FRAME K12 for an illustrated history documentary about laundry in ancient Rome, around AD 70. Shot 7.2, the coin: holding it up.\n\nEDIT. Change only his right hand, his eyes and the coin; everything else in Image 1 stays exactly as it is: the framing, the light, the box, the room, his face and body.\n\nREFERENCE IMAGES. Image 1: the first pose of this shot: keep everything in it except what is described. Image 2: the coin: the same small, worn silver denarius with Vespasian's laureate head and the legend IMP CAESAR VESPASIANVS AVG. Keep every person, place and prop exactly as in its reference; only the camera, pose and light change as described.\n\nTHE PICTURE. He has lifted one silver denarius from the box and holds it up at chin height between right forefinger and thumb, studying it with a dry, amused look.\n\nFRAMING. Identical to Image 1.\n\nLIGHT. Identical to Image 1.\n\nSTYLE. Cinematic illustrated history: a semi-realistic digital painting with a painterly cinematic finish, between illustration and matte painting, neither a photograph nor a cartoon. Visible but controlled brushwork, soft painterly edges, rich tactile texture. Realistic proportions and anatomy, restrained, believable expressions. Warm earth palette: ochre, terracotta, sienna, amber, Pompeian red and dusty cream, against cool blue sky and violet-blue shadow; never neon, never oversaturated, never a teal-and-orange grade. One strong natural or motivated light source, with haze, dust, steam or smoke catching it; deep but readable shadows. Richly detailed, historically accurate Roman architecture, clothing and props of the 1st century AD.\n\nThis is one frame of a film shot that will be animated afterwards with slow camera moves, so compose it as a frame of a film, not a poster or an illustration: a 16:9 frame, a real lens and a real camera position, layered foreground, middle ground and background, the subject sharp and the background softly out of focus as with a real lens. Hands and faces clean and anatomically correct. Bodies at rest in the pose given, with no motion blur.\n\nAVOID. No text, letters, captions, labels, logos, watermarks, borders or split panels. No photograph, 3D render or cartoon. No exaggerated expressions. No modern objects. No medieval, fantasy or Hollywood-Greek costume. No extra or missing fingers, no duplicated people or props. No blood or gore.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "medias": [
+     {
+      "value": "01f46e21-212c-463e-8303-b2a53f50f0f9",
+      "role": "image_references"
+     },
+     {
+      "value": "e22da53a-956f-4af9-adc7-579773b091a7",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 214,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "KEY FRAME K14 for an illustrated history documentary about laundry in ancient Rome, around AD 70. Shot 7.3, the smell test: the recoil.\n\nEDIT. Change only Titus's head and expression; everything else in Image 1 stays exactly as it is: the framing, the light, the room, Vespasian and the coin where he holds it.\n\nREFERENCE IMAGES. Image 1: the first pose of this shot: keep everything in it except what is described. Keep every person, place and prop exactly as in its reference; only the camera, pose and light change as described.\n\nTHE PICTURE. Titus has drawn his head back from the coin, chin pulled in, shaking his head slightly, a restrained grimace of distaste, eyes still on the coin.\n\nFRAMING. Identical to Image 1.\n\nLIGHT. Identical to Image 1.\n\nSTYLE. Cinematic illustrated history: a semi-realistic digital painting with a painterly cinematic finish, between illustration and matte painting, neither a photograph nor a cartoon. Visible but controlled brushwork, soft painterly edges, rich tactile texture. Realistic proportions and anatomy, restrained, believable expressions. Warm earth palette: ochre, terracotta, sienna, amber, Pompeian red and dusty cream, against cool blue sky and violet-blue shadow; never neon, never oversaturated, never a teal-and-orange grade. One strong natural or motivated light source, with haze, dust, steam or smoke catching it; deep but readable shadows. Richly detailed, historically accurate Roman architecture, clothing and props of the 1st century AD.\n\nThis is one frame of a film shot that will be animated afterwards with slow camera moves, so compose it as a frame of a film, not a poster or an illustration: a 16:9 frame, a real lens and a real camera position, layered foreground, middle ground and background, the subject sharp and the background softly out of focus as with a real lens. Hands and faces clean and anatomically correct. Bodies at rest in the pose given, with no motion blur.\n\nAVOID. No text, letters, captions, labels, logos, watermarks, borders or split panels. No photograph, 3D render or cartoon. No exaggerated expressions. No modern objects. No medieval, fantasy or Hollywood-Greek costume. No extra or missing fingers, no duplicated people or props. No blood or gore.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "medias": [
+     {
+      "value": "abf14465-813c-48ab-bfeb-b4ae183ecbcd",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 216,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "KEY FRAME K16 for an illustrated history documentary about laundry in ancient Rome, around AD 70. Shot 7.4, the punchline lands.\n\nEDIT. Change only his mouth and eyes; everything else in Image 1 stays exactly as it is.\n\nREFERENCE IMAGES. Image 1: the first pose of this shot: keep everything in it except what is described. Keep every person, place and prop exactly as in its reference; only the camera, pose and light change as described.\n\nTHE PICTURE. A slight, knowing smile at one corner of his mouth, his eyes creasing a little: quietly pleased with himself.\n\nFRAMING. Identical to Image 1.\n\nLIGHT. Identical to Image 1.\n\nSTYLE. Cinematic illustrated history: a semi-realistic digital painting with a painterly cinematic finish, between illustration and matte painting, neither a photograph nor a cartoon. Visible but controlled brushwork, soft painterly edges, rich tactile texture. Realistic proportions and anatomy, restrained, believable expressions. Warm earth palette: ochre, terracotta, sienna, amber, Pompeian red and dusty cream, against cool blue sky and violet-blue shadow; never neon, never oversaturated, never a teal-and-orange grade. One strong natural or motivated light source, with haze, dust, steam or smoke catching it; deep but readable shadows. Richly detailed, historically accurate Roman architecture, clothing and props of the 1st century AD.\n\nThis is one frame of a film shot that will be animated afterwards with slow camera moves, so compose it as a frame of a film, not a poster or an illustration: a 16:9 frame, a real lens and a real camera position, layered foreground, middle ground and background, the subject sharp and the background softly out of focus as with a real lens. Hands and faces clean and anatomically correct. Bodies at rest in the pose given, with no motion blur.\n\nAVOID. No text, letters, captions, labels, logos, watermarks, borders or split panels. No photograph, 3D render or cartoon. No exaggerated expressions. No modern objects. No medieval, fantasy or Hollywood-Greek costume. No extra or missing fingers, no duplicated people or props. No blood or gore.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "medias": [
+     {
+      "value": "4b4754b5-2fc3-44e0-92fd-b9a7a6bc7054",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 218,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "KEY FRAME K18 for an illustrated history documentary about laundry in ancient Rome, around AD 70. Shot 9.3, the final visual: the door opens.\n\nREFERENCE IMAGES. Image 1: the character sheet of THE CITIZEN: keep his face, short dark hair and neat beard, lean build, brown wool tunic with a leather belt, and the off-white tunic with a large dark stain that hangs over his left forearm, exactly as shown. Image 2: the character sheet of THE FULLER: keep his face, cropped dark hair, stubble, wiry build, faded ochre work tunic hitched up and belted with a knotted cord, and his bare feet exactly as shown. Image 3: the collection jar: the same ovoid, unglazed terracotta jar with a thick rolled rim, a chip in the rim and two loop handles on the shoulder, the same size against a person (about knee height). Image 4: the reverse shot of this same moment: the same street at the same sunset, the same fuller with the same jar, and the same doorway. Keep every person, place and prop exactly as in its reference; only the camera, pose and light change as described.\n\nTHE PICTURE. At sunset, in the street of Image 4, the citizen has just pulled open the wooden door of his house and stands in the doorway, surprised: eyebrows up, his right hand still on the edge of the door, the stained tunic over his left forearm. In the lower left foreground, out of focus, we see from behind the shoulder and the back of the head of THE FULLER (Image 2: faded ochre work tunic, cropped dark hair, only stubble, no beard) and the collection jar he holds out in both hands.\n\nFRAMING. Medium shot from the street at eye level, 35 mm, from just behind the fuller: the citizen centre right in his doorway, the fuller a soft shape filling the lower left third.\n\nLIGHT. Low golden sunset light along the street from the left, warm on his face, as in Image 4; the house inside dark.\n\nSTYLE. Cinematic illustrated history: a semi-realistic digital painting with a painterly cinematic finish, between illustration and matte painting, neither a photograph nor a cartoon. Visible but controlled brushwork, soft painterly edges, rich tactile texture. Realistic proportions and anatomy, restrained, believable expressions. Warm earth palette: ochre, terracotta, sienna, amber, Pompeian red and dusty cream, against cool blue sky and violet-blue shadow; never neon, never oversaturated, never a teal-and-orange grade. One strong natural or motivated light source, with haze, dust, steam or smoke catching it; deep but readable shadows. Richly detailed, historically accurate Roman architecture, clothing and props of the 1st century AD.\n\nThis is one frame of a film shot that will be animated afterwards with slow camera moves, so compose it as a frame of a film, not a poster or an illustration: a 16:9 frame, a real lens and a real camera position, layered foreground, middle ground and background, the subject sharp and the background softly out of focus as with a real lens. Hands and faces clean and anatomically correct. Bodies at rest in the pose given, with no motion blur.\n\nAVOID. No text, letters, captions, labels, logos, watermarks, borders or split panels. No photograph, 3D render or cartoon. No exaggerated expressions. No modern objects. No medieval, fantasy or Hollywood-Greek costume. No extra or missing fingers, no duplicated people or props. No blood or gore.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "medias": [
+     {
+      "value": "61134610-4296-41d8-8852-d83d91466198",
+      "role": "image_references"
+     },
+     {
+      "value": "27a9da51-ea9f-4446-9807-001dc3d1f4e6",
+      "role": "image_references"
+     },
+     {
+      "value": "1813b80b-46e1-4539-9b8c-530c1ba78f6b",
+      "role": "image_references"
+     },
+     {
+      "value": "8b2e9be3-88fe-4a2d-8b35-5bad94b132ab",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 221,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "KEY FRAME K21 for an illustrated history documentary about laundry in ancient Rome, around AD 70. Shot 9.4, the question: the stain.\n\nEDIT. Change only his head, eyes and left arm; everything else in Image 1 stays exactly as it is.\n\nREFERENCE IMAGES. Image 1: the first pose of this shot: keep everything in it except what is described. Image 2: the character sheet of THE CITIZEN: keep his face, short dark hair and neat beard, lean build, brown wool tunic with a leather belt, and the off-white tunic with a large dark stain that hangs over his left forearm, exactly as shown. Keep every person, place and prop exactly as in its reference; only the camera, pose and light change as described.\n\nTHE PICTURE. He now looks down at the stained tunic over his left forearm, lifting it a little to look at the stain, visibly uncertain.\n\nFRAMING. Identical to Image 1.\n\nLIGHT. Identical to Image 1.\n\nSTYLE. Cinematic illustrated history: a semi-realistic digital painting with a painterly cinematic finish, between illustration and matte painting, neither a photograph nor a cartoon. Visible but controlled brushwork, soft painterly edges, rich tactile texture. Realistic proportions and anatomy, restrained, believable expressions. Warm earth palette: ochre, terracotta, sienna, amber, Pompeian red and dusty cream, against cool blue sky and violet-blue shadow; never neon, never oversaturated, never a teal-and-orange grade. One strong natural or motivated light source, with haze, dust, steam or smoke catching it; deep but readable shadows. Richly detailed, historically accurate Roman architecture, clothing and props of the 1st century AD.\n\nThis is one frame of a film shot that will be animated afterwards with slow camera moves, so compose it as a frame of a film, not a poster or an illustration: a 16:9 frame, a real lens and a real camera position, layered foreground, middle ground and background, the subject sharp and the background softly out of focus as with a real lens. Hands and faces clean and anatomically correct. Bodies at rest in the pose given, with no motion blur.\n\nAVOID. No text, letters, captions, labels, logos, watermarks, borders or split panels. No photograph, 3D render or cartoon. No exaggerated expressions. No modern objects. No medieval, fantasy or Hollywood-Greek costume. No extra or missing fingers, no duplicated people or props. No blood or gore.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "medias": [
+     {
+      "value": "1ca3f6a5-ec7f-4e05-a863-c0a3dbed1466",
+      "role": "image_references"
+     },
+     {
+      "value": "61134610-4296-41d8-8852-d83d91466198",
+      "role": "image_references"
+     }
+    ]
+   }
+  },
+  {
+   "index": 201,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "KEY FRAME K1 for an illustrated history documentary about laundry in ancient Rome, around AD 70. Shot 1.2a, the reveal (the frame just before the match cut).\n\nEDIT. Image 1 is the frame of the next shot. Repaint it as this shot, keeping its composition exactly, so that one cuts to the other: the garment stands exactly where the jar stands, at the same size.\n\nREFERENCE IMAGES. Image 1: the frame of the next shot, the fuller holding the jar: the composition to match. Image 2: the modern dry cleaner: the same shop, its racks of garments in clear plastic, the counter and its cool, neutral light. Keep every person, place and prop exactly as in its reference; only the camera, pose and light change as described.\n\nTHE PICTURE. In the modern dry cleaner of Image 2: a freshly pressed white shirt on a hanger, held up by a hand that grips the hanger's hook at the top. The hook and the collar are where the jar's mouth is in Image 1; the shirt's shoulders are where the jar's shoulders are, its body over the jar's body. Only the hand and wrist of the person holding it are in view. Behind it, soft, the racks of garments in clear plastic.\n\nFRAMING. Exactly the framing of Image 1.\n\nLIGHT. Cool neutral shop light, even and clean: the opposite of the warm Roman frames.\n\nSTYLE. The same painterly finish as the rest of the film, in a contemporary dry cleaner: cool neutral shop light, clean and orderly.\n\nThis is one frame of a film shot that will be animated afterwards with slow camera moves, so compose it as a frame of a film, not a poster or an illustration: a 16:9 frame, a real lens and a real camera position, layered foreground, middle ground and background, the subject sharp and the background softly out of focus as with a real lens. Hands and faces clean and anatomically correct. Bodies at rest in the pose given, with no motion blur.\n\nAVOID. No text, letters, captions, labels, logos, watermarks, borders or split panels. No photograph, 3D render or cartoon. No exaggerated expressions. No modern objects in the Roman scenes. No medieval, fantasy or Hollywood-Greek costume. No extra or missing fingers, no duplicated people or props. No blood or gore.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "quality": "high",
+    "medias": [
+     {
+      "value": "644f65b2-dd73-40ae-ba88-e302a84ad07b",
+      "role": "image_references"
+     },
+     {
+      "value": "3ababdce-c452-4351-ac58-81e8e0d5bb48",
+      "role": "image_references"
+     }
+    ]
+   }
+  }
+ ],
+ "more": []
+}
