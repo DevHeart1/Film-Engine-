@@ -44,7 +44,11 @@ The painted stills each priority shot is animated from, in code, to the standard
 
 The photo for 3.4 and the latrine plate for 5.3 cost nothing.
 
-## Depends on her open decisions
+## Made
 
-- **The fuller at the door (K18, K19, K22):** her storyboard has "a Roman citizen encounters a container of the unusual laundry solution". The door, and the fuller holding out the jar, are my addition, still to confirm. Without it, K19 becomes the jar standing on his doorstep: the same number of frames.
-- **The real photo at 3.4:** also one of my additions. Without it, K4 becomes two painted frames, the ruins and the reconstruction, for 2 more credits.
+5 December 2026, after her go-ahead (`DECISIONS.md`, Key frames): 22 frames and one retake, **46 credits** of the 60. The frames are in `../keys/` (index and job ids in `../keys/README.md`); each prompt, its references and its takes in `../prompts/keys/`, written by `../tools/keys.py`.
+
+- **Two batches.** Batch 1, the 17 frames built only from `refs/`. Batch 2, the frames made from a batch 1 frame: the second poses and K1, and the K18 retake (its out-of-focus visitor came out bearded, in grey: not the fuller).
+- **Changes from the list above.** K11 and K12 became one medium shot with two poses (reaching in, holding the coin up), not a close-up then a new set-up, so the action can be in-betweened; K21 is made from K20 for the same reason. K19 is the reverse shot as planned, and K18 is rebuilt to match its street and its fuller.
+- **The two open points** were left to Claude, who took the recommendations: the fuller at the citizen's door (K18, K19, K22), and the real photograph at 3.4 (`../refs/PHOTO_pompeii_fullonica_stephanus.jpg`, CC BY 3.0), with K4 painted from its viewpoint.
+- **Checked:** the pose pairs line up within 4 px at full size; K1 over K2 and K10 over K9 put the shapes in the same place; K4 over the photograph lines up at the basin's edge and corner; the coin's legend reads IMP CAESAR VESPASIANVS AVG, letter by letter.

@@ -24,10 +24,11 @@ In pre-production on the branch `roman-urine-laundry`.
 | Script locked (`design/script.md`), after a fact-check (`design/FACT_CHECK.md`) | Choose the voice and record the narration |
 | Storyboard: Obasi Peace's own (`design/storyboard.pdf`) | Obasi Peace reads and approves the revised screenplay and shot list |
 | Screenplay and shot list rewritten to follow it: 62 shots (`design/screenplay.txt`, `design/SEQUENCES.md`) | |
-| Look set: cinematic illustrated history (`design/look.md`), from her art direction and reference pictures | Key frames for the priority shots, built from `refs/`: 22 frames listed and priced in `design/KEYFRAMES.md`, waiting for her go-ahead |
+| Look set: cinematic illustrated history (`design/look.md`), from her art direction and reference pictures | Obasi Peace's verdict on the key frames (`keys/`) |
 | Reference images approved (`refs/`, prompts in `prompts/refs/`): six characters with their sheets, eleven places, four props | |
 | Proof shot, no video model: the treading room animated in code (`film/proof_treading_room.py`), 10 s, 0 credits; second version after her notes (a real camera's movement, the water redone where it is painted), approved by Obasi Peace on 5 December 2026 as the standard for every shot | |
-| Sound plan and pronunciations (`audio/README.md`) | Key frames, animation, edit, score, mix |
+| Key frames for the priority shots (`keys/`): 22 painted frames from `refs/`, with the pose pairs for in-betweening and the two match cuts, 46 of the 60 credits she allowed (5 December); the real photograph for 3.4 chosen, CC BY 3.0 | |
+| Sound plan and pronunciations (`audio/README.md`) | Animation (pose to pose, with in-betweens), edit, score, mix |
 | Titles, thumbnail ideas, chapters and description drafted (`publish/`) | Thumbnails, captions, master |
 
 What is still open is listed in `design/DECISIONS.md`.
@@ -65,11 +66,14 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 | `design/SEQUENCES.md` | Nine scenes, 62 shots in her numbering: the narration cue, time, picture and on-screen text, plus the threads and priority shots |
 | `design/KEYFRAMES.md` | The key frames for the priority shots: one per pose, with references, what code animates, and the price |
 | `design/look.md` | The look: her art direction, her reference pictures, prompt blocks, motion, reference sheets, honesty notes |
-| `refs/` | The 27 approved reference images (characters, character sheets, places, props), indexed with their job ids in `refs/README.md` |
+| `refs/` | The 27 approved reference images (characters, character sheets, places, props) and the photograph for 3.4 with its licence, indexed with their job ids in `refs/README.md` |
+| `keys/` | The 22 key frames, indexed with their job ids in `keys/README.md` |
 | `prompts/refs/` | The prompt behind every reference image, with its model, settings, job ids and verdicts; `round1.json` and `round2.json` are the requests as sent |
+| `prompts/keys/` | The prompt behind every key frame, with its references, job ids and verdicts; `batch1.json` and `batch2.json` are the requests as sent |
 | `audio/README.md` | Voice direction, pronunciation, music, effects, mix targets |
 | `publish/` | Titles and thumbnail pairs, chapters, description |
 | `tools/refs.py` | Writes the reference-design prompts and requests, one round at a time |
+| `tools/keys.py` | Writes the key-frame prompts and requests, one batch at a time |
 | `tools/plan.py` | Writes the screenplay and the shot list from one shot list, and checks the narration against the script |
 | `film/motion.py` | The motion library, frame by frame from a painted still: depth layers with the hidden background filled in, a camera with parallax, motion blur and depth of field, a lens finish, and effects (the painted water carried along its course, rings, white water and spray, cloth, light shafts, steam and smoke, dust, drips) |
 | `film/depth/` | Depth maps of the plates, made by `tools/depth.py` |
