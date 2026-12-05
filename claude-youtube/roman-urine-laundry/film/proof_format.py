@@ -571,8 +571,8 @@ def sfx():
     for k in np.arange(TYPE[0][1], TYPE[-1][2], 0.055):
         if any(t0 <= k < t1 for _, t0, t1 in TYPE):
             add(k, band(rng.standard_normal(int(0.012 * SR)), 2000, 6000), 0.03)
-    add(T_CARD, thud(), 0.28)
-    add(T_CARD, pop_(0.8), 0.2)
+    add(T_CARD, thud(), 0.14)          # under "the emperor": low, so it doesn't cover the word
+    add(T_CARD, pop_(0.8), 0.08)
     return out[:int(END * SR)]
 
 
@@ -587,13 +587,14 @@ def mix(path):
     meter = pyln.Meter(SR)
     voice *= 10 ** ((-16.0 - meter.integrated_loudness(voice)) / 20)
     m = voice + sfx()
-    m *= 10 ** ((-14.0 - meter.integrated_loudness(m)) / 20)
+    # measured as it is written, two identical channels (which read 3 dB louder than the one)
+    m *= 10 ** ((-14.0 - meter.integrated_loudness(np.stack([m, m], 1))) / 20)
     peak = np.abs(m).max()
     if peak > 10 ** (-1.5 / 20):                    # keep the peaks under -1 dBTP: a soft knee on the few that are over
         lim = 10 ** (-1.5 / 20)
         m = np.where(np.abs(m) > 0.7 * lim, np.sign(m) * (0.7 * lim + 0.3 * lim * np.tanh((np.abs(m) - 0.7 * lim) / (0.3 * lim))), m)
     sf.write(path, np.stack([m, m], 1), SR, subtype='PCM_24')
-    print(f'mix: {meter.integrated_loudness(m):.1f} LUFS, peak {20 * np.log10(np.abs(m).max()):.1f} dBFS')
+    print(f'mix: {meter.integrated_loudness(np.stack([m, m], 1)):.1f} LUFS, peak {20 * np.log10(np.abs(m).max()):.1f} dBFS')
 
 
 if __name__ == '__main__':
