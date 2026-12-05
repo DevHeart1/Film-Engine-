@@ -23,10 +23,10 @@ In pre-production on the branch `roman-urine-laundry`.
 | --- | --- |
 | Script locked (`design/script.md`), after a fact-check (`design/FACT_CHECK.md`) | Choose the voice and record the narration |
 | Storyboard: Obasi Peace's own (`design/storyboard.pdf`) | Obasi Peace reads and approves the revised screenplay and shot list |
-| Screenplay and shot list rewritten to follow it: 62 shots (`design/screenplay.txt`, `design/SEQUENCES.md`) | Obasi Peace's verdict on the proof shot |
+| Screenplay and shot list rewritten to follow it: 62 shots (`design/screenplay.txt`, `design/SEQUENCES.md`) | |
 | Look set: cinematic illustrated history (`design/look.md`), from her art direction and reference pictures | Key frames for the priority shots, built from `refs/` |
 | Reference images approved (`refs/`, prompts in `prompts/refs/`): six characters with their sheets, eleven places, four props | |
-| Proof shot, no video model: the treading room animated in code (`film/proof_treading_room.py`), 10 s, 0 credits; second version after her notes (a real camera's movement, the water redone where it is painted) | |
+| Proof shot, no video model: the treading room animated in code (`film/proof_treading_room.py`), 10 s, 0 credits; second version after her notes (a real camera's movement, the water redone where it is painted), approved by Obasi Peace on 5 December 2026 as the standard for every shot | |
 | Sound plan and pronunciations (`audio/README.md`) | Key frames, animation, edit, score, mix |
 | Titles, thumbnail ideas, chapters and description drafted (`publish/`) | Thumbnails, captions, master |
 
