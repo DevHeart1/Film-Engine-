@@ -73,6 +73,7 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 | `prompts/refs/` | The prompt behind every reference image, with its model, settings, job ids and verdicts; `round1.json` and `round2.json` are the requests as sent |
 | `prompts/keys/` | The prompt behind every key frame, with its references, job ids and verdicts; `batch1.json` and `batch2.json` are the requests as sent |
 | `audio/README.md` | Voice direction, pronunciation, music, effects, mix targets |
+| `audio/narration_elevenlabs.md` | The locked script marked up for ElevenLabs (v3/v4): tags, pauses, IPA, how to generate it scene by scene |
 | `publish/` | Titles and thumbnail pairs, chapters, description |
 | `tools/refs.py` | Writes the reference-design prompts and requests, one round at a time |
 | `tools/keys.py` | Writes the key-frame prompts and requests, one batch at a time |
