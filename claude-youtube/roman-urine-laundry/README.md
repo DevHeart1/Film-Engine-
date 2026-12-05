@@ -31,6 +31,7 @@ In pre-production on the branch `roman-urine-laundry`.
 | Sound plan and pronunciations (`audio/README.md`) | Her yes on the hardest movements, generated and reused (`design/MOVEMENTS.md`): proposed, 100 credits at most |
 | In-betweens in code (`film/tween.py`), tested on the pose pairs | Animation (pose to pose, with in-betweens), edit, score, mix |
 | 360° shot of her panorama of the fullonica, no video model, 0 credits (`film/pano_360.py`, 42 s) | Her verdict on the 360° shot |
+| A new format proposed from her direction (5 December): paper-cut people in the painted places, her 360° room, and visual-novel screens for the characters (`design/FORMAT.md`), with a 25 s test of Scene 5 on her take, 0 credits (`film/proof_format.py`) | Her verdict on the format and the answers to its questions (`design/FORMAT.md`) |
 | Titles, thumbnail ideas, chapters and description drafted (`publish/`) | Thumbnails, captions, master |
 
 What is still open is listed in `design/DECISIONS.md`.
@@ -67,6 +68,7 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 | `design/FACT_CHECK.md` | Every change with its reason, claims checked, claims to avoid, bonus facts, sources |
 | `design/SEQUENCES.md` | Nine scenes, 62 shots in her numbering: the narration cue, time, picture and on-screen text, plus the threads and priority shots |
 | `design/KEYFRAMES.md` | The key frames for the priority shots: one per pose, with references, what code animates, and the price |
+| `design/FORMAT.md` | The proposed format (paper theatre, 360 rooms, visual novel): her direction, the treatment scene by scene, critiques, paper cut-out references and the Scene 5 test |
 | `design/MOVEMENTS.md` | The hardest movements, to be generated as short clips from the key frames and reused: the shortlist and the price |
 | `design/look.md` | The look: her art direction, her reference pictures, prompt blocks, motion, reference sheets, honesty notes |
 | `refs/` | The 27 approved reference images (characters, character sheets, places, props) and the photograph for 3.4 with its licence, indexed with their job ids in `refs/README.md` |
@@ -83,6 +85,8 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 | `film/tween.py` | In-betweens between two key poses by optical flow |
 | `film/depth/` | Depth maps of the plates, made by `tools/depth.py` |
 | `film/pano_360.py` | The 360° shot: a camera turning a full circle in her panorama of the fullonica, with the water, light, smoke and cloth moving; renders `out/pano_fullonica_360.mp4` |
+| `film/paper.py` | Paper theatre: characters cut out of their casting images, paper cards with a scissor-cut border, cast shadows, jointed puppets with brass pins, and the visual-novel pieces in papyrus and red paper |
+| `film/proof_format.py` | The format test, Scene 5 on her take: renders `out/proof_format_scene5.mp4` |
 | `film/proof_treading_room.py` | The proof shot: renders `out/proof_treading_room.mp4` (`out/` is not kept in git) |
 | `tools/upscale.py` | Upscales a still 4x with Real-ESRGAN, run here on the CPU (no credits) |
 | `tools/depth.py` | Makes a depth map (1540x868) with Depth Anything V2 Small, run in the Higgsfield sandbox |

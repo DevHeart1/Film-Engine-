@@ -25,6 +25,7 @@ Settled with the author. Started 2026-12-03.
 
 | Question | Options on the table |
 | --- | --- |
+| Format | Her new direction (5 December 2026): people as paper cut-outs, her 360° room, characters shown as in a visual novel. Proposed in `FORMAT.md`: the places painted, the people paper, three modes (paper theatre, 360 room, visual novel) under one set of rules, scene by scene, with critiques and a test of Scene 5 on her take (`film/proof_format.py`, 0 credits). If she takes it, it replaces the Look and the Animation method above, and the generated movements in `MOVEMENTS.md` are no longer needed. |
 | Voice | The author's own recording, or a generated voice. Either way it becomes the clock. |
 | On-screen text | Her storyboard has only *Pecunia non olet* and the urinal names. The alternative is to add a few small labels: Vespasian's name and dates, Titus, Pompeii, the Martial quote. |
 | End screen | Proposed: hold her closing frame (9.5) for 20 s under the end-screen elements, so nothing new happens after the last line. |

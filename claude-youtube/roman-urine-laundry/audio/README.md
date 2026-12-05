@@ -30,6 +30,8 @@ Not chosen yet: the author's own recording, or a generated voice.
 
 Closer to her direction: WA0009, for its excitement, disbelief, conversational lifts and longer beats after the reveals. WA0008 is the warmer, deeper voice. Her ear decides.
 
+**Her Scene 5 take** (5 December, `AUD-20261205-WA0071`, kept out of git in `out/cache/`): Scene 5 word for word, 24.5 s, 61 words, so about 149 words a minute, and −20.2 LUFS as it came. Its pitch (median about 133 Hz) is between the two samples, so the measurement does not say which voice it is. The format test (`../film/proof_format.py`) is timed to it.
+
 - **Pace:** about 140 words a minute in the plan; both samples run at 165 to 172, which would bring the narration to about 5:35–5:50 instead of 6:53. Whatever the pace, the take is the clock.
 - **Pauses:** about half a second after every punchline ("Yes. Somebody's pee.", "Business as usual.").
 - **Scene 7:** drop to a quieter, conspiratorial tone for the quote.
