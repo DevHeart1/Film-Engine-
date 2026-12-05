@@ -37,3 +37,11 @@ These copies are JPEGs at quality 95, at the original size (2K), to keep the rep
 | `PROP_denarius.jpg` | Denarius of Vespasian | 2 | `gpt_image_2_6` | `e22da53a-956f-4af9-adc7-579773b091a7` | [`PROP_denarius.md`](../prompts/refs/PROP_denarius.md) |
 | `PROP_revenue_box.jpg` | Revenue box | 2 | `gpt_image_2_6` | `48f9dbc3-d3de-4460-98da-a7f03855470b` | [`PROP_revenue_box.md`](../prompts/refs/PROP_revenue_box.md) |
 | `PROP_toga.jpg` | The customer's toga | 2 | `gpt_image_2_6` | `86e0af46-cdca-437b-aa4c-e9edd4f8c77b` | [`PROP_toga.md`](../prompts/refs/PROP_toga.md) |
+
+## The photograph (3.4)
+
+| File | What | Source | Licence |
+| --- | --- | --- | --- |
+| `PHOTO_pompeii_fullonica_stephanus.jpg` | The basins and treading stalls of a Pompeii fullonica, filed on Commons under the fullonica of Stephanus (I.6.7) and matching other photos of its stalls there; photographed 18 July 2011, 3072x2048, unaltered | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:80045_Pompeii,_Metropolitan_City_of_Naples,_Italy_-_panoramio_(13).jpg), by L-BBE (originally on Panoramio) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0): credit "Photo: L-BBE, CC BY 3.0, via Wikimedia Commons" in the video's description |
+
+The only real photograph in the film. Chosen by Claude on 5 December 2026, with the author's leave to decide ("you can proceed to how you want to do it"), from about forty photos of the site on Commons: it shows a treading stall with its round tub, the low stall walls and the basins in front, and its licence asks only for credit (most of the others are CC BY-SA, whose share-alike terms would follow the photo into the painted reconstruction K4, which copies its viewpoint). Higgsfield media id, for references: `fa7d53d2-d165-4794-baa3-9866864f161b`.
