@@ -30,6 +30,7 @@ In pre-production on the branch `roman-urine-laundry`.
 | Key frames for the priority shots (`keys/`): 22 painted frames from `refs/`, with the pose pairs for in-betweening and the two match cuts, 46 of the 60 credits she allowed (5 December); the real photograph for 3.4 chosen, CC BY 3.0 | |
 | Sound plan and pronunciations (`audio/README.md`) | Her yes on the hardest movements, generated and reused (`design/MOVEMENTS.md`): proposed, 100 credits at most |
 | In-betweens in code (`film/tween.py`), tested on the pose pairs | Animation (pose to pose, with in-betweens), edit, score, mix |
+| 360° shot of her panorama of the fullonica, no video model, 0 credits (`film/pano_360.py`, 42 s) | Her verdict on the 360° shot |
 | Titles, thumbnail ideas, chapters and description drafted (`publish/`) | Thumbnails, captions, master |
 
 What is still open is listed in `design/DECISIONS.md`.
@@ -81,7 +82,9 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 | `film/motion.py` | The motion library, frame by frame from a painted still: depth layers with the hidden background filled in, a camera with parallax, motion blur and depth of field, a lens finish, and effects (the painted water carried along its course, rings, white water and spray, cloth, light shafts, steam and smoke, dust, drips) |
 | `film/tween.py` | In-betweens between two key poses by optical flow |
 | `film/depth/` | Depth maps of the plates, made by `tools/depth.py` |
+| `film/pano_360.py` | The 360° shot: a camera turning a full circle in her panorama of the fullonica, with the water, light, smoke and cloth moving; renders `out/pano_fullonica_360.mp4` |
 | `film/proof_treading_room.py` | The proof shot: renders `out/proof_treading_room.mp4` (`out/` is not kept in git) |
+| `tools/upscale.py` | Upscales a still 4x with Real-ESRGAN, run here on the CPU (no credits) |
 | `tools/depth.py` | Makes a depth map (1540x868) with Depth Anything V2 Small, run in the Higgsfield sandbox |
 | `thumbs/` | Empty until the thumbnails are made |
 

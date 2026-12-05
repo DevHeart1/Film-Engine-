@@ -45,3 +45,11 @@ These copies are JPEGs at quality 95, at the original size (2K), to keep the rep
 | `PHOTO_pompeii_fullonica_stephanus.jpg` | The basins and treading stalls of a Pompeii fullonica, filed on Commons under the fullonica of Stephanus (I.6.7) and matching other photos of its stalls there; photographed 18 July 2011, 3072x2048, unaltered | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:80045_Pompeii,_Metropolitan_City_of_Naples,_Italy_-_panoramio_(13).jpg), by L-BBE (originally on Panoramio) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0): credit "Photo: L-BBE, CC BY 3.0, via Wikimedia Commons" in the video's description |
 
 The only real photograph in the film. Chosen by Claude on 5 December 2026, with the author's leave to decide ("you can proceed to how you want to do it"), from about forty photos of the site on Commons: it shows a treading stall with its round tub, the low stall walls and the basins in front, and its licence asks only for credit (most of the others are CC BY-SA, whose share-alike terms would follow the photo into the painted reconstruction K4, which copies its viewpoint). Higgsfield media id, for references: `fa7d53d2-d165-4794-baa3-9866864f161b`.
+
+## Her panorama of the fullonica
+
+| File | What | Source |
+| --- | --- | --- |
+| `ENV_fullonica_360.png` | The fullonica all the way round, 2172x724, equirectangular: 360 degrees across and 120 down (60 above and below eye level). The street door, the amphorae and the brazier under its wicker frame, the treading stalls, the drying cloths, the roof opening, the cascade and its basins, the fuller's earth, the shelves and the far door | Obasi Peace's, sent on 5 December 2026 |
+
+Filmed by `../film/pano_360.py`: a camera turning a full circle in the room, upscaled 4x first by `../tools/upscale.py`.
