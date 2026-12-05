@@ -122,7 +122,8 @@ if __name__ == '__main__':
     import multiprocessing as mp
     n = int(DURATION * FPS)
     enc = encoder(f'{OUT}/proof_treading_room.mp4')
-    with mp.get_context('fork').Pool(4, initializer=_init) as pool:
+    # spawn, not fork: OpenCV's thread pool, already running here, hangs in forked children
+    with mp.get_context('spawn').Pool(4, initializer=_init) as pool:
         for i, b in enumerate(pool.imap(frame_bytes, range(n), chunksize=2)):
             enc.stdin.write(b)
             if i % 24 == 0:
