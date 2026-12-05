@@ -21,7 +21,7 @@ from PIL import Image
 
 src, out = sys.argv[1], sys.argv[2]
 im = Image.open(src).convert('RGB')
-H, W = 588, 1036  # multiples of 14 (the model's patch size), close to 16:9
+H, W = 868, 1540  # multiples of 14 (the model's patch size), close to 16:9; sharp enough for clean layer edges
 x = np.asarray(im.resize((W, H), Image.BICUBIC), dtype=np.float32) / 255.0
 x = (x - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]
 x = x.transpose(2, 0, 1)[None].astype(np.float32)
