@@ -28,7 +28,8 @@ In pre-production on the branch `roman-urine-laundry`.
 | Reference images approved (`refs/`, prompts in `prompts/refs/`): six characters with their sheets, eleven places, four props | |
 | Proof shot, no video model: the treading room animated in code (`film/proof_treading_room.py`), 10 s, 0 credits; second version after her notes (a real camera's movement, the water redone where it is painted), approved by Obasi Peace on 5 December 2026 as the standard for every shot | |
 | Key frames for the priority shots (`keys/`): 22 painted frames from `refs/`, with the pose pairs for in-betweening and the two match cuts, 46 of the 60 credits she allowed (5 December); the real photograph for 3.4 chosen, CC BY 3.0 | |
-| Sound plan and pronunciations (`audio/README.md`) | Animation (pose to pose, with in-betweens), edit, score, mix |
+| Sound plan and pronunciations (`audio/README.md`) | Her yes on the hardest movements, generated and reused (`design/MOVEMENTS.md`): proposed, 100 credits at most |
+| In-betweens in code (`film/tween.py`), tested on the pose pairs | Animation (pose to pose, with in-betweens), edit, score, mix |
 | Titles, thumbnail ideas, chapters and description drafted (`publish/`) | Thumbnails, captions, master |
 
 What is still open is listed in `design/DECISIONS.md`.
@@ -65,6 +66,7 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 | `design/FACT_CHECK.md` | Every change with its reason, claims checked, claims to avoid, bonus facts, sources |
 | `design/SEQUENCES.md` | Nine scenes, 62 shots in her numbering: the narration cue, time, picture and on-screen text, plus the threads and priority shots |
 | `design/KEYFRAMES.md` | The key frames for the priority shots: one per pose, with references, what code animates, and the price |
+| `design/MOVEMENTS.md` | The hardest movements, to be generated as short clips from the key frames and reused: the shortlist and the price |
 | `design/look.md` | The look: her art direction, her reference pictures, prompt blocks, motion, reference sheets, honesty notes |
 | `refs/` | The 27 approved reference images (characters, character sheets, places, props) and the photograph for 3.4 with its licence, indexed with their job ids in `refs/README.md` |
 | `keys/` | The 22 key frames, indexed with their job ids in `keys/README.md` |
@@ -76,6 +78,7 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 | `tools/keys.py` | Writes the key-frame prompts and requests, one batch at a time |
 | `tools/plan.py` | Writes the screenplay and the shot list from one shot list, and checks the narration against the script |
 | `film/motion.py` | The motion library, frame by frame from a painted still: depth layers with the hidden background filled in, a camera with parallax, motion blur and depth of field, a lens finish, and effects (the painted water carried along its course, rings, white water and spray, cloth, light shafts, steam and smoke, dust, drips) |
+| `film/tween.py` | In-betweens between two key poses by optical flow |
 | `film/depth/` | Depth maps of the plates, made by `tools/depth.py` |
 | `film/proof_treading_room.py` | The proof shot: renders `out/proof_treading_room.mp4` (`out/` is not kept in git) |
 | `tools/depth.py` | Makes a depth map (1540x868) with Depth Anything V2 Small, run in the Higgsfield sandbox |
