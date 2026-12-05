@@ -24,7 +24,7 @@ In pre-production on the branch `roman-urine-laundry`.
 | Script locked (`design/script.md`), after a fact-check (`design/FACT_CHECK.md`) | Choose the voice and record the narration |
 | Storyboard: Obasi Peace's own (`design/storyboard.pdf`) | Obasi Peace reads and approves the revised screenplay and shot list |
 | Screenplay and shot list rewritten to follow it: 62 shots (`design/screenplay.txt`, `design/SEQUENCES.md`) | |
-| Look set: cinematic illustrated history (`design/look.md`), from her art direction and reference pictures | Key frames for the priority shots, built from `refs/` |
+| Look set: cinematic illustrated history (`design/look.md`), from her art direction and reference pictures | Key frames for the priority shots, built from `refs/`: 22 frames listed and priced in `design/KEYFRAMES.md`, waiting for her go-ahead |
 | Reference images approved (`refs/`, prompts in `prompts/refs/`): six characters with their sheets, eleven places, four props | |
 | Proof shot, no video model: the treading room animated in code (`film/proof_treading_room.py`), 10 s, 0 credits; second version after her notes (a real camera's movement, the water redone where it is painted), approved by Obasi Peace on 5 December 2026 as the standard for every shot | |
 | Sound plan and pronunciations (`audio/README.md`) | Key frames, animation, edit, score, mix |
@@ -63,6 +63,7 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 | `design/screenplay.txt` | The screenplay: sluglines, action, sound cues and the narrator's lines, word for word from the script |
 | `design/FACT_CHECK.md` | Every change with its reason, claims checked, claims to avoid, bonus facts, sources |
 | `design/SEQUENCES.md` | Nine scenes, 62 shots in her numbering: the narration cue, time, picture and on-screen text, plus the threads and priority shots |
+| `design/KEYFRAMES.md` | The key frames for the priority shots: one per pose, with references, what code animates, and the price |
 | `design/look.md` | The look: her art direction, her reference pictures, prompt blocks, motion, reference sheets, honesty notes |
 | `refs/` | The 27 approved reference images (characters, character sheets, places, props), indexed with their job ids in `refs/README.md` |
 | `prompts/refs/` | The prompt behind every reference image, with its model, settings, job ids and verdicts; `round1.json` and `round2.json` are the requests as sent |
