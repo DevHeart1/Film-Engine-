@@ -32,6 +32,7 @@ In pre-production on the branch `roman-urine-laundry`.
 | In-betweens in code (`film/tween.py`), tested on the pose pairs | Animation (pose to pose, with in-betweens), edit, score, mix |
 | 360° shot of her panorama of the fullonica, no video model, 0 credits (`film/pano_360.py`, 42 s) | Her verdict on the 360° shot |
 | A new format proposed from her direction (5 December): paper-cut people in the painted places, her 360° room, and visual-novel screens for the characters (`design/FORMAT.md`), with a 25 s test of Scene 5 on her take, 0 credits (`film/proof_format.py`) | Her verdict on the format and the answers to its questions (`design/FORMAT.md`) |
+| An animation pipeline of open-source programs (6 December, her request): a custom MCP server, command line and JavaScript client driving Synfig (skeleton rigs), OpenToonz (expressions timed on an xsheet, vectorized drawings) and Blender (toy-theatre stages, Grease Pencil ink, Cycles) (`anim/`), with the first 10 s of Scene 5 made through it on her take, 0 credits (`film/pipeline_scene5.py`) | Her verdict on the pipeline test |
 | Titles, thumbnail ideas, chapters and description drafted (`publish/`) | Thumbnails, captions, master |
 
 What is still open is listed in `design/DECISIONS.md`.
@@ -87,6 +88,10 @@ Nothing is rendered yet. The video will be built into `out/`, which is kept out 
 | `film/pano_360.py` | The 360° shot: a camera turning a full circle in her panorama of the fullonica, with the water, light, smoke and cloth moving; renders `out/pano_fullonica_360.mp4` |
 | `film/paper.py` | Paper theatre: characters cut out of their casting images, paper cards with a scissor-cut border, cast shadows, jointed puppets with brass pins, and the visual-novel pieces in papyrus and red paper |
 | `film/proof_format.py` | The format test, Scene 5 on her take: renders `out/proof_format_scene5.mp4` |
+| `film/rig_fuller.py` | The fuller cut into seamless paper parts on a Synfig skeleton (hips, torso, head, arm, jar, two legs), with his walk and sniff |
+| `film/faces_fuller.py` | His five expressions (smile, blink, sniff, grimace, shrug), drawn over his painted head by warps, painted lids and inked creases, for OpenToonz to time |
+| `film/pipeline_scene5.py` | The pipeline test, the first 10 s of Scene 5 on her take: the street as a toy theatre, the latrine close-up, the route on a papyrus map; renders `out/pipeline_scene5.mp4` |
+| `anim/` | The animation MCP server and its tools (Synfig, OpenToonz, Blender), the command line, the Node client and the install steps (`anim/README.md`); registered for Claude Code in the repository's `.mcp.json` as `anim-studio` |
 | `film/proof_treading_room.py` | The proof shot: renders `out/proof_treading_room.mp4` (`out/` is not kept in git) |
 | `tools/upscale.py` | Upscales a still 4x with Real-ESRGAN, run here on the CPU (no credits) |
 | `tools/depth.py` | Makes a depth map (1540x868) with Depth Anything V2 Small, run in the Higgsfield sandbox |
