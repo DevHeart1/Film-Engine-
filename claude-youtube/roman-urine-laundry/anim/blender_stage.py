@@ -14,7 +14,7 @@ The plan (all times in seconds, lengths in metres, y is depth: the camera looks 
                   "anchor": "bottom"|"center", "rot": [deg x, deg y, deg z], "emit": 0.0..1.0, "shadow": true,
                   "keys": [ {"t": 0, "loc": [..], "rot": [..], "scale": s} ], "interp": "BEZIER"|"CONSTANT",
                   "pop": {"t": 1.2, "dur": 0.35, "from": -88}, "hide_before": t, "hide_after": t } ],
-    "ink": [ { "name": "route", "color": [r, g, b], "radius": 0.01, "jitter": 0.004, "on": 2,
+    "ink": [ { "name": "route", "color": [r, g, b] (sRGB), "radius": 0.01, "jitter": 0.004, "on": 2,
                "strokes": [ {"points": [[x, y, z], ...], "t0": 7.2, "t1": 8.4, "radius": 0.012} ] } ] }
 
 Planes stand upright facing the camera (in the x-z plane), their pivot at the bottom centre (anchor "bottom") so a
@@ -247,10 +247,15 @@ def pop(spec, ob, pp, rest_rot):
 
 
 # ---------------------------------------------------------------- ink (Grease Pencil)
+def srgb_to_linear(c):
+    return [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+
+
 def ink_material(name, color):
+    """Ink colours are given as they should look (sRGB); Grease Pencil materials store linear colour."""
     m = bpy.data.materials.new(name)
     bpy.data.materials.create_gpencil_data(m)
-    m.grease_pencil.color = (*color, 1.0)
+    m.grease_pencil.color = (*srgb_to_linear(color), 1.0)
     m.grease_pencil.show_fill = False
     return m
 

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "anim-studio": {
+      "command": "sh",
+      "args": ["claude-youtube/roman-urine-laundry/anim/serve.sh"]
+    }
+  }
+}
