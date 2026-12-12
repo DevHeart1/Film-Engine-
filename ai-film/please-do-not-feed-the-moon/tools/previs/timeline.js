@@ -45,10 +45,14 @@ export const WAVES = [
   const k = (2 * Math.PI) / w.L;
   return { dx: w.dir[0] / n, dz: w.dir[1] / n, k, A: w.A, om: Math.sqrt(g * k), ph: w.ph };
 });
+// shots 10-12: the pull raises a hill of water under the boat; after the cut it collapses, overshoots, settles
+export const MOUND_R = 7.5;
+export function moundH(t) { return kf(t, [[34.3, 0], [39.6, 2.3], [43.9, 2.8], [44.5, 1.7], [45.6, -0.35], [46.6, 0.18], [48.0, 0]]); }
 export function waveH(x, z, t, swell) {
   let h = 0;
   for (const w of WAVES) h += w.A * Math.sin((w.dx * x + w.dz * z) * w.k - w.om * t + w.ph);
-  return h * swell;
+  const m = moundH(t);
+  return h * swell + (m !== 0 ? m * Math.exp(-(x * x + z * z) / (MOUND_R * MOUND_R)) : 0);
 }
 export function waveGrad(x, z, t, swell) {
   let gx = 0, gz = 0;
@@ -56,7 +60,8 @@ export function waveGrad(x, z, t, swell) {
     const c = w.A * w.k * Math.cos((w.dx * x + w.dz * z) * w.k - w.om * t + w.ph);
     gx += c * w.dx; gz += c * w.dz;
   }
-  return [gx * swell, gz * swell];
+  const m = moundH(t), e = m * Math.exp(-(x * x + z * z) / (MOUND_R * MOUND_R)) * -2 / (MOUND_R * MOUND_R);
+  return [gx * swell + e * x, gz * swell + e * z];
 }
 
 // Everything that is not a camera.
@@ -124,8 +129,8 @@ export const POSES = [
   [0.0, 'REEL'], [4.4, 'REEL_STOP'], [5.0, 'PACK'], [5.7, 'HESITATE'], [5.95, 'CAST_BACK'], [6.15, 'CAST_FWD'], [6.7, 'HOLD'],
   [10.3, 'EXCITE'], [11.6, 'FIGHT'], [17.6, 'FIGHT_LOCK'], [18.5, 'TUG'], [19.2, 'FIGHT_LOCK'],
   [20.0, 'HOLD_TAUT'], [25.5, 'LOOKUP_ROD'], [33.6, 'LOOKUP_ROD'], [34.8, 'YANKED'], [39.6, 'YANKED'], [40.6, 'BRACE'],
-  [42.0, 'BRACE_KNIFE'], [43.6, 'CUT'], [44.15, 'FALLEN'], [49.4, 'FALLEN'], [51.0, 'SIT_UP'], [52.2, 'CHECK_LINE'],
-  [56.6, 'CHECK_LINE'], [57.6, 'LOOKUP'], [63.1, 'LOOKUP'], [63.4, 'FLINCH'], [65.6, 'CHECK_LINE'], [67.2, 'LOOK_TACKLE'],
+  [42.0, 'BRACE_KNIFE'], [43.6, 'CUT'], [44.4, 'FALLEN'], [49.4, 'FALLEN'], [51.0, 'SIT_UP'], [52.2, 'CHECK_LINE'],
+  [56.6, 'CHECK_LINE'], [57.6, 'LOOKUP'], [63.1, 'LOOKUP'], [63.4, 'FLINCH'], [65.3, 'CHECK_LINE'], [66.1, 'LOOK_TACKLE'],
   [68.0, 'LOOKUP'], [69.0, 'REACH_OAR'], [70.0, 'HOLD_OAR'], [74.6, 'HOLD_OAR'], [75.6, 'CLING'],
 ];
 export function poseAt(t) {
@@ -134,7 +139,7 @@ export function poseAt(t) {
   const [t0, a] = POSES[i];
   const next = POSES[Math.min(i + 1, POSES.length - 1)];
   // blend into the next pose over its last 0.35 s (fast moves over 0.15 s)
-  const dur = next[1] === 'CAST_FWD' || next[1] === 'CUT' || next[1] === 'FALLEN' || next[1] === 'FLINCH' ? 0.15 : 0.45;
+  const dur = next[1] === 'CAST_FWD' || next[1] === 'CUT' || next[1] === 'FLINCH' ? 0.15 : 0.45;
   // never start blending away before this pose has been reached (HESITATE lasts only 0.25 s)
   const d = Math.min(dur, next[0] - t0);
   const k = next[0] > t0 ? smooth((t - (next[0] - d)) / d) : 0;

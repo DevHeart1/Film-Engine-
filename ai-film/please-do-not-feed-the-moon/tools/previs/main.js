@@ -7,7 +7,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { SKY_VERT, SKY_FRAG, SEA_VERT, SEA_FRAG, FINISH_FRAG } from './glsl.js';
 import { COL, BOAT } from './spec.js';
-import { MOON_DIR, F, LINE_DIR, WAVES, waveH, worldState, poseAt, ramp, smooth, clamp01, lerp } from './timeline.js';
+import { MOON_DIR, F, LINE_DIR, WAVES, waveH, moundH, MOUND_R, worldState, poseAt, ramp, smooth, clamp01, lerp } from './timeline.js';
 import * as W from './world.js';
 import { CUTS, cutAt } from './shots.js';
 import * as STUB from './stubs.js';
@@ -60,7 +60,7 @@ async function init() {
     uW: { value: WAVES.map((w) => new THREE.Vector4(w.dx, w.dz, w.k, w.A)) },
     uWp: { value: WAVES.map((w) => new THREE.Vector4(w.om, w.ph, 0, 0)) },
     uSwell: { value: 1 }, uRipple: { value: 1 }, uTime2: { value: 0 }, uReflYaw: { value: 0 },
-    uPatchPos: { value: V() }, uPatch: { value: new THREE.Vector4() }, uUnder: { value: 0 },
+    uPatchPos: { value: V() }, uPatch: { value: new THREE.Vector4() }, uMound: { value: new THREE.Vector2(0, 7.5) }, uUnder: { value: 0 },
     uReflTex: { value: null }, uReflMat: { value: new THREE.Matrix4() }, uReflAmt: { value: 0.9 }, uSpark: { value: 1 },
     uSplash: { value: new THREE.Vector4(0, 0, 0, 1) }, uSplashAmt: { value: 0 },
   });
@@ -116,8 +116,9 @@ async function init() {
   // the colossal iron must read against a night sky: lift its albedo a little
   giantHook.traverse((c) => { if (c.isMesh) { c.material = c.material.clone(); c.material.color.multiplyScalar(3.2); } });
 
+  // layer 1 is what the sea mirrors; the small float's reflection smeared into a green column in the macro, so it is left out
   for (const o of [boatRoot, smallFloat, smallHook, giantFloat, giantHook, obj(bigUpper), obj(bigLower)]) o.traverse((c) => {
-    c.layers.enable(1);
+    if (o !== smallFloat && o !== smallHook) c.layers.enable(1);
     if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; }
   });
 
@@ -233,6 +234,7 @@ function renderFrame(t) {
   U.uCloudAmt.value = st.cloudAmt; U.uCloudPull.value = st.cloudPull; U.uTime.value = t;
   seaU.uSwell.value = st.swell; seaU.uRipple.value = st.ripple; seaU.uTime2.value = t;
   seaU.uSpark.value = clamp01(0.08 + st.ripple);
+  seaU.uMound.value.set(moundH(t), MOUND_R);
   seaU.uPatchPos.value.copy(st.patch.pos); seaU.uPatch.value.set(st.patch.along, st.patch.across, st.patch.ang, st.patch.amt);
   const ch = W.churn(t); seaU.uSplash.value.set(ch[0], 0, ch[1], ch[2]); seaU.uSplashAmt.value = ch[3];
 

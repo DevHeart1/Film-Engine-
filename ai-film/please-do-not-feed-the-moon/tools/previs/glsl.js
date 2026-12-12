@@ -197,7 +197,8 @@ uniform vec4 uWp[4];  // omega, phase
 uniform float uSwell;
 uniform float uTime2;
 varying vec3 vWorld;
-float waveH(vec2 p){ float h=0.; for(int i=0;i<4;i++){ h += uW[i].w*sin(dot(uW[i].xy,p)*uW[i].z - uWp[i].x*uTime2 + uWp[i].y);} return h*uSwell; }
+uniform vec2 uMound;   // height, radius: the hill of water under the boat (shots 10-12)
+float waveH(vec2 p){ float h=0.; for(int i=0;i<4;i++){ h += uW[i].w*sin(dot(uW[i].xy,p)*uW[i].z - uWp[i].x*uTime2 + uWp[i].y);} return h*uSwell + uMound.x*exp(-dot(p,p)/(uMound.y*uMound.y)); }
 void main(){
   vec4 wp = modelMatrix * vec4(position, 1.0);
   wp.y = waveH(wp.xz);
@@ -223,7 +224,8 @@ uniform vec4 uSplash;       // xyz, radius: churned water
 uniform float uSplashAmt;
 varying vec3 vWorld;
 ` + COMMON + `
-vec2 waveG(vec2 p){ vec2 g=vec2(0.); for(int i=0;i<4;i++){ float ph = dot(uW[i].xy,p)*uW[i].z - uWp[i].x*uTime2 + uWp[i].y; g += uW[i].w*uW[i].z*cos(ph)*uW[i].xy; } return g*uSwell; }
+uniform vec2 uMound;
+vec2 waveG(vec2 p){ vec2 g=vec2(0.); for(int i=0;i<4;i++){ float ph = dot(uW[i].xy,p)*uW[i].z - uWp[i].x*uTime2 + uWp[i].y; g += uW[i].w*uW[i].z*cos(ph)*uW[i].xy; } return g*uSwell + uMound.x*exp(-dot(p,p)/(uMound.y*uMound.y))*(-2.0/(uMound.y*uMound.y))*p; }
 vec2 noiseG(vec2 p){ float e=0.07; return vec2(vnoise(p+vec2(e,0.))-vnoise(p-vec2(e,0.)), vnoise(p+vec2(0.,e))-vnoise(p-vec2(0.,e)))/(2.*e); }
 vec3 rotY(vec3 v, float a){ float c=cos(a), s=sin(a); return vec3(c*v.x + s*v.z, v.y, -s*v.x + c*v.z); }
 void main(){

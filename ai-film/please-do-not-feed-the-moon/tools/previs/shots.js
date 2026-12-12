@@ -1,7 +1,7 @@
 // The cut: every shot of the author's timed shot map, with its camera as a function of film time.
 // Lenses are Zeiss Master Primes on a Super 35 16:9 gate (24.9 x 14.0 mm): vertical FOV = 2 atan(7 / f).
 import * as THREE from 'three';
-import { MOON_DIR, F, H, LINE_DIR, waveH, kf, ramp, smooth, lerp } from './timeline.js';
+import { MOON_DIR, F, H, LINE_DIR, waveH, moundH, MOUND_R, kf, ramp, smooth, lerp } from './timeline.js';
 import { boatMatrix, liftDistance, FLOAT_REST, beamEndLocal } from './world.js';
 
 const DEG = Math.PI / 180;
@@ -17,7 +17,8 @@ function drift(t, amp, seed) {
     amp * (Math.sin(t * 0.83 + seed * 0.4) + 0.5 * Math.sin(t * 1.53 + seed * 3.1)));
 }
 // a camera on the water rides the swell a little
-const ride = (p, t, sw, k = 0.6) => { p.y += k * waveH(p.x, p.z, t, sw); return p; };
+// a camera on the water: k of the swell, and all of the hill of water if it stands on it
+const ride = (p, t, sw, k = 0.6) => { const m = moundH(t) * Math.exp(-(p.x * p.x + p.z * p.z) / (MOUND_R * MOUND_R)); p.y += k * (waveH(p.x, p.z, t, sw) - m) + m; return p; };
 const look = (pos, target, mm, extra = {}) => ({ pos, target, vfov: typeof mm === 'number' ? mmToVfov(mm) : mm.vfov, ...extra });
 
 // ---------------------------------------------------------------- cameras
@@ -29,7 +30,7 @@ const E01 = (c) => {
 const bucket = (c) => {
   // port bow quarter, high: clear of his knees and the rail, the moon behind the lens
   const p = c.toW(V(2.04, 1.70, -1.16)).add(drift(c.t, 0.006, 1)); // from the bow, 28 deg down, the moon over the lens
-  return look(p, c.toW(V(-1.05, 0.02, -0.33)), 100, { fill: 2.2, exposure: 1.3 });
+  return look(p, c.toW(V(-1.05, 0.02, -0.33)), 100, { fill: 3.5, exposure: 1.7 });
 };
 const bareHook = (c) => {
   const h = c.smallHook.clone();
@@ -59,15 +60,16 @@ const floatMacro = (c) => {
   // side-lit: the moon off frame left, so the emerald reads
   const p = ride(F.clone().addScaledVector(dirAE(70, 0), -1.4).add(V(0, 0.07, 0)), c.t, c.st.swell, 0.9);
   const tg = F.clone(); tg.y = waveH(F.x, F.z, c.t, c.st.swell) * 0.7 + 0.015;
-  return look(p, tg, 100);
+  return look(p, tg, 100, { exposure: 1.6, fill: 2.2, bounce: 1.0 });
 };
 const struggle = (c) => {
-  const p = ride(V(-0.3, 1.1, 4.3), c.t, c.st.swell, 0.5).add(drift(c.t, 0.02, 5));
-  return look(p, c.toW(V(-1.35, 0.72, 0.25)), 50);
+  // from the port side, far enough back to hold him braced in profile AND the line going into the water
+  const p = ride(V(-0.6, 1.4, -6.5), c.t, c.st.swell, 0.5).add(drift(c.t, 0.02, 5));
+  return look(p, ride(V(-0.35, 1.31, 2.0), c.t, c.st.swell, 0.3), 40);
 };
 const reelCU = (c) => {
   const p = c.reelW.clone().add(V(0.5, 0.36, 0.62).normalize().multiplyScalar(0.92)).add(drift(c.t, 0.004, 6));
-  return look(p, c.reelW.clone(), 100);
+  return look(p, c.reelW.clone(), 100, { exposure: 1.8, fill: 3, bounce: 1.2 });
 };
 const overhead = () => look(V(1.4, 18, 3.0), V(1.4, 0, 3.0001), 32, { up: V(0.91, 0, -0.42) });
 const lowTilt = (c) => {
@@ -98,7 +100,7 @@ const cutCU = (c) => {
   // the blade on the line: from the starboard bow side, his dark body behind it
   const tg = c.toW(V(-1.19, 0.46, 0.03)); // between the reel and the blade on the line (boat frame), locked off
   const p = tg.clone().add(V(0.55, 0.28, 0.8).normalize().multiplyScalar(1.9)).add(drift(c.t, 0.003, 9));
-  return look(p, tg, 100);
+  return look(p, tg, 100, { exposure: 1.6, fill: 2.2, bounce: 1.0 });
 };
 const fallenMS = (c) => {
   const p = ride(V(1.7, 1.45, -0.75), c.t, c.st.swell, 0.4).add(drift(c.t, 0.02, 10));
@@ -129,7 +131,7 @@ const povUp = (c) => {
   // never quite vertical
   const d = aim.clone().sub(p); const hz = Math.hypot(d.x, d.z); const minH = d.y * Math.tan(4 * DEG);
   if (hz < minH) { const s = minH / Math.max(hz, 1e-4); d.x *= s; d.z *= s; if (hz < 1e-3) d.x = minH; }
-  return look(p, p.clone().add(d), 32, { bounce: 2.5, exposure: 1.7 });
+  return look(p, p.clone().add(d), 32, { bounce: 3, exposure: 2.4 });
 };
 const wsHit = (c) => {
   const p = ride(V(-19, 2.5, 18), c.t, c.st.swell, 0.4);
@@ -139,8 +141,8 @@ const lineTilt = (c) => {
   const p = c.toW(V(-2.75, 0.6, -0.95));
   const k = smooth((c.t - 68.75) / 1.25);
   const base = FLOAT_REST.clone().add(V(0, 0.3, 0));
-  const up = FLOAT_REST.clone().add(V(0, 3.3, 0)).addScaledVector(LINE_DIR, 22);
-  return look(p, base.lerp(up, k), 27);
+  const up = FLOAT_REST.clone().add(V(0, 3.3, 0)).addScaledVector(LINE_DIR, 1.5); // ends with the float's top low in frame and the line going on up
+  return look(p, base.lerp(up, k), 27, { exposure: 1.5, bounce: 1.5 });
 };
 const moonEye = (c) => moonFrame(c, 0.30, 0.78 * c.st.moonRadDeg * (1 - 0.08 * smooth((c.t - 70) / 2)));
 const wsEye = (c) => {
@@ -158,10 +160,9 @@ const underwater = (c) => {
 const ewsLift = (c) => {
   const piv = beamEndLocal().applyMatrix4(boatMatrix(74.6));
   const p = piv.clone().addScaledVector(MOON_H, -60); p.y = 1.5;
-  const L = liftDistance(c.t - 0.5);
-  const tg = piv.clone().addScaledVector(LINE_DIR, L);
-  const el = Math.max(9, Math.atan2(tg.y - p.y, Math.hypot(tg.x - p.x, tg.z - p.z)) / DEG - 3);
-  const az = Math.atan2(tg.z - p.z, tg.x - p.x) / DEG;
+  // locked off on the moon: the boat rises out of the water, crosses the moon's face and leaves the top of frame
+  const el = 11 + 1.2 * ramp(c.t, 76, 80);
+  const az = Math.atan2(piv.z - p.z, piv.x - p.x) / DEG;
   return look(p, p.clone().add(dirAE(az, el).multiplyScalar(30)), 25, { moonExp: 0.62, bloom: 0.2 });
 };
 const black = (c) => ({ ...E01(c), black: true });
@@ -176,15 +177,15 @@ export const CUTS = [
   { shot: '03', t0: 6.9, t1: 8, frame: 'LOW', lens: '27 mm, water level', action: 'The small float lands in the moon path', cam: waterLevel },
   { shot: '04', t0: 8, t1: 10.4, frame: 'CU', lens: '100 mm macro', action: 'The float twitches twice and goes under', cam: floatMacro },
   { shot: '04', t0: 10.4, t1: 12, frame: 'CU', lens: '75 mm', action: 'Excitement', cam: faceFrontRight(1.25, 75, 7) },
-  { shot: '05', t0: 12, t1: 17, frame: 'MS', lens: '50 mm side profile', action: 'The struggle; the line pulls down', cam: struggle },
+  { shot: '05', t0: 12, t1: 17, frame: 'MS', lens: '40 mm side profile', action: 'The struggle; the line pulls down', cam: struggle },
   { shot: '06', t0: 17, t1: 20, frame: 'CU', lens: '100 mm', action: 'The reel stops; the line locks', cam: reelCU },
   { shot: '07', t0: 20, t1: 25, frame: 'TOP', lens: '32 mm overhead, locked', action: 'The reflection slides sideways on its own', cam: overhead },
   { shot: '08', t0: 25, t1: 30, frame: 'LOW', lens: '27 mm, tilting up', action: 'The line and the float rise into the sky', cam: lowTilt },
   { shot: '09', t0: 30, t1: 34, frame: 'WS', lens: '32 mm', action: 'The moon is closer; the rod bends upward', cam: wsNear },
   { shot: '10', t0: 34, t1: 40, frame: 'EWS', lens: '25 mm, low and far', action: 'Water rises; clouds draw in; he is pulled up', cam: ewsPull },
   { shot: '11', t0: 40, t1: 43.4, frame: 'MS', lens: '40 mm', action: 'He slips, braces, draws the knife', cam: braceMS },
-  { shot: '11', t0: 43.4, t1: 44.12, frame: 'CU', lens: '100 mm insert', action: 'The cut', cam: cutCU },
-  { shot: '11', t0: 44.12, t1: 46, frame: 'MS', lens: '40 mm', action: 'Thrown back; the float is lost', cam: fallenMS },
+  { shot: '11', t0: 43.4, t1: 44.05, frame: 'CU', lens: '100 mm insert', action: 'The cut', cam: cutCU },
+  { shot: '11', t0: 44.05, t1: 46, frame: 'MS', lens: '40 mm', action: 'Thrown back; the float is lost', cam: fallenMS },
   { shot: '12', t0: 46, t1: 47.2, frame: 'WS', lens: '32 mm', action: 'The water falls back', cam: wsFall },
   { shot: '12', t0: 47.2, t1: 48.2, frame: 'ECU', lens: 'moon insert', action: 'The fold in the moon moves', cam: moonFold },
   { shot: '12', t0: 48.2, t1: 49, frame: 'WS', lens: '32 mm', action: 'The moon recedes', cam: wsFall },
