@@ -138,7 +138,7 @@ const lathe = (pts, seg = 24) => new THREE.LatheGeometry(pts.map(([r, y]) => new
 function buildHead(h, M) {
   const S = [1, -1]; // right (+Z), left (-Z)
   // skull: one cranium, a flat sloping brow, a real brow ridge
-  ell(h, M.skin, [-0.006, 0.094, 0], [0.1, 0.1, 0.078]);
+  ell(h, M.skin, [-0.006, 0.088, 0], [0.1, 0.088, 0.078]);
   for (const s of S) ell(h, M.skin, [0.084, 0.074, s * 0.027], [0.015, 0.012, 0.03], [0, -s * 16, 0]);
   ell(h, M.skin, [0.088, 0.067, 0], [0.012, 0.012, 0.014]);                                     // glabella
   for (const s of S) capsule(h, M.beard, 0.004, [0.096, 0.082, s * 0.011], [0.087, 0.08, s * 0.046]);   // grey brows
@@ -151,9 +151,9 @@ function buildHead(h, M) {
   }
   // high bony cheekbones (wind-burnt), the arch back to the ear, the flat lean cheek
   for (const s of S) {
-    ell(h, M.ruddy, [0.054, 0.032, s * 0.053], [0.019, 0.012, 0.019]);
-    ell(h, M.skin, [0.022, 0.034, s * 0.066], [0.038, 0.011, 0.011]);
-    ell(h, M.skin, [0.036, 0.012, s * 0.054], [0.04, 0.032, 0.02]);
+    ell(h, M.ruddy, [0.05, 0.034, s * 0.053], [0.016, 0.0105, 0.017]);
+    ell(h, M.skin, [0.008, 0.036, s * 0.061], [0.026, 0.009, 0.009]);
+    ell(h, M.skin, [0.03, 0.012, s * 0.052], [0.036, 0.03, 0.019]);
   }
   ell(h, M.skin, [0.06, -0.01, 0], [0.048, 0.03, 0.04]);                                        // muzzle, upper lip
   // a long straight nose: bridge, the wider lower nose, tip and wings
@@ -175,13 +175,13 @@ function buildHead(h, M) {
   }
   // the beard, short and close: a solid grey jaw and chin; the face's skin forms overlap its top, so its edge
   // follows the cheeks, low at the lip and high toward the ears
-  ell(h, M.beard, [0.036, -0.036, 0], [0.066, 0.048, 0.064], [0, 0, -14]);
-  ell(h, M.beard, [0.079, -0.06, 0], [0.026, 0.026, 0.032]);
+  ell(h, M.beard, [0.034, -0.032, 0], [0.068, 0.044, 0.062], [0, 0, -22]);
+  ell(h, M.beard, [0.077, -0.056, 0], [0.024, 0.022, 0.03]);
   for (const s of S) ell(h, M.beard, [0.01, 0.025, s * 0.06], [0.022, 0.045, 0.014]);           // sideburns, against the cheek
   // short grey hair: a close cap tipped back, bare at the crown, the hairline receding
   // (tipped back 37.5 deg with its edge 92.5 deg from the pole: the edge is 35 deg up the brow, 40 deg down the nape)
-  add(h, new THREE.SphereGeometry(1, 40, 20, 0, 2 * Math.PI, 0.5, 1.115), M.hair,
-    [-0.006, 0.094, 0], [0.1018, 0.1018, 0.0798], [0, 0, 37.5]);
+  const hair = new THREE.Group(); hair.position.set(-0.006, 0.088, 0); hair.scale.set(0.1018, 0.0898, 0.0798); h.add(hair);
+  add(hair, new THREE.SphereGeometry(1, 40, 20, 0, 2 * Math.PI, 0.5, 1.115), M.hair, [0, 0, 0], [1, 1, 1], [0, 0, 37.5]);
 }
 
 // ---------------------------------------------------------------- the knife (origin: middle of the handle; +X toward the point; -Y = the edge)
@@ -480,17 +480,19 @@ P.HOLD_OAR = (t) => {
   s.look = dirAE(-12, 38).toArray(); s.br = [0.5, 2];
   return s;
 };
-// kneeling on the floorboards behind the middle thwart, chest down on it, arms locked round it, head up
+// kneeling on the floorboards behind the middle thwart, bent over it, both fists locked on its back edge,
+// elbows out, head lifted to the sky
 P.CLING = (t) => {
   const s = seat();
-  s.pel = [-0.6, 0.31, 0]; s.pelR = [0, 70, 0]; s.spine = [0, 20, 0]; s.chest = [0, 15, 0];
-  s.fR = [-0.8, -0.05, 0.13]; s.fL = [-0.8, -0.05, -0.13];
+  s.pel = [-0.62, 0.31, 0]; s.pelR = [0, 30, 0]; s.spine = [0, 18, 0]; s.chest = [0, 12, 0];
+  s.clavR = [10, 10]; s.clavL = [10, 10];
+  s.fR = [-0.86, -0.06, 0.13]; s.fL = [-0.86, -0.06, -0.13];
   s.tR = dirAE(180, -15).toArray(); s.tL = dirAE(180, -15).toArray(); s.uR = [0, -1, 0]; s.uL = [0, -1, 0];
   s.kR = [1, -0.3, 0.2]; s.kL = [1, -0.3, -0.2];
-  s.hR = [0.02, -0.01, 0.16]; s.gR = [0, 0, -1]; s.eR = [1, 0.4, 0.4];
-  s.hL = [0.02, -0.01, -0.16]; s.gL = [0, 0, 1]; s.eL = [1, 0.4, -0.4];
+  s.hR = [-0.15, 0.095, 0.2]; s.gR = [0, 0, -1]; s.eR = [-0.3, 0.5, 0.8];
+  s.hL = [-0.15, 0.095, -0.2]; s.gL = [0, 0, 1]; s.eL = [-0.3, 0.5, -0.8];
   rodFree(s, ROD_REST.butt, ROD_REST.dir);
-  s.look = dirAE(0, 30).toArray(); s.br = [0.6, 2.5];
+  s.look = dirAE(0, 40).toArray(); s.br = [0.6, 2.5];
   return s;
 };
 

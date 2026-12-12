@@ -27,8 +27,12 @@ for (const name of POSE_NAMES) {
   const head = w(man.head);
   const dir = new THREE.Vector3(1, 0, 0).applyQuaternion(man.head.getWorldQuaternion(new THREE.Quaternion()));
   const bad = [hR, hL, aR, aL, head].some((v) => !Number.isFinite(v.x + v.y + v.z));
+  // the rod's clearance from the skull (the head joint's centre of the cranium): under ~9.5 cm it runs through the head
+  const skull = man.head.localToWorld(new THREE.Vector3(-0.08, 0.035, 0));
+  const rodSeg = new THREE.Line3(man.rod.butt.clone(), man.rod.tip.clone());
+  const rodClear = rodSeg.closestPointToPoint(skull, true, new THREE.Vector3()).distanceTo(skull);
   worst = Math.max(worst, eR, eL);
-  console.log(`${name.padEnd(12)} t=${t.toFixed(1).padStart(5)}  handR ${f(hR)} miss ${(eR * 100).toFixed(1)}cm${T.toKnife ? ' (knife)' : ''}  handL ${f(hL)} miss ${(eL * 100).toFixed(1)}cm  feet miss ${(fR * 100).toFixed(1)}/${(fL * 100).toFixed(1)}cm  knees y ${kneeR.y.toFixed(2)}/${kneeL.y.toFixed(2)}  eyes ${f(head)} look ${f(dir)}  rod butt ${f(man.rod.butt)} held ${man.rod.held}${bad ? '  NaN!' : ''}`);
+  console.log(`${name.padEnd(12)} t=${t.toFixed(1).padStart(5)}  handR ${f(hR)} miss ${(eR * 100).toFixed(1)}cm${T.toKnife ? ' (knife)' : ''}  handL ${f(hL)} miss ${(eL * 100).toFixed(1)}cm  feet miss ${(fR * 100).toFixed(1)}/${(fL * 100).toFixed(1)}cm  knees y ${kneeR.y.toFixed(2)}/${kneeL.y.toFixed(2)}  eyes ${f(head)} look ${f(dir)}  rod butt ${f(man.rod.butt)} held ${man.rod.held}  rod-to-skull ${(rodClear * 100).toFixed(0)}cm${rodClear < 0.095 ? ' THROUGH HEAD?' : ''}${bad ? '  NaN!' : ''}`);
 }
 console.log('worst hand miss (cm):', (worst * 100).toFixed(1));
 // blends and timing: sweep the film, catch NaNs and jumps of the right fist

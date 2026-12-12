@@ -82,9 +82,9 @@ def make_title_card(path, W, H, size_frac, tracking_em):
     for c, a in zip(TITLE, adv):
         d.text((x, baseline), c, font=font, fill=255, anchor='ls')
         x += a + track
-    bf = ImageFont.truetype(SERIF, round(px * 0.42))
+    bf = ImageFont.truetype(SERIF, round(px * 0.56))
     bw = bf.getlength(BYLINE)
-    d.text(((W * ss - bw) / 2, baseline + cap_h * 2.4), BYLINE, font=bf, fill=165, anchor='ls')
+    d.text(((W * ss - bw) / 2, baseline + cap_h * 2.7), BYLINE, font=bf, fill=165, anchor='ls')
     img = img.resize((W, H), Image.LANCZOS)
     Image.merge('RGB', (img, img, img)).save(path)
     return width / ss, cap_h / ss

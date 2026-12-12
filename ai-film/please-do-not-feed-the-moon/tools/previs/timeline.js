@@ -134,6 +134,8 @@ export function poseAt(t) {
   const next = POSES[Math.min(i + 1, POSES.length - 1)];
   // blend into the next pose over its last 0.35 s (fast moves over 0.15 s)
   const dur = next[1] === 'CAST_FWD' || next[1] === 'CUT' || next[1] === 'FALLEN' || next[1] === 'FLINCH' ? 0.15 : 0.45;
-  const k = next[0] > t0 ? smooth((t - (next[0] - dur)) / dur) : 0;
+  // never start blending away before this pose has been reached (HESITATE lasts only 0.25 s)
+  const d = Math.min(dur, next[0] - t0);
+  const k = next[0] > t0 ? smooth((t - (next[0] - d)) / d) : 0;
   return { a, b: next[1], k };
 }

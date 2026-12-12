@@ -258,8 +258,12 @@ function renderFrame(t) {
   const hR = handR.clone().applyMatrix4(_inv);
   const heldButt = hR.clone().addScaledVector(held, -0.3);
   const dropK = smooth((t - W.ROD_DROP_T) / 0.45);
-  butt = heldButt.lerp(W.ROD_REST.butt, dropK);
-  dir = held.clone().lerp(W.ROD_REST.dir, dropK).normalize();
+  if (S.man.rod) { // the man model knows where the rod is in every pose: in his fist, jammed, or laid down
+    butt = S.man.rod.butt.clone(); dir = S.man.rod.dir.clone().normalize();
+  } else {
+    butt = heldButt.lerp(W.ROD_REST.butt, dropK);
+    dir = held.clone().lerp(W.ROD_REST.dir, dropK).normalize();
+  }
   const lt = lineTension(t, flt0);
   const tip0 = toW(butt.clone().addScaledVector(dir, 2.1));
   const pull = lt.mode === 'to' ? lt.dir.clone().sub(tip0).normalize() : lt.dir.clone().normalize();

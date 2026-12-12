@@ -96,8 +96,8 @@ const braceMS = (c) => {
 };
 const cutCU = (c) => {
   // the blade on the line: from the starboard bow side, his dark body behind it
-  const tg = c.toW(V(-1.247, 0.516, -0.051)); // where the blade meets the line (boat frame), locked off
-  const p = tg.clone().add(V(0.55, 0.28, 0.8).normalize().multiplyScalar(1.5)).add(drift(c.t, 0.003, 9));
+  const tg = c.toW(V(-1.19, 0.46, 0.03)); // between the reel and the blade on the line (boat frame), locked off
+  const p = tg.clone().add(V(0.55, 0.28, 0.8).normalize().multiplyScalar(1.9)).add(drift(c.t, 0.003, 9));
   return look(p, tg, 100);
 };
 const fallenMS = (c) => {

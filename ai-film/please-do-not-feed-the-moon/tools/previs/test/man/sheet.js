@@ -189,15 +189,16 @@ async function headStudy() {
   // cameras ride the head's own frame, so the face is framed the same whatever the pose does with it
   const hq = man.head.getWorldQuaternion(new THREE.Quaternion());
   const at = man.head.localToWorld(V(-0.03, -0.035, 0));
+  const ey = Math.tan((+(q.get('elev') || 6)) * D);   // camera elevation in the head's frame (elev=-35: from below)
   [0, 35, 90, -40].forEach((deg, i) => {
-    const dir = V(Math.cos(deg * D), 0.1, Math.sin(deg * D)).normalize().applyQuaternion(hq);
+    const dir = V(Math.cos(deg * D), ey, Math.sin(deg * D)).normalize().applyQuaternion(hq);
     const up = V(0, 1, 0).applyQuaternion(hq);
     cam.up.copy(up);
     look(cam, at.clone().addScaledVector(dir, 0.85), at);
     shoot(ctx, i * s, 0, s, s, cam, at, 0.3);
   });
   cam.up.set(0, 1, 0);
-  outputs[`head_study_${pose}.png`] = cv.toDataURL('image/png');
+  outputs[`head_study_${pose}${q.get('elev') ? '_e' + q.get('elev') : ''}.png`] = cv.toDataURL('image/png');
 }
 
 try {
