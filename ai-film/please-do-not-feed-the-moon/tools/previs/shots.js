@@ -40,10 +40,10 @@ const faceFrontRight = (dist, mm, seed) => (c) => {
   const p = c.head.clone().add(V(0.86, 0.02, 0.5).normalize().multiplyScalar(dist)).add(drift(c.t, 0.006, seed));
   return look(p, c.head.clone().add(V(0, -0.02, 0)), mm);
 };
-// eye level in front while the shadow crosses; as he tips his head back the camera cranes up so his face stays in it
+// his profile, bowed over the line, while the shadow crosses; as he tips his head back the camera cranes up so his face stays in it
 const face14 = (dist, mm, seed) => (c) => {
   const k = smooth((c.t - 57.1) / 1.3);
-  const dir = V(0.86, 0.02, 0.5).normalize().lerp(V(0.7, 1.5, 0.45).normalize(), k).normalize();
+  const dir = V(0.25, 0.05, 1.0).normalize().lerp(V(0.7, 1.5, 0.45).normalize(), k).normalize(); // starts on his profile, bowed over the line
   const p = c.head.clone().add(dir.multiplyScalar(dist)).add(drift(c.t, 0.006, seed));
   return look(p, c.head.clone().add(V(0, 0.02 * k - 0.02 * (1 - k), 0)), mm);
 };
@@ -150,8 +150,9 @@ const wsEye = (c) => {
 const underwater = (c) => {
   // below the starboard bow, looking forward and up: the hull dark against Snell's window, the hook rising
   const stub = beamEndLocal().applyMatrix4(boatMatrix(74.6));
-  const p = stub.clone().add(V(-2.2, -3.4, 1.6)).add(drift(c.t, 0.02, 19));
-  const tg = stub.clone().add(V(0.25, -0.35, -0.2));
+  // steep enough (about 50 deg up) that Snell's window and the moon in it sit behind the hull and the hook
+  const p = stub.clone().add(V(-1.8, -3.55, 1.35)).add(drift(c.t, 0.02, 19));
+  const tg = stub.clone().add(V(0.2, -0.3, -0.15));
   return look(p, tg, 32);
 };
 const ewsLift = (c) => {

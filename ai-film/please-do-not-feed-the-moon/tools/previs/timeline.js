@@ -78,13 +78,14 @@ export function worldState(t) {
   // the reflection sliding on its own (seen from above in shot 07)
   s.reflYaw = 0;
   s.patch = { amt: 0, pos: new THREE.Vector3(), along: 1.2, across: 0.9, ang: 0 };
-  if (t > 19.8 && t < 25.2) {
+  if (t > 19.8 && t < 25.0) {
+    // it slides to the float, stretching only a little, and sinks into the moon path there (no hard pop)
     const k = ramp(t, 20.8, 24.6);
     const a = new THREE.Vector3(-1.0, 0, 4.2), b = new THREE.Vector3(F.x - 0.2, 0, F.z - 0.3);
     s.patch.pos.lerpVectors(a, b, k);
-    s.patch.amt = kf(t, [[19.8, 0.0], [20.4, 0.75], [24.8, 0.9], [25.2, 0.9]]);
-    s.patch.along = lerp(1.3, 3.4, ramp(t, 22.5, 24.8));
-    s.patch.across = lerp(0.95, 0.16, ramp(t, 22.5, 24.8));
+    s.patch.amt = kf(t, [[19.8, 0.0], [20.4, 0.75], [24.2, 0.85], [24.95, 0.0]]);
+    s.patch.along = lerp(1.3, 1.9, ramp(t, 22.5, 24.8));
+    s.patch.across = lerp(0.95, 0.62, ramp(t, 22.5, 24.8));
     s.patch.ang = Math.atan2(b.z - a.z, b.x - a.x);
   }
   // droplets rising (shot 10) and falling back (shot 12)
