@@ -6,9 +6,10 @@ The character-sheet template builds a sheet from a reference image of the person
 
 Prompt v1, for the author's go. Not generated. 16:9 at 2K, one candidate. Reference images: none. Model and price: to be chosen and quoted when the author says go.
 
-Open for the author before it is sent:
+His skin tone and features: a white man, the author's choice (12 December). His face is written in FACE AND BODY; it is an invented face.
 
-- The line marked **[WRITE HIS SKIN TONE AND FEATURES HERE]**: his skin tone, ethnicity and features. The PDF gives none.
+Still open for the author:
+
 - No hat: proposed in REFERENCE_PLAN.md, not in the PDF.
 
 ```text
@@ -28,7 +29,7 @@ WORLD
 A small, old wooden rowing boat on the open sea at night. No country and no period are named; nothing he wears dates him.
 
 FACE AND BODY
-A real man of about 70: lean and wiry, about 1.75 m tall, shoulders slightly stooped. A weathered, wind-burnt face with deep lines at the corners of the eyes and across the brow; tired, heavy-lidded eyes. An ordinary, natural, unretouched face with real skin texture. [WRITE HIS SKIN TONE AND FEATURES HERE]
+A real man of about 70: lean and wiry, about 1.75 m tall, shoulders slightly stooped. A weathered, wind-burnt face with deep lines at the corners of the eyes and across the brow; tired, heavy-lidded eyes. An ordinary, natural, unretouched face with real skin texture. A white man: fair skin weathered by a lifetime at sea, wind-burnt and ruddy across the cheeks, the nose and the tops of the ears, with a few faint sun spots and fine broken veins on the cheeks, paler at the throat and under the jaw. Deep-set, pale grey-blue eyes under a heavy brow; a long, straight nose; high, bony cheekbones; thin lips; a long jaw under the beard.
 
 HAIR
 Short grey hair, thinning at the crown. A short grey beard trimmed close, about 1 to 2 cm long, mostly grey with a little dark left in it. No hat: his head is bare.

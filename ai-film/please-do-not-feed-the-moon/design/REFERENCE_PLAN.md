@@ -51,7 +51,7 @@ Sizes: sheets 16:9 at 2K. Plates and the moon 16:9 at 4K if the model allows (th
 ### C01 The fisherman (A01)
 
 - An invented man of about 70; must not resemble any real person.
-- **Open for the author:** his skin tone, ethnicity and features. The PDF gives none. The prompt carries the line **[WRITE HIS SKIN TONE AND FEATURES HERE]**.
+- **A white man** (the author, 12 December): fair skin weathered by a lifetime at sea, wind-burnt and ruddy across the cheeks, nose and ears, a few faint sun spots and fine broken veins on the cheeks; deep-set, pale grey-blue eyes under a heavy brow; a long, straight nose; high, bony cheekbones; thin lips; a long jaw under the beard.
 - Weathered, wind-burnt face with deep lines at the eyes and across the brow; tired, heavy-lidded eyes; a short grey beard, trimmed close (about 1–2 cm), mostly grey with a little dark; short grey hair, thinning at the crown; **no hat** *(proposed)*.
 - Lean and wiry, about 1.75 m, shoulders slightly stooped; big, work-worn hands with cracked knuckles.
 - **Coat:** a muted charcoal waterproof fisherman's coat of matte waxed cotton, hip length, stand-up collar, closed by a storm flap with dark press studs, two large flapped patch pockets; worn paler at the cuffs, elbows and pocket edges. Under it, a dark navy-charcoal wool jumper showing at the collar.
