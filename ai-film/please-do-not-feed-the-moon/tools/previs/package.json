@@ -1,0 +1,9 @@
+{
+  "name": "pdnftm-previs",
+  "private": true,
+  "description": "Please Do Not Feed the Moon: free 3D previs in three.js, rendered headless",
+  "type": "module",
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

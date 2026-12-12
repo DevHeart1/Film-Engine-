@@ -1,0 +1,133 @@
+<!doctype html>
+<!--
+  Test page for render.js: honours the previs page contract with a small three.js scene.
+  window.previsReady (Promise), window.renderFrame(t) (synchronous), window.previsInfo { duration: 88, fps: 24 },
+  <canvas id="c"> WebGL with preserveDrawingBuffer. Black from 85 s (where the real scene leaves room for the title).
+  The film time, frame number and a frame-parity bar are burned in so encodes can be checked frame by frame.
+  Query: ?w=1280&h=720  &load=1 (seconds of fake scene build)  &fail=throw|async|console (to test error exits).
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>previs dummy</title>
+<style>html, body { margin: 0; background: #000; overflow: hidden; } canvas { display: block; }</style>
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1280, H = +q.get('h') || 720;
+const FAIL = q.get('fail') || '';
+const FPS = 24, DURATION = 88;
+window.previsInfo = { duration: DURATION, fps: FPS };
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x071019);
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 2000);
+
+// the sea: a displaced grid, waves from t only
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 400, 160, 160).rotateX(-Math.PI / 2),
+  new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uMoon: { value: new THREE.Vector3(0.6, 0.25, -1).normalize() } },
+    vertexShader: `uniform float uTime; varying vec3 vP; varying vec3 vN;
+      float h(vec2 p){ return 0.35*sin(dot(p, vec2(0.11,0.05)) - 1.1*uTime) + 0.18*sin(dot(p, vec2(-0.07,0.19)) - 1.7*uTime) + 0.06*sin(dot(p, vec2(0.41,0.3)) - 3.0*uTime); }
+      void main(){ vec3 p = position; p.y = h(p.xz);
+        float e = 0.5; vN = normalize(vec3(h(p.xz - vec2(e,0.)) - h(p.xz + vec2(e,0.)), 2.0*e, h(p.xz - vec2(0.,e)) - h(p.xz + vec2(0.,e))));
+        vP = (modelMatrix * vec4(p,1.)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vP,1.); }`,
+    fragmentShader: `uniform vec3 uMoon; varying vec3 vP; varying vec3 vN;
+      void main(){ vec3 v = normalize(cameraPosition - vP); vec3 r = reflect(-v, normalize(vN));
+        float s = pow(max(dot(r, uMoon), 0.), 180.); float f = pow(1. - max(dot(v, vN), 0.), 4.);
+        vec3 c = mix(vec3(0.01,0.025,0.04), vec3(0.06,0.11,0.16), f) + vec3(0.8,0.85,0.9)*s*2.;
+        gl_FragColor = vec4(pow(c, vec3(1./2.2)), 1.); }`,
+  }));
+scene.add(sea);
+
+const moon = new THREE.Mesh(new THREE.SphereGeometry(18, 48, 24), new THREE.MeshBasicMaterial({ color: 0xc1cdd3 }));
+moon.position.set(300, 120, -500);
+scene.add(moon);
+
+const boat = new THREE.Group();
+const hull = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.6, 1.5), new THREE.MeshLambertMaterial({ color: 0x4a4038 }));
+const man = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.3, 1.0, 12), new THREE.MeshLambertMaterial({ color: 0x2e3033 }));
+man.position.set(-1.5, 0.7, 0);
+const float = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 8), new THREE.MeshLambertMaterial({ color: 0x18864d, emissive: 0x0a3a20 }));
+boat.add(hull, man);
+scene.add(boat, float);
+scene.add(new THREE.AmbientLight(0x253e50, 1.2));
+const key = new THREE.DirectionalLight(0xc1cdd3, 2.0);
+key.position.copy(moon.position);
+scene.add(key);
+
+// burned-in time code (a canvas texture on an orthographic overlay)
+const tc = document.createElement('canvas');
+tc.width = 1024; tc.height = 128;
+const tctx = tc.getContext('2d');
+const tcTex = new THREE.CanvasTexture(tc);
+tcTex.colorSpace = THREE.SRGBColorSpace;
+const hud = new THREE.Scene();
+const hudCam = new THREE.OrthographicCamera(0, W, H, 0, -1, 1);
+const tcMesh = new THREE.Mesh(new THREE.PlaneGeometry(512, 64), new THREE.MeshBasicMaterial({ map: tcTex, transparent: true }));
+tcMesh.position.set(24 + 256, H - 24 - 32, 0);
+hud.add(tcMesh);
+// a bar that alternates every frame and a bar that moves one notch per frame within the second
+const parity = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+const notch = new THREE.Mesh(new THREE.PlaneGeometry(W / FPS - 4, 10), new THREE.MeshBasicMaterial({ color: 0x18864d }));
+hud.add(parity, notch);
+renderer.autoClear = false;
+
+function drawTimecode(t) {
+  const f = Math.round(t * FPS);
+  tctx.clearRect(0, 0, tc.width, tc.height);
+  tctx.fillStyle = 'rgba(0,0,0,0.55)'; tctx.fillRect(0, 0, tc.width, tc.height);
+  tctx.fillStyle = '#ffffff'; tctx.font = 'bold 64px monospace'; tctx.textBaseline = 'middle';
+  tctx.fillText(`t ${t.toFixed(3).padStart(7, ' ')}  f ${String(f).padStart(4, '0')}`, 24, 66);
+  tcTex.needsUpdate = true;
+}
+
+window.renderFrame = function renderFrame(t) {
+  if (FAIL === 'throw' && t >= 2) throw new Error('dummy: renderFrame failure requested by ?fail=throw');
+  renderer.setClearColor(0x000000, 1);
+  renderer.clear();
+  if (t >= 85) return; // the title card's black
+  const f = Math.round(t * FPS);
+  // camera: a slow push, cut every 4 s to a new angle so cuts read in the encode
+  const shot = Math.floor(t / 4);
+  const a = shot * 1.3, k = (t % 4) / 4;
+  camera.position.set(Math.cos(a) * (14 - 3 * k), 2.2 + (shot % 3) * 1.5, Math.sin(a) * (14 - 3 * k));
+  camera.lookAt(0, 0.6, 0);
+  sea.material.uniforms.uTime.value = t;
+  boat.position.y = 0.25 * Math.sin(1.1 * t);
+  boat.rotation.z = 0.05 * Math.sin(0.9 * t + 1);
+  boat.rotation.x = 0.04 * Math.sin(1.3 * t);
+  float.position.set(2.8, 0.1 + 0.08 * Math.sin(2.2 * t) - (t > 8 && t < 12 ? (t - 8) * 0.1 : 0), 4.0 + Math.sin(0.3 * t));
+  moon.scale.setScalar(1 + 2.5 * Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 25) / 25)))));
+  renderer.render(scene, camera);
+  drawTimecode(t);
+  parity.position.set(W - 40, H - 40, 0);
+  parity.material.color.set(f % 2 ? 0xffffff : 0x333333);
+  notch.position.set((f % FPS + 0.5) * (W / FPS), 8, 0);
+  renderer.render(hud, hudCam);
+};
+
+window.previsReady = new Promise((resolve) => {
+  const ms = 1000 * (q.has('load') ? +q.get('load') : 1); // pretend to build a big scene
+  setTimeout(() => {
+    renderer.compile(scene, camera);
+    if (FAIL === 'async') setTimeout(() => { throw new Error('dummy: uncaught page error requested by ?fail=async'); }, 500);
+    if (FAIL === 'console') console.error('dummy: console error requested by ?fail=console');
+    console.log('dummy: scene built');
+    resolve();
+  }, ms);
+});
+</script>
+</body>
+</html>

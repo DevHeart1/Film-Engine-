@@ -1,0 +1,139 @@
+// The film's world over its 88 seconds: one clock, everything a function of t.
+// Shot times follow the author's timed shot map (PDF page 8).
+import * as THREE from 'three';
+
+export const clamp01 = (x) => Math.min(1, Math.max(0, x));
+export const smooth = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+export const ramp = (t, a, b) => smooth((t - a) / (b - a));
+export const lerp = (a, b, k) => a + (b - a) * k;
+// keyframes [[t, value], ...], eased between keys; values may be numbers or arrays
+export function kf(t, keys) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [t0, v0] = keys[i], [t1, v1] = keys[i + 1];
+    if (t <= t1) {
+      const k = smooth((t - t0) / (t1 - t0));
+      if (Array.isArray(v0)) return v0.map((x, j) => lerp(x, v1[j], k));
+      return lerp(v0, v1, k);
+    }
+  }
+  return keys[keys.length - 1][1];
+}
+
+const DEG = Math.PI / 180;
+// The moon: low, ahead of the bow and a little to port; fixed in the world for the whole film.
+export const MOON_EL = 10 * DEG, MOON_AZ = -20 * DEG;
+export const MOON_DIR = new THREE.Vector3(Math.cos(MOON_EL) * Math.cos(MOON_AZ), Math.sin(MOON_EL), Math.cos(MOON_EL) * Math.sin(MOON_AZ)).normalize();
+// Where the small float lands: off the starboard bow, inside the moon's reflection as the master sees it.
+export const F = new THREE.Vector3(2.8, 0, 6.0);
+// The line into the sky: steep, leaning 15 degrees toward the moon.
+export const LINE_DIR = new THREE.Vector3(Math.sin(15 * DEG) * Math.cos(MOON_AZ), Math.cos(15 * DEG), Math.sin(15 * DEG) * Math.sin(MOON_AZ)).normalize();
+// Where the colossal hook hits the sea: beside the boat, off the starboard bow.
+export const H = new THREE.Vector3(3.6, 0, 2.8);
+// The bow crossbeam's starboard end (boat coordinates), where the hook catches.
+export const BEAM_END = new THREE.Vector3(1.65, 0.10, 0.60);
+
+// Swell: four long, low components (deep-water dispersion). Same numbers in the sea shader.
+const g = 9.81;
+export const WAVES = [
+  { dir: [0.92, 0.39], L: 44, A: 0.20, ph: 0.0 },
+  { dir: [0.70, -0.71], L: 27, A: 0.11, ph: 1.7 },
+  { dir: [0.99, 0.12], L: 15, A: 0.05, ph: 4.1 },
+  { dir: [0.35, 0.94], L: 8.5, A: 0.025, ph: 2.3 },
+].map((w) => {
+  const n = Math.hypot(w.dir[0], w.dir[1]);
+  const k = (2 * Math.PI) / w.L;
+  return { dx: w.dir[0] / n, dz: w.dir[1] / n, k, A: w.A, om: Math.sqrt(g * k), ph: w.ph };
+});
+export function waveH(x, z, t, swell) {
+  let h = 0;
+  for (const w of WAVES) h += w.A * Math.sin((w.dx * x + w.dz * z) * w.k - w.om * t + w.ph);
+  return h * swell;
+}
+export function waveGrad(x, z, t, swell) {
+  let gx = 0, gz = 0;
+  for (const w of WAVES) {
+    const c = w.A * w.k * Math.cos((w.dx * x + w.dz * z) * w.k - w.om * t + w.ph);
+    gx += c * w.dx; gz += c * w.dz;
+  }
+  return [gx * swell, gz * swell];
+}
+
+// Everything that is not a camera.
+export function worldState(t) {
+  const s = {};
+  // the sea: a low swell; unnaturally still from 20 s to the cut; normal again in Act III
+  s.swell = kf(t, [[0, 1], [19.2, 1], [21.5, 0.05], [44.6, 0.05], [46.5, 0.9], [49, 0.75], [80, 0.75], [80.01, 1]]);
+  s.ripple = kf(t, [[0, 1], [18.8, 1], [20.5, 0.04], [44.6, 0.04], [46, 0.5], [55, 0.45], [80, 0.45], [80.01, 1]]);
+  // the moon: size (angular radius, degrees), light, fold, eye
+  s.moonRadDeg = kf(t, [[0, 1.05], [27, 1.05], [30, 3.2], [40, 3.6], [44.3, 3.6], [48.4, 1.05], [61, 1.05], [69, 3.0], [72, 5.6], [80, 6.2], [80.01, 1.05]]);
+  s.moonLight = kf(t, [[0, 1], [27, 1], [31, 1.55], [40, 1.8], [44.3, 1.8], [48.4, 1], [70, 1], [72, 1.25], [80, 1.3], [80.01, 1]]);
+  s.fold = kf(t, [[0, 0.22], [28, 0.22], [32, 0.5], [46, 0.6], [48.5, 0.35], [62, 0.35], [69, 0.9], [80, 0.9], [80.01, 0.22]]);
+  s.foldWave = kf(t, [[46.6, 0], [47.0, 1], [48.2, 1], [48.6, 0]]);
+  s.eye = t >= 80 ? 0 : kf(t, [[70.15, 0], [71.6, 1]]);
+  s.gaze = t < 72 ? [kf(t, [[70.5, 0.6], [71.9, -0.35]]), kf(t, [[70.5, 0.3], [71.9, -0.45]])] : [-0.35, -0.45];
+  s.cloudPull = kf(t, [[0, 0], [33, 0], [39, 1], [44.5, 1], [48.5, 0.15], [60, 0.0]]);
+  s.cloudAmt = kf(t, [[0, 0.9], [33, 0.9], [38, 1.4], [46, 1.4], [49, 0.9]]);
+  s.stars = kf(t, [[0, 1], [29, 1], [33, 0.55], [46, 0.55], [49, 1], [70, 1], [73, 0.6], [80, 0.6], [80.01, 1]]);
+  // the reflection sliding on its own (seen from above in shot 07)
+  s.reflYaw = 0;
+  s.patch = { amt: 0, pos: new THREE.Vector3(), along: 1.2, across: 0.9, ang: 0 };
+  if (t > 19.8 && t < 25.2) {
+    const k = ramp(t, 20.8, 24.6);
+    const a = new THREE.Vector3(-1.0, 0, 4.2), b = new THREE.Vector3(F.x - 0.2, 0, F.z - 0.3);
+    s.patch.pos.lerpVectors(a, b, k);
+    s.patch.amt = kf(t, [[19.8, 0.0], [20.4, 0.75], [24.8, 0.9], [25.2, 0.9]]);
+    s.patch.along = lerp(1.3, 3.4, ramp(t, 22.5, 24.8));
+    s.patch.across = lerp(0.95, 0.16, ramp(t, 22.5, 24.8));
+    s.patch.ang = Math.atan2(b.z - a.z, b.x - a.x);
+  }
+  // droplets rising (shot 10) and falling back (shot 12)
+  s.dropRise = ramp(t, 34.3, 40.5);
+  s.dropFall = ramp(t, 44.2, 47.2);
+  // the occluding shadow of the descending tackle (shot 14)
+  s.shadowK = t > 55 && t < 59.5 ? ramp(t, 55.6, 57.4) : (t >= 59.5 ? 1 : 0);
+  return s;
+}
+
+// The boat's own motion: riding the swell; rocked by the fight; lifted at the end.
+export function boatMotion(t, st) {
+  const x = 0, z = 0;
+  const sw = st.swell;
+  let y = waveH(x, z, t, sw) * 0.85 - 0.02;
+  const [gx, gz] = waveGrad(x, z, t, sw);
+  let pitch = Math.atan(gx) * 0.7; // about z (bow up when positive)
+  let roll = -Math.atan(gz) * 0.7; // about x
+  // the fight: hard rocking
+  const fight = ramp(t, 10.6, 12) * (1 - ramp(t, 17.3, 18.2));
+  roll += fight * 0.07 * Math.sin(t * 2.6) + fight * 0.04 * Math.sin(t * 4.1 + 1);
+  pitch += fight * 0.03 * Math.sin(t * 3.1);
+  // falling water rocks it (46-49), the colossal splash (63-66)
+  const fall = ramp(t, 44.3, 45) * (1 - ramp(t, 47.5, 50));
+  roll += fall * 0.06 * Math.sin(t * 5.0);
+  const sp = ramp(t, 63.2, 63.6) * (1 - ramp(t, 65.5, 69));
+  roll += sp * 0.16 * Math.sin((t - 63.2) * 3.6) * Math.exp(-(t - 63.2) * 0.4);
+  pitch += sp * 0.05 * Math.sin((t - 63.2) * 2.4);
+  // the hook pulls the bow a little before the lift
+  pitch += -0.04 * ramp(t, 74.6, 75.4) * (1 - ramp(t, 75.8, 76.2));
+  return { y, pitch, roll };
+}
+
+// The man: which pose, when. Pose names are defined in world.js.
+export const POSES = [
+  [0.0, 'REEL'], [4.4, 'REEL_STOP'], [5.0, 'PACK'], [5.7, 'HESITATE'], [5.95, 'CAST_BACK'], [6.15, 'CAST_FWD'], [6.7, 'HOLD'],
+  [10.3, 'EXCITE'], [11.6, 'FIGHT'], [17.6, 'FIGHT_LOCK'], [18.5, 'TUG'], [19.2, 'FIGHT_LOCK'],
+  [20.0, 'HOLD_TAUT'], [25.5, 'LOOKUP_ROD'], [33.6, 'LOOKUP_ROD'], [34.8, 'YANKED'], [39.6, 'YANKED'], [40.6, 'BRACE'],
+  [42.0, 'BRACE_KNIFE'], [43.6, 'CUT'], [44.15, 'FALLEN'], [49.4, 'FALLEN'], [51.0, 'SIT_UP'], [52.2, 'CHECK_LINE'],
+  [56.6, 'CHECK_LINE'], [57.6, 'LOOKUP'], [63.1, 'LOOKUP'], [63.4, 'FLINCH'], [65.6, 'CHECK_LINE'], [67.2, 'LOOK_TACKLE'],
+  [68.0, 'LOOKUP'], [69.0, 'REACH_OAR'], [70.0, 'HOLD_OAR'], [74.6, 'HOLD_OAR'], [75.6, 'CLING'],
+];
+export function poseAt(t) {
+  let i = 0;
+  while (i < POSES.length - 1 && t >= POSES[i + 1][0]) i++;
+  const [t0, a] = POSES[i];
+  const next = POSES[Math.min(i + 1, POSES.length - 1)];
+  // blend into the next pose over its last 0.35 s (fast moves over 0.15 s)
+  const dur = next[1] === 'CAST_FWD' || next[1] === 'CUT' || next[1] === 'FALLEN' || next[1] === 'FLINCH' ? 0.15 : 0.45;
+  const k = next[0] > t0 ? smooth((t - (next[0] - dur)) / dur) : 0;
+  return { a, b: next[1], k };
+}

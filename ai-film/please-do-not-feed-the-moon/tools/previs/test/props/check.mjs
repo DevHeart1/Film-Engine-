@@ -1,0 +1,24 @@
+// Node sanity check for props.js: triangle counts, key positions, clearances. Run: node test/props/check.mjs
+import * as THREE from 'three';
+import { makeBoat, makeRod, makeSmallFloat, makeGiantFloat, makeHook, makeThinLine, makeBigLine, hullHalfWidth, hookCatchPose, HOOK } from '../../props.js';
+import { BOAT } from '../../spec.js';
+const tris = (root) => { let n = 0; root.traverse((o) => { if (!o.isMesh) return; const g = o.geometry; const t = (g.index ? g.index.count : g.attributes.position.count) / 3; n += t * (o.isInstancedMesh ? o.count : 1) * (Array.isArray(o.material) ? 1 : 1); }); return n; };
+let t0 = Date.now();
+const { group, parts } = makeBoat();
+console.log('boat built ms', Date.now() - t0, 'tris', tris(group));
+for (const k of Object.keys(parts)) console.log(' part', k, parts[k]?.isObject3D ? tris(parts[k]) : '');
+const bb = new THREE.Box3().setFromObject(group); console.log('boat bbox', bb.min.toArray().map(v=>v.toFixed(3)), bb.max.toArray().map(v=>v.toFixed(3)));
+console.log('beam ends', parts.beamEnds.starboard.toArray(), parts.beamEnds.port.toArray());
+console.log('hw at beam', hullHalfWidth(BOAT.beamX, BOAT.beamY).toFixed(3));
+for (const [x, y] of [[-1.05, -0.13], [-1.05, 0.13], [-0.2, -0.15], [-0.2, 0.39], [-1.7, 0.11], [1.35, 0.11], [1.15, 0.07], [-2.05, 0.0], [2.0, 0.3], [1.65, 0.1]]) console.log(` hw(${x},${y}) = ${hullHalfWidth(x, y).toFixed(3)}`);
+const oar = parts.oar; oar.updateMatrixWorld(true);
+console.log('oar handle', oar.localToWorld(oar.userData.handle.clone()).toArray().map(v=>v.toFixed(3)), 'blade', oar.localToWorld(oar.userData.bladeTip.clone()).toArray().map(v=>v.toFixed(3)));
+t0 = Date.now(); const pose = hookCatchPose(1); console.log('catch pose ms', Date.now() - t0, 'yaw', pose.yaw, 'roll', pose.roll, 'zf', pose.zf, 'pen', pose.pen.toExponential(2), 'pos', pose.position.toArray().map(v=>v.toFixed(3)));
+const rod = makeRod(); console.log('rod tris', tris(rod.group));
+rod.update(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 1, 0).normalize(), new THREE.Vector3(0.8, 0, 0), { cut: true });
+console.log('rod bent tip', rod.tip.toArray().map(v=>v.toFixed(3)), 'reel', rod.reelPos.toArray().map(v=>v.toFixed(3)), 'tipdist', rod.tip.length().toFixed(3));
+rod.update(new THREE.Vector3(0, 0, 0), new THREE.Vector3(1, 0, 0), null, {}); console.log('rod straight tip', rod.tip.toArray().map(v=>v.toFixed(3)), 'reel', rod.reelPos.toArray().map(v=>v.toFixed(3)));
+const sf = makeSmallFloat(); console.log('small float tris', tris(sf), new THREE.Box3().setFromObject(sf).getSize(new THREE.Vector3()).toArray().map(v=>v.toFixed(4)), 'eye', sf.topEye.position.y.toFixed(4), 'loop', sf.bottomLoop.position.y.toFixed(4));
+t0 = Date.now(); const gf = makeGiantFloat(); console.log('giant float ms', Date.now()-t0, 'tris', tris(gf), new THREE.Box3().setFromObject(gf).getSize(new THREE.Vector3()).toArray().map(v=>v.toFixed(3)), 'eye', gf.topEye.position.y.toFixed(3), 'loop', gf.bottomLoop.position.y.toFixed(3));
+const hk = makeHook(); console.log('hook tris', tris(hk), 'bbox', new THREE.Box3().setFromObject(hk).min.toArray().map(v=>v.toFixed(3)), new THREE.Box3().setFromObject(hk).max.toArray().map(v=>v.toFixed(3)), 'bendBottom', hk.bendBottom.position.toArray(), 'gape', HOOK.gape);
+const tl = makeThinLine(); tl.setPoints([[0,0,0],[1,1,1],[2,0,0]]); const bl = makeBigLine(); bl.setPoints([new THREE.Vector3(0,0,0), new THREE.Vector3(0,3,1), new THREE.Vector3(1,6,0)]); console.log('lines ok', bl.object.geometry.index.count/3);
