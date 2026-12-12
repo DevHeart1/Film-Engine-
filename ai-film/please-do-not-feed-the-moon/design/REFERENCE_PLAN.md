@@ -63,7 +63,7 @@ Sizes: sheets 16:9 at 2K. Plates and the moon 16:9 at 4K if the model allows (th
 - A small, old, clinker-built wooden rowing boat, about 4.2 m long and 1.5 m across, no motor.
 - Bare, weathered timber, dark brown-grey and darker where wet; paler weathered wood (`#95785B`) on the worn gunwales and seat tops; no paint, no name, no number, no lettering.
 - Three seats (thwarts): bow, middle, stern. Two iron oarlocks.
-- **The reinforced bow crossbeam:** a heavy oak beam across the bow just behind the stem, strapped with dark iron bands and bolted, its two ends standing out about 15 cm through both sides of the hull. This is where the hook catches (shot 19): it must read clearly from the side, the bow and below.
+- **The reinforced bow crossbeam:** a heavy oak beam about 1.2 m long across the bow, just forward of the bow seat and just under the gunwale, strapped with dark iron bands and bolted, its two ends standing out about 15 cm through both sides of the hull. This is where the hook catches (shot 19): it must read clearly from the side, the bow and below.
 - **Fixed dressing, always in the same place:** one long wooden oar lying along the starboard (right) gunwale; an empty, dented galvanised bucket on the floorboards by the stern seat, to the left; a battered small tackle box under the middle seat; a small open bait tin, nearly empty, beside the bucket.
 - Views: hero three-quarter, bow (front), port side (profile), stern (back), and a top-down plan as the detail view (for the overhead shot).
 

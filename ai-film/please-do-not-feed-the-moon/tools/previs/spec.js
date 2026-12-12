@@ -30,8 +30,10 @@ export const BOAT = {
   seatTopY: 0.07,       // top of the thwarts
   seatDepth: 0.22, seatThick: 0.035,
   oarlocksX: -0.30,     // just behind the middle seat
-  // the reinforced bow crossbeam: oak, 12 x 12 cm, its ends standing 15 cm out through both sides
-  beamX: 1.65, beamY: 0.10, beamSize: 0.12, beamProtrude: 0.15,
+  // the reinforced bow crossbeam: oak, 12 x 12 cm, 1.2 m overall, its top 8 cm under the gunwale, its ends standing
+  // 15 cm out through both sides. The author (12 December): "make the crossbeam 1.2 m, just under the gunwale".
+  // 1.2 m overall needs a hull about 90 cm wide there: about 80 cm behind the stem, just forward of the bow seat.
+  beamX: 1.32, beamY: 0.33, beamSize: 0.12, beamProtrude: 0.15,
   // fixed dressing
   oar: { from: [-1.7, 0.11, 0.55], to: [1.35, 0.11, 0.50], length: 2.9 },   // along the starboard gunwale, blade forward, resting on the thwarts
   bucket: { pos: [-1.05, -0.13, -0.33], r: 0.14, h: 0.26 },                  // by his left boot

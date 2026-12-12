@@ -30,8 +30,6 @@ export const F = new THREE.Vector3(2.8, 0, 6.0);
 export const LINE_DIR = new THREE.Vector3(Math.sin(15 * DEG) * Math.cos(MOON_AZ), Math.cos(15 * DEG), Math.sin(15 * DEG) * Math.sin(MOON_AZ)).normalize();
 // Where the colossal hook hits the sea: beside the boat, off the starboard bow.
 export const H = new THREE.Vector3(3.6, 0, 2.8);
-// The bow crossbeam's starboard end (boat coordinates), where the hook catches.
-export const BEAM_END = new THREE.Vector3(1.65, 0.10, 0.60);
 
 // Swell: four long, low components (deep-water dispersion). Same numbers in the sea shader.
 const g = 9.81;

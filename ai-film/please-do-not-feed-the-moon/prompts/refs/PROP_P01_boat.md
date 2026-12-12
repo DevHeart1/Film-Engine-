@@ -77,7 +77,7 @@ CONSTRUCTION:
 Clinker-built: six overlapping planks a side, fastened along every overlap with a row of small dark iron rivets, on close-set steam-bent oak frames inside. Slatted floorboards laid between the frames. A wooden capping rail along the top of each side (the gunwale). Three plain plank seats across the boat: bow seat, middle seat, stern seat. Two iron oarlocks set in the gunwales. No paint, no varnish.
 
 DISTINCTIVE GEOMETRY:
-The reinforced bow crossbeam: a heavy oak beam across the bow just behind the stem, just below the gunwale, strapped with dark iron and bolted, its two square-cut ends standing out about 15 cm through both sides of the hull. Nothing else on the boat sticks out sideways. From the side, the bow and above, these two projecting ends are the first thing that identifies this boat.
+The reinforced bow crossbeam: a heavy oak beam about 1.2 m long across the bow, just forward of the bow seat and just below the gunwale, strapped with dark iron and bolted, its two square-cut ends standing out about 15 cm through both sides of the hull. Nothing else on the boat sticks out sideways. From the side, the bow and above, these two projecting ends are the first thing that identifies this boat.
 
 The silhouette must be immediately recognizable from multiple angles.
 
@@ -186,7 +186,7 @@ Shape:
 A straight, heavy, square-section beam with square-cut ends. Two flat iron straps about 5 cm wide wrap over it close to each side of the hull and run down the inside of the planking, held with round-headed iron bolts. On the outside, each end comes out through the planking in the middle of a square iron plate about 25 cm across, bolted to the hull at its four corners.
 
 Position:
-Across the bow about 45 cm behind the stem, forward of the bow seat, level, its top about 8 cm below the top edge of the gunwale. It passes out through the planking on both sides; each end stands out about 15 cm beyond the hull.
+Across the bow about 80 cm behind the stem, just forward of the bow seat, where the hull is about 90 cm wide; level, its top about 8 cm below the top edge of the gunwale. It passes out through the planking on both sides; each end stands out about 15 cm beyond the hull.
 
 Material:
 Oak; dark iron straps, plates and bolts

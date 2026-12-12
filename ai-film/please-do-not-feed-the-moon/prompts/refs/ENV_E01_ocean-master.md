@@ -105,7 +105,7 @@ TRIM / MOULDING:
 None. The only worn edges are the boat's gunwales and seat tops, paler weathered wood
 
 FIXTURES:
-The boat, the only made thing in the frame, exactly as in @Image 1: a small, old, clinker-built wooden rowing boat about 4.2 m long and 1.5 m across; no motor, no mast, no lights; bare weathered planks, dark brown-grey, darker where wet; no paint, no name, no number; two iron oarlocks on the gunwales; the heavy oak crossbeam across the bow just behind the stem, strapped with dark iron bands, its end standing out a hand's width from the hull, a small dark block
+The boat, the only made thing in the frame, exactly as in @Image 1: a small, old, clinker-built wooden rowing boat about 4.2 m long and 1.5 m across; no motor, no mast, no lights; bare weathered planks, dark brown-grey, darker where wet; no paint, no name, no number; two iron oarlocks on the gunwales; the heavy oak crossbeam across the bow just under the gunwale, strapped with dark iron bands, its end standing out a hand's width from the hull, a small dark block
 
 Every detail should feel ordinary and physically credible.
 
@@ -144,7 +144,7 @@ SECONDARY LIVED-IN DETAILS:
 
 - the long wooden oar along the near gunwale, a straight pale line just showing along its top
 - the two iron oarlocks on the gunwales
-- the end of the bow crossbeam standing out from the hull just behind the stem
+- the end of the bow crossbeam standing out from the hull in the bow, just under the gunwale
 
 Take only identity from the reference images: the boat's and the man's shape, materials, colours and wear. Not their grey background, not their flat light, not their layout of views. Here they are one boat and one man, small, side-on, at night.
 
