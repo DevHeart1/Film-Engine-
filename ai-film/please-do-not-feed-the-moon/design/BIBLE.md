@@ -24,7 +24,7 @@ Never neon, never teal-and-orange, never Titanic's saturated cyan. The night rea
 
 Every light has a source the audience understands. There is one: **the full moon.**
 
-- **Key:** the moon, low over the horizon (about 20° up in the master), hard and small, silver. In the master geography the moon is ahead of the boat's bow, frame right, so the fisherman is side- and back-lit from the moon's side. A face is lit from the side its eyes go to; when he looks at the moon, his face takes the key.
+- **Key:** the moon, low over the horizon (about 10° up: in the master its centre is a quarter of the frame down from the top), hard and small, silver. In the master geography the moon is ahead of the boat's bow, frame right, so the fisherman is side- and back-lit from the moon's side. A face is lit from the side its eyes go to; when he looks at the moon, his face takes the key.
 - **Fill:** the dark-blue sky ambient (midnight blue), very low, so the shadow side of a face stays readable but dark.
 - **Bounce:** a soft silver lift from the water below, strongest along the reflection column: under the chin, the brim of the hull, the underside of the rod.
 - **Exposure, in picture terms:** the moon's disc is the brightest thing in any frame it is in and rolls off with a soft, restrained halo; its reflection on the water is second. The moon-lit side of a face sits well below the water's sparkle, with skin texture readable. Blacks are deep (abyss black), but the planks, the coat's folds and the swell keep their detail. Nothing is crushed flat, nothing glows.
