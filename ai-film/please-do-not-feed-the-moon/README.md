@@ -6,7 +6,7 @@
 
 ## Watch
 
-The previs, v1: `out/previs/previs_v1.mp4` (clean, 1280 × 720, 24 fps, 88.000 s) and `out/previs/previs_v1_annotated.mp4` (the same with a band naming each shot, its time, size, lens and action). Renders are not committed; both were sent to the author. Rebuild them with the commands below.
+The previs, v2: `out/previs/previs_v2.mp4` (clean, 1280 × 720, 24 fps, 88.000 s, with the temp sound) and `out/previs/previs_v2_annotated.mp4` (the same with a band naming each shot, its time, size, lens and action). v1 went to the author first; v2 has the fixes from an independent review (`design/DECISIONS.md`). Renders are not committed; rebuild them with the commands below.
 
 The previs is a moving storyboard, not the film: the fisherman and the props are simple stand-in models, there to show where everything is, how the camera sees it and how the moonlight falls. The look of the film is set by the references and the prompts.
 
@@ -39,7 +39,7 @@ python3 ../previs_sound.py                # out/previs/previs_sound.wav
 node render.js stills --times 1.5,47.7,71 --out ../../out/previs/stills/
 node render.js video --from 0 --to 88 --fps 24 --w 1280 --h 720 --workers 3 --out ../../out/previs/picture.mp4
 python3 assemble.py --picture ../../out/previs/picture.mp4 --sound ../../out/previs/previs_sound.wav \
-    --out ../../out/previs/previs_v1.mp4 --annotated ../../out/previs/previs_v1_annotated.mp4
+    --out ../../out/previs/previs_v2.mp4 --annotated ../../out/previs/previs_v2_annotated.mp4
 ```
 
 The full render takes about five minutes with three workers on a GPU-less machine (SwiftShader).
