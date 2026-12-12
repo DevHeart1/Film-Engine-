@@ -29,14 +29,14 @@ Every light has a source the audience understands. There is one: **the full moon
 - **Bounce:** a soft silver lift from the water below, strongest along the reflection column: under the chin, the brim of the hull, the underside of the rod.
 - **Exposure, in picture terms:** the moon's disc is the brightest thing in any frame it is in and rolls off with a soft, restrained halo; its reflection on the water is second. The moon-lit side of a face sits well below the water's sparkle, with skin texture readable. Blacks are deep (abyss black), but the planks, the coat's folds and the swell keep their detail. Nothing is crushed flat, nothing glows.
 - **Progression:** Act I, normal moonlight. Act II, as the moon approaches, it grows in frame and its light grows harder and brighter: shadows sharpen, the sea brightens around the reflection. Shot 12 back to normal. Act III, the light dims because something passes in front of the moon: the descending tackle's shadow crosses his face before he looks up (no coloured glow, no green light). The final empty ocean returns to the Act I light exactly.
-- **No other sources:** no lantern, no torch, no lightning, no lit shore, no other boats *(no lantern: proposed; the PDF names none, and the shadow-crossing beat needs the moon to be his only light)*.
+- **No other sources:** no lantern, no torch, no lightning, no lit shore, no other boats (no lantern: the author, 12 December; the shadow-crossing beat needs the moon to be his only light).
 
 ## Camera package
 
 The PDF: "ARRI ALEXA 35-inspired colour response, naturalistic spherical lens character, deep blacks with retained shadow detail, fine film texture and restrained halation."
 
 - **Camera:** ARRI ALEXA 35, native 16:9 (UHD 3840 × 2160), 24 fps, 180° shutter. No scope crop, no letterbox.
-- **Lenses** *(proposed)*: **ARRI/Zeiss Master Primes**, spherical, used near wide open for night (T1.3–T2), with the **ARRI/Zeiss Master Macro 100** for the float, hook and eye inserts. Clean and contrasty, they hold deep blacks and keep a bright moon in frame from veiling the picture. They are what *Melancholia*, our main celestial reference, was shot on. Alternative if the author prefers a gentler render: ARRI Signature Primes.
+- **Lenses** (the author, 12 December): **ARRI/Zeiss Master Primes**, spherical, used near wide open for night (T1.3–T2), with the **ARRI/Zeiss Master Macro 100** for the float, hook and eye inserts. Clean and contrasty, they hold deep blacks and keep a bright moon in frame from veiling the picture. They are what *Melancholia*, our main celestial reference, was shot on. Alternative if the author prefers a gentler render: ARRI Signature Primes.
 - **Texture:** fine film grain over everything; restrained halation round the moon and the sparkle on the water only.
 
 ### Lenses by shot size (the PDF's ranges, in Master Prime focal lengths)

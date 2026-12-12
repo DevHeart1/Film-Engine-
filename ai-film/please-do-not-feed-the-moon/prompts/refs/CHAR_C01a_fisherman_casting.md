@@ -6,11 +6,7 @@ The character-sheet template builds a sheet from a reference image of the person
 
 Prompt v1, for the author's go. Not generated. 16:9 at 2K, one candidate. Reference images: none. Model and price: to be chosen and quoted when the author says go.
 
-His skin tone and features: a white man, the author's choice (12 December). His face is written in FACE AND BODY; it is an invented face.
-
-Still open for the author:
-
-- No hat: proposed in REFERENCE_PLAN.md, not in the PDF.
+His skin tone and features: a white man, the author's choice (12 December). His face is written in FACE AND BODY; it is an invented face. No hat: the author, 12 December.
 
 ```text
 # PLEASE DO NOT FEED THE MOON — CASTING REFERENCE

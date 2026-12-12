@@ -4,7 +4,7 @@ The PDF's timed shot map (page 8), 88 s with the title, with what each shot will
 
 The PDF's priority shots (07–08, 11, 15–20) are marked ★: they carry the anomaly and get their geometry settled first on free boards.
 
-| # | Sec | Frame | Action (PDF) | Lens *(proposed)* | References | Plate / first frame | Studied frames | Model | Prompt file | Chosen take |
+| # | Sec | Frame | Action (PDF) | Lens (Master Primes) | References | Plate / first frame | Studied frames | Model | Prompt file | Chosen take |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 01 | 00–03 | WS | Ocean, boat, normal moon | 32 mm, eye level, rides the swell | C01b, P01, P03 | **E01** (first frame) | *Valhalla Rising* #33, *The Odyssey* #96, *Titanic* #202 | — | — | — |
 | 02 | 03–05 | CU | Empty bucket, bare hook, tired face | 100 mm inserts, 75 mm face | C01b, P01, P02 | lit like E01 | *Moonlight* #80, *The Lighthouse* #186 | — | — | — |

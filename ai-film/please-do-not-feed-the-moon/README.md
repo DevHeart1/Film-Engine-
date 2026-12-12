@@ -12,7 +12,7 @@ Nothing to watch yet.
 
 The author's Screenplay & Visual Bible V2.0 (`design/source/`) is the source. From it:
 
-- `design/BIBLE.md`: palette, the night light plan (the moon is the only light), camera (ARRI ALEXA 35) and lenses (Zeiss Master Primes, proposed), composition rules, the look string and Influences line every prompt ends with, the locks.
+- `design/BIBLE.md`: palette, the night light plan (the moon is the only light), camera (ARRI ALEXA 35) and lenses (Zeiss Master Primes), composition rules, the look string and Influences line every prompt ends with, the locks.
 - `design/REFERENCES_STILLSLAB.md`: the films studied on StillsLab and which frames each shot learns from. Study only; never attached to a generation, never committed.
 - `design/REFERENCE_PLAN.md`: the 15 reference images (the fisherman, the boat and tackle, the two floats, the hook, the knife, the moon closed and open, five ocean plates), what each must show and the order to make them.
 - `prompts/refs/`: one prompt per reference, from the author's templates, v1 for her go.
