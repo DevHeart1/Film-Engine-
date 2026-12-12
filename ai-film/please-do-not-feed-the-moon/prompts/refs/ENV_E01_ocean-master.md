@@ -120,7 +120,7 @@ Use tactile, photorealistic materials:
 - bare, weathered clinker planking, dark brown-grey, darker and slick where wet
 - paler, worn wood on the gunwales and seat tops
 - dark iron bands and bolt heads on the bow crossbeam; dull iron oarlocks
-- matte waxed cotton (his coat) and black rubber (his boots)
+- matte rubberised waterproof fabric (his overalls), worn fleece and dull rubber (his gloves and boots)
 - small, sharp stars in a deep night sky
 
 Surfaces should contain subtle wear.
@@ -136,7 +136,7 @@ Include only story-relevant objects.
 PRIMARY OBJECTS:
 
 - the boat, exactly as in @Image 1 (its shape, clinker planking, wood colour and wear, the iron-banded bow crossbeam), seen small and side-on
-- the fisherman, exactly as in @Image 2 (an old, lean man, shoulders slightly stooped; short grey hair and short grey beard; no hat; a muted charcoal waterproof coat with a stand-up collar; dark trousers; black rubber knee boots), seen small: a dark figure sitting on the stern seat; no face detail at this distance
+- the fisherman, exactly as in @Image 2 (an old, lean man, shoulders slightly stooped; short grey hair and short grey beard; no hat; faded dark charcoal bib-and-brace waterproof overalls with braces over a faded dark brown fleece; dull dark navy rubber gloves; dark brown rubber deck boots), seen small: a dark figure sitting on the stern seat; no face detail at this distance
 - his rod: a thin dark rod about 2.1 m long in his right hand, angled up and out over the near side toward the reflection; its line too fine to see at this distance
 - the full moon and its reflection column
 
@@ -183,7 +183,7 @@ ACCENT:
 Weathered wood: the boat's worn gunwales and seat tops where the moonlight catches them, dim
 
 NEUTRALS:
-The charcoal of his coat; the blue-black shadow on the near side of the hull; the faint grey-white of the stars
+The charcoal of his overalls and the dark brown of his fleece; the blue-black shadow on the near side of the hull; the faint grey-white of the stars
 
 Close to monochrome: silver and blue-black, the wood the only warm note, and a faint one. No green anywhere in this image.
 

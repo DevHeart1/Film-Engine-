@@ -118,7 +118,7 @@ Use tactile, photorealistic materials:
 - paler, worn wood on the gunwales and seat tops
 - dark iron bands and bolt heads on the bow crossbeam; dull iron oarlocks
 - a dented, dull galvanised steel bucket; a small tin with a little bait left in it; a battered tackle box
-- matte waxed cotton (his coat), black rubber (his boots), short grey hair
+- matte rubberised waterproof fabric (his overalls), worn fleece, dull rubber (his gloves and boots), short grey hair
 - a thin, taut, clear fishing line
 
 Surfaces should contain subtle wear.
@@ -134,7 +134,7 @@ Include only story-relevant objects.
 PRIMARY OBJECTS:
 
 - the boat, exactly as in @Image 1 (shape, clinker planking, wood colour and wear, the iron-banded bow crossbeam, the dressing in its fixed places), seen from straight above
-- the fisherman, seen from straight above: an old, lean man sitting on the stern seat facing the bow; the top of his head (short grey hair, thinning at the crown, no hat), the shoulders and back of a muted charcoal waterproof coat, his knees in dark trousers, black rubber knee boots on the floorboards, his hands on the rod; one man only
+- the fisherman, seen from straight above: an old, lean man sitting on the stern seat facing the bow; the top of his head (short grey hair, thinning at the crown, no hat), his shoulders and back in a faded dark brown fleece crossed by the two dark braces of his overalls, his knees in faded dark charcoal waterproof overalls, dark brown rubber deck boots on the floorboards, his gloved hands (dull dark navy rubber) on the rod; one man only
 - the rod, about 2.1 m long, dark, out over the starboard gunwale, its tip bowed toward the water, the line taut from its tip straight down into the water
 - the moon's reflection on the water beside the boat
 
@@ -182,7 +182,7 @@ ACCENT:
 Weathered wood: the boat's gunwales, seat tops and floorboards, dim
 
 NEUTRALS:
-The faint midnight-blue sheen on the swell; the charcoal of his coat; the dull grey of the galvanised bucket
+The faint midnight-blue sheen on the swell; the charcoal of his overalls and the dark brown of his fleece; the dull grey of the galvanised bucket
 
 Close to monochrome: silver and blue-black, the wood the only warm note, and a faint one. No green anywhere in this image.
 

@@ -54,11 +54,9 @@ Sizes: sheets 16:9 at 2K. Plates and the moon 16:9 at 4K if the model allows (th
 - **A white man** (the author, 12 December): fair skin weathered by a lifetime at sea, wind-burnt and ruddy across the cheeks, nose and ears, a few faint sun spots and fine broken veins on the cheeks; deep-set, pale grey-blue eyes under a heavy brow; a long, straight nose; high, bony cheekbones; thin lips; a long jaw under the beard.
 - Weathered, wind-burnt face with deep lines at the eyes and across the brow; tired, heavy-lidded eyes; a short grey beard, trimmed close (about 1–2 cm), mostly grey with a little dark; short grey hair, thinning at the crown; **no hat** (the author, 12 December).
 - Lean and wiry, about 1.75 m, shoulders slightly stooped; big, work-worn hands with cracked knuckles.
-- **Coat:** a muted charcoal waterproof fisherman's coat of matte waxed cotton, hip length, stand-up collar, closed by a storm flap with dark press studs, two large flapped patch pockets; worn paler at the cuffs, elbows and pocket edges. Under it, a dark navy-charcoal wool jumper showing at the collar.
-- **Belt and knife:** a worn brown leather belt over the coat at the waist; the sheathed belt knife (P06) on his **right hip**, handle up and forward, easy to reach with the right hand.
-- **Trousers:** heavy dark grey-brown canvas work trousers, worn at the knees.
-- **Boots:** black rubber knee boots, scuffed and dulled, a crease at each ankle.
-- Nothing else: no hat, no gloves, no jewellery, no watch, no glasses, no life jacket.
+- **Wardrobe (v2, the author's reference photo of working fishermen, 12 December; its shapes, not its colours):** heavy bib-and-brace fishing overalls of thick rubberised waterproof fabric, faded dark charcoal, the bib high on the chest, wide legs falling over the boots, double knees, two wide dark grey elastic braces with plain dull buckles, no labels; under them a worn, faded dark brown fleece pullover, long-sleeved, short zip open, hood down; long dull dark navy rubber fishing gloves over the cuffs; short dark brown rubber deck boots with pale tan soles. No orange, no high-visibility tape, no brand marks. The photo shows real people, so it is never attached or committed.
+- **Belt and knife:** a worn brown leather belt round the waist over the overalls, just below the bib; the sheathed belt knife (P06) on his **right hip**, handle up and forward, easy to reach with the right hand.
+- Nothing else: no hat, no jacket, no jewellery, no watch, no glasses, no life jacket.
 
 ### P01 The boat and its dressing (A02)
 

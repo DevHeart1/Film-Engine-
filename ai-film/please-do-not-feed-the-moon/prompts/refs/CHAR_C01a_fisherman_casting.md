@@ -4,9 +4,11 @@ Shots: none directly. This still is the source of his sheet (C01b), which serves
 
 The character-sheet template builds a sheet from a reference image of the person. With no actor and no photograph, the fisherman is cast first as an invented man (as The Weight of Heaven, TWELVE and The Forest on the Wall did): this casting still, then, once the author approves him, his sheet from it with the template verbatim (C01b, on its own go). Three panels, so the takes also have his profile: the full figure, head and shoulders from the front, head and shoulders in exact right profile, facing frame right as he faces the bow and the moon throughout the film.
 
-Prompt v1, for the author's go. Not generated. 16:9 at 2K, one candidate. Reference images: none. Model and price: to be chosen and quoted when the author says go.
+Prompt v2, for the author's go. Not generated. 16:9 at 2K, one candidate. Reference images: none. Model and price: to be chosen and quoted when the author says go.
 
 His skin tone and features: a white man, the author's choice (12 December). His face is written in FACE AND BODY; it is an invented face. No hat: the author, 12 December.
+
+v2 (12 December): his clothes follow the author's reference photograph of working fishermen: bib-and-brace waterproof overalls with braces over a fleece pullover, long rubber gloves, short rubber deck boots. Its shapes, not its colours: the overalls faded dark charcoal (the PDF's "muted charcoal waterproof"), the fleece faded dark brown, the gloves dull dark navy, the boots dark brown with tan soles. No orange, no high-visibility tape, no brand labels. The photograph shows real people, so it is not attached and not kept in the repo: the wardrobe is written in words. The belt knife stays on his right hip, on a belt over the overalls.
 
 ```text
 # PLEASE DO NOT FEED THE MOON — CASTING REFERENCE
@@ -31,25 +33,25 @@ HAIR
 Short grey hair, thinning at the crown. A short grey beard trimmed close, about 1 to 2 cm long, mostly grey with a little dark left in it. No hat: his head is bare.
 
 WARDROBE
-A muted charcoal waterproof fisherman's coat of matte waxed cotton, hip length, with a stand-up collar, closed down the front by a storm flap fastened with dark press studs, and two large patch pockets with flaps at the hips; the coat is worn paler at the cuffs, the elbows and the pocket edges. Under it, a dark navy-charcoal wool jumper, its ribbed neck showing inside the coat's collar. A worn brown leather belt over the coat at the waist. On the belt at his right hip (frame left in the front view), his belt knife in its sheath: a worn brown leather sheath darkened by salt and handling, with the knife's plain weathered wooden handle and its two small brass rivets showing above the sheath's mouth; it hangs canted forward, handle up and forward, where his right hand finds it. Heavy dark grey-brown canvas work trousers, worn at the knees, tucked into black rubber knee boots, scuffed and dulled, with a crease at each ankle. Nothing else: no hat, no gloves, no jewellery, no watch, no glasses, no life jacket.
+A working fisherman's waterproofs. Heavy bib-and-brace fishing overalls of thick rubberised waterproof fabric in a faded dark charcoal grey: the bib high on the chest, the legs wide and straight, falling loose over the tops of his boots; double-layered patches at the knees; matte, with only a faint soft sheen on the rubber, dulled by salt, scuffed paler at the knees and the seat, creased deep at the knees and the backs of the legs. Two wide dark grey elastic braces run from the bib's top corners over his shoulders, fastened with plain dull buckles; no badge, no label, no writing on the bib or the braces. Under the overalls, a heavy, worn fleece pullover in faded dark brown, long-sleeved, its short zip open at the neck, its hood down behind his neck, its sleeves pilled at the elbows. A worn brown leather belt round his waist over the overalls, just below the bib. On the belt at his right hip (frame left in the front view), his belt knife in its sheath: a worn brown leather sheath darkened by salt and handling, with the knife's plain weathered wooden handle and its two small brass rivets showing above the sheath's mouth; it hangs canted forward, handle up and forward, where his right hand finds it. Long rubber fishing gloves in a dull, dark navy blue, reaching halfway up the forearm over the fleece's cuffs, worn matte and creased at the knuckles. Short rubber deck boots, mid-calf high, dark brown, with pale tan soles and a thin tan band round the bottom edge, scuffed; the overall legs hang over their tops. Nothing else: no hat, no jacket, no jewellery, no watch, no glasses, no life jacket.
 
 HANDS
-Big, work-worn hands with cracked knuckles, empty, relaxed at the sides.
+His hands are in the gloves, empty, relaxed at the sides: big hands, the gloves creased across the knuckles.
 
 BEARING
 Tired and patient: a man who has fished alone for most of his life. For this reference, he stands as straight as his slightly stooped shoulders allow, with a neutral expression.
 
 CONDITION
-Dry. The clothes old, lived-in and dulled by salt, creased at the elbows and the backs of the knees; not wet, not torn.
+Dry. The waterproofs, fleece, gloves and boots old, lived-in and dulled by salt, creased from wear; not wet, not torn.
 
 LIGHT AND CAMERA
-Soft, even, low-contrast light falling on him from the front and a little above, wrapping gently round the face and the coat, the shadow side only a little darker; the dark coat, the jumper and the black boots keep their texture and folds; true skin tone and real skin texture; neutral white balance. Full-frame camera, about 50 mm for the full figure and 85 mm for both head-and-shoulders panels; deep focus; sharp throughout.
+Soft, even, low-contrast light falling on him from the front and a little above, wrapping gently round the face and the clothes, the shadow side only a little darker; the dark overalls, the fleece, the gloves and the boots keep their texture and folds; true skin tone and real skin texture; neutral white balance. Full-frame camera, about 50 mm for the full figure and 85 mm for both head-and-shoulders panels; deep focus; sharp throughout.
 
 COLOUR
-The film's palette, for colour only: abyss black #071019, midnight blue #253E50, lunar silver #C1CDD3, weathered wood #95785B, emerald #18864D. Muted, close to monochrome: charcoal, navy-charcoal, grey-brown, worn brown leather and black rubber. Emerald belongs only to the film's fishing floats: nothing he wears is green.
+The film's palette, for colour only: abyss black #071019, midnight blue #253E50, lunar silver #C1CDD3, weathered wood #95785B, emerald #18864D. Muted and dark: faded charcoal waterproofs, a faded dark brown fleece, dull dark navy gloves, worn brown leather, dark brown boots with tan soles. Emerald belongs only to the film's fishing floats: nothing he wears is green. Nothing bright: no orange, no yellow, no red.
 
 NEGATIVE
-No text, labels, captions, names, numbers or typography anywhere. No props in his hands: no rod, no oar, no bucket, no rope. No hat, no cap, no sou'wester, no gloves, no jewellery, no watch, no glasses, no life jacket, no yellow oilskins, no pipe. No green anywhere on him. No sea, no sky, no moon, no boat: only the man on grey. No fashion styling, no posing, no heroic sea-captain look, no make-up, no retouching. No divider lines, borders or gaps between the panels. No other people. No resemblance to any real person.
+No text, labels, captions, names, numbers or typography anywhere. No props in his hands: no rod, no oar, no bucket, no rope. No hat, no cap, no sou'wester, no hood up, no jacket over the overalls, no jewellery, no watch, no glasses, no life jacket, no pipe. No orange or yellow oilskins, no high-visibility colours, no reflective tape, no brand names, logos, badges or labels on the overalls, the braces, the gloves or the boots. No green anywhere on him. No sea, no sky, no moon, no boat: only the man on grey. No fashion styling, no posing, no heroic sea-captain look, no make-up, no retouching. No divider lines, borders or gaps between the panels. No other people. No resemblance to any real person.
 ```
 
 ## Takes

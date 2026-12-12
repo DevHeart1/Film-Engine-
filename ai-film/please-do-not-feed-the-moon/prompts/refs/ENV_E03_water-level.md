@@ -133,7 +133,7 @@ Include only story-relevant objects.
 PRIMARY OBJECTS:
 
 - the boat, exactly as in @Image 1 (its shape, clinker planking, wood colour and wear, the iron-banded bow crossbeam), seen side-on and low, in the middle distance
-- the fisherman: an old, lean man in a muted charcoal waterproof coat, no hat, sitting on the stern seat facing the bow, seen as a dark shape against the sky; no face detail at this distance; one man only
+- the fisherman: an old, lean man in faded dark charcoal bib-and-brace waterproof overalls over a dark brown fleece, no hat, sitting on the stern seat facing the bow, seen as a dark shape against the sky; no face detail at this distance; one man only
 - his rod: a thin dark stroke angled up and out over the near side; its line too fine to see at this distance
 - the full moon and its reflection column
 

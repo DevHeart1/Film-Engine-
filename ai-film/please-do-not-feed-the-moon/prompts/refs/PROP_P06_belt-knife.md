@@ -31,7 +31,7 @@ PROP:
 A plain fixed-blade working knife in a worn brown leather belt sheath
 
 OWNER / USER:
-The fisherman, a man of about 70; he wears it on his belt at his right hip, over his coat
+The fisherman, a man of about 70; he wears it on his belt at his right hip, the belt round his waist over his waterproof bib-and-brace overalls
 
 STORY PERIOD:
 No period is set; an old working knife with nothing on it that dates it
