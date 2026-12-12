@@ -468,7 +468,7 @@ No dramatic cinematic lighting.
 
 No colored light.
 
-No hard, narrow pool of light.
+No hard spotlight.
 
 No glossy commercial beauty lighting.
 
