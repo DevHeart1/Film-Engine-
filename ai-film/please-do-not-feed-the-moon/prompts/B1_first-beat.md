@@ -200,4 +200,4 @@ A shaking old man alone on a calm black sea under a moon that is suddenly far to
 
 ## Takes
 
-(none yet: waiting for the author's go and resolution)
+- t1, 13 December, at the author's go ("720p"): Happy Wan, generate, 16:9, 45 s, 720p, native sound on, the seven references above in that order, 90 credits. Job `e4c9b755-6cc5-49ac-a59e-9d11604c7370`. The sent text is `prompts/sent/B1_v1.txt`, the prompt above verbatim. Verdict: rendering.
