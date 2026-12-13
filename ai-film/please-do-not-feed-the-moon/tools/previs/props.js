@@ -1194,9 +1194,12 @@ export function makeRod() {
     // leaving bare guides and a short end at the reel (drawn by the scene)
     line.visible = !opts.cut;
     lineGeo.setDrawRange(0, nl); lineGeo.attributes.position.needsUpdate = true; lineGeo.computeBoundingSphere();
+    api.nl = nl;
     return api;
   }
-  const api = { group, update, tip, reelPos, length: L };
+  // the line's path from the reel's roller through the guides to the tip, in the rod's parent frame
+  const linePts = () => { const out = []; for (let i = 0; i < api.nl; i++) out.push(new V3(linePos[i * 3], linePos[i * 3 + 1], linePos[i * 3 + 2])); return out; };
+  const api = { group, update, tip, reelPos, length: L, line, linePts, nl: 0 };
   update(new V3(0, 0, 0), new V3(1, 0, 0), null, {});
   return api;
 }

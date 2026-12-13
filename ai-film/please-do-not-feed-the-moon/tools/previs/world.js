@@ -80,7 +80,12 @@ const LINE_FAR = 12000;
 // ---------------------------------------------------------------- the small float and its line (world)
 const N_NEAR = V(2.25, 0, 1.15);       // where the reeled-in float leaves the water, under the rod tip
 export const CUT_T = 44.0;
-export function riseS(t) { const tau = Math.max(0, t - 25.6); return 0.25 * tau * tau + 0.02 * tau * tau * tau + 0.004 * Math.pow(tau, 4); }
+// the float rises out of the water and up the line until the line runs taut from his rod tip to the moon, about 14 m
+// out, and hangs there where it can be seen, until the cut takes it away up the line
+export const RISE_MAX = 14;
+export function riseS(t) { const tau = Math.max(0, t - 25.6); const s = 0.25 * tau * tau + 0.02 * tau * tau * tau + 0.004 * Math.pow(tau, 4); return RISE_MAX * Math.tanh(s / RISE_MAX); }
+// after the cut the free end, and the float on it, race away up the line into the moon
+export const cutWhip = (t) => { const tau = Math.max(0, t - CUT_T); return 30 * tau * tau + 3 * tau; };
 // the line's entry point while the fish fights (10.2 - 17.5)
 function fightEntry(t) {
   const a = ramp(t, 10.2, 11) * (1 - ramp(t, 17.2, 17.6));
@@ -89,15 +94,16 @@ function fightEntry(t) {
 // small float: {p, visible, inWater}; tipW is the rod tip (world), sw the swell
 export function smallFloat(t, tipW, sw) {
   const out = { p: V(0, 0, 0), visible: true, swing: 0 };
-  if (t < 3.6) {
-    out.p.lerpVectors(F, N_NEAR, clamp01(t / 3.6));
+  // reeled in, and lifted out of the water during the bucket insert, so the bare hook hangs still when its insert cuts in
+  if (t < 3.1) {
+    out.p.lerpVectors(F, N_NEAR, clamp01(t / 3.1));
     out.p.y = waveH(out.p.x, out.p.z, t, sw) + 0.008;
-  } else if (t < 4.1) {
-    const k = smooth((t - 3.6) / 0.5);
+  } else if (t < 3.6) {
+    const k = smooth((t - 3.1) / 0.5);
     const a = N_NEAR.clone(); a.y = waveH(a.x, a.z, t, sw);
     out.p.lerpVectors(a, tipW.clone().add(V(0, -0.42, 0)), k);
   } else if (t < 6.2) {
-    const sway = 0.05 * Math.sin((t - 4.1) * 3.2) * Math.exp(-(t - 4.1) * 0.6);
+    const sway = 0.05 * Math.sin((t - 3.6) * 3.2) * Math.exp(-(t - 3.6) * 0.6);
     out.p.copy(tipW).add(V(sway, -0.42, sway * 0.6));
     if (t > 5.9) out.p.add(V(-0.5 * ramp(t, 5.9, 6.12), 0.15 * ramp(t, 5.9, 6.12), 0)); // swings behind on the back-cast
   } else if (t < 7.3) {
@@ -120,8 +126,9 @@ export function smallFloat(t, tipW, sw) {
     const onF = F.clone().addScaledVector(D, sr);
     const onTip = tipW.clone().addScaledVector(D, tipW.distanceTo(F) + sr);
     out.p.lerpVectors(onF, onTip, smooth((t - 26.6) / 2.4));
-    out.p.y += -0.35 + 0.35 * ramp(t, 25.6, 25.95);
-    out.visible = t < 60;
+    out.p.y += -0.12 * (1 - ramp(t, 25.6, 25.75)); // pops out of the water at once, so the line is out of it too
+    if (t > CUT_T) out.p.addScaledVector(D, cutWhip(t));
+    out.visible = t < CUT_T + 1.5;
   }
   return out;
 }
@@ -138,9 +145,9 @@ export function smallLine(t, reelW, tipW, flt, sw) {
     }
     return pts;
   };
-  if (t < CUT_T) res.main.push(reelW.clone());
-  if (t < 4.1) {
-    res.main.push(...sag(tipW, flt.p.clone().add(V(0, 0.03, 0)), t < 3.6 ? 0.25 : 0.05));
+  // (reel to tip the line runs through the guides, drawn with the rod)
+  if (t < 3.6) {
+    res.main.push(...sag(tipW, flt.p.clone().add(V(0, 0.03, 0)), t < 3.1 ? 0.25 : 0.05));
   } else if (t < 6.2) {
     res.main.push(tipW.clone(), flt.p.clone().add(V(0, 0.03, 0)));
   } else if (t < 7.3) {
@@ -160,7 +167,7 @@ export function smallLine(t, reelW, tipW, flt, sw) {
     const tau = t - CUT_T;
     if (tau < 2.0) {
       const D = lineDir(t);
-      const lower = tipW.clone().addScaledVector(D, 30 * tau * tau + 3 * tau);
+      const lower = tipW.clone().addScaledVector(D, cutWhip(t));
       lower.x += 0.4 * Math.sin(tau * 30) * Math.exp(-tau * 4);
       res.main.push(lower, lower.clone().addScaledVector(D, LINE_FAR));
     }
@@ -211,7 +218,8 @@ function floatCentreY(t, p0) {
 }
 const qFromTo = (a, b) => new THREE.Quaternion().setFromUnitVectors(a, b);
 // the line's curve: the cast's arc until the hook bites, straightening as it takes the boat's weight
-const lineBend = (t) => 1 - smooth((t - 72.0) / 2.6);
+// once the float has settled the line takes up its slack and hangs straight from the moon down to the sea (by 69.4)
+const lineBend = (t) => 1 - smooth((t - 66.8) / 2.6);
 
 // boatM: the boat's world matrix at t; returns transforms for hook and giant float, and the big line points
 export function giantTackle(t, boatM) {
@@ -271,7 +279,7 @@ export function giantTackle(t, boatM) {
     }
   }
   // --- float
-  if (t < 72.0) {
+  if (t < CATCH_T) {
     if (t < 63.75) {
       let y;
       if (t < HOOK_HIT) y = arc.yAtS(hookArcS(t) + dHF);        // trailing the hook on the arc
@@ -288,10 +296,11 @@ export function giantTackle(t, boatM) {
       r.float.quat.copy(qFromTo(UP, arc.tangent(y0))).slerp(wob, smooth((t - 63.75) / 0.6));
     }
   } else {
-    // the line takes up: the float is drawn off the water toward the moon, into line between hook and pupil
+    // the bible's order: the hook takes the bow under the water, THEN the line tightens and the float rises off the
+    // sea, drawn into line between hook and pupil, as the bow starts up
     const taut = r.hook.pos.clone().addScaledVector(D, GIANT.gapTaut + GIANT.floatToBottom);
-    const k = smooth((t - 72.0) / (CATCH_T - 72.0 + 0.2));
-    const rest = V(FLOAT_REST.x, floatCentreY(72.0, p0), FLOAT_REST.z);
+    const k = smooth((t - CATCH_T) / 1.1);
+    const rest = V(FLOAT_REST.x, floatCentreY(CATCH_T, p0), FLOAT_REST.z);
     r.float.pos.lerpVectors(rest, taut, k);
     r.float.quat.copy(qFromTo(UP, D)).slerp(new THREE.Quaternion(), 1 - k);
   }
@@ -306,7 +315,7 @@ export function giantTackle(t, boatM) {
   upper.push(upper[upper.length - 1].clone().addScaledVector(D, LINE_FAR));
   upper.reverse(); // sky first, as before
   const eye = r.hook.pos.clone();
-  const slack = t > 64.4 && t < 73.8 ? 1.2 : 0.0;
+  const slack = t > 64.4 && t < CATCH_T ? 1.2 * (1 - smooth((t - 73.4) / 1.2)) : 0.0;
   const lower = [];
   for (let i = 0; i <= 6; i++) {
     const s = i / 6; const p = new THREE.Vector3().lerpVectors(bot, eye, s);

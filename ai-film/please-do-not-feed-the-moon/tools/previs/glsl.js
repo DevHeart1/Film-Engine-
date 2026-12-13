@@ -331,11 +331,25 @@ uniform float uSplashAmt;
 varying vec3 vWorld;
 ` + COMMON + `
 uniform vec2 uMound;
+// the hull keeps the sea out: no water is drawn inside its outline (half-widths at 29 stations x 4 heights)
+uniform mat4 uBoatInv;
+uniform float uHullW[116];
+uniform float uHullOn;
+float hullW(vec2 xy){
+  float f = clamp((xy.x + 2.1) / 4.2, 0.0, 1.0) * 28.0, g = clamp((xy.y + 0.12) / 0.12, 0.0, 3.0);
+  int i = min(int(floor(f)), 27), j = min(int(floor(g)), 2); float u = f - float(i), v = g - float(j);
+  float a = mix(uHullW[j*29 + i], uHullW[j*29 + i + 1], u), b = mix(uHullW[(j+1)*29 + i], uHullW[(j+1)*29 + i + 1], u);
+  return mix(a, b, v);
+}
 vec2 waveG(vec2 p){ vec2 g=vec2(0.); for(int i=0;i<4;i++){ float ph = dot(uW[i].xy,p)*uW[i].z - uWp[i].x*uTime2 + uWp[i].y; g += uW[i].w*uW[i].z*cos(ph)*uW[i].xy; } return g*uSwell + uMound.x*exp(-dot(p,p)/(uMound.y*uMound.y))*(-2.0/(uMound.y*uMound.y))*p; }
 vec2 noiseG(vec2 p){ float e=0.07; return vec2(vnoise(p+vec2(e,0.))-vnoise(p-vec2(e,0.)), vnoise(p+vec2(0.,e))-vnoise(p-vec2(0.,e)))/(2.*e); }
 vec3 rotY(vec3 v, float a){ float c=cos(a), s=sin(a); return vec3(c*v.x + s*v.z, v.y, -s*v.x + c*v.z); }
 void main(){
   vec3 P = vWorld;
+  if (uHullOn > 0.5 && uUnder < 0.5) {
+    vec3 L = (uBoatInv * vec4(P, 1.0)).xyz;
+    if (abs(L.y) < 0.3 && abs(L.x) < 2.1 && abs(L.z) < hullW(L.xy) - 0.004) discard;
+  }
   float dist = length(cameraPosition - P);
   vec2 g = waveG(P.xz);
   float lod = exp(-dist/90.0);

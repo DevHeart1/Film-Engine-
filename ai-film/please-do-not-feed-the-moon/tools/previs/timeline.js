@@ -66,7 +66,10 @@ export const WAVES = [
 });
 // shots 10-12: the pull raises a hill of water under the boat; after the cut it collapses, overshoots, settles
 export const MOUND_R = 7.5;
-export function moundH(t) { return kf(t, [[34.3, 0], [39.6, 2.3], [43.9, 2.8], [44.5, 1.7], [45.6, -0.35], [46.6, 0.18], [48.0, 0]]); }
+// the sea heaves toward the moon under the boat, a long swell no higher than the boat (the bible's locked rule: the
+// line pulls the man, not the boat; the hull stays on the sea); when the line is cut it holds a moment, then falls
+// back in the wide of shot 12
+export function moundH(t) { return kf(t, [[34.3, 0], [39.6, 0.62], [43.9, 0.75], [45.9, 0.66], [46.6, 0.05], [47.0, -0.22], [47.6, 0.06], [48.4, 0]]); }
 export function waveH(x, z, t, swell) {
   let h = 0;
   for (const w of WAVES) h += w.A * Math.sin((w.dx * x + w.dz * z) * w.k - w.om * t + w.ph);
@@ -113,7 +116,7 @@ export function eyeState(t) {
 // The moon's angular radius (degrees): far, then coming toward him twice.
 export function moonRadAt(t) {
   return kf(t, [[0, 1.05], [27, 1.05], [30, 4.4], [40, 5.6], [44.3, 5.8], [48.4, 1.05],
-    [55.4, 1.05], [59, 2.4], [63.2, 5.2], [66, 7.0], [69, 9.0], [72, 13.0], [76, 14.8], [80, 15.8], [80.01, 1.05]]);
+    [55.4, 1.05], [59, 2.4], [63.2, 5.2], [66, 7.0], [69, 9.0], [72, 13.0], [76, 14.8], [79.99, 15.8], [80, 1.05]]);
 }
 // Where the lines point at film time t: into the moon at the lock point.
 export function lineDir(t, out = new THREE.Vector3()) { return lineDirFor(moonRadAt(t), out); }
@@ -123,20 +126,20 @@ export function moonDir(t, out = new THREE.Vector3()) { return moonDirAt(moonElD
 export function worldState(t) {
   const s = {};
   // the sea: a low swell; unnaturally still from 20 s to the cut; normal again in Act III
-  s.swell = kf(t, [[0, 1], [19.2, 1], [21.5, 0.05], [44.6, 0.05], [46.5, 0.9], [49, 0.75], [80, 0.75], [80.01, 1]]);
-  s.ripple = kf(t, [[0, 1], [18.8, 1], [20.5, 0.04], [44.6, 0.04], [46, 0.5], [55, 0.45], [80, 0.45], [80.01, 1]]);
+  s.swell = kf(t, [[0, 1], [19.2, 1], [21.5, 0.05], [44.6, 0.05], [46.5, 0.9], [49, 0.75], [79.99, 0.75], [80, 1]]);
+  s.ripple = kf(t, [[0, 1], [18.8, 1], [20.5, 0.04], [44.6, 0.04], [46, 0.5], [55, 0.45], [79.99, 0.45], [80, 1]]);
   // the moon: size (angular radius, degrees), light, fold, eye
   // it comes toward him twice: the first time to about 6 degrees (p.6 frame 02); after the cut it backs off to normal;
   // the second time it follows its cast in and keeps coming, colossal by the lift (frame 03); hard cut back to normal
   s.moonRadDeg = moonRadAt(t);
   s.moonElDeg = moonElDeg(s.moonRadDeg);
-  s.moonLight = kf(t, [[0, 1], [27, 1], [31, 1.55], [40, 1.8], [44.3, 1.8], [48.4, 1], [70, 1], [72, 1.25], [80, 1.3], [80.01, 1]]);
-  s.fold = kf(t, [[0, 0.22], [28, 0.22], [32, 0.5], [46, 0.6], [48.5, 0.35], [62, 0.35], [69, 0.9], [80, 0.9], [80.01, 0.22]]);
+  s.moonLight = kf(t, [[0, 1], [27, 1], [31, 1.55], [40, 1.8], [44.3, 1.8], [48.4, 1], [70, 1], [72, 1.25], [79.99, 1.3], [80, 1]]);
+  s.fold = kf(t, [[0, 0.22], [28, 0.22], [32, 0.5], [46, 0.6], [48.5, 0.35], [62, 0.35], [69, 0.9], [79.99, 0.9], [80, 0.22]]);
   s.foldWave = kf(t, [[46.6, 0], [47.0, 1], [48.2, 1], [48.6, 0]]);
   Object.assign(s, eyeState(t));
   s.cloudPull = kf(t, [[0, 0], [33, 0], [39, 1], [44.5, 1], [48.5, 0.15], [60, 0.0]]);
   s.cloudAmt = kf(t, [[0, 0.9], [33, 0.9], [38, 1.4], [46, 1.4], [49, 0.9]]);
-  s.stars = kf(t, [[0, 1], [29, 1], [33, 0.55], [46, 0.55], [49, 1], [70, 1], [73, 0.6], [80, 0.6], [80.01, 1]]);
+  s.stars = kf(t, [[0, 1], [29, 1], [33, 0.55], [46, 0.55], [49, 1], [70, 1], [73, 0.6], [79.99, 0.6], [80, 1]]);
   // the reflection sliding on its own (seen from above in shot 07)
   s.reflYaw = 0;
   s.patch = { amt: 0, pos: new THREE.Vector3(), along: 1.2, across: 0.9, ang: 0 };
@@ -152,7 +155,7 @@ export function worldState(t) {
   }
   // droplets rising (shot 10) and falling back (shot 12)
   s.dropRise = ramp(t, 34.3, 40.5);
-  s.dropFall = ramp(t, 44.2, 47.2);
+  s.dropFall = ramp(t, 45.7, 47.6);
   // the occluding shadow of the descending tackle (shot 14)
   s.shadowK = t > 55 && t < 59.5 ? ramp(t, 55.6, 57.4) : (t >= 59.5 ? 1 : 0);
   return s;
@@ -162,7 +165,9 @@ export function worldState(t) {
 export function boatMotion(t, st) {
   const x = 0, z = 0;
   const sw = st.swell;
-  let y = waveH(x, z, t, sw) * 0.85 - 0.02;
+  // it rides most of each wave, and all of the swell under it in shots 10-12 (so the sea never stands over its floor)
+  const md = moundH(t);
+  let y = (waveH(x, z, t, sw) - md) * 0.85 + md - 0.02;
   const [gx, gz] = waveGrad(x, z, t, sw);
   let pitch = Math.atan(gx) * 0.7; // about z (bow up when positive)
   let roll = -Math.atan(gz) * 0.7; // about x
@@ -197,7 +202,7 @@ export function poseAt(t) {
   const next = POSES[Math.min(i + 1, POSES.length - 1)];
   // blend into the next pose over its last 0.35 s (fast moves over 0.15 s)
   // (bracing the rod against the seat takes him most of a second: it must not look like a jump)
-  const dur = next[1] === 'CAST_FWD' || next[1] === 'CUT' || next[1] === 'FLINCH' ? 0.15 : next[1] === 'BRACE' ? 0.95 : 0.45;
+  const dur = next[1] === 'CAST_FWD' || next[1] === 'CUT' || next[1] === 'FLINCH' ? 0.15 : next[1] === 'BRACE' ? 0.95 : next[1] === 'LOOKUP' ? 0.6 : 0.45;
   // never start blending away before this pose has been reached (HESITATE lasts only 0.25 s)
   const d = Math.min(dur, next[0] - t0);
   const k = next[0] > t0 ? smooth((t - (next[0] - d)) / d) : 0;

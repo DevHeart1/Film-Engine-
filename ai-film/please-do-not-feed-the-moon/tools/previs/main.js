@@ -61,6 +61,8 @@ async function init() {
     uWp: { value: WAVES.map((w) => new THREE.Vector4(w.om, w.ph, 0, 0)) },
     uSwell: { value: 1 }, uRipple: { value: 1 }, uTime2: { value: 0 }, uReflYaw: { value: 0 },
     uPatchPos: { value: V() }, uPatch: { value: new THREE.Vector4() }, uMound: { value: new THREE.Vector2(0, 7.5) }, uUnder: { value: 0 },
+    uBoatInv: { value: new THREE.Matrix4() }, uHullOn: { value: 0 },
+    uHullW: { value: (() => { const a = []; for (let j = 0; j < 4; j++) for (let i = 0; i < 29; i++) a.push(Math.max(0, P.hullHalfWidth(-2.1 + 4.2 * i / 28, -0.12 + 0.12 * j) || 0)); return a; })() },
     uReflTex: { value: null }, uReflMat: { value: new THREE.Matrix4() }, uReflAmt: { value: 0.9 }, uSpark: { value: 1 },
     uSplash: { value: new THREE.Vector4(0, 0, 0, 1) }, uSplashAmt: { value: 0 },
   });
@@ -97,6 +99,8 @@ async function init() {
   const smallHookR = P.makeHook(); const smallHook = obj(smallHookR); smallHook.scale.setScalar(0.01); scene.add(smallHook);
   const lineMain = P.makeThinLine(), lineB = P.makeThinLine();
   scene.add(obj(lineMain), obj(lineB));
+  const tubeGeo = new THREE.CylinderGeometry(0.0005, 0.0005, 1, 6, 1, true), tubeMat = new THREE.MeshBasicMaterial({ color: 0xc9d3dd });
+  const lineTube = []; for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(tubeGeo, tubeMat); m.visible = false; m.frustumCulled = false; scene.add(m); lineTube.push(m); }
 
   const giantFloatR = P.makeGiantFloat(); const giantFloat = obj(giantFloatR); scene.add(giantFloat);
   const giantHookR = P.makeHook(); const giantHook = obj(giantHookR); scene.add(giantHook);
@@ -170,7 +174,7 @@ async function init() {
   });
   composer.addPass(finish);
 
-  S = { renderer, scene, camera, U, seaU, sky, sea, moonLight, hemi, bounce, boatRoot, boat, man, rod, oar, oarRest, smallFloat, smallHook, lineMain, lineB, giantFloat, giantHook, bigUpper, bigLower, occluder, points, pGeo, pPos, pSize, pBright, pMat, mirrorRT, mirrorCam, clipAbove, BIAS, composer, bloom, finish };
+  S = { renderer, scene, camera, U, seaU, sky, sea, moonLight, hemi, bounce, boatRoot, boat, man, rod, oar, oarRest, smallFloat, smallHook, lineMain, lineB, lineTube, giantFloat, giantHook, bigUpper, bigLower, occluder, points, pGeo, pPos, pSize, pBright, pMat, mirrorRT, mirrorCam, clipAbove, BIAS, composer, bloom, finish };
   renderFrame(1.0); // compile everything once
   return true;
 }
@@ -243,6 +247,7 @@ function renderFrame(t) {
   // ---- the boat and the man
   const boatM = W.boatMatrix(t);
   S.boatRoot.matrix.copy(boatM); S.boatRoot.matrixWorldNeedsUpdate = true;
+  S.seaU.uBoatInv.value.copy(boatM).invert(); S.seaU.uHullOn.value = t < 80 ? 1 : 0;
   S.boatRoot.visible = !empty;
   const pose = poseAt(t);
   S.man.setPose(pose.a, pose.b, pose.k, t);
@@ -308,16 +313,42 @@ function renderFrame(t) {
   S.smallHook.position.copy(hookW).add(V(0, 0.0295, 0));
   S.smallHook.rotation.set(0, 0.6 + 0.4 * Math.sin(t * 1.7), 0);
   const ln = W.smallLine(t, reelW, tipW, flt, st.swell);
-  // the blade catches the line between the reel and the tip, pulls it taut, and parts it
+  // the blade catches the line between the reel and the first guide, pulls it taut, and parts it
   let blade = null;
   const knife = S.knife || (S.knife = scene.getObjectByName('knife'));
   if (knife) { knife.updateWorldMatrix(true, false); blade = knife.localToWorld(V(0.075, 0, 0)); }
-  if (blade && t > 43.45 && t < W.CUT_T && ln.main.length >= 2) {
-    const a = ln.main[0], b = ln.main[1], ab = b.clone().sub(a);
-    const q = a.clone().addScaledVector(ab, THREE.MathUtils.clamp(blade.clone().sub(a).dot(ab) / ab.lengthSq(), 0, 1));
-    ln.main.splice(1, 0, q.lerp(blade, smooth((t - 43.45) / 0.3)));
-  }
   const lm = ln.main.length >= 2 ? ln.main : [V(0, -50, 0), V(0, -50.01, 0)];
+  // in the knife insert the line is drawn as a real monofilament, a tube about a millimetre thick, lit by the moon
+  // behind the camera: through the guides, caught and pulled aside by the blade, then parted, its upper end running
+  // out through the guides and away; the short end at the reel falls slack
+  S.lineTube.forEach((m) => { m.visible = false; });
+  obj(S.rod.line).visible = t < W.CUT_T;
+  if (cut.lineTube && !empty) {
+    obj(S.rod.line).visible = false;
+    let path = S.rod.linePts().map(toW);
+    path.push(lm[0].clone().lerp(lm[1], Math.min(1, 3 / Math.max(1e-6, lm[0].distanceTo(lm[1])))));
+    if (blade && t < W.CUT_T && t > 43.45) {
+      const a = path[0], ab = path[1].clone().sub(a);
+      const q = a.clone().addScaledVector(ab, THREE.MathUtils.clamp(blade.clone().sub(a).dot(ab) / ab.lengthSq(), 0.1, 0.9));
+      path.splice(1, 0, q.lerp(blade, smooth((t - 43.45) / 0.3)));
+    } else if (t >= W.CUT_T) {
+      // the upper end: from the cut, it runs up the path by the whip's distance
+      const cutAt = path[0].clone().lerp(path[1], 0.5);
+      const up = [cutAt, ...path.slice(1)];
+      let s = W.cutWhip(t), i = 0;
+      while (i + 1 < up.length && s > up[i].distanceTo(up[i + 1])) { s -= up[i].distanceTo(up[i + 1]); i++; }
+      path = i + 1 < up.length ? [up[i].clone().lerp(up[i + 1], s / up[i].distanceTo(up[i + 1])), ...up.slice(i + 1)] : [];
+      if (ln.stub) path = [...ln.stub.slice().reverse(), null, ...path];
+    }
+    let k = 0;
+    for (let i = 0; i + 1 < path.length && k < S.lineTube.length; i++) {
+      const a = path[i], b = path[i + 1]; if (!a || !b) continue;
+      const L = a.distanceTo(b); if (L < 1e-5) continue;
+      const m = S.lineTube[k++];
+      m.position.copy(a).lerp(b, 0.5); m.scale.set(1, L, 1);
+      m.quaternion.setFromUnitVectors(UP, b.clone().sub(a).normalize()); m.visible = true;
+    }
+  }
   S.lineMain.setPoints(lm); obj(S.lineMain).visible = !empty && ln.main.length >= 2;
   if (hookHang) { S.lineB.setPoints([flt.p.clone(), hookW.clone().add(V(0, 0.0295, 0))]); obj(S.lineB).visible = true; }
   else if (ln.stub) { S.lineB.setPoints(ln.stub); obj(S.lineB).visible = !empty; }
@@ -379,9 +410,9 @@ function renderFrame(t) {
   S.bounce.intensity = c.bounce || 0; // moonlight off the sea, from below: only where a cut asks for it
   S.occluder.visible = t > 55.2 && t < 59.0;
   if (S.occluder.visible) {
-    // a broad card: its edge crosses his face slowly (about 56.0-56.6 s), and then he stays in its shadow
+    // a broad card: its edge crosses his face slowly (about 56.6-57.4 s), and then he stays in its shadow
     const side = new THREE.Vector3().crossVectors(MD, UP).normalize();
-    const s = lerp(-4.45, -3.55, ramp(t, 55.7, 56.9));
+    const s = lerp(-4.45, -3.55, ramp(t, 56.3, 57.8));
     S.occluder.position.copy(head).addScaledVector(MD, 7).addScaledVector(side, s).add(V(0, 0.6, 0));
     S.occluder.lookAt(S.occluder.position.clone().add(MD));
   }
@@ -395,8 +426,11 @@ function renderFrame(t) {
     const rot = new THREE.Matrix4().extractRotation(camera.matrixWorld);
     const fwd = V(0, 0, -1).applyMatrix4(rot).add(cp);
     const upv = V(0, 1, 0).applyMatrix4(rot); upv.y = -upv.y;
-    mc.position.set(cp.x, -cp.y, cp.z);
-    mc.up.copy(upv); mc.lookAt(fwd.x, -fwd.y, fwd.z);
+    // mirrored about the water under the boat, which stands up on the swell of shot 10
+    const h0 = moundH(t);
+    mc.position.set(cp.x, 2 * h0 - cp.y, cp.z);
+    mc.up.copy(upv); mc.lookAt(fwd.x, 2 * h0 - fwd.y, fwd.z);
+    S.clipAbove[0].constant = -h0;
     mc.updateMatrixWorld(true);
     mc.projectionMatrix.copy(camera.projectionMatrix); mc.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
     seaU.uReflMat.value.copy(S.BIAS).multiply(mc.projectionMatrix).multiply(mc.matrixWorldInverse);
