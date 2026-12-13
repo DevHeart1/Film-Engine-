@@ -668,5 +668,664 @@
     }
    ]
   }
+ },
+ "waves_sand1": {
+  "design": "waves/sand",
+  "seed": 1,
+  "summary": "waves_sand1.wav: waves/sand (30.00 s, peak at 27.03 s, -22 LUFS, seamless loop, clean) [named]",
+  "peak_s": 27.028,
+  "onset_s": 0.0,
+  "dur_s": 30.0,
+  "member": null,
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 13 dB (a second event, a roll or a double member)"
+    },
+    {
+     "code": "edge",
+     "msg": "starts or ends off zero (-17 dB re peak): it clicks when played"
+    }
+   ]
+  }
+ },
+ "waves_rocks": {
+  "design": "waves/rocks",
+  "seed": 0,
+  "summary": "waves_rocks.wav: waves/rocks (30.00 s, peak at 6.96 s, -22 LUFS, seamless loop, clean) [named]",
+  "peak_s": 6.962,
+  "onset_s": 0.0,
+  "dur_s": 30.0,
+  "member": null,
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 13 dB (a second event, a roll or a double member)"
+    },
+    {
+     "code": "edge",
+     "msg": "starts or ends off zero (-24 dB re peak): it clicks when played"
+    }
+   ]
+  }
+ },
+ "waves_pebbles": {
+  "design": "waves/pebbles",
+  "seed": 0,
+  "summary": "waves_pebbles.wav: waves/pebbles (30.00 s, peak at 15.22 s, -22 LUFS, seamless loop, clean) [named]",
+  "peak_s": 15.225,
+  "onset_s": 0.0,
+  "dur_s": 30.0,
+  "member": null,
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 21 dB (a second event, a roll or a double member)"
+    }
+   ]
+  }
+ },
+ "ratchet1": {
+  "design": "ratchet/wrench",
+  "seed": 1,
+  "summary": "ratchet1.wav: ratchet/wrench (2.55 s, peak at 1.47 s, -21 LUFS, clean) [named]",
+  "peak_s": 1.473,
+  "onset_s": 0.016,
+  "dur_s": 2.551,
+  "member": {
+   "n": 1,
+   "of": 2,
+   "recording": "recording 1 of 2"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 46 dB (a second event, a roll or a double member)"
+    },
+    {
+     "code": "clicks",
+     "msg": "2 clicks at 1.486 s, 2.284 s"
+    }
+   ]
+  }
+ },
+ "ratchet0": {
+  "design": "ratchet/wrench",
+  "seed": 0,
+  "summary": "ratchet0.wav: ratchet/wrench (2.69 s, peak at 1.20 s, -20 LUFS, clean) [named]",
+  "peak_s": 1.196,
+  "onset_s": 0.002,
+  "dur_s": 2.688,
+  "member": {
+   "n": 2,
+   "of": 2,
+   "recording": "recording 2 of 2"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 44 dB (a second event, a roll or a double member)"
+    },
+    {
+     "code": "clicks",
+     "msg": "3 clicks at 0.575 s, 1.228 s, 2.127 s"
+    }
+   ]
+  }
+ },
+ "freewheel0": {
+  "design": "bicycle/freewheel",
+  "seed": 0,
+  "summary": "freewheel0.wav: bicycle/freewheel (2.54 s, peak at 1.89 s, -14 LUFS, clean) [named]",
+  "peak_s": 1.893,
+  "onset_s": 0.006,
+  "dur_s": 2.535,
+  "member": {
+   "n": 1,
+   "of": 1,
+   "recording": "recording 1 of 1"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 9 dB (a second event, a roll or a double member)"
+    }
+   ]
+  }
+ },
+ "clip_snap": {
+  "design": "clip/snap",
+  "seed": 0,
+  "summary": "clip_snap.wav: clip/snap (1.25 s, peak at 0.76 s, -24 LUFS, clean) [named]",
+  "peak_s": 0.758,
+  "onset_s": 0.001,
+  "dur_s": 1.253,
+  "member": {
+   "n": 1,
+   "of": 2,
+   "recording": "recording 1 of 2"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": []
+  }
+ },
+ "twigs0": {
+  "design": "twigs/snap",
+  "seed": 0,
+  "summary": "twigs0.wav: twigs/snap (2.03 s, peak at 0.02 s, -26 LUFS, clean) [named]",
+  "peak_s": 0.024,
+  "onset_s": 0.014,
+  "dur_s": 2.031,
+  "member": {
+   "n": 1,
+   "of": 3,
+   "recording": "recording 1 of 3"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 47 dB (a second event, a roll or a double member)"
+    }
+   ]
+  }
+ },
+ "twigs1": {
+  "design": "twigs/snap",
+  "seed": 1,
+  "summary": "twigs1.wav: twigs/snap (1.00 s, peak at 0.02 s, -27 LUFS, clean) [named]",
+  "peak_s": 0.022,
+  "onset_s": 0.0,
+  "dur_s": 1.004,
+  "member": {
+   "n": 2,
+   "of": 3,
+   "recording": "recording 2 of 3"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 37 dB (a second event, a roll or a double member)"
+    }
+   ]
+  }
+ },
+ "velcro0": {
+  "design": "velcro/rip",
+  "seed": 0,
+  "summary": "velcro0.wav: velcro/rip (0.83 s, peak at 0.53 s, -14 LUFS, clean) [named]",
+  "peak_s": 0.527,
+  "onset_s": 0.022,
+  "dur_s": 0.831,
+  "member": {
+   "n": 1,
+   "of": 1,
+   "recording": "recording 1 of 1"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": []
+  }
+ },
+ "velcro1": {
+  "design": "velcro/rip",
+  "seed": 1,
+  "summary": "velcro1.wav: velcro/rip (0.83 s, peak at 0.45 s, -14 LUFS, clean) [named]",
+  "peak_s": 0.451,
+  "onset_s": 0.022,
+  "dur_s": 0.832,
+  "member": {
+   "n": 1,
+   "of": 1,
+   "recording": "recording 1 of 1"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 6 dB (a second event, a roll or a double member)"
+    }
+   ]
+  }
+ },
+ "zip_tie": {
+  "design": "zip_tie/pull",
+  "seed": 0,
+  "summary": "zip_tie.wav: zip_tie/pull (0.72 s, peak at 0.23 s, -14 LUFS, clean) [named]",
+  "peak_s": 0.235,
+  "onset_s": 0.011,
+  "dur_s": 0.719,
+  "member": {
+   "n": 3,
+   "of": 3,
+   "recording": "recording 3 of 3"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "clicks",
+     "msg": "2 clicks at 0.052 s, 0.085 s"
+    }
+   ]
+  }
+ },
+ "puddle1": {
+  "design": "step/puddle",
+  "seed": 1,
+  "summary": "puddle1.wav: step/puddle (0.78 s, peak at 0.07 s, -16 LUFS, clean) [named]",
+  "peak_s": 0.071,
+  "onset_s": 0.0,
+  "dur_s": 0.782,
+  "member": {
+   "n": 3,
+   "of": 4,
+   "recording": "recording 3 of 4"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 11 dB (a second event, a roll or a double member)"
+    },
+    {
+     "code": "stacked",
+     "msg": "2 separate attacks (0.08, 0.24 s): layers stacked where one clean hit reads better"
+    }
+   ]
+  }
+ },
+ "envelope_tear": {
+  "design": "envelope/tear",
+  "seed": 0,
+  "summary": "envelope_tear.wav: envelope/tear (2.42 s, peak at 1.57 s, -14 LUFS, clean) [named]",
+  "peak_s": 1.566,
+  "onset_s": 0.234,
+  "dur_s": 2.421,
+  "member": {
+   "n": 1,
+   "of": 1,
+   "recording": "recording 1 of 1"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": []
+  }
+ },
+ "paper_rip": {
+  "design": "paper/rip",
+  "seed": 0,
+  "summary": "paper_rip.wav: paper/rip (1.03 s, peak at 0.26 s, -14 LUFS, clean) [named]",
+  "peak_s": 0.26,
+  "onset_s": 0.012,
+  "dur_s": 1.031,
+  "member": {
+   "n": 2,
+   "of": 3,
+   "recording": "recording 2 of 3"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 10 dB (a second event, a roll or a double member)"
+    }
+   ]
+  }
+ },
+ "crate1": {
+  "design": "break/crate",
+  "seed": 1,
+  "summary": "crate1.wav: break/crate (0.68 s, peak at 0.00 s, -14 LUFS, clean) [named]",
+  "peak_s": 0.003,
+  "onset_s": 0.0,
+  "dur_s": 0.676,
+  "member": null,
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 27 dB (a second event, a roll or a double member)"
+    }
+   ]
+  }
+ },
+ "pot_clang": {
+  "design": "pot/clang",
+  "seed": 0,
+  "summary": "pot_clang.wav: pot/clang (1.52 s, peak at 0.23 s, G5 +34c, -14 LUFS, clean) [named]",
+  "peak_s": 0.226,
+  "onset_s": 0.003,
+  "dur_s": 1.519,
+  "member": {
+   "n": 1,
+   "of": 3,
+   "recording": "recording 1 of 3"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 24 dB (a second event, a roll or a double member)"
+    }
+   ]
+  }
+ },
+ "tree_fall": {
+  "design": "tree/fall",
+  "seed": 0,
+  "summary": "tree_fall.wav: tree/fall (8.98 s, peak at 1.85 s, -14 LUFS, clean) [named]",
+  "peak_s": 1.853,
+  "onset_s": 0.018,
+  "dur_s": 8.978,
+  "member": {
+   "n": 1,
+   "of": 1,
+   "recording": "recording 1 of 1"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 11 dB (a second event, a roll or a double member)"
+    },
+    {
+     "code": "rising_glide",
+     "msg": "pitch climbs 5 semitones over 400 ms (0.05-0.45 s): a rising synth whip reads as cheap"
+    }
+   ]
+  }
+ },
+ "door_creak2": {
+  "design": "door/creak",
+  "seed": 2,
+  "summary": "door_creak2.wav: door/creak (2.26 s, peak at 0.68 s, -14 LUFS, clean) [named]",
+  "peak_s": 0.679,
+  "onset_s": 0.002,
+  "dur_s": 2.261,
+  "member": {
+   "n": 2,
+   "of": 3,
+   "recording": "recording 2 of 3"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 28 dB (a second event, a roll or a double member)"
+    }
+   ]
+  }
+ },
+ "swing_creak": {
+  "design": "swing/creak",
+  "seed": 0,
+  "summary": "swing_creak.wav: swing/creak (6.09 s, peak at 0.38 s, -14 LUFS, clean) [named]",
+  "peak_s": 0.377,
+  "onset_s": 0.006,
+  "dur_s": 6.095,
+  "member": {
+   "n": 1,
+   "of": 1,
+   "recording": "recording 1 of 1"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 38 dB (a second event, a roll or a double member)"
+    }
+   ]
+  }
+ },
+ "shower": {
+  "design": "shower/run",
+  "seed": 0,
+  "summary": "shower.wav: shower/run (8.00 s, peak at 0.52 s, -22 LUFS, seamless loop, clean) [named]",
+  "peak_s": 0.519,
+  "onset_s": 0.0,
+  "dur_s": 8.0,
+  "member": null,
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 18 dB (a second event, a roll or a double member)"
+    },
+    {
+     "code": "edge",
+     "msg": "starts or ends off zero (-19 dB re peak): it clicks when played"
+    }
+   ]
+  }
+ },
+ "hose": {
+  "design": "hose/spray",
+  "seed": 0,
+  "summary": "hose.wav: hose/spray (6.04 s, peak at 0.53 s, -14 LUFS, clean) [named]",
+  "peak_s": 0.531,
+  "onset_s": 0.079,
+  "dur_s": 6.039,
+  "member": {
+   "n": 1,
+   "of": 1,
+   "recording": "recording 1 of 1"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": []
+  }
+ },
+ "pant1": {
+  "design": "breath/pant",
+  "seed": 1,
+  "summary": "pant1.wav: breath/pant (6.06 s, peak at 3.44 s, -14 LUFS, clean) [named]",
+  "peak_s": 3.44,
+  "onset_s": 0.025,
+  "dur_s": 6.063,
+  "member": {
+   "n": 2,
+   "of": 2,
+   "recording": "recording 2 of 2"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 28 dB (a second event, a roll or a double member)"
+    }
+   ]
+  }
+ },
+ "pant2": {
+  "design": "breath/pant",
+  "seed": 2,
+  "summary": "pant2.wav: breath/pant (6.22 s, peak at 1.59 s, -14 LUFS, clean) [named]",
+  "peak_s": 1.594,
+  "onset_s": 0.015,
+  "dur_s": 6.216,
+  "member": {
+   "n": 1,
+   "of": 2,
+   "recording": "recording 1 of 2"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 29 dB (a second event, a roll or a double member)"
+    }
+   ]
+  }
+ },
+ "gasp2": {
+  "design": "gasp/breath",
+  "seed": 2,
+  "summary": "gasp2.wav: gasp/breath (1.03 s, peak at 0.18 s, -14 LUFS, clean) [named]",
+  "peak_s": 0.183,
+  "onset_s": 0.0,
+  "dur_s": 1.035,
+  "member": {
+   "n": 3,
+   "of": 3,
+   "recording": "recording 3 of 3"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": []
+  }
+ },
+ "gasp3": {
+  "design": "gasp/breath",
+  "seed": 3,
+  "summary": "gasp3.wav: gasp/breath (0.71 s, peak at 0.30 s, -14 LUFS, clean) [named]",
+  "peak_s": 0.297,
+  "onset_s": 0.096,
+  "dur_s": 0.707,
+  "member": {
+   "n": 1,
+   "of": 3,
+   "recording": "recording 1 of 3"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "rising_glide",
+     "msg": "pitch climbs 8 semitones over 150 ms (0.20-0.35 s): a rising synth whip reads as cheap"
+    }
+   ]
+  }
+ },
+ "gong_swell": {
+  "design": "swell/gong",
+  "seed": 0,
+  "summary": "gong_swell.wav: swell/gong (6.10 s, peak at 3.19 s, -14 LUFS, clean) [named]",
+  "peak_s": 3.192,
+  "onset_s": 0.107,
+  "dur_s": 6.097,
+  "member": {
+   "n": 2,
+   "of": 2,
+   "recording": "recording 2 of 2"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": []
+  }
+ },
+ "whoosh_rope": {
+  "design": "whoosh/rope",
+  "seed": 0,
+  "summary": "whoosh_rope.wav: whoosh/rope (0.89 s, peak at 0.15 s, -14 LUFS, clean) [named]",
+  "peak_s": 0.151,
+  "onset_s": 0.003,
+  "dur_s": 0.89,
+  "member": {
+   "n": 1,
+   "of": 2,
+   "recording": "recording 1 of 2"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": []
+  }
+ },
+ "wind_gale": {
+  "design": "wind/gale",
+  "seed": 0,
+  "summary": "wind_gale.wav: wind/gale (12.00 s, peak at 10.39 s, -22 LUFS, seamless loop, clean) [named]",
+  "peak_s": 10.388,
+  "onset_s": 0.0,
+  "dur_s": 12.0,
+  "member": null,
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "edge",
+     "msg": "starts or ends off zero (-28 dB re peak): it clicks when played"
+    }
+   ]
+  }
+ },
+ "suck_in": {
+  "design": "suck/in",
+  "seed": 0,
+  "summary": "suck_in.wav: suck/in (0.71 s, peak at 0.55 s, -14 LUFS, clean) [named]",
+  "peak_s": 0.553,
+  "onset_s": 0.004,
+  "dur_s": 0.715,
+  "member": {
+   "n": 2,
+   "of": 4,
+   "recording": "recording 2 of 4"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "ring",
+     "msg": "metallic comb ring in the tail every 2.3 ms (z 19)"
+    }
+   ]
+  }
  }
 }
