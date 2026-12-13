@@ -131,3 +131,20 @@ The moon's seam, across its middle well above the rope, tears open: the crust pe
   - The fault: the rope came out of the eye's lower lid, the very thing the author did not want.
   - The fix, free: the rope was painted off the crust from the lid to just above the bottom rim, with crust cloned from 52 px to its left behind an 8 px feathered edge. The fixed still is `S2_t1_fix1.png`.
   - Now the float hangs on a short chain from the bottom rim, and nothing touches the eye.
+
+### Takes, 13 December (MAGI-2, first and last frame, 1920×1080, 25 fps, sound on)
+
+**Order and spend:** M1a, M1b and M2a were made together. M2b started from M2a's last frame (`out/magi/M2a_last.png`, upload `6381e3b0…`), ending on the fixed S2 (upload `34e742bb…`). 85 credits, as quoted and approved.
+
+**Check:** scene detection at 0.10 found no cut inside any take. Contact sheets of each are in the scratchpad.
+
+- **M1a t1** (job `19b94cc6-eb22-432d-bbb4-17675a7dacaf`, `out/magi/M1a_t1.mp4`, 9.04 s, 22.5 credits): **kept.**
+  - From the float in the sky, the camera comes down. The closed moon (its seam showing) swells enormous until its bottom rim hangs just above a heaving sea beyond the bow, and he braces with the rod bent.
+  - Off: in the first 3 s a second thin line hangs from the float down to the sea beside the rod's line. It is thin, at small size.
+- **M1b t1** (job `c7b3f733-f534-4611-9a59-249c240f57e8`, `out/magi/M1b_t1.mp4`, 4.24 s, 10 credits): **kept.**
+  - From beat 1's last frame (knife still in hand) the moon draws back and shrinks, and the camera pulls back smoothly (checked frame by frame) to the film's opening wide on a calm sea.
+  - He is fishing again, as in the opening: everything goes back.
+- **M2a t1** (job `2845e45e-1924-4ab5-b1ab-cb6cf2409b27`, `out/magi/M2a_t1.mp4`, 11.28 s, 27.5 credits): **kept.**
+  - From his face (0–3 s) the camera tilts up to the closed moon. Weed, then the colossal hook, then the float come down out of the moon's bottom rim on the rope; the hook goes into the sea first (7.6–7.9 s), and the float lands with a huge splash (8.2–8.8 s) right of the boat.
+  - He grips the oar and stares up the rope, which hangs from the bottom rim. Its last frame matches S3.
+  - Off: the hook hangs on a rigid shank under the float, as on the rig sheet, not further down the rope.
