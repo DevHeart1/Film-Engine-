@@ -9,7 +9,8 @@ by the same code with the same numbers (tools/previs/assemble.py, make_title_car
 
   - "PLEASE DO NOT FEED THE MOON" in white Liberation Serif Regular, capitals about 4 % of the frame
     height (29 px font at 720), letter-spaced 0.3 em, centred, the capitals centred on the frame's middle;
-  - under it "a film by Obasi Peace" (design/DECISIONS.md, "Credit"), 0.56 of the title's size, grey 165;
+  - under it "Film by Obasi Peace" (design/DECISIONS.md, "Credit"; the previs had "a film by Obasi Peace"),
+    0.56 of the title's size, grey 165 (so --check-previs now fails on the byline, by design);
   - drawn 4x larger and reduced with Lanczos, so the letters sit at sub-pixel positions and stay smooth;
   - on black, cut in hard and held to the end, no fades (the previs has none; --fade-in/--fade-out exist
     if the author asks for them).
@@ -41,7 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROD = os.path.normpath(os.path.join(HERE, '..'))
 SERIF = '/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf'
 TITLE = 'PLEASE DO NOT FEED THE MOON'
-BYLINE = 'a film by Obasi Peace'
+BYLINE = 'Film by Obasi Peace'   # the author, 13 December: "the title is Film by Obasi Peace"
 SIZE_FRAC = 0.04      # title font size, fraction of frame height (previs --title-size)
 TRACKING_EM = 0.3     # extra letter spacing, em (previs --tracking)
 BYLINE_SCALE = 0.56   # byline size relative to the title's

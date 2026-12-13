@@ -221,3 +221,4 @@ A shaking old man alone on a calm black sea under a moon that is suddenly far to
   - Lowered by plain gain to a true peak of −1.2 dBTP: −26.6 LUFS integrated, LRA 12.1 LU.
   - Not fixable in the edit: the knitted gloves, the bare knife hand, the water in the bucket, the size of the boat, and the brief laugh as he is yanked at 39.5 s (inside one continuous move).
   - Verdict: the working cut of beat 1, pending the author.
+- t1 fix2, 13 December, after three independent reviews of cut v2: `tools/b1_sound2.py` replaces fix 1's bed with the take's own sound, its tonal part (the strings and swell) separated out; heard as natural water and wood, no music. `tools/fix2.py` cuts frames 118–123 (the float through his head in the cast), 390–414 (a second of the static reel insert) and 875–898 (his laugh at the head of shot 11) of fix 1, and rides three transients down 5 dB. `out/beat1/B1_t1_fix2.mp4`, 969 frames, 40.375 s. In the cut it is raised 4 dB to meet beat 2.
