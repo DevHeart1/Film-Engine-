@@ -45,6 +45,8 @@ None of that binds any more. What is still true:
 - **His breath, close and dry**, carries the human fear. It must not sound like a cheap jump-scare.
 - **Silence.** Every scare needs the quiet before it.
 
+> **13 December: the target is cut v3 only.** The author prefers cut v3 to cut v4. Build everything on the v3 column below, `out/edit/PDNFTM_cut_v3.mp4`; the v4 column is no longer used.
+
 ## The clock
 
 **Cut v3** is the current film: `out/edit/PDNFTM_cut_v3.mp4`, 77.167 s, 1280×720, 24 fps. Build and test on it.

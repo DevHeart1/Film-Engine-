@@ -2,7 +2,7 @@
 
 *Please Do Not Feed the Moon*, a film by Obasi Peace. A wordless cosmic-horror short of 88 seconds, native 16:9 at 24 fps, all at night: an unlucky fisherman casts into the reflection of a full moon, disturbing an ancient celestial presence that learns how to fish for him. Made with video generation models in the AI Film studio.
 
-**Status (13 December 2026): cut v4 is with the author for review; the horror soundtrack is being made.** Beat 1 and beat 2 were generated (Happy Wan), fixed for free after three independent reviews (cut v3), and the moon's approach in beat 1 and the eye and rope shots in beat 2 were remade with MAGI-2 at the author's word (`prompts/B3_magi-remake.md`). Cut v4 carries the parts' own sound as a guide; a new soundtrack (`audio/BRIEF.md`) replaces it.
+**Status (13 December 2026): the picture is cut v3, the author's choice; the horror soundtrack is being made for it.** Beat 1 and beat 2 were generated (Happy Wan), fixed for free after three independent reviews (cut v3), and the moon's approach in beat 1 and the eye and rope shots in beat 2 were remade with MAGI-2 at the author's word (`prompts/B3_magi-remake.md`). Cut v4 carries the parts' own sound as a guide; a new soundtrack (`audio/BRIEF.md`) replaces it.
 
 ## Watch
 
