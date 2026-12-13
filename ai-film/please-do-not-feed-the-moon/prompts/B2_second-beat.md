@@ -321,4 +321,5 @@ An ordinary moon over an empty, silent sea, exactly as the film began: the old m
 
 ## Takes
 
-None yet: written for the author's go. To send part A: Happy Wan, generate, 16:9, 30 s, 720p, native sound on, A's eight references in order, 60 credits. Part B: the same at 9 s, 480p, B's six references, 9 credits. The sent texts go in `prompts/sent/B2A_v1.txt` and `prompts/sent/B2B_v1.txt`, and each take is logged here with its job id, cost and verdict.
+- A t1, 13 December, at the author's "Go": Happy Wan, generate, 16:9, 30 s, 720p, native sound on, A's eight references in order, 60 credits. Job `b4eaf74c-9ae6-499f-96b8-a733f2d9bba6`. Sent text: `prompts/sent/B2A_v1.txt`. Verdict: rendering.
+- B t1, same time: Happy Wan, generate, 16:9, 9 s, 480p, native sound on, B's six references in order, 9 credits. Job `da6d71e1-d924-4eb0-92fd-75fcc6c1b127`. Sent text: `prompts/sent/B2B_v1.txt`. Verdict: rendering.
