@@ -191,6 +191,23 @@ def click(f, r, dur=0.09, decay=(0.035, 0.022, 0.012), ratios=(1.0, 2.76, 5.4), 
     return y
 
 
+def tooth(f, r, size=1.0, pitched_db=-16.0):
+    """one ratchet tooth (wood and steel, not a bar): a pawl snap, a dense inharmonic wooden body, the pawl dropping
+    back a few ms later, and the motif's pitch faint inside it so the reel is still the reel. size > 1: bigger, lower,
+    slower (the reel's return)."""
+    dur = 0.09 * size + 0.05; n = int(dur * SR); t = np.arange(n) / SR; y = np.zeros(n)
+    for k, fb in enumerate((760, 1190, 1730, 2470, 3380)):
+        fb = fb / size * r.uniform(0.93, 1.07); d = (0.016 - 0.0022 * k) * size ** 0.8
+        y += (0.85 ** k) * np.sin(2 * np.pi * fb * t + r.uniform(0, 6)) * np.exp(-t / d)
+    hp = signal.butter(2, 1800 / size, 'highpass', fs=SR, output='sos')
+    for at, g in ((0.0, 1.3), (r.uniform(0.005, 0.009) * size, 0.45)):
+        m = int(0.003 * size * SR); nz = r.standard_normal(m) * np.exp(-np.arange(m) / (0.0006 * size * SR))
+        a = int(at * SR); y[a:a + m] += g * signal.sosfilt(hp, nz)[:max(0, min(m, n - a))]
+    y += db(pitched_db) * np.sin(2 * np.pi * f * t + r.uniform(0, 6)) * np.exp(-t / (0.05 * size))
+    y[:24] *= np.linspace(0, 1, 24)
+    return y
+
+
 def click_times(t_len, rate0, rate1, r, jitter=0.0, skip=()):
     """times of a ratchet accelerating from rate0 to rate1 clicks/s over t_len (cell 3+2 by index)."""
     ts, t, i = [], 0.0, 0
@@ -201,19 +218,36 @@ def click_times(t_len, rate0, rate1, r, jitter=0.0, skip=()):
     return ts
 
 
+def burst_times(t_len, r, run=(4, 9), rate=(13.0, 19.0), gap=(0.12, 0.55), accel=1.0, slow=1.0):
+    """a ratchet giving line in irregular runs: runs of 4-9 clicks at 13-19 per second (each run speeding up),
+    separated by uneven gaps; `slow` stretches every interval (the reel's return, slow and huge)."""
+    ts, t, i = [], 0.0, 0
+    while t < t_len:
+        k = int(r.integers(run[0], run[1] + 1)); f0 = r.uniform(*rate) * (1 + 0.5 * (t / t_len) * accel)
+        for j in range(k):
+            if t >= t_len: break
+            ts.append((t, i)); i += 1
+            t += slow / (f0 * (1 + 0.08 * j))
+        t += slow * r.uniform(*gap) * (1 - 0.6 * (t / t_len) * accel)
+    return ts
+
+
 def make_reel(L, E, t_of, n):
     r = rng(L['id']); T = n / SR
     x = np.zeros((n + SR, 2))
-    for t, i in click_times(T, L['rate'][0], L['rate'][1], r, jitter=0.004):
+    times = [(float(t), i) for i, t in enumerate(L['times'])] if L.get('times') else burst_times(T, r)
+    for t, i in times:
         cell = i % 5; f = L['pitch'][0] if cell < 3 else L['pitch'][1]
         acc = [1.0, 0.62, 0.7, 0.92, 0.6][cell]
-        c = click(f, r) * acc; s = int(max(0, t) * SR)
+        if L.get('timbre', 'ratchet') == 'ratchet': c = tooth(f, r, L.get('size', 1.0), L.get('pitched_db', -16.0)) * acc
+        else: c = click(f, r) * acc
+        s = int(max(0, t) * SR)
         pan = 0.5 + (0.12 if cell < 3 else -0.12)
         x[s:s + len(c), 0] += c * (1 - pan) * 2 ** 0.5; x[s:s + len(c), 1] += c * pan * 2 ** 0.5
     x = x[:n]
     act = np.abs(x).max(axis=1) > 0
     x = x / (np.sqrt(np.mean(x[act] ** 2)) + 1e-12) * db(L['level_db'] + 6)   # clicks: peak-ish level
-    return reverb(x, wet=0.25, rt60=1.3, damp=0.4, seed='reel')
+    return reverb(x, wet=L.get('wet', 0.25), rt60=L.get('rt60', 1.3), damp=0.4, seed='reel')
 
 
 def moon_pitch(n, T, r):
@@ -276,6 +310,12 @@ def make_bait_wrong(L, E, t_of, n):
         y = np.sin(ph) + 0.8 * np.sin(ph * 2 ** (5 / 1200)) + db(-15) * np.sin(2.02 * ph)
         y *= (np.abs(x[:nf]).mean() / (np.abs(y).mean() + 1e-12))
         x[nf:] = y; env[nf:] *= (1 - u) ** 1.2
+    t = np.arange(n) / SR
+    for gc, gdb, gin in L.get('ghosts', []):                                    # wrong voices creeping in under it
+        gy = glass(f * 2 ** (gc / 1200), n, rng(L['id'] + str(gc)), stretch=1.02)
+        gy *= db(gdb) * np.clip(t / gin, 0, 1) ** 2
+        if 0 < nf < n: gy[nf:] *= np.linspace(1, 0, n - nf) ** 2
+        x = x + gy
     m = set_rms(x * env, L['level_db'])
     return reverb(stereo(m), wet=0.45, rt60=3.6, damp=0.6, seed='bait')
 
@@ -289,9 +329,17 @@ def make_blow_sub(f0=55.0, f1=34.648, dur=2.8, r=None):
 
 
 def make_eye(L, E, t_of, n):
+    """the eye's note. timbre 'bow' (default): the line's own bowed harmonic held at the pitch where the line was cut,
+    nearly still (roughness low), a slow sag of `sag_cents` over its length; 'sine' is the old pure tone."""
     r = rng(L['id']); t = np.arange(n) / SR
-    f = np.full(n, L['freq'])
-    x = osc(f) + db(-30) * osc(2 * f, 1.0) + db(-42) * bpnoise(r, n, L['freq'] * 0.97, L['freq'] * 1.03)
+    if L.get('timbre', 'bow') == 'sine':
+        f = np.full(n, L['freq'])
+        x = osc(f) + db(-30) * osc(2 * f, 1.0) + db(-42) * bpnoise(r, n, L['freq'] * 0.97, L['freq'] * 1.03)
+    else:
+        sag = L.get('sag_cents', 0.0) * (t / max(t[-1], 1e-6)) ** 2
+        f = L['freq'] * 2 ** (sag / 1200)
+        x = bow_tone(f, n, r, np.full(n, L.get('roughness', 0.12)))
+        x = signal.sosfilt(signal.butter(2, L['freq'] * 0.8, 'highpass', fs=SR, output='sos'), x)
     x = set_rms(x, L['level_db'])
     a = int(L.get('fade_in_s', 0.02) * SR); x[:a] *= np.linspace(0, 1, a) ** 2
     if L.get('fade_out_s'):
@@ -300,16 +348,24 @@ def make_eye(L, E, t_of, n):
 
 
 def make_reel_huge(L, E, t_of, n):
+    """the reel returns wrong: the ratchet's runs `slow` times slower, every tooth enormous (a wooden tooth scaled
+    up, a damped low piano cluster with bolts, a sub thump), the pitch pair swapped and detuned."""
     r = rng(L['id']); T = n / SR; det = 2 ** (L.get('detune_cents', 0) / 1200)
     x = np.zeros((n + 4 * SR, 2))
-    for t, i in click_times(T, L['rate'][0], L['rate'][1], r, jitter=0.03, skip=set(L.get('skip', []))):
+    for t, i in burst_times(T, r, run=(3, 6), rate=(13.0, 19.0), gap=(0.10, 0.40), accel=1.0, slow=L.get('slow', 4.0)):
+        if i in set(L.get('skip', [])): continue
         cell = i % 5; f = (L['pitch'][1] if cell < 3 else L['pitch'][0]) * det     # the pair swapped: wrong
         acc = [1.0, 0.7, 0.75, 0.95, 0.7][cell]
-        c = click(f, r, dur=1.6, decay=(0.45, 0.22, 0.09), ratios=(1.0, 2.76, 5.4), amps=(1.0, 0.45, 0.2), tick=0.5) * acc
-        s = make_blow_sub(48.0, 36.708 * det, 1.2) * 0.7 * acc
-        c[:len(s)] += s[:len(c)]
+        c = tooth(f, r, size=L.get('size', 3.2), pitched_db=-10.0)
+        c = c / (np.abs(c).max() + 1e-12)
+        p = prepared_piano(f / 4, r, dur=1.2, B=0.004); p = p / (np.abs(p).max() + 1e-12)
+        p *= np.exp(-np.arange(len(p)) / (0.35 * SR))                              # damped: a thud, not a chord
+        s = make_blow_sub(48.0, 36.708 * det, 1.2)
+        y = np.zeros(max(len(c), len(p), len(s)))
+        y[:len(c)] += db(L.get('tooth_db', 0)) * c; y[:len(p)] += db(L.get('piano_db', -6)) * p; y[:len(s)] += db(L.get('sub_db', -4)) * s
+        y *= acc
         k = int(max(0, t) * SR); pan = 0.5 + 0.18 * np.sin(i * 1.7)
-        x[k:k + len(c), 0] += c * (1 - pan) * 2 ** 0.5; x[k:k + len(c), 1] += c * pan * 2 ** 0.5
+        x[k:k + len(y), 0] += y * (1 - pan) * 2 ** 0.5; x[k:k + len(y), 1] += y * pan * 2 ** 0.5
     x = x[:n]
     x = x / (np.sqrt(np.mean(x ** 2)) + 1e-12) * db(L['level_db'])
     return reverb(x, wet=0.38, rt60=4.5, damp=0.6, seed='reelhuge')
@@ -339,5 +395,48 @@ def shepard_fall(x, n_out, r, T_oct=2.6, voices=2, lp=9000):
     return out
 
 
-MAKERS = {'bait': make_bait, 'line': make_line, 'reel': make_reel, 'moon': make_moon, 'pressure_sub': make_pressure_sub,
+def make_waterphone(L, E, t_of, n):
+    """bowed metal rods over water: a few inharmonic bar tones (modes 1, 2.76, 5.40) that swell under the bow and
+    bend slowly up and down as the water moves; a big metal resonator (reverb)."""
+    r = rng(L['id']); t0 = t_of(L['start'], E); t = np.arange(n) / SR
+    out = np.zeros(n)
+    for k, f in enumerate(L['rods']):
+        drift = 0.3 * np.sin(2 * np.pi * r.uniform(0.07, 0.2) * t + r.uniform(0, 6)) + 0.7 * lpnoise(r, n, 0.35) / 2.5
+        flutter = (2.5 + 6.0 * np.abs(lpnoise(r, n, 0.8)) / 2.5) * lpnoise(r, n, 7.0) / 2.5      # an unsteady bow, never a pitch wheel
+        catch = np.cumsum((r.random(n) < 1.4 / SR) * r.uniform(-18, 18, n))                    # the rod catches and jumps a few cents
+        catch = catch - signal.sosfilt(signal.butter(1, 0.15, 'lowpass', fs=SR, output='sos'), catch)
+        bend = 2 ** ((L.get('bend_cents', 70) * drift + flutter + catch) / 1200)
+        ff = f * bend
+        tone = osc(ff, r.uniform(0, 6)) + 0.45 * osc(ff * 2.756, r.uniform(0, 6)) + 0.2 * osc(ff * 5.404, r.uniform(0, 6))
+        tone *= (1 + 0.3 * lpnoise(r, n, 30))                                   # the bow's grain
+        per = r.uniform(2.2, 4.0); ph = r.uniform(0, 1)
+        stroke = np.clip(np.sin(np.pi * ((t / per + ph) % 1.0)), 0, 1) ** 2      # bow strokes
+        out += tone * stroke * r.uniform(0.6, 1.0)
+    lev = curve([(t_of(a, E), v) for a, v in L['level']], n, t0, ms=80)
+    out = out / (np.sqrt(np.mean(out ** 2)) + 1e-12) * db(lev)
+    a = int(0.8 * SR); out[:a] *= np.linspace(0, 1, a)
+    if not L.get('hard_end'):
+        b = int(0.8 * SR); out[n - b:] *= np.linspace(1, 0, b)
+    st = np.stack([out, np.concatenate([np.zeros(31), out[:-31]])], 1)
+    return reverb(st, wet=0.5, rt60=4.0, damp=0.35, seed='water')
+
+
+def prepared_piano(f0, r, dur=3.0, strings=(1.0, 1.0595, 1.4983), B=0.0025, buzz_amt=1.8):
+    """a low piano cluster with bolts between the strings: stiff-string partials, a hard hammer, a metal buzz."""
+    n = int(dur * SR); t = np.arange(n) / SR; y = np.zeros(n)
+    for m in strings:
+        f = f0 * m
+        for k in range(1, 14):
+            fk = k * f * np.sqrt(1 + B * k * k)
+            if fk > 6000: break
+            y += (1.0 / k ** 0.8) * np.sin(2 * np.pi * fk * t + r.uniform(0, 6)) * np.exp(-t * (0.6 + 0.35 * k))
+    buzz = bpnoise(r, n, 1500, 4200) * np.clip(y, 0, None) / (np.abs(y).max() + 1e-9) * np.exp(-t / 0.25) * buzz_amt
+    ham = r.standard_normal(int(0.004 * SR)) * np.exp(-np.arange(int(0.004 * SR)) / (0.001 * SR))
+    y[:len(ham)] += 2.5 * ham
+    y += buzz * np.abs(y).max()
+    y[:24] *= np.linspace(0, 1, 24)
+    return y
+
+
+MAKERS = {'waterphone': make_waterphone, 'bait': make_bait, 'line': make_line, 'reel': make_reel, 'moon': make_moon, 'pressure_sub': make_pressure_sub,
           'bait_wrong': make_bait_wrong, 'eye': make_eye, 'reel_huge': make_reel_huge}

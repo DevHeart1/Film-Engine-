@@ -1,0 +1,77 @@
+{
+ "mode": "spans",
+ "name": "haul_r4",
+ "query": "dark, tense, menacing, scary horror film music",
+ "alts": [
+  "bright, epic, heroic orchestral music",
+  "sad, pretty, gentle music",
+  "happy, upbeat music",
+  "calm, peaceful ambient music"
+ ],
+ "results": [
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/haul_E.wav",
+   "start": 65.67,
+   "end": 68.75,
+   "z": 1.19,
+   "verdict": "no match",
+   "forced": {
+    "dark": 7.0,
+    "bright": 80.0,
+    "sad": 8.0,
+    "happy": 4.0,
+    "calm": 2.0
+   },
+   "mood": "",
+   "describe": "3.08 s busy, 4.5 onsets/s, tonal, pitch ~50 Hz (G1) (attack 228 ms). Music (AudioSet Music 0.58). Unvalidated hints - genre: hip hop beat with heavy bass (z +2.9), inspirational corporate background music (z +2.5); mood (wrong for ~1 in 5 tracks in a test): aggressive music (z +2.9), energetic and driving music (z +2.0). No sound-effect description stands out (closest: a punchy impact hit z +1.9, a finger squeaking on glass z +1.6; tentative). AudioSet: Music 0.58, Telephone bell ringing 0.08. peak -1.5 dBFS, -13.1 LUFS, brightness 819 Hz, bandwidth 8.1 kHz, noise floor -19 dBFS, side/mid -0 dB."
+  },
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/haul_A.wav",
+   "start": 65.67,
+   "end": 68.75,
+   "z": 3.06,
+   "verdict": "strong",
+   "forced": {
+    "dark": 99.0,
+    "bright": 1.0,
+    "sad": 0.5,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "aggressive music (z +2.4), suspenseful build-up music (z +2.3)",
+   "describe": "3.08 s busy, 2.6 onsets/s, tonal, pitch ~50 Hz (G1) (attack 230 ms). Music (AudioSet Music 0.50). Unvalidated hints - genre: epic trailer music (z +2.2), ambient synth pad music (z +2.2); mood (wrong for ~1 in 5 tracks in a test): aggressive music (z +2.4), suspenseful build-up music (z +2.3). Sounds most like: a cinematic hit with a long tail (z +2.0), a rising riser building tension (z +1.9), footsteps on gravel (z +1.8) [weak reading]. Other readings: a power drill (everyday, z +1.6). AudioSet: Music 0.50, Sound effect 0.11, Scary music 0.05. peak -1.5 dBFS, -13.9 LUFS, brightness 1.1 kHz, bandwidth 8.1 kHz, noise floor -21 dBFS, side/mid 0 dB."
+  },
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/haul_B.wav",
+   "start": 65.67,
+   "end": 68.75,
+   "z": 2.34,
+   "verdict": "weak",
+   "forced": {
+    "dark": 98.0,
+    "bright": 1.0,
+    "sad": 0.5,
+    "happy": 0.5,
+    "calm": 0.0
+   },
+   "mood": "",
+   "describe": "3.08 s busy, 2.9 onsets/s, tonal, pitch ~50 Hz (G1) (attack 229 ms). Sounds most like: a cinematic hit with a long tail (z +2.2), a metallic clang (z +1.7), a deep cinematic boom (z +1.7) [weak reading]. Other readings: a microwave beep (everyday, z +1.6), footsteps on gravel (foley, z +1.4). Unvalidated hint: aggressive music (z +3.2). AudioSet: Music 0.48, Sound effect 0.09. peak -1.5 dBFS, -13.8 LUFS, brightness 709 Hz, bandwidth 8.1 kHz, noise floor -21 dBFS, side/mid 0 dB."
+  },
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/haul_D.wav",
+   "start": 65.67,
+   "end": 68.75,
+   "z": 2.44,
+   "verdict": "weak",
+   "forced": {
+    "dark": 93.0,
+    "bright": 7.0,
+    "sad": 0.5,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "",
+   "describe": "3.08 s busy, 2.3 onsets/s, tonal, pitch ~50 Hz (G1) (attack 232 ms). No sound-effect description stands out (closest: a cinematic hit with a long tail z +1.9, a microwave beep z +1.8; tentative). AudioSet: Music 0.46, Bicycle bell 0.08. peak -1.5 dBFS, -13.9 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -21 dBFS, side/mid 1 dB."
+  }
+ ]
+}

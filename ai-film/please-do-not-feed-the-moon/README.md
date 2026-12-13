@@ -6,6 +6,8 @@
 
 ## Watch
 
+With the watermark (the author's Higgsfield RUN:TIME Hackathon badge, top right): `out/edit/PDNFTM_cut_v3_wm.mp4`, made by `python3 tools/watermark.py out/edit/PDNFTM_cut_v3.mp4 out/edit/PDNFTM_cut_v3_wm.mp4`. The watermark goes on last, after the sound.
+
 The cut, v4: `out/edit/PDNFTM_cut_v4.mp4` (1280 × 720, 24 fps, 81.167 s, guide sound), with its report `PDNFTM_cut_v4.json` and contact sheet `PDNFTM_cut_v4_sheet.jpg`. Built by `python3 tools/cut_v4.py`, which cuts the pieces from the fixed parts (`tools/fix2.py`) and the MAGI takes (`out/magi/`) and joins them with `edit/assemble.py`. The clock is in `prompts/B3_magi-remake.md`. Earlier cuts: v1 (beat 1 alone), v2 (both beats), v3 (the free review fixes).
 
 The previs, v6: `out/previs/previs_v6.mp4` (clean, 1280 × 720, 24 fps, 88.000 s, with the temp sound) and `out/previs/previs_v6_annotated.mp4` (the same with a band naming each shot, its time, size, lens and action). v1 went to the author first; v2 has the fixes from an independent review; v3 moved the bow crossbeam; v4 makes the whole moon the eye, a cosmic horror, as the author asked, with the iris in look C (lunar grey) until she picks from `out/previs/BOARD_moon_eye.jpg` (`index.html?iris=0` emerald, `1` grey with an emerald ring, `2` grey; see `design/DECISIONS.md`); v5 puts the moon where the bible's p.06 puts it, coming toward the boat in each encounter with every line running into it, and has the fixes two independent reviewers agreed on; v6 has the fixes a third round agreed on (see `design/DECISIONS.md`). Renders are not committed; rebuild them with the commands below.

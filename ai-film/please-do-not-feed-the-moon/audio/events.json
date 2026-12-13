@@ -8,109 +8,9 @@
    "frames": 1852,
    "seconds": 77.1667,
    "measured": true
-  },
-  "v4": {
-   "source": "provisional: audio/BRIEF.md table, with times read from the MAGI-2 takes M1a, M1b, M2a",
-   "frames": 1998,
-   "seconds": 83.25,
-   "measured": false
   }
  },
- "stretches": [
-  {
-   "name": "beat1_head",
-   "v3": [
-    0.0,
-    26.1667
-   ],
-   "v4": [
-    0.0,
-    26.1667
-   ],
-   "remade_in_v4": false
-  },
-  {
-   "name": "M1a",
-   "v3": [
-    26.1667,
-    35.1667
-   ],
-   "v4": [
-    26.1667,
-    35.1667
-   ],
-   "remade_in_v4": true
-  },
-  {
-   "name": "shot11",
-   "v3": [
-    35.1667,
-    40.375
-   ],
-   "v4": [
-    35.1667,
-    40.375
-   ],
-   "remade_in_v4": false
-  },
-  {
-   "name": "M1b",
-   "v3": null,
-   "v4": [
-    40.375,
-    44.375
-   ],
-   "remade_in_v4": true
-  },
-  {
-   "name": "shots13_14",
-   "v3": [
-    40.375,
-    50.2083
-   ],
-   "v4": [
-    44.375,
-    54.2083
-   ],
-   "remade_in_v4": false
-  },
-  {
-   "name": "M2a",
-   "v3": [
-    50.2083,
-    61.125
-   ],
-   "v4": [
-    54.2083,
-    65.2083
-   ],
-   "remade_in_v4": true
-  },
-  {
-   "name": "M2b",
-   "v3": [
-    61.125,
-    69.125
-   ],
-   "v4": [
-    65.2083,
-    75.2083
-   ],
-   "remade_in_v4": true
-  },
-  {
-   "name": "shot21_title",
-   "v3": [
-    69.125,
-    77.2083
-   ],
-   "v4": [
-    75.2083,
-    83.2917
-   ],
-   "remade_in_v4": false
-  }
- ],
+ "note": "the soundtrack is for cut v3 only (the author prefers v3, 13 December); there is no v4 clock",
  "kinds": {
   "brief": "event names of audio/BRIEF.md",
   "shot": "shot boundaries shot01-shot21",
@@ -121,673 +21,393 @@
    "kind": "shot",
    "v3": 0.0,
    "v3_frame": 0,
-   "v4": 0.0,
-   "v4_frame": 0,
-   "provisional": false,
-   "how": "first frame of the film",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "first frame of the film"
   },
   "shot02": {
    "kind": "shot",
    "v3": 2.7083,
    "v3_frame": 65,
-   "v4": 2.7083,
-   "v4_frame": 65,
-   "provisional": false,
-   "how": "scene cut 0.191 at 2.708; strip 62-68: the bucket close-up from 65",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "scene cut 0.191 at 2.708; strip 62-68: the bucket close-up from 65"
   },
   "shot03": {
    "kind": "shot",
    "v3": 4.9167,
    "v3_frame": 118,
-   "v4": 4.9167,
-   "v4_frame": 118,
-   "provisional": false,
-   "how": "scene cut 0.207; strip 114-121: the cast from 118 (the water view of the splash cuts in at 147)",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "scene cut 0.207; strip 114-121: the cast from 118 (the water view of the splash cuts in at 147)"
   },
   "cast_splash": {
    "kind": "brief",
    "v3": 6.25,
    "v3_frame": 150,
-   "v4": 6.25,
-   "v4_frame": 150,
-   "provisional": false,
-   "how": "strip 148-163 cropped: the float meets the water at 150, spray erupts 151-155",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "strip 148-163 cropped: the float meets the water at 150, spray erupts 151-155"
   },
   "shot04": {
    "kind": "shot",
    "v3": 7.625,
    "v3_frame": 183,
-   "v4": 7.625,
-   "v4_frame": 183,
-   "provisional": false,
-   "how": "scene cut 0.205 at 7.625; strip 180-186: the float close-up from 183",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "scene cut 0.205 at 7.625; strip 180-186: the float close-up from 183"
   },
   "float_twitch": {
    "kind": "mark",
    "v3": 9.5417,
    "v3_frame": 229,
-   "v4": 9.5417,
-   "v4_frame": 229,
-   "provisional": false,
-   "how": "strip 226-256: the first ring spreads round the float at 229",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "strip 226-256: the first ring spreads round the float at 229"
   },
   "bite": {
    "kind": "brief",
    "v3": 9.9167,
    "v3_frame": 238,
-   "v4": 9.9167,
-   "v4_frame": 238,
-   "provisional": false,
-   "how": "strip 226-256: the float is pulled half under at 238 and gone at 240",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "strip 226-256: the float is pulled half under at 238 and gone at 240"
   },
   "face_bite": {
    "kind": "mark",
    "v3": 10.5833,
    "v3_frame": 254,
-   "v4": 10.5833,
-   "v4_frame": 254,
-   "provisional": false,
-   "how": "strip 226-256: cut to his face at 254",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "strip 226-256: cut to his face at 254"
   },
   "shot05": {
    "kind": "shot",
    "v3": 11.5833,
    "v3_frame": 278,
-   "v4": 11.5833,
-   "v4_frame": 278,
-   "provisional": false,
-   "how": "scene cut 0.252 at 11.583",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "scene cut 0.252 at 11.583"
   },
   "shot06": {
    "kind": "shot",
    "v3": 14.0,
    "v3_frame": 336,
-   "v4": 14.0,
-   "v4_frame": 336,
-   "provisional": false,
-   "how": "scene cut 0.176 at 14.000",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "scene cut 0.176 at 14.000"
   },
   "crank_1": {
    "kind": "mark",
    "v3": 14.1667,
    "v3_frame": 340,
-   "v4": 14.1667,
-   "v4_frame": 340,
-   "provisional": false,
-   "how": "reel crop motion: first crank stroke 340-350 (diff 12-16)",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "reel crop motion: first crank stroke 340-350 (diff 12-16)"
   },
   "crank_2": {
    "kind": "mark",
    "v3": 14.75,
    "v3_frame": 354,
-   "v4": 14.75,
-   "v4_frame": 354,
-   "provisional": false,
-   "how": "reel crop motion: second crank stroke 354-360 (diff 14-17)",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "reel crop motion: second crank stroke 354-360 (diff 14-17)"
   },
   "reel_lock": {
    "kind": "brief",
    "v3": 15.1667,
    "v3_frame": 364,
-   "v4": 15.1667,
-   "v4_frame": 364,
-   "provisional": false,
-   "how": "reel crop motion falls from 14-17 to under 2.5 at 364; strip 354-369: the spool at rest from 364",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "reel crop motion falls from 14-17 to under 2.5 at 364; strip 354-369: the spool at rest from 364"
   },
   "shot07": {
    "kind": "shot",
    "v3": 16.0,
    "v3_frame": 384,
-   "v4": 16.0,
-   "v4_frame": 384,
-   "provisional": false,
-   "how": "scene cut 0.173 at 16.000",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "scene cut 0.173 at 16.000"
   },
   "reflection_slides": {
    "kind": "brief",
    "v3": 17.8333,
    "v3_frame": 428,
-   "v4": 17.8333,
-   "v4_frame": 428,
-   "provisional": false,
-   "how": "bright-pixel centroid (luma > 150): the reflection leaves x 800 at 428, fastest 437-448 (8-9 px a frame)",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "bright-pixel centroid (luma > 150): the reflection leaves x 800 at 428, fastest 437-448 (8-9 px a frame)"
   },
   "reflection_settles": {
    "kind": "mark",
    "v3": 19.5833,
    "v3_frame": 470,
-   "v4": 19.5833,
-   "v4_frame": 470,
-   "provisional": false,
-   "how": "bright-pixel centroid settles at x 1040 by 470",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "bright-pixel centroid settles at x 1040 by 470"
   },
   "shot08": {
    "kind": "shot",
    "v3": 20.875,
    "v3_frame": 501,
-   "v4": 20.875,
-   "v4_frame": 501,
-   "provisional": false,
-   "how": "scene cut 0.271 at 20.875",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "scene cut 0.271 at 20.875"
   },
   "line_rises": {
    "kind": "brief",
    "v3": 22.125,
    "v3_frame": 531,
-   "v4": 22.125,
-   "v4_frame": 531,
-   "provisional": false,
-   "how": "strip 526-549: the float is drawn up through the surface at 531 (the line has hung vertical since 501)",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "strip 526-549: the float is drawn up through the surface at 531 (the line has hung vertical since 501)"
   },
   "float_clears": {
    "kind": "mark",
    "v3": 22.5,
    "v3_frame": 540,
-   "v4": 22.5,
-   "v4_frame": 540,
-   "provisional": false,
-   "how": "strip 526-549: the float leaves the water at 540, dripping",
-   "v4_basis": "BRIEF table: beat1_head moved by +0.000 s"
+   "how": "strip 526-549: the float leaves the water at 540, dripping"
   },
   "shot09": {
    "kind": "shot",
    "v3": 26.1667,
    "v3_frame": 628,
-   "v4": 26.1667,
-   "v4_frame": 628,
-   "provisional": true,
-   "how": "scene cut 0.176 at 26.167",
-   "v4_basis": "in proportion within M1a (v3 26.167-35.167 -> v4 26.167-35.167)"
+   "how": "scene cut 0.176 at 26.167"
   },
   "moon_descends": {
    "kind": "brief",
    "v3": 26.1667,
    "v3_frame": 628,
-   "v4": 26.4167,
-   "v4_frame": 634,
-   "provisional": true,
-   "how": "cut v3 has no descent on screen: the moon is already near on shot 9's first frame, so the event is the cut",
-   "v4_basis": "take: out/magi/M1a_t1.mp4: the moon starts to fall toward the sea at once (+0.25 s from the stretch start)"
+   "how": "cut v3 has no descent on screen: the moon is already near on shot 9's first frame, so the event is the cut"
   },
   "rod_bends": {
    "kind": "brief",
    "v3": 26.1667,
    "v3_frame": 628,
-   "v4": 29.4167,
-   "v4_frame": 706,
-   "provisional": true,
-   "how": "the rod is bent toward the moon from shot 9's first frame; motion in the rod crop stays under 0.6 all shot",
-   "v4_basis": "take: M1a_t1: the boat comes into frame with the rod bent hard upward (+3.25 s from the stretch start)"
-  },
-  "sea_heaves": {
-   "kind": "mark",
-   "v3": 32.0833,
-   "v3_frame": 770,
-   "v4": 29.6667,
-   "v4_frame": 712,
-   "provisional": true,
-   "how": "lower-frame motion rises from 1.0 to 1.6 at 770 and to 4.4 by the cut; luminance falls 51 to 34 as the swell lifts",
-   "v4_basis": "take: M1a_t1: the swell starts to heave toward the moon (+3.50 s from the stretch start)"
+   "how": "the rod is bent toward the moon from shot 9's first frame; motion in the rod crop stays under 0.6 all shot"
   },
   "shot10": {
    "kind": "shot",
    "v3": 30.1667,
    "v3_frame": 724,
-   "v4": 30.1667,
-   "v4_frame": 724,
-   "provisional": true,
-   "how": "scene cut 0.102 at 30.167",
-   "v4_basis": "in proportion within M1a (v3 26.167-35.167 -> v4 26.167-35.167)"
+   "how": "scene cut 0.102 at 30.167"
   },
-  "moon_nearest": {
+  "sea_heaves": {
    "kind": "mark",
-   "v3": null,
-   "v3_frame": null,
-   "v4": 30.9167,
-   "v4_frame": 742,
-   "provisional": true,
-   "how": "M1a take: the moon at its nearest",
-   "v4_basis": "take: M1a_t1: the moon at its nearest, bottom rim just over the sea (+4.75 s from the stretch start)"
+   "v3": 32.0833,
+   "v3_frame": 770,
+   "how": "lower-frame motion rises from 1.0 to 1.6 at 770 and to 4.4 by the cut; luminance falls 51 to 34 as the swell lifts"
   },
   "shot11": {
    "kind": "shot",
    "v3": 35.1667,
    "v3_frame": 844,
-   "v4": 35.1667,
-   "v4_frame": 844,
-   "provisional": false,
-   "how": "scene cut 0.319 at 35.167",
-   "v4_basis": "BRIEF table: shot11 moved by +0.000 s"
+   "how": "scene cut 0.319 at 35.167"
   },
   "knife_out": {
    "kind": "brief",
    "v3": 36.25,
    "v3_frame": 870,
-   "v4": 36.25,
-   "v4_frame": 870,
-   "provisional": false,
-   "how": "strip 862-879: hand at the sheath 866-869, the blade clear at 870",
-   "v4_basis": "BRIEF table: shot11 moved by +0.000 s"
+   "how": "strip 862-879: hand at the sheath 866-869, the blade clear at 870"
   },
   "knife_insert": {
    "kind": "mark",
    "v3": 36.625,
    "v3_frame": 879,
-   "v4": 36.625,
-   "v4_frame": 879,
-   "provisional": false,
-   "how": "scene cut 0.316 at 36.625: the knife insert",
-   "v4_basis": "BRIEF table: shot11 moved by +0.000 s"
+   "how": "scene cut 0.316 at 36.625: the knife insert"
   },
   "line_cut": {
    "kind": "brief",
    "v3": 37.625,
    "v3_frame": 903,
-   "v4": 37.625,
-   "v4_frame": 903,
-   "provisional": false,
-   "how": "strip 894-912: the blade sweeps across the line at 902-903 (motion blur at 903); the loose end curls away at 904",
-   "v4_basis": "BRIEF table: shot11 moved by +0.000 s"
+   "how": "strip 894-912: the blade sweeps across the line at 902-903 (motion blur at 903); the loose end curls away at 904"
   },
   "thrown_back": {
    "kind": "mark",
    "v3": 37.875,
    "v3_frame": 909,
-   "v4": 37.875,
-   "v4_frame": 909,
-   "provisional": false,
-   "how": "scene cut 0.312 at 37.875: the wide, he is thrown back",
-   "v4_basis": "BRIEF table: shot11 moved by +0.000 s"
+   "how": "scene cut 0.312 at 37.875: the wide, he is thrown back"
   },
   "shot12": {
    "kind": "shot",
    "v3": 40.375,
    "v3_frame": 969,
-   "v4": 40.375,
-   "v4_frame": 969,
-   "provisional": false,
    "how": "absent in cut v3 (removed by the author in tools/fix2.py); zero length at the cut to shot 13",
-   "v4_basis": "BRIEF table: M1b starts at 40.375",
    "absent_in_v3": true
   },
   "moon_recedes": {
    "kind": "brief",
    "v3": 40.375,
    "v3_frame": 969,
-   "v4": 40.9583,
-   "v4_frame": 983,
-   "provisional": true,
    "how": "no recede on screen in cut v3 (shot 12 removed): the moon is gone at the cut to shot 13",
-   "v4_basis": "take: out/magi/M1b_t1.mp4: the moon starts to draw back (+0.60 s from the stretch start)",
    "absent_in_v3": true
-  },
-  "moon_small": {
-   "kind": "mark",
-   "v3": null,
-   "v3_frame": null,
-   "v4": 43.4583,
-   "v4_frame": 1043,
-   "provisional": true,
-   "how": "M1b take: the moon small again, the swell flat",
-   "v4_basis": "take: M1b_t1: the moon small and high again, the swell flat (+3.10 s from the stretch start)"
   },
   "relief": {
    "kind": "brief",
    "v3": 40.375,
    "v3_frame": 969,
-   "v4": 44.375,
-   "v4_frame": 1065,
-   "provisional": false,
-   "how": "shot 13 begins: him at rest, calm sea (cut v3 part B2A starts at frame 969)",
-   "v4_basis": "BRIEF table: shot 13 starts at 44.375, after M1b"
+   "how": "shot 13 begins: him at rest, calm sea (cut v3 part B2A starts at frame 969)"
   },
   "shot13": {
    "kind": "shot",
    "v3": 40.375,
    "v3_frame": 969,
-   "v4": 44.375,
-   "v4_frame": 1065,
-   "provisional": false,
-   "how": "scene cut 0.284 at 40.375; cut v3 json part boundary",
-   "v4_basis": "BRIEF table: shots13_14 moved by +4.000 s"
+   "how": "scene cut 0.284 at 40.375; cut v3 json part boundary"
   },
   "shot14": {
    "kind": "shot",
    "v3": 46.0833,
    "v3_frame": 1106,
-   "v4": 50.0833,
-   "v4_frame": 1202,
-   "provisional": false,
-   "how": "scene cut 0.223 at 46.083",
-   "v4_basis": "BRIEF table: shots13_14 moved by +4.000 s"
+   "how": "scene cut 0.223 at 46.083"
   },
   "shadow_whistle": {
    "kind": "brief",
    "v3": 46.7917,
    "v3_frame": 1123,
-   "v4": 50.7917,
-   "v4_frame": 1219,
-   "provisional": false,
-   "how": "face-crop luminance: 54.5 at 1120, 53.3 at 1124, 27.5 by 1146: the shadow starts across his face at 1123",
-   "v4_basis": "BRIEF table: shots13_14 moved by +4.000 s"
+   "how": "face-crop luminance: 54.5 at 1120, 53.3 at 1124, 27.5 by 1146: the shadow starts across his face at 1123"
   },
   "shadow_full": {
    "kind": "mark",
    "v3": 47.75,
    "v3_frame": 1146,
-   "v4": 51.75,
-   "v4_frame": 1242,
-   "provisional": false,
-   "how": "face-crop luminance bottoms out at 27.5 by 1146",
-   "v4_basis": "BRIEF table: shots13_14 moved by +4.000 s"
+   "how": "face-crop luminance bottoms out at 27.5 by 1146"
   },
   "look_up": {
    "kind": "brief",
    "v3": 49.7083,
    "v3_frame": 1193,
-   "v4": 53.7083,
-   "v4_frame": 1289,
-   "provisional": false,
-   "how": "face-crop motion 1.4 -> 2.9 at 1194; strip 1106-1206: his head lifts and mouth opens 1193-1198",
-   "v4_basis": "BRIEF table: shots13_14 moved by +4.000 s"
+   "how": "face-crop motion 1.4 -> 2.9 at 1194; strip 1106-1206: his head lifts and mouth opens 1193-1198"
   },
   "shot15": {
    "kind": "shot",
    "v3": 50.2083,
    "v3_frame": 1205,
-   "v4": 54.2083,
-   "v4_frame": 1301,
-   "provisional": true,
-   "how": "scene cut 0.187 at 50.208",
-   "v4_basis": "in proportion within M2a (v3 50.208-61.125 -> v4 54.208-65.208)"
-  },
-  "shot16": {
-   "kind": "shot",
-   "v3": 54.0833,
-   "v3_frame": 1298,
-   "v4": 58.125,
-   "v4_frame": 1395,
-   "provisional": true,
-   "how": "scene cut 0.111 at 54.083",
-   "v4_basis": "in proportion within M2a (v3 50.208-61.125 -> v4 54.208-65.208)"
+   "how": "scene cut 0.187 at 50.208"
   },
   "rope_drop": {
    "kind": "brief",
    "v3": 50.375,
    "v3_frame": 1209,
-   "v4": 58.75,
-   "v4_frame": 1410,
-   "provisional": true,
-   "how": "strip 1205-1216 (moon crop): the tackle shows in the seam at 1209 and is out of the disc by 1211",
-   "v4_basis": "take: out/magi/M2a_t1.mp4: weed and the hook come out of the bottom rim at 4.56 s (frame 114) (+4.56 s from the stretch start)"
+   "how": "strip 1205-1216 (moon crop): the tackle shows in the seam at 1209 and is out of the disc by 1211"
   },
-  "shot17": {
+  "shot16": {
    "kind": "shot",
-   "v3": 57.2083,
-   "v3_frame": 1373,
-   "v4": 61.25,
-   "v4_frame": 1470,
-   "provisional": true,
-   "how": "scene cut 0.252 at 57.208",
-   "v4_basis": "in proportion within M2a (v3 50.208-61.125 -> v4 54.208-65.208)"
-  },
-  "grab_oar": {
-   "kind": "brief",
-   "v3": 58.5833,
-   "v3_frame": 1406,
-   "v4": 61.4167,
-   "v4_frame": 1474,
-   "provisional": true,
-   "how": "strip 1402-1417: the oar swings into frame at 1406, the gloved hand closes on it at 1408",
-   "v4_basis": "take: M2a_t1: the oar already in his hands at 7.44 s; the grab is about 7.2 s (+-0.5) (+7.20 s from the stretch start)"
+   "v3": 54.0833,
+   "v3_frame": 1298,
+   "how": "scene cut 0.111 at 54.083"
   },
   "hook_splash": {
    "kind": "brief",
    "v3": 54.4583,
    "v3_frame": 1307,
-   "v4": 61.9167,
-   "v4_frame": 1486,
-   "provisional": true,
-   "how": "strip 1303-1312: the hook's tip at the surface at 1307, the bend plunges at 1308, spray 1309-1312",
-   "v4_basis": "take: M2a_t1: the hook goes into the sea at 7.68-7.76 s (frames 192-194) (+7.72 s from the stretch start)"
+   "how": "strip 1303-1312: the hook's tip at the surface at 1307, the bend plunges at 1308, spray 1309-1312"
   },
   "float_lands": {
    "kind": "brief",
    "v3": 55.125,
    "v3_frame": 1323,
-   "v4": 62.2917,
-   "v4_frame": 1495,
-   "provisional": true,
-   "how": "strip 1319-1330: the float's base meets the water at 1323, the splash erupts 1325-1330",
-   "v4_basis": "take: M2a_t1: the float meets the water at 8.0-8.08 s, the splash erupts 8.16-8.4 s (+8.08 s from the stretch start)"
+   "how": "strip 1319-1330: the float's base meets the water at 1323, the splash erupts 1325-1330"
+  },
+  "shot17": {
+   "kind": "shot",
+   "v3": 57.2083,
+   "v3_frame": 1373,
+   "how": "scene cut 0.252 at 57.208"
+  },
+  "grab_oar": {
+   "kind": "brief",
+   "v3": 58.5833,
+   "v3_frame": 1406,
+   "how": "strip 1402-1417: the oar swings into frame at 1406, the gloved hand closes on it at 1408"
   },
   "shot17b": {
    "kind": "mark",
    "v3": 59.0833,
    "v3_frame": 1418,
-   "v4": 63.1667,
-   "v4_frame": 1516,
-   "provisional": true,
-   "how": "scene cut 0.206 at 59.083: low at the waterline, rowing",
-   "v4_basis": "in proportion within M2a (v3 50.208-61.125 -> v4 54.208-65.208)"
+   "how": "scene cut 0.206 at 59.083: low at the waterline, rowing"
   },
   "oar_1": {
    "kind": "mark",
    "v3": 59.3333,
    "v3_frame": 1424,
-   "v4": 63.4167,
-   "v4_frame": 1522,
-   "provisional": true,
-   "how": "strip 1418-1466: the blade enters the water at 1424",
-   "v4_basis": "in proportion within M2a (v3 50.208-61.125 -> v4 54.208-65.208)"
+   "how": "strip 1418-1466: the blade enters the water at 1424"
   },
   "oar_2": {
    "kind": "mark",
    "v3": 60.1667,
    "v3_frame": 1444,
-   "v4": 64.25,
-   "v4_frame": 1542,
-   "provisional": true,
-   "how": "strip 1418-1466: second stroke, blade in at 1444",
-   "v4_basis": "in proportion within M2a (v3 50.208-61.125 -> v4 54.208-65.208)"
+   "how": "strip 1418-1466: second stroke, blade in at 1444"
   },
   "oar_3": {
    "kind": "mark",
    "v3": 60.75,
    "v3_frame": 1458,
-   "v4": 64.8333,
-   "v4_frame": 1556,
-   "provisional": true,
-   "how": "strip 1418-1466: third stroke, blade in at 1458",
-   "v4_basis": "in proportion within M2a (v3 50.208-61.125 -> v4 54.208-65.208)"
+   "how": "strip 1418-1466: third stroke, blade in at 1458"
   },
   "shot18": {
    "kind": "shot",
    "v3": 61.125,
    "v3_frame": 1467,
-   "v4": 65.2083,
-   "v4_frame": 1565,
-   "provisional": true,
-   "how": "scene cut 0.488 at 61.125",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "scene cut 0.488 at 61.125"
   },
   "seam_tears": {
    "kind": "brief",
    "v3": 61.25,
    "v3_frame": 1470,
-   "v4": 65.375,
-   "v4_frame": 1569,
-   "provisional": true,
-   "how": "seam-crop motion 0.6 -> 1.2 at 1470 and 3.5 at 1471: the seam starts to part; lids open 1479-1487",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "seam-crop motion 0.6 -> 1.2 at 1470 and 3.5 at 1471: the seam starts to part; lids open 1479-1487"
   },
   "strands_snap": {
    "kind": "mark",
    "v3": 61.8333,
    "v3_frame": 1484,
-   "v4": 66.0833,
-   "v4_frame": 1586,
-   "provisional": true,
-   "how": "strip 1484-1507: the wet strands across the opening snap 1484-1488",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "strip 1484-1507: the wet strands across the opening snap 1484-1488"
   },
   "eye_open": {
    "kind": "mark",
    "v3": 62.0417,
    "v3_frame": 1489,
-   "v4": 66.3333,
-   "v4_frame": 1592,
-   "provisional": true,
-   "how": "strip 1484-1507: the eye fully open at 1489",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "strip 1484-1507: the eye fully open at 1489"
   },
   "eye_fixes": {
    "kind": "brief",
    "v3": 62.3333,
    "v3_frame": 1496,
-   "v4": 66.7083,
-   "v4_frame": 1601,
-   "provisional": true,
-   "how": "seam-crop motion falls under 2.1 at 1496: after opening, the eye settles and the pupil holds dead still on the lens to 1504",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "seam-crop motion falls under 2.1 at 1496: after opening, the eye settles and the pupil holds dead still on the lens to 1504"
   },
   "pull_out": {
    "kind": "mark",
    "v3": 62.7083,
    "v3_frame": 1505,
-   "v4": 67.1667,
-   "v4_frame": 1612,
-   "provisional": true,
-   "how": "motion 5.8 -> 16 from 1505: the camera pulls out to the wide (to 1517)",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "motion 5.8 -> 16 from 1505: the camera pulls out to the wide (to 1517)"
   },
   "shot19": {
    "kind": "shot",
    "v3": 64.1667,
    "v3_frame": 1540,
-   "v4": 69.0,
-   "v4_frame": 1656,
-   "provisional": true,
-   "how": "scene cut 0.247 at 64.167: underwater, the hook rising",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "scene cut 0.247 at 64.167: underwater, the hook rising"
   },
   "hook_surfaces": {
    "kind": "mark",
    "v3": 65.3333,
    "v3_frame": 1568,
-   "v4": 70.4583,
-   "v4_frame": 1691,
-   "provisional": true,
-   "how": "strip 1564-1587: cut to the waterline at 1568, the hook bursting up beside the bow",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "strip 1564-1587: cut to the waterline at 1568, the hook bursting up beside the bow"
   },
   "hook_catch": {
    "kind": "brief",
    "v3": 65.6667,
    "v3_frame": 1576,
-   "v4": 70.875,
-   "v4_frame": 1701,
-   "provisional": true,
-   "how": "strip 1564-1587: the hook's bend swings in and meets the bow's gunwale at 1576; the bow starts to tilt 1577-1585",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "strip 1564-1587: the hook's bend swings in and meets the bow's gunwale at 1576; the bow starts to tilt 1577-1585"
   },
   "shot20": {
    "kind": "shot",
    "v3": 66.0833,
    "v3_frame": 1586,
-   "v4": 71.4167,
-   "v4_frame": 1714,
-   "provisional": true,
-   "how": "scene cut 0.197 at 66.083; cut v3 json part B starts at 1586",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "scene cut 0.197 at 66.083; cut v3 json part B starts at 1586"
   },
   "haul": {
    "kind": "brief",
    "v3": 66.0833,
    "v3_frame": 1586,
-   "v4": 71.4167,
-   "v4_frame": 1714,
-   "provisional": true,
-   "how": "shot 20's first frame: the boat already in the air, hauled toward the eye",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "shot 20's first frame: the boat already in the air, hauled toward the eye"
   },
   "eye_closes": {
    "kind": "mark",
    "v3": 68.5833,
    "v3_frame": 1646,
-   "v4": 74.5417,
-   "v4_frame": 1789,
-   "provisional": true,
-   "how": "strip 1628-1662: the lids start to close over the boat at 1646",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "strip 1628-1662: the lids start to close over the boat at 1646"
   },
   "vanish": {
    "kind": "brief",
    "v3": 68.75,
    "v3_frame": 1650,
-   "v4": 74.75,
-   "v4_frame": 1794,
-   "provisional": true,
-   "how": "strip 1628-1662: the lids meet over the boat at 1650; motion peaks 1649; the picture darkens to 1658",
-   "v4_basis": "in proportion within M2b (v3 61.125-69.125 -> v4 65.208-75.208)"
+   "how": "strip 1628-1662: the lids meet over the boat at 1650; motion peaks 1649; the picture darkens to 1658"
   },
   "shot21": {
    "kind": "shot",
    "v3": 69.125,
    "v3_frame": 1659,
-   "v4": 75.2083,
-   "v4_frame": 1805,
-   "provisional": false,
-   "how": "scene cut 0.193 at 69.125",
-   "v4_basis": "BRIEF table: shot21_title moved by +6.083 s"
+   "how": "scene cut 0.193 at 69.125"
   },
   "empty_ocean": {
    "kind": "brief",
    "v3": 69.125,
    "v3_frame": 1659,
-   "v4": 75.2083,
-   "v4_frame": 1805,
-   "provisional": false,
-   "how": "shot 21's first frame: the empty ocean",
-   "v4_basis": "BRIEF table: shot21_title moved by +6.083 s"
+   "how": "shot 21's first frame: the empty ocean"
   },
   "title": {
    "kind": "brief",
    "v3": 74.1667,
    "v3_frame": 1780,
-   "v4": 80.25,
-   "v4_frame": 1926,
-   "provisional": false,
-   "how": "scene cut 0.271 at 74.167; cut v3 json title part starts at 1780",
-   "v4_basis": "BRIEF table: shot21_title moved by +6.083 s"
+   "how": "scene cut 0.271 at 74.167; cut v3 json title part starts at 1780"
   },
   "end": {
    "kind": "brief",
    "v3": 77.1667,
    "v3_frame": 1852,
-   "v4": 83.25,
-   "v4_frame": 1998,
-   "provisional": false,
-   "how": "cut v3 json: 1852 frames, 77.167 s",
-   "v4_basis": "BRIEF table: shot21_title moved by +6.083 s"
+   "how": "cut v3 json: 1852 frames, 77.167 s"
   }
  }
 }

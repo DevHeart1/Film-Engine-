@@ -71,9 +71,10 @@
    "to": "bite",
    "what": "almost nothing: the bait tone alone, tender and lonely under the calm sea",
    "target_lufs_st": [
-    -42,
-    -36
-   ]
+    -36,
+    -31
+   ],
+   "target_note": "planned -42 to -36; raised to about -33 after Gemini heard render 2's opening as silence (the tone must be heard before it is taken)"
   },
   {
    "n": 2,
@@ -204,12 +205,12 @@
    "shadow_whistle": 46.792,
    "look_up": 49.708,
    "shot15": 50.208,
-   "shot16": 54.083,
    "rope_drop": 50.375,
-   "shot17": 57.208,
-   "grab_oar": 58.583,
+   "shot16": 54.083,
    "hook_splash": 54.458,
    "float_lands": 55.125,
+   "shot17": 57.208,
+   "grab_oar": 58.583,
    "shot18": 61.125,
    "seam_tears": 61.25,
    "eye_fixes": 62.333,
@@ -251,12 +252,12 @@
    "shadow_whistle": 47.625,
    "look_up": 50.541,
    "shot15": 51.042,
-   "shot16": 58.8,
    "rope_drop": 55.75,
-   "shot17": 60.5,
-   "grab_oar": 61.15,
+   "shot16": 58.8,
    "hook_splash": 58.92,
    "float_lands": 59.54,
+   "shot17": 60.5,
+   "grab_oar": 61.15,
    "shot18": 62.75,
    "seam_tears": 63.96,
    "eye_fixes": 66.33,
@@ -538,10 +539,10 @@
    "why": "the reworded choir prompt. Gemini: scary 9, tense 9, bright 0, sad 3, voices present, no words or syllables like language; a massive dissonant crescendo with microtonal vocal glissandi and shrieking strings (36.5-50.5 s) that cuts off by itself at 51.25 s. C4 (scary 9) is voices only and opens with panting; C1-C3 and C5 are operatic soprano solos (sad or pretty 4-8)."
   },
   "haul": {
-   "take": "H1",
-   "transpose_st": 0,
-   "tune_cents": 1.0,
-   "why": "Gemini: tense 8.5, scary 6, bright 3: driving staccato string ostinato and taiko (32-48 s), on D. H2 is a ticking clock. Under the huge reel and the moon it is the engine of the haul, never alone."
+   "take": "P5",
+   "transpose_st": -2,
+   "tune_cents": 3.7,
+   "why": "Render 3 used H1 (Gemini: tense 8.5, scary 6, bright 3), and earshot heard the haul as 89% bright/epic-heroic, 'triumphant and heroic'. An earshot audition (audio/gen/score/audition_haul.json: find over 12 takes, then forced choice against bright, sad, happy and calm) put P5's last peak (59.0-62.5 s, z 3.1 strong, 94% dark) at the top with B3's strokes; rendered with the huge reel and the moon (audition_haul_r4.json) the P5 window read 99% dark (z 3.06 strong), B3 98% (z 2.34 weak), P4's tutti 93% (weak), H1 7%. P5 is the second sound-mass take (the same reworded prompt as P4): its sustained full-orchestra peak, unison E, moved down a whole tone onto D, the moon's pitch. Gemini hears a ticking pulse in P5's first half; the window is its last three seconds, where the tutti covers it."
   }
  },
  "cues": [
@@ -552,7 +553,7 @@
    "stem": "high",
    "start": "bite-0.40",
    "end": "moon_descends+1.50",
-   "level_db": 1.0,
+   "level_db": -1.0,
    "anchor": "start",
    "src_s": 0.5,
    "fade_in_s": 2.0,
@@ -560,31 +561,31 @@
    "shape": [
     [
      "bite-0.40",
-     -12
+     -14
     ],
     [
      "reel_lock-0.05",
-     -5
+     -7
     ],
     [
      "reel_lock+0.05",
-     -20
+     -22
     ],
     [
      "reel_lock+1.20",
-     -12
+     -13
     ],
     [
      "line_rises",
-     -5
+     -6
     ],
     [
      "moon_descends",
-     0
+     -1
     ],
     [
      "moon_descends+1.50",
-     -4
+     -6
     ]
    ],
    "listen_for": "high violin tremolo and microtonal glissandi, cold and quiet, slowly thickening",
@@ -606,11 +607,15 @@
    "shape": [
     [
      "moon_descends-0.50",
-     -16
+     -24
     ],
     [
      "moon_descends+3.0",
-     -10
+     -15
+    ],
+    [
+     "lerp(moon_descends,knife_out,0.7)",
+     -8
     ],
     [
      "knife_out",
@@ -670,37 +675,34 @@
    "kind": "hits",
    "at": [
     "rope_drop",
-    "lerp(rope_drop,hook_splash,0.5)",
     "hook_splash",
     "float_lands",
     "grab_oar"
    ],
    "src_onsets": [
     8.03,
-    16.02,
     24.03,
     32.02,
     40.03
    ],
-   "hit_len_s": 4.2,
-   "hit_fade_s": 1.2,
+   "hit_len_s": 3.4,
+   "hit_fade_s": 2.6,
    "pitch_st": [
     0,
     -1,
     -2,
-    -3,
-    -4
+    -3
    ],
-   "level_db": 6.0,
+   "level_db": 5.0,
    "hit_db": [
-    -1,
-    -2,
-    1,
     0,
-    1
+    1,
+    -1,
+    0
    ],
+   "lowpass_hz": 1500,
    "listen_for": "a single huge deep impact with a long low body",
-   "why": "The cast: five slow enormous blows (the tackle drops, swings, the hook strikes the sea, the float lands, he grabs the oar), each a semitone lower than the last as the tackle comes down; the hook and the float make a hammer-blow pair."
+   "why": "The cast: four slow enormous blows (the tackle drops from the moon, the hook strikes the sea, the float lands, he grabs the oar), each a semitone lower than the last as the tackle comes down; the hook and the float make a hammer-blow pair. Each body dies away so the moon's breath is heard between them. Low-passed at 1.5 kHz: the take's brass brilliance read epic/heroic to earshot (62% bright in render 3); dark, they are weight, not fanfare."
   },
   {
    "id": "L5",
@@ -709,7 +711,7 @@
    "stem": "choir",
    "start": "grab_oar-1.00",
    "end": "eye_fixes",
-   "level_db": 12.0,
+   "level_db": 16.0,
    "anchor": "end",
    "src_s": 51.22,
    "fade_in_s": 2.0,
@@ -743,24 +745,24 @@
   {
    "id": "L6",
    "family": "haul",
-   "take": "H1",
+   "take": "P5",
    "stem": "low",
    "start": "hook_catch",
    "end": "vanish",
-   "level_db": 9.0,
-   "anchor": "start",
-   "src_s": 44.05,
-   "fade_in_s": 0.05,
+   "level_db": 4.0,
+   "anchor": "end",
+   "src_s": 60.0,
+   "fade_in_s": 0.35,
    "fade_out_s": 0.0,
    "hard_end": true,
    "shape": [
     [
      "hook_catch",
-     -4
+     -12
     ],
     [
      "haul",
-     -2
+     -5
     ],
     [
      "vanish-0.30",
@@ -771,8 +773,8 @@
      0
     ]
    ],
-   "listen_for": "a relentless driving low string ostinato with deep drums",
-   "why": "The haul: relentless, under the reel's huge slow return; cut dead as the eye shuts (v3) or on the cut to the empty ocean (v4)."
+   "listen_for": "relentless, overwhelming, dark dissonant orchestral horror music, low brass and strings pounding",
+   "why": "The haul: the last three seconds of a sound-mass peak (full strings and brass on one pitch, the moon's D), relentless under the reel's huge slow return, ending where the take's own peak ends, so it is cut dead at its loudest as he vanishes."
   }
  ],
  "synth": [
@@ -784,7 +786,7 @@
    "end": "bite+0.10",
    "bend_at": "bite-0.05",
    "freq": 880.0,
-   "level_db": -42.0,
+   "level_db": -37.0,
    "why": "the bait: the one tender tone under the calm sea; at the bite it is hooked and bends upward into the line"
   },
   {
@@ -822,27 +824,31 @@
    "level": [
     [
      "bite-0.05",
-     -32
+     -40
     ],
     [
      "reel_lock",
-     -26
+     -33
     ],
     [
      "reel_lock+0.10",
-     -30
+     -36
+    ],
+    [
+     "line_rises",
+     -34
     ],
     [
      "moon_descends",
-     -26
+     -30
     ],
     [
      "line_cut-0.30",
-     -20
+     -21
     ],
     [
      "line_cut",
-     -20
+     -21
     ]
    ],
    "hard_end": true,
@@ -854,17 +860,15 @@
    "stem": "high",
    "start": "bite+0.25",
    "end": "reel_lock",
-   "rate": [
-    5.5,
-    8.5
-   ],
    "pitch": [
     587.3,
     622.3
    ],
-   "level_db": -27.0,
+   "level_db": -38.5,
    "hard_end": true,
-   "why": "the reel: the clicking pulse of the struggle, accelerating, stopping dead on the lock"
+   "timbre": "ratchet",
+   "pitched_db": -16.0,
+   "why": "the reel: a ratchet giving line in irregular runs as the fish pulls (never a steady tick), the runs quickening, stopping dead on the lock. Each tooth is wood and steel (a pawl snap, a dense inharmonic body, the pawl dropping back), with the D/Eb pair faint inside it: render 3's tuned bar clicks read as a music box to earshot."
   },
   {
    "id": "S4",
@@ -876,23 +880,27 @@
    "level": [
     [
      "reflection_slides-0.50",
-     -40
+     -44
     ],
     [
      "line_rises",
-     -32
+     -36
     ],
     [
      "moon_descends",
-     -24
+     -31
+    ],
+    [
+     "knife_out",
+     -20
     ],
     [
      "line_cut-0.30",
-     -12
+     -14
     ],
     [
      "line_cut",
-     -12
+     -14
     ]
    ],
    "harmonics": [
@@ -914,19 +922,19 @@
    "level": [
     [
      "moon_descends",
-     -40
+     -44
     ],
     [
      "knife_out",
-     -22
+     -24
     ],
     [
      "line_cut-0.20",
-     -15
+     -17
     ],
     [
      "line_cut",
-     -15
+     -17
     ]
    ],
    "why": "infrasonic pressure (28-42 Hz noise band and a beating pair at 36.7/38.9 Hz) that grows until it hurts"
@@ -940,8 +948,20 @@
    "fall_at": "shadow_whistle-0.20",
    "freq": 880.0,
    "detune_cents": -22.0,
-   "level_db": -43.0,
-   "why": "false relief: the bait returns flat, beating against itself and wavering; the shadow drags it down into the fall"
+   "level_db": -44.0,
+   "ghosts": [
+    [
+     -122.0,
+     -9.0,
+     2.5
+    ],
+    [
+     -622.0,
+     -15.0,
+     4.0
+    ]
+   ],
+   "why": "false relief: the bait returns flat, beating against itself and wavering; then wrong voices creep in under it (a flat semitone below, then the tritone below), so the tender tone becomes a cluster; the shadow drags it down into the fall"
   },
   {
    "id": "S7",
@@ -954,27 +974,27 @@
    "level": [
     [
      "look_up-0.50",
-     -40
+     -44
     ],
     [
      "rope_drop",
-     -26
+     -32
     ],
     [
      "grab_oar",
-     -24
+     -30
     ],
     [
      "eye_fixes-0.10",
-     -18
+     -24
     ],
     [
      "eye_fixes",
-     -40
+     -50
     ],
     [
      "hook_catch",
-     -40
+     -50
     ]
    ],
    "harmonics": [
@@ -992,17 +1012,15 @@
    "stem": "low",
    "at": [
     "rope_drop",
-    "lerp(rope_drop,hook_splash,0.5)",
     "hook_splash",
     "float_lands",
     "grab_oar"
    ],
    "level_db": [
-    -14,
-    -15,
-    -12,
-    -13,
-    -13
+    -21,
+    -20,
+    -22,
+    -21
    ],
    "why": "a sub-weight under each blow (a D1 body falling to C#1), felt on big speakers"
   },
@@ -1013,9 +1031,12 @@
    "start": "eye_fixes",
    "end": "haul+0.80",
    "freq": 2349.3,
-   "level_db": -30.0,
+   "level_db": -35.0,
    "fade_out_s": 0.8,
-   "why": "the eye: one sustained, high, thin note as it fixes on him; the haul overwhelms it"
+   "timbre": "bow",
+   "roughness": 0.08,
+   "sag_cents": -12.0,
+   "why": "the eye: one sustained, high, thin note as it fixes on him, the line's own bowed harmonic held at D7 where the line was cut (the line went into the eye); the haul overwhelms it"
   },
   {
    "id": "S10",
@@ -1023,21 +1044,22 @@
    "stem": "low",
    "start": "hook_catch",
    "end": "vanish",
-   "rate": [
-    1.4,
-    4.2
-   ],
    "pitch": [
     146.8,
     155.6
    ],
    "detune_cents": -50.0,
-   "level_db": -14.0,
+   "slow": 5.0,
+   "size": 3.2,
+   "tooth_db": 0,
+   "piano_db": -5,
+   "sub_db": -4,
+   "level_db": -19.0,
    "hard_end": true,
    "skip": [
-    5
+    4
    ],
-   "why": "the reel returns wrong: two octaves and a quarter-tone down, slow and huge, a sub thump in every click, one click missing, accelerating as he is hauled up"
+   "why": "the reel returns wrong: the same ratchet runs five times slower, every tooth enormous (the wooden tooth scaled up, a damped bolted-piano cluster two octaves under the D/Eb pair, a sub thump), the pair swapped and a quarter-tone flat, one tooth missing, quickening as he is hauled up"
   },
   {
    "id": "S11",
@@ -1049,15 +1071,15 @@
    "level": [
     [
      "hook_catch",
-     -24
+     -26
     ],
     [
      "vanish-0.20",
-     -14
+     -17
     ],
     [
      "vanish",
-     -14
+     -17
     ]
    ],
    "harmonics": [
@@ -1076,11 +1098,126 @@
    "start": "title+0.60",
    "end": "end",
    "freq": 2349.3,
-   "level_db": -50.0,
+   "level_db": -47.0,
    "fade_in_s": 1.4,
    "fade_out_s": 0.0,
    "hard_end": true,
-   "why": "the ending: the eye's note returns over the black title, very quiet, left hanging into the last frame"
+   "timbre": "bow",
+   "roughness": 0.18,
+   "sag_cents": -30.0,
+   "why": "the ending: the eye's note returns over the black title, very quiet, sagging flat, left hanging into the last frame"
+  },
+  {
+   "id": "S16",
+   "kind": "reel",
+   "stem": "high",
+   "start": "end-1.40",
+   "end": "end",
+   "pitch": [
+    587.3,
+    622.3
+   ],
+   "times": [
+    0.0,
+    0.75
+   ],
+   "level_db": -46.0,
+   "timbre": "ratchet",
+   "pitched_db": -16.0,
+   "wet": 0.18,
+   "rt60": 1.0,
+   "hard_end": true,
+   "why": "the button: two teeth of the reel, small and close, under the title, the second one slower; the line is being paid out again (someone else's, ours). No hit, no sting: the last thing heard is the reel turning."
+  },
+  {
+   "id": "S13",
+   "kind": "waterphone",
+   "stem": "high",
+   "start": "reflection_slides-1.00",
+   "end": "moon_descends+0.50",
+   "rods": [
+    612.0,
+    877.0,
+    1294.0
+   ],
+   "bend_cents": 80,
+   "level": [
+    [
+     "reflection_slides-1.00",
+     -50
+    ],
+    [
+     "reflection_slides+1.0",
+     -38
+    ],
+    [
+     "line_rises",
+     -36
+    ],
+    [
+     "moon_descends",
+     -34
+    ],
+    [
+     "moon_descends+0.50",
+     -40
+    ]
+   ],
+   "why": "wrong nature: bowed metal over water, bending, as the reflection slides away on its own and the line rises"
+  },
+  {
+   "id": "S14",
+   "kind": "waterphone",
+   "stem": "high",
+   "start": "grab_oar-0.50",
+   "end": "eye_fixes",
+   "rods": [
+    1543.0,
+    2210.0,
+    3020.0
+   ],
+   "bend_cents": 140,
+   "hard_end": true,
+   "level": [
+    [
+     "grab_oar-0.50",
+     -46
+    ],
+    [
+     "seam_tears",
+     -34
+    ],
+    [
+     "eye_fixes-0.20",
+     -27
+    ],
+    [
+     "eye_fixes",
+     -27
+    ]
+   ],
+   "why": "the seam tears: bowed metal shrieking and bending above the choir, cut with it as the eye fixes"
+  },
+  {
+   "id": "S15",
+   "kind": "prepared_piano",
+   "stem": "low",
+   "at": [
+    "rope_drop",
+    "hook_splash",
+    "float_lands",
+    "grab_oar"
+   ],
+   "root_hz": 36.708,
+   "step_st": -1,
+   "peak_db": [
+    -9,
+    -8,
+    -10,
+    -9
+   ],
+   "dur_s": 3.0,
+   "why": "a low piano cluster with bolts on the strings struck with each blow, a semitone lower each time: an acoustic, specific colour over the blows' body"
   }
  ],
  "silences": [

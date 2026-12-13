@@ -1,0 +1,591 @@
+{
+ "mode": "takes",
+ "name": "haul",
+ "query": "dark, tense, menacing, scary horror film music",
+ "alts": [
+  "bright, epic, heroic orchestral music",
+  "sad, pretty, gentle music",
+  "happy, upbeat music",
+  "calm, peaceful ambient music"
+ ],
+ "results": [
+  {
+   "take": "P4",
+   "start": 13.5,
+   "end": 17.0,
+   "find_z": 2.93,
+   "z": 2.81,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 23.0,
+    "bright": 76.0,
+    "sad": 1.0,
+    "happy": 0.5,
+    "calm": 1.0
+   },
+   "mood": ""
+  },
+  {
+   "take": "P4",
+   "start": 20.5,
+   "end": 24.0,
+   "find_z": 2.9,
+   "z": 2.84,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 18.0,
+    "bright": 80.0,
+    "sad": 1.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": ""
+  },
+  {
+   "take": "P4",
+   "start": 2.5,
+   "end": 6.0,
+   "find_z": 2.78,
+   "z": 2.85,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 47.0,
+    "bright": 41.0,
+    "sad": 9.0,
+    "happy": 0.5,
+    "calm": 3.0
+   },
+   "mood": ""
+  },
+  {
+   "take": "P5",
+   "start": 59.0,
+   "end": 62.5,
+   "find_z": 3.46,
+   "z": 3.1,
+   "verdict": "strong",
+   "forced": {
+    "dark": 94.0,
+    "bright": 6.0,
+    "sad": 0.5,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "dark and tense music (z +2.2)"
+  },
+  {
+   "take": "P5",
+   "start": 21.0,
+   "end": 24.5,
+   "find_z": 3.21,
+   "z": 2.62,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 66.0,
+    "bright": 29.0,
+    "sad": 2.0,
+    "happy": 0.5,
+    "calm": 3.0
+   },
+   "mood": "dreamy and ethereal music (z +2.4), dark and tense music (z +2.0)"
+  },
+  {
+   "take": "P5",
+   "start": 7.5,
+   "end": 11.0,
+   "find_z": 3.05,
+   "z": 2.47,
+   "verdict": "weak",
+   "forced": {
+    "dark": 78.0,
+    "bright": 4.0,
+    "sad": 3.0,
+    "happy": 0.5,
+    "calm": 16.0
+   },
+   "mood": "dark and tense music (z +2.2), dreamy and ethereal music (z +2.2)"
+  },
+  {
+   "take": "P1",
+   "start": 46.0,
+   "end": 49.5,
+   "find_z": 2.99,
+   "z": 2.95,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 56.0,
+    "bright": 44.0,
+    "sad": 0.5,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "dark and tense music (z +2.0)"
+  },
+  {
+   "take": "P1",
+   "start": 18.0,
+   "end": 21.5,
+   "find_z": 2.92,
+   "z": 2.94,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 85.0,
+    "bright": 14.0,
+    "sad": 1.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "dreamy and ethereal music (z +2.6), dark and tense music (z +2.6)"
+  },
+  {
+   "take": "P1",
+   "start": 30.5,
+   "end": 34.0,
+   "find_z": 2.88,
+   "z": 2.85,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 11.0,
+    "bright": 89.0,
+    "sad": 0.5,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "triumphant and heroic music (z +2.6), dark and tense music (z +2.4)"
+  },
+  {
+   "take": "P2",
+   "start": 18.5,
+   "end": 22.0,
+   "find_z": 3.14,
+   "z": 2.73,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 29.0,
+    "bright": 61.0,
+    "sad": 10.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": ""
+  },
+  {
+   "take": "P2",
+   "start": 6.0,
+   "end": 9.5,
+   "find_z": 3.12,
+   "z": 2.65,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 39.0,
+    "bright": 60.0,
+    "sad": 1.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": ""
+  },
+  {
+   "take": "P2",
+   "start": 2.5,
+   "end": 6.0,
+   "find_z": 3.02,
+   "z": 2.52,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 26.0,
+    "bright": 70.0,
+    "sad": 3.0,
+    "happy": 0.5,
+    "calm": 1.0
+   },
+   "mood": "dreamy and ethereal music (z +2.3)"
+  },
+  {
+   "take": "P3",
+   "start": 8.0,
+   "end": 11.5,
+   "find_z": 3.24,
+   "z": 2.41,
+   "verdict": "weak",
+   "forced": {
+    "dark": 18.0,
+    "bright": 70.0,
+    "sad": 12.0,
+    "happy": 0.5,
+    "calm": 0.0
+   },
+   "mood": "aggressive music (z +2.7)"
+  },
+  {
+   "take": "P3",
+   "start": 11.5,
+   "end": 15.0,
+   "find_z": 3.0,
+   "z": 2.56,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 71.0,
+    "bright": 21.0,
+    "sad": 4.0,
+    "happy": 0.5,
+    "calm": 4.0
+   },
+   "mood": "sad and melancholic music (z +2.0), dark and tense music (z +2.0)"
+  },
+  {
+   "take": "P3",
+   "start": 23.0,
+   "end": 26.5,
+   "find_z": 2.86,
+   "z": 2.02,
+   "verdict": "weak",
+   "forced": {
+    "dark": 4.0,
+    "bright": 96.0,
+    "sad": 0.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": ""
+  },
+  {
+   "take": "C6",
+   "start": 50.5,
+   "end": 54.0,
+   "find_z": 3.82,
+   "z": 2.85,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 10.0,
+    "bright": 90.0,
+    "sad": 1.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "triumphant and heroic music (z +2.6)"
+  },
+  {
+   "take": "C6",
+   "start": 54.0,
+   "end": 57.5,
+   "find_z": 2.58,
+   "z": 1.74,
+   "verdict": "no match",
+   "forced": {
+    "dark": 32.0,
+    "bright": 40.0,
+    "sad": 28.0,
+    "happy": 0.5,
+    "calm": 1.0
+   },
+   "mood": ""
+  },
+  {
+   "take": "C6",
+   "start": 47.0,
+   "end": 50.5,
+   "find_z": 2.53,
+   "z": 2.27,
+   "verdict": "weak",
+   "forced": {
+    "dark": 41.0,
+    "bright": 44.0,
+    "sad": 14.0,
+    "happy": 0.5,
+    "calm": 1.0
+   },
+   "mood": ""
+  },
+  {
+   "take": "C4",
+   "start": 6.5,
+   "end": 10.0,
+   "find_z": 2.93,
+   "z": 1.89,
+   "verdict": "no match",
+   "forced": {
+    "dark": 45.0,
+    "bright": 50.0,
+    "sad": 5.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": ""
+  },
+  {
+   "take": "C4",
+   "start": 40.5,
+   "end": 44.0,
+   "find_z": 2.7,
+   "z": 2.03,
+   "verdict": "weak",
+   "forced": {
+    "dark": 2.0,
+    "bright": 92.0,
+    "sad": 6.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": ""
+  },
+  {
+   "take": "C4",
+   "start": 27.5,
+   "end": 31.0,
+   "find_z": 2.44,
+   "z": 2.39,
+   "verdict": "weak",
+   "forced": {
+    "dark": 53.0,
+    "bright": 40.0,
+    "sad": 7.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "dreamy and ethereal music (z +2.5), sad and melancholic music (z +2.0)"
+  },
+  {
+   "take": "D2",
+   "start": 47.5,
+   "end": 51.0,
+   "find_z": 2.7,
+   "z": 1.96,
+   "verdict": "no match",
+   "forced": {
+    "dark": 2.0,
+    "bright": 84.0,
+    "sad": 11.0,
+    "happy": 0.5,
+    "calm": 3.0
+   },
+   "mood": ""
+  },
+  {
+   "take": "D2",
+   "start": 32.5,
+   "end": 36.0,
+   "find_z": 2.61,
+   "z": 2.92,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 74.0,
+    "bright": 11.0,
+    "sad": 13.0,
+    "happy": 0.5,
+    "calm": 2.0
+   },
+   "mood": "sad and melancholic music (z +2.8), dreamy and ethereal music (z +2.5)"
+  },
+  {
+   "take": "D2",
+   "start": 14.5,
+   "end": 18.0,
+   "find_z": 2.55,
+   "z": 2.78,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 41.0,
+    "bright": 43.0,
+    "sad": 15.0,
+    "happy": 0.5,
+    "calm": 1.0
+   },
+   "mood": "sad and melancholic music (z +2.5), dark and tense music (z +2.5)"
+  },
+  {
+   "take": "H1",
+   "start": 57.5,
+   "end": 61.0,
+   "find_z": 2.94,
+   "z": 2.06,
+   "verdict": "weak",
+   "forced": {
+    "dark": 97.0,
+    "bright": 1.0,
+    "sad": 1.0,
+    "happy": 0.5,
+    "calm": 1.0
+   },
+   "mood": ""
+  },
+  {
+   "take": "H1",
+   "start": 8.5,
+   "end": 12.0,
+   "find_z": 2.85,
+   "z": 2.77,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 28.0,
+    "bright": 69.0,
+    "sad": 1.0,
+    "happy": 0.5,
+    "calm": 1.0
+   },
+   "mood": "dark and tense music (z +2.7)"
+  },
+  {
+   "take": "H1",
+   "start": 0.5,
+   "end": 4.0,
+   "find_z": 2.71,
+   "z": 2.77,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 32.0,
+    "bright": 64.0,
+    "sad": 2.0,
+    "happy": 0.5,
+    "calm": 1.0
+   },
+   "mood": ""
+  },
+  {
+   "take": "H2",
+   "start": 23.5,
+   "end": 27.0,
+   "find_z": 3.11,
+   "z": 2.91,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 33.0,
+    "bright": 66.0,
+    "sad": 0.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "triumphant and heroic music (z +2.9)"
+  },
+  {
+   "take": "H2",
+   "start": 42.5,
+   "end": 46.0,
+   "find_z": 2.99,
+   "z": 2.78,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 39.0,
+    "bright": 40.0,
+    "sad": 19.0,
+    "happy": 0.5,
+    "calm": 2.0
+   },
+   "mood": ""
+  },
+  {
+   "take": "H2",
+   "start": 56.0,
+   "end": 59.5,
+   "find_z": 2.95,
+   "z": 2.86,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 14.0,
+    "bright": 78.0,
+    "sad": 7.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": ""
+  },
+  {
+   "take": "B3",
+   "start": 28.0,
+   "end": 31.5,
+   "find_z": 3.65,
+   "z": 3.08,
+   "verdict": "strong",
+   "forced": {
+    "dark": 96.0,
+    "bright": 2.0,
+    "sad": 2.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "aggressive music (z +2.9), mysterious music (z +2.3)"
+  },
+  {
+   "take": "B3",
+   "start": 6.5,
+   "end": 10.0,
+   "find_z": 3.48,
+   "z": 2.83,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 51.0,
+    "bright": 42.0,
+    "sad": 6.0,
+    "happy": 0.5,
+    "calm": 2.0
+   },
+   "mood": "aggressive music (z +2.8), dark and tense music (z +2.5)"
+  },
+  {
+   "take": "B3",
+   "start": 17.5,
+   "end": 21.0,
+   "find_z": 3.38,
+   "z": 2.99,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 94.0,
+    "bright": 4.0,
+    "sad": 2.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "aggressive music (z +2.7), dark and tense music (z +2.6)"
+  },
+  {
+   "take": "B4",
+   "start": 25.5,
+   "end": 29.0,
+   "find_z": 3.26,
+   "z": 2.82,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 49.0,
+    "bright": 51.0,
+    "sad": 0.5,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "triumphant and heroic music (z +2.4)"
+  },
+  {
+   "take": "B4",
+   "start": 7.5,
+   "end": 11.0,
+   "find_z": 3.22,
+   "z": 2.93,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 27.0,
+    "bright": 73.0,
+    "sad": 0.5,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "suspenseful build-up music (z +2.4), dark and tense music (z +2.3)"
+  },
+  {
+   "take": "B4",
+   "start": 0.0,
+   "end": 3.5,
+   "find_z": 3.02,
+   "z": 2.7,
+   "verdict": "plausible",
+   "forced": {
+    "dark": 5.0,
+    "bright": 95.0,
+    "sad": 0.5,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "triumphant and heroic music (z +2.7), energetic and driving music (z +2.2)"
+  }
+ ],
+ "find_query": "relentless, overwhelming, dark dissonant orchestral horror music, low brass and strings pounding",
+ "win": 3.5
+}

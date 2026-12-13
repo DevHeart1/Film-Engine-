@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes audio/events.json: every event of audio/BRIEF.md and the shot boundaries, on two clocks.
+"""Writes audio/events.json: every event of audio/BRIEF.md and the shot boundaries, on cut v3.
 
     python3 tools/sound/fx_events.py
 
@@ -9,20 +9,9 @@ found by ffmpeg scene detection (select='gt(scene,0.08)') for the cuts and by ex
 difference to the previous frame in a crop; luminance; bright-pixel centroid) for the moments
 inside shots. `how` says, for each, what was looked at. Times are frame / 24.
 
-v4: provisional. The BRIEF's table moves the stretches that are kept by whole seconds and replaces
-three stretches with MAGI-2 takes (prompts/B3_magi-remake.md):
-  M1a  shots 9-10   v3 26.167-35.167 -> v4 26.167-35.167   (9 s)
-  M1b  new shot 12  (none)           -> v4 40.375-44.375   (4 s)
-  M2a  shots 15-17  v3 50.208-61.125 -> v4 54.208-65.208   (11 s)
-  M2b  shots 18-20  v3 61.125-69.125 -> v4 65.208-75.208   (10 s)
-An event inside a remade stretch is `provisional`. Where the take already exists (M1a, M1b and M2a
-arrived 13 December, 25 fps) its time is read from the take's own frames, on the assumption that
-the take is laid from its first frame at the stretch's start with time kept; otherwise it is put
-in proportion within its stretch. Outside the remade stretches a v4 time is the v3 time moved by
-the table (not provisional, but still the table's until cut v4 is measured).
-
-When cut v4 exists: measure it as v3 was, replace the `v4` entries below by frames of cut v4, set
-provisional False, re-run this script, then `python3 tools/sound/fx_build.py --clock v4`.
+The soundtrack is for cut v3 only: the author prefers v3 to v4 (13 December), so there is no v4
+clock. If cut v3 is ever re-timed: measure it, edit V3 below, re-run this script, then
+`python3 tools/sound/fx_build.py`.
 """
 import json
 import os
@@ -101,88 +90,20 @@ V3 = {
     'end': (1852, 'brief', 'cut v3 json: 1852 frames, 77.167 s'),
 }
 
-# Stretches: (name, v3 start, v3 end, v4 start, v4 end) in frames. Remade ones are provisional.
-STRETCHES = [
-    ('beat1_head', 0, 628, 0, 628, False),
-    ('M1a', 628, 844, 628, 844, True),
-    ('shot11', 844, 969, 844, 969, False),
-    ('M1b', None, None, 969, 1065, True),
-    ('shots13_14', 969, 1205, 1065, 1301, False),
-    ('M2a', 1205, 1467, 1301, 1565, True),
-    ('M2b', 1467, 1659, 1565, 1805, True),
-    ('shot21_title', 1659, 1853, 1805, 1999, False),
-]
-
-# Times read from the MAGI-2 takes (25 fps), placed from the stretch start: (take, seconds, note).
-TAKE = {
-    'moon_descends': ('M1a', 0.25, 'out/magi/M1a_t1.mp4: the moon starts to fall toward the sea at once'),
-    'rod_bends': ('M1a', 3.25, 'M1a_t1: the boat comes into frame with the rod bent hard upward'),
-    'sea_heaves': ('M1a', 3.5, 'M1a_t1: the swell starts to heave toward the moon'),
-    'moon_nearest': ('M1a', 4.75, 'M1a_t1: the moon at its nearest, bottom rim just over the sea'),
-    'moon_recedes': ('M1b', 0.6, 'out/magi/M1b_t1.mp4: the moon starts to draw back'),
-    'moon_small': ('M1b', 3.1, 'M1b_t1: the moon small and high again, the swell flat'),
-    'rope_drop': ('M2a', 4.56, 'out/magi/M2a_t1.mp4: weed and the hook come out of the bottom rim at 4.56 s (frame 114)'),
-    'grab_oar': ('M2a', 7.2, 'M2a_t1: the oar already in his hands at 7.44 s; the grab is about 7.2 s (+-0.5)'),
-    'hook_splash': ('M2a', 7.72, 'M2a_t1: the hook goes into the sea at 7.68-7.76 s (frames 192-194)'),
-    'float_lands': ('M2a', 8.08, 'M2a_t1: the float meets the water at 8.0-8.08 s, the splash erupts 8.16-8.4 s'),
-}
-EXTRA_V4 = {   # events that exist only in v4
-    'moon_nearest': ('mark', 'M1a take: the moon at its nearest'),
-    'moon_small': ('mark', 'M1b take: the moon small again, the swell flat'),
-}
-
-
-def stretch_of(f):
-    for name, a, b, c, d, prov in STRETCHES:
-        if a is not None and a <= f < b:
-            return name, a, b, c, d, prov
-    return STRETCHES[-1]
-
-
-def v4_frame(name, f):
-    if name in TAKE:
-        take, sec, note = TAKE[name]
-        st = next(s for s in STRETCHES if s[0] == take)
-        return round(st[3] + sec * FPS), True, f'take: {note} (+{sec:.2f} s from the stretch start)'
-    if name == 'shot12':
-        return 969, False, 'BRIEF table: M1b starts at 40.375'
-    if name == 'relief':
-        return 1065, False, 'BRIEF table: shot 13 starts at 44.375, after M1b'
-    sname, a, b, c, d, prov = stretch_of(f)
-    if f == b and sname == 'shot21_title':
-        pass
-    if prov:
-        g = round(c + (f - a) * (d - c) / (b - a))
-        return g, True, f'in proportion within {sname} (v3 {a / FPS:.3f}-{b / FPS:.3f} -> v4 {c / FPS:.3f}-{d / FPS:.3f})'
-    return f + (c - a), False, f'BRIEF table: {sname} moved by {(c - a) / FPS:+.3f} s'
-
-
 def main():
     ev = {}
     for name, (f, kind, how) in V3.items():
-        g, prov, basis = v4_frame(name, f)
-        ev[name] = {'kind': kind, 'v3': round(f / FPS, 4), 'v3_frame': f, 'v4': round(g / FPS, 4), 'v4_frame': g,
-                    'provisional': prov, 'how': how, 'v4_basis': basis}
+        ev[name] = {'kind': kind, 'v3': round(f / FPS, 4), 'v3_frame': f, 'how': how}
         if name in ('shot12', 'moon_recedes'):
             ev[name]['absent_in_v3'] = True
-    for name, (kind, how) in EXTRA_V4.items():
-        g, prov, basis = v4_frame(name, None)
-        ev[name] = {'kind': kind, 'v3': None, 'v3_frame': None, 'v4': round(g / FPS, 4), 'v4_frame': g,
-                    'provisional': True, 'how': how, 'v4_basis': basis}
-    order = sorted(ev, key=lambda k: (ev[k]['v4_frame'], ev[k]['v3_frame'] if ev[k]['v3_frame'] is not None else 0))
+    order = sorted(ev, key=lambda k: ev[k]['v3_frame'])
     doc = {
         'film': 'Please Do Not Feed the Moon',
         'fps': FPS,
         'written_by': 'tools/sound/fx_events.py (the sound effects agent); times in seconds, frame = round(t * 24)',
-        'clocks': {
-            'v3': {'source': 'out/edit/PDNFTM_cut_v3.mp4', 'frames': 1852, 'seconds': round(1852 / FPS, 4),
-                   'measured': True},
-            'v4': {'source': 'provisional: audio/BRIEF.md table, with times read from the MAGI-2 takes M1a, M1b, M2a',
-                   'frames': 1998, 'seconds': round(1998 / FPS, 4), 'measured': False},
-        },
-        'stretches': [{'name': n, 'v3': None if a is None else [round(a / FPS, 4), round(b / FPS, 4)],
-                       'v4': [round(c / FPS, 4), round(d / FPS, 4)], 'remade_in_v4': p}
-                      for n, a, b, c, d, p in STRETCHES],
+        'clocks': {'v3': {'source': 'out/edit/PDNFTM_cut_v3.mp4', 'frames': 1852, 'seconds': round(1852 / FPS, 4),
+                          'measured': True}},
+        'note': 'the soundtrack is for cut v3 only (the author prefers v3, 13 December); there is no v4 clock',
         'kinds': {'brief': 'event names of audio/BRIEF.md', 'shot': 'shot boundaries shot01-shot21',
                   'mark': 'extra sync points used by the sound effects (fx_plan.json)'},
         'events': {k: ev[k] for k in order},
@@ -191,9 +112,7 @@ def main():
         json.dump(doc, fh, indent=1)
     print(f'{OUT}: {len(ev)} events')
     for k in order:
-        e = ev[k]
-        v3 = f"{e['v3']:8.3f}" if e['v3'] is not None else '       -'
-        print(f"  {k:20s} {e['kind']:5s} v3 {v3}  v4 {e['v4']:8.3f}{'  provisional' if e['provisional'] else ''}")
+        print(f"  {k:20s} {ev[k]['kind']:5s} v3 {ev[k]['v3']:8.3f}")
 
 
 if __name__ == '__main__':

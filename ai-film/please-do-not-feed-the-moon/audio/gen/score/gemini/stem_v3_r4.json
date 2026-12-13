@@ -1,0 +1,113 @@
+{
+ "timeline": [
+  {
+   "start_s": 0.0,
+   "end_s": 9.0,
+   "what_you_hear": "Subtle low sub-bass drone and quiet atmospheric room tone establish an ominous stillness.",
+   "emotion": "Apprehension, dread",
+   "intensity_0_10": 2
+  },
+  {
+   "start_s": 9.0,
+   "end_s": 17.5,
+   "what_you_hear": "Bowed metallic textures, ratchet-like ticking, and dissonant scrapes enter over the low hum.",
+   "emotion": "Unease, nervous curiosity",
+   "intensity_0_10": 4
+  },
+  {
+   "start_s": 17.5,
+   "end_s": 37.0,
+   "what_you_hear": "Shrill microtonal string bends, metallic scrapes, and cluster glissandi slowly swell and waver.",
+   "emotion": "Mounting panic, claustrophobia",
+   "intensity_0_10": 5
+  },
+  {
+   "start_s": 37.0,
+   "end_s": 48.0,
+   "what_you_hear": "Deep distorted bass pulse and low droning synth brass join underneath intensifying high string clusters.",
+   "emotion": "Imminent threat, terror",
+   "intensity_0_10": 7
+  },
+  {
+   "start_s": 48.0,
+   "end_s": 58.0,
+   "what_you_hear": "Heavy, explosive trailer braams and distorted sub-bass impacts thud periodically over tearing feedback.",
+   "emotion": "Shock, visceral dread",
+   "intensity_0_10": 8
+  },
+  {
+   "start_s": 58.0,
+   "end_s": 104.0,
+   "what_you_hear": "Piercing, scream-like ascending riser screech peaks violently in a chaotic pitch-bend climax, then cuts abruptly.",
+   "emotion": "Sheer panic, horror",
+   "intensity_0_10": 9
+  },
+  {
+   "start_s": 104.0,
+   "end_s": 114.0,
+   "what_you_hear": "Sudden drop into a hollow, sub-heavy ambient void with lingering metallic resonance.",
+   "emotion": "Numbness, cold dread",
+   "intensity_0_10": 3
+  },
+  {
+   "start_s": 114.0,
+   "end_s": 118.0,
+   "what_you_hear": "Sparse, isolated bell/music-box chime notes ring out weakly in the silence before trailing off.",
+   "emotion": "Eerie stillness, vulnerability",
+   "intensity_0_10": 2
+  }
+ ],
+ "silences": [],
+ "scariest_moment_s": 62.5,
+ "scary_0_10": 8,
+ "bright_or_heroic_0_10": 0,
+ "sad_or_pretty_0_10": 1,
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "No human vocal tracks or choral sounds; the screeching highs are synthesized or heavily processed bowed metal and strings."
+ },
+ "sounds_cheap_or_synthetic": [
+  {
+   "time_s": 49.0,
+   "what": "Standard digital distortion on the trailer braam/hit sounds like an off-the-shelf sound library impact."
+  },
+  {
+   "time_s": 60.5,
+   "what": "The ascending screech riser has a noticeably synthetic, automated pitch-envelope feel rather than acoustic instability."
+  }
+ ],
+ "generic_trailer_cliches": [
+  {
+   "time_s": 49.2,
+   "what": "Aggressive, distorted low-frequency 'braam' impact hit timed right after a brief tease."
+  },
+  {
+   "time_s": 60.0,
+   "what": "Ascending high-register riser building to an abrupt cut."
+  },
+  {
+   "time_s": 114.5,
+   "what": "Single creepy high-register music-box / bell ping used as a post-scare punctuation clich\u00e9."
+  }
+ ],
+ "arc": "Classic suspense-to-shock horror arc: starts with an ambiguous ambient drone, slowly layers disturbing acoustic textures, escalates with heavy percussive braams into a shrill pitch-bending climax, followed by an immediate vacuum drop and a solitary creepy music-box tail.",
+ "would_you_turn_the_lights_on": "Yes. The high-register screech at 1:02 into the hollow drop genuinely activates acoustic startle responses and leaves an uncomfortable void in the room.",
+ "fixes": [
+  {
+   "time_s": 49.0,
+   "fix": "Layer acoustic low-end elements (such as bowed contrabass or prepared piano thuds) with the electronic braam so it feels less like a stock trailer preset."
+  },
+  {
+   "time_s": 61.0,
+   "fix": "Introduce microtonal flutter, acoustic bow scraping, or irregular jitter into the riser curve so it does not feel like a linear pitch-wheel automation."
+  },
+  {
+   "time_s": 114.5,
+   "fix": "Subvert the expected music-box motif at the tail by replacing it with an off-pitch breath, resonant room knock, or complete dead silence."
+  }
+ ],
+ "_model": "gemini-3.8-flash",
+ "_file": "out/sound/score_v3.wav",
+ "_kind": "stem"
+}

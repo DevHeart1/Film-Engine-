@@ -92,6 +92,37 @@ EARSHOT = {
     'door_creak': ('door/creak', 0, {}),
     'wood_hit': ('hit/wood', 0, {}),
     'thunder_roll': ('thunder/roll', 0, {}),
+    # chosen by earshot rank among candidates (audio/gen/fx/cand/rank.json)
+    'waves_sand1': ('waves/sand', 1, {'dur': 30}),
+    'waves_rocks': ('waves/rocks', 0, {'dur': 30}),
+    'waves_pebbles': ('waves/pebbles', 0, {'dur': 30}),
+    'ratchet1': ('ratchet/wrench', 1, {}),
+    'ratchet0': ('ratchet/wrench', 0, {}),
+    'freewheel0': ('bicycle/freewheel', 0, {}),
+    'clip_snap': ('clip/snap', 0, {}),
+    'twigs0': ('twigs/snap', 0, {}),
+    'twigs1': ('twigs/snap', 1, {}),
+    'velcro0': ('velcro/rip', 0, {}),
+    'velcro1': ('velcro/rip', 1, {}),
+    'zip_tie': ('zip_tie/pull', 0, {}),
+    'puddle1': ('step/puddle', 1, {}),
+    'envelope_tear': ('envelope/tear', 0, {}),
+    'paper_rip': ('paper/rip', 0, {}),
+    'crate1': ('break/crate', 1, {}),
+    'pot_clang': ('pot/clang', 0, {}),
+    'tree_fall': ('tree/fall', 0, {}),
+    'door_creak2': ('door/creak', 2, {}),
+    'swing_creak': ('swing/creak', 0, {}),
+    'shower': ('shower/run', 0, {'dur': 8}),
+    'hose': ('hose/spray', 0, {}),
+    'pant1': ('breath/pant', 1, {}),
+    'pant2': ('breath/pant', 2, {}),
+    'gasp2': ('gasp/breath', 2, {}),
+    'gasp3': ('gasp/breath', 3, {}),
+    'gong_swell': ('swell/gong', 0, {}),
+    'whoosh_rope': ('whoosh/rope', 0, {}),
+    'wind_gale': ('wind/gale', 0, {'dur': 12}),
+    'suck_in': ('suck/in', 0, {}),
 }
 
 
@@ -203,56 +234,73 @@ def curve(ck, t0, n, pts, default):
 
 
 # ======================================================================== ATMOS generators
-def g_sea(ck, r, dur, t0, period=None, hull=True, hull_size=0.6, wash_lp=None, breath=0.0, density=3.0,
-          far=0.5, seed_tag=None, chop=0.0):
-    """open sea round a small wooden boat. The swell's period, the wash's brightness and how much it
-    breathes with the moon follow event-anchored curves ([[event, offset, value], ...])."""
-    if seed_tag:
-        r = L.rng(seed_tag)
-    n = ns(dur)
-    t = tt(n)
+def swell(ck, t0, n, period, tag):
+    """the swell's phase (cycles), its 0..1 height and period (s): the period follows an event curve;
+    the phase is seeded by `tag` so the sea and the hull slaps it drives share one swell"""
     per = curve(ck, t0, n, period, 5.5)
-    lpc = curve(ck, t0, n, wash_lp, 2600.0)
-    br = curve(ck, t0, n, breath, 0.0) if isinstance(breath, list) else np.full(n, breath)
+    r = L.rng('swell/' + tag)
     ph = np.cumsum(1.0 / per) / SR + r.uniform(0, 1)
     sw = 0.5 + 0.5 * np.sin(2 * np.pi * ph)
     sw = sw * (0.75 + 0.25 * L.slow_mod(n, 13.0, r))
+    return ph, sw, per
+
+
+def g_sea(ck, r, dur, t0, period=None, wash_lp=None, breath=0.0, density=3.0, far=0.5, swell_tag='open',
+          chop=0.0, wash_fc=420.0):
+    """open sea round a small boat: the wash on the swell (shaped noise), the far sea, small water.
+    The swell's period, the wash's brightness and how far it breathes with the moon (0 = the swell's
+    own rhythm, 1 = the moon's slow breathing) follow event curves [[event, offset, value], ...]."""
+    n = ns(dur)
+    t = tt(n)
+    ph, sw, per = swell(ck, t0, n, period, swell_tag)
+    lpc = curve(ck, t0, n, wash_lp, 2600.0)
+    br = curve(ck, t0, n, breath, 0.0) if isinstance(breath, list) else np.full(n, float(breath))
     mb = moon_breath(ck, t0 + t)
-    amp = (0.35 + 0.65 * sw ** 1.6) * (1 - br) + br * (0.08 + 0.92 * mb ** 1.4)
-    # the wash: water moving along the hull and on the swell, shaped noise
+    amp = (0.35 + 0.65 * sw ** 1.6) * (1 - br) + br * (0.06 + 0.94 * mb ** 1.6)
     hop = L.HOP / SR
     nfr = int(np.ceil(n / L.HOP)) + 2
-    lp_fr = np.interp(np.arange(nfr) * hop, t, lpc)
-    am_fr = np.interp(np.arange(nfr) * hop, t, amp)
-    gain = lambda f, tf: (L.logband(f, 420, 1.5) + 0.35 * L.logband(f, 1600, 1.0)) * L.pink_tilt(f, 300) \
-        / (1 + (f / lp_fr[None, :]) ** 4) * am_fr[None, :]
+    tf = np.arange(nfr) * hop
+    lp_fr = np.interp(tf, t, lpc)[None, :]
+    am_fr = np.interp(tf, t, amp)[None, :]
+    gain = lambda f, _: (L.logband(f, wash_fc, 1.5) + 0.35 * L.logband(f, 1600, 1.0)) * L.pink_tilt(f, 300) \
+        / (1 + (f / lp_fr) ** 4) * am_fr
     wash = L.snoise2(n, gain, r, corr=0.35)
-    # the far sea: low, slow
-    gfar = lambda f, tf: L.logband(f, 140, 1.2) * (0.6 + 0.4 * np.sin(2 * np.pi * tf / 17.0))
+    gfar = lambda f, tf_: L.logband(f, 140, 1.2) * (0.6 + 0.4 * np.sin(2 * np.pi * tf_ / 17.0))
     farx = L.snoise2(n, gfar, r, corr=0.6) * far
     out = 0.8 * wash + farx
-    # small water: drips, trickles, the odd bubble, on the swell
-    dens = density * (0.3 + sw) * (1 - 0.7 * br)
+    dens = density * (0.3 + sw) * (1 - 0.8 * br)
     out += 0.05 * L.patter(dens, r, bubbles=0.25, bub_f=(350, 1400))
-    # water against the timber at the swell's crests (and a smaller answer on the way down)
-    if hull:
-        k = np.floor(ph)
-        cross = np.nonzero(np.diff(k) > 0)[0]
-        for i in cross:
-            for frac, sz, g in ((0.12, hull_size, 1.0), (0.55, hull_size * 0.7, 0.45)):
-                j = i + ns(frac * per[i] + r.uniform(-0.3, 0.3))
-                if j >= n or j < 0:
-                    continue
-                s = L.hull_slap(r, sz * r.uniform(0.8, 1.2))
-                s = L.lp(s, float(min(lpc[j] * 1.4, 9000)))
-                m = min(len(s), n - j)
-                gg = g * r.uniform(0.5, 1.0) * (1 - 0.6 * br[j]) * 0.5
-                out[:, j:j + m] += L.stereo(s[:m] * gg, r.uniform(-0.35, 0.1))
     if chop:
-        gch = lambda f, tf: L.logband(f, 900, 1.3)
-        c = L.snoise2(n, gch, r) * (0.5 + 0.5 * L.lpn(n, 3, r).clip(-1, 1)) * chop
-        out += c
+        gch = lambda f, _: L.logband(f, 900, 1.3)
+        out += L.snoise2(n, gch, r) * (0.5 + 0.5 * np.clip(L.lpn(n, 3, r), -1, 1)) * chop
     return L.norm(out)
+
+
+def g_hull(ck, r, dur, t0, period=None, breath=0.0, size=0.6, swell_tag='open', wash_lp=None):
+    """water lapping the timber: a hollow slap at each crest of the swell (the same swell as the sea
+    with the same swell_tag) and a smaller answer on the way down; fewer as the sea breathes"""
+    n = ns(dur)
+    ph, sw, per = swell(ck, t0, n, period, swell_tag)
+    lpc = curve(ck, t0, n, wash_lp, 2600.0)
+    br = curve(ck, t0, n, breath, 0.0) if isinstance(breath, list) else np.full(n, float(breath))
+    out = np.zeros((2, n))
+    cross = np.nonzero(np.diff(np.floor(ph)) > 0)[0]
+    for i in cross:
+        for frac, sz, g in ((0.12, size, 1.0), (0.55, size * 0.7, 0.45)):
+            j = i + ns(frac * per[i] + r.uniform(-0.3, 0.3))
+            if j >= n or j < 0:
+                continue
+            s = L.hull_slap(r, sz * r.uniform(0.8, 1.2))
+            s = L.lp(s, float(min(lpc[j] * 1.4, 9000)))
+            m = min(len(s), n - j)
+            out[:, j:j + m] += L.stereo(s[:m] * g * r.uniform(0.5, 1.0) * (1 - 0.7 * br[j]), r.uniform(-0.35, 0.1))
+    return L.norm(out)
+
+
+def g_reuse(ck, r, dur, t0, layer, src_from=0.0):
+    """another layer's sound again, from src_from seconds into it (the same sea, note for note)"""
+    x, _ = sf.read(os.path.join(GEN, ck.name, layer + '.wav'), always_2d=True)
+    return L.norm(L.pad_to(x.T[:, ns(src_from):], ns(dur)))
 
 
 def g_wind(ck, r, dur, t0, src='wind_open', lp_hz=1800.0, hp_hz=120.0, gust=0.4):
@@ -333,9 +381,7 @@ def g_pressure(ck, r, dur, t0, f0=None, rumble=0.5, breath_depth=0.5, harm_amps=
     rum = L.snoise(n, g, r) * (0.6 + 0.4 * mb)
     y = L.norm(y) + rumble * L.norm(rum)
     y = L.hp(y, 18, 4)
-    s = np.vstack([y, y])
-    hi = L.bp(y, 70, 400)
-    s += 0.25 * np.vstack([L.lp(hi, 400) * 0, -hi * 0]) + 0.15 * L.widen(hi, r, 0.8, 9)
+    s = np.vstack([y, y]) + 0.15 * L.widen(L.bp(y, 70, 400), r, 0.8, 9)   # the harmonics a little wide
     return L.norm(s)
 
 
@@ -1026,6 +1072,11 @@ def g_breaths(ck, r, dur, t0, seq=(), src=None):
     return L.norm(L.stereo(y, -0.05)), 0.0
 
 
+def g_clip(ck, r, dur, t0, src=()):
+    """earshot recordings placed in a short clip: src [[asset, at s, gain, from s, length s (0 = all)], ...]"""
+    return g_breaths(ck, r, dur, t0, seq=(), src=src)
+
+
 def g_heart(ck, r, dur, t0, bpm=None, dub=0.55):
     """his heartbeat, felt more than heard: lub-dub, its rate following the scene"""
     n = ns(dur)
@@ -1050,6 +1101,49 @@ def g_heart(ck, r, dur, t0, bpm=None, dub=0.55):
                 y[i:i + m] += s[:m]
     y = y + 0.12 * L.lp(y * L.bp(r.standard_normal(n), 100, 900) * 4, 900)
     return L.norm(np.vstack([y, y])), 0.0
+
+
+def g_breath_run(ck, r, dur, t0, rate=None, rough=None, gain=None, ex_ratio=1.4, bright=1.0):
+    """his breathing over a span: in/out breaths whose rate (breaths a second), roughness and level
+    follow event curves; frightened breathing is fast, shallow and ragged"""
+    n = ns(dur)
+    rt = curve(ck, t0, n, rate, 0.3)
+    rg = curve(ck, t0, n, rough, 0.3)
+    gn = curve(ck, t0, n, gain, 1.0)
+    y = np.zeros(n)
+    tc = r.uniform(0, 0.2)
+    while tc < dur:
+        i = ns(tc)
+        if i >= n:
+            break
+        cyc = 1.0 / max(rt[i], 0.05) * r.uniform(0.85, 1.15)
+        lin = cyc / (1 + ex_ratio) * r.uniform(0.85, 1.05)
+        lex = cyc - lin
+        b1 = L.breath(r, max(lin * 0.92, 0.12), 'in', rough=rg[i], bright=bright)
+        b2 = L.breath(r, max(lex * 0.9, 0.15), 'ex', rough=rg[i], bright=bright)
+        for b, j, g in ((b1, i, 0.65), (b2, i + ns(lin), 1.0)):
+            m = min(len(b), n - j)
+            if m > 0:
+                y[j:j + m] += g * b[:m] * gn[min(j, n - 1)] * r.uniform(0.8, 1.0)
+        tc += cyc
+    y = L.lp(L.hp(y, 110), 7500)
+    return L.norm(L.stereo(y, -0.05)), 0.0
+
+
+def g_bucket(ck, r, dur, t0):
+    """the float lifted out of the bait bucket: water running off it back into the pail, a slosh,
+    the tin bucket's handle knocking once"""
+    n = ns(dur)
+    t = tt(n)
+    dens = 260 * np.exp(-t / 0.18) + 30 * np.exp(-t / 0.6)
+    p = L.patter(dens * (t > 0.02), r, bubbles=0.3, bub_f=(500, 1600))
+    tin = L.strike(L.modal([1730, 2890, 4420, 6010], [.12, .09, .06, .04], [1, .7, .5, .3], 0.5), 0.6, r)
+    sl = L.lp(r.standard_normal(ns(0.35)), 1200) * np.hanning(ns(0.35))
+    y = 0.8 * L.norm(p)
+    y[:, :len(sl)] += 0.4 * L.stereo(L.norm(sl), 0.0)[:, :n]
+    j = ns(0.42)
+    y[:, j:j + len(tin)] += 0.22 * L.stereo(L.norm(tin), 0.3)[:, :n - j]
+    return L.norm(y), 0.0
 
 
 GENS = {k[2:]: v for k, v in globals().items() if k.startswith('g_') and callable(v)}

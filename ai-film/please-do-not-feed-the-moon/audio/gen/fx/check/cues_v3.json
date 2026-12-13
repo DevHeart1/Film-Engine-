@@ -1,0 +1,100 @@
+{
+ "fps": 24,
+ "events": [
+  {
+   "t": 6.25,
+   "kind": "hit",
+   "id": "cast_splash"
+  },
+  {
+   "t": 9.9167,
+   "kind": "hit",
+   "id": "bite"
+  },
+  {
+   "t": 14.1667,
+   "kind": "hit",
+   "id": "crank_1"
+  },
+  {
+   "t": 14.75,
+   "kind": "hit",
+   "id": "crank_2"
+  },
+  {
+   "t": 15.1667,
+   "kind": "hit",
+   "id": "reel_lock"
+  },
+  {
+   "t": 22.125,
+   "kind": "hit",
+   "id": "line_rises"
+  },
+  {
+   "t": 36.25,
+   "kind": "hit",
+   "id": "knife_out"
+  },
+  {
+   "t": 37.625,
+   "kind": "hit",
+   "id": "line_cut"
+  },
+  {
+   "t": 54.4583,
+   "kind": "hit",
+   "id": "hook_splash"
+  },
+  {
+   "t": 55.125,
+   "kind": "hit",
+   "id": "float_lands"
+  },
+  {
+   "t": 58.5833,
+   "kind": "hit",
+   "id": "grab_oar"
+  },
+  {
+   "t": 59.3333,
+   "kind": "hit",
+   "id": "oar_1"
+  },
+  {
+   "t": 60.1667,
+   "kind": "hit",
+   "id": "oar_2"
+  },
+  {
+   "t": 60.75,
+   "kind": "hit",
+   "id": "oar_3"
+  },
+  {
+   "t": 61.8333,
+   "kind": "hit",
+   "id": "strands_snap"
+  },
+  {
+   "t": 62.3333,
+   "kind": "hit",
+   "id": "eye_fixes"
+  },
+  {
+   "t": 65.3333,
+   "kind": "hit",
+   "id": "hook_surfaces"
+  },
+  {
+   "t": 65.6667,
+   "kind": "hit",
+   "id": "hook_catch"
+  },
+  {
+   "t": 68.75,
+   "kind": "hit",
+   "id": "vanish"
+  }
+ ]
+}

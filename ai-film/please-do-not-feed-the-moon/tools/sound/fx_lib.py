@@ -92,7 +92,7 @@ def stereo(x, pan=0.0):
     if x.ndim == 2:
         return x
     th = (np.asarray(pan, float) + 1.0) * np.pi / 4.0
-    return np.vstack([np.cos(th) * x, np.sin(th) * x]) * np.sqrt(2) / 2 * np.sqrt(2)
+    return np.vstack([np.cos(th) * x, np.sin(th) * x]) * np.sqrt(2)   # centre: unity in each side
 
 
 def widen(x, r, amount=0.4, ms=12.0):
@@ -293,7 +293,10 @@ def creak(r, dur, rate=(30, 90), modes=(320, 540, 830, 1250, 1900), q=25, wobble
     n = ns(dur)
     t = tt(n)
     m = slow_mod(n, max(dur / wobble, 0.05), r)
-    rate_t = rate[0] + (rate[1] - rate[0]) * m if np.isscalar(rate[0]) else rate
+    if isinstance(rate, (tuple, list)):
+        rate_t = rate[0] + (rate[1] - rate[0]) * m
+    else:
+        rate_t = np.broadcast_to(np.asarray(rate, float), (n,))
     exc = np.zeros(n)
     pos = 0.0
     while True:

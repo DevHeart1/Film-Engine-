@@ -1,0 +1,828 @@
+{
+ "sea": {
+  "gentle sea waves lapping against a small wooden boat at night": [
+   [
+    "sea__waves-rocks_0.wav",
+    5.05,
+    "strong"
+   ],
+   [
+    "sea__waves-pebbles_0.wav",
+    5.05,
+    "strong"
+   ],
+   [
+    "sea__waves-sand_1.wav",
+    4.83,
+    "strong"
+   ],
+   [
+    "sea__waves-sand_0.wav",
+    4.28,
+    "strong"
+   ],
+   [
+    "sea__stream-brook_0.wav",
+    3.23,
+    "strong"
+   ],
+   [
+    "sea__stream-river_0.wav",
+    1.03,
+    "no match"
+   ]
+  ],
+  "calm ocean water moving": [
+   [
+    "sea__waves-sand_1.wav",
+    4.34,
+    "strong"
+   ],
+   [
+    "sea__waves-sand_0.wav",
+    4.0,
+    "strong"
+   ],
+   [
+    "sea__waves-pebbles_0.wav",
+    3.94,
+    "strong"
+   ],
+   [
+    "sea__waves-rocks_0.wav",
+    3.91,
+    "strong"
+   ],
+   [
+    "sea__stream-brook_0.wav",
+    3.15,
+    "strong"
+   ],
+   [
+    "sea__stream-river_0.wav",
+    0.47,
+    "no match"
+   ]
+  ]
+ },
+ "hull": {
+  "water slapping against the hull of a wooden boat": [
+   [
+    "hull__knock-hollow_0.wav",
+    1.25,
+    "no match"
+   ],
+   [
+    "hull__water-plop_1.wav",
+    0.58,
+    "no match"
+   ],
+   [
+    "hull__drip-bloop_0.wav",
+    0.27,
+    "no match"
+   ],
+   [
+    "hull__splash-small_2.wav",
+    -0.06,
+    "no match"
+   ],
+   [
+    "hull__step-puddle_0.wav",
+    -0.16,
+    "no match"
+   ],
+   [
+    "hull__water-plop_0.wav",
+    -0.18,
+    "no match"
+   ],
+   [
+    "hull__splash-small_0.wav",
+    -0.36,
+    "no match"
+   ],
+   [
+    "hull__water-plop_2.wav",
+    -0.5,
+    "no match"
+   ]
+  ],
+  "small waves hitting a boat": [
+   [
+    "hull__water-plop_1.wav",
+    0.69,
+    "no match"
+   ],
+   [
+    "hull__water-plop_0.wav",
+    0.45,
+    "no match"
+   ],
+   [
+    "hull__water-plop_2.wav",
+    -0.07,
+    "no match"
+   ],
+   [
+    "hull__drip-bloop_0.wav",
+    -0.09,
+    "no match"
+   ],
+   [
+    "hull__step-puddle_0.wav",
+    -0.2,
+    "no match"
+   ],
+   [
+    "hull__splash-small_2.wav",
+    -0.28,
+    "no match"
+   ],
+   [
+    "hull__knock-hollow_0.wav",
+    -0.42,
+    "no match"
+   ],
+   [
+    "hull__splash-small_0.wav",
+    -0.6,
+    "no match"
+   ]
+  ]
+ },
+ "reel": {
+  "a fishing reel ratchet clicking": [
+   [
+    "reel__ratchet-wrench_1.wav",
+    4.89,
+    "strong"
+   ],
+   [
+    "reel__ratchet-wrench_0.wav",
+    4.45,
+    "strong"
+   ],
+   [
+    "reel__bicycle-freewheel_0.wav",
+    4.11,
+    "strong"
+   ],
+   [
+    "reel__bicycle-freewheel_1.wav",
+    3.89,
+    "strong"
+   ],
+   [
+    "reel__lock-latch_0.wav",
+    2.31,
+    "weak"
+   ],
+   [
+    "reel__clock-mechanical_0.wav",
+    0.25,
+    "no match"
+   ]
+  ],
+  "a fishing reel being wound": [
+   [
+    "reel__ratchet-wrench_1.wav",
+    4.24,
+    "strong"
+   ],
+   [
+    "reel__bicycle-freewheel_0.wav",
+    3.84,
+    "strong"
+   ],
+   [
+    "reel__bicycle-freewheel_1.wav",
+    3.74,
+    "strong"
+   ],
+   [
+    "reel__ratchet-wrench_0.wav",
+    3.67,
+    "strong"
+   ],
+   [
+    "reel__lock-latch_0.wav",
+    1.25,
+    "no match"
+   ],
+   [
+    "reel__clock-mechanical_0.wav",
+    -0.49,
+    "no match"
+   ]
+  ]
+ },
+ "snap": {
+  "a taut fishing line snapping": [
+   [
+    "snap__clip-snap_0.wav",
+    2.37,
+    "weak"
+   ],
+   [
+    "snap__twigs-snap_0.wav",
+    2.29,
+    "weak"
+   ],
+   [
+    "snap__slapstick-crack_0.wav",
+    1.93,
+    "no match"
+   ],
+   [
+    "snap__trap-snap_0.wav",
+    1.08,
+    "no match"
+   ],
+   [
+    "snap__trap-snap_1.wav",
+    1.05,
+    "no match"
+   ],
+   [
+    "snap__whip-crack_0.wav",
+    0.2,
+    "no match"
+   ],
+   [
+    "snap__whip-crack_1.wav",
+    -0.18,
+    "no match"
+   ]
+  ],
+  "a wire breaking under tension": [
+   [
+    "snap__clip-snap_0.wav",
+    2.11,
+    "weak"
+   ],
+   [
+    "snap__slapstick-crack_0.wav",
+    1.83,
+    "no match"
+   ],
+   [
+    "snap__twigs-snap_0.wav",
+    1.76,
+    "no match"
+   ],
+   [
+    "snap__trap-snap_0.wav",
+    1.73,
+    "no match"
+   ],
+   [
+    "snap__trap-snap_1.wav",
+    1.66,
+    "no match"
+   ],
+   [
+    "snap__whip-crack_0.wav",
+    0.32,
+    "no match"
+   ],
+   [
+    "snap__whip-crack_1.wav",
+    -0.22,
+    "no match"
+   ]
+  ]
+ },
+ "strands": {
+  "wet elastic strands snapping": [
+   [
+    "strands__velcro-rip_0.wav",
+    3.14,
+    "strong"
+   ],
+   [
+    "strands__zip_tie-pull_0.wav",
+    2.58,
+    "plausible"
+   ],
+   [
+    "strands__twigs-snap_1.wav",
+    2.53,
+    "plausible"
+   ],
+   [
+    "strands__egg-crack_0.wav",
+    1.32,
+    "no match"
+   ],
+   [
+    "strands__knuckles-crack_0.wav",
+    0.61,
+    "no match"
+   ],
+   [
+    "strands__tape-peel_0.wav",
+    0.31,
+    "no match"
+   ]
+  ],
+  "wet tendons breaking": [
+   [
+    "strands__twigs-snap_1.wav",
+    1.31,
+    "no match"
+   ],
+   [
+    "strands__zip_tie-pull_0.wav",
+    1.25,
+    "no match"
+   ],
+   [
+    "strands__velcro-rip_0.wav",
+    1.22,
+    "no match"
+   ],
+   [
+    "strands__knuckles-crack_0.wav",
+    0.75,
+    "no match"
+   ],
+   [
+    "strands__egg-crack_0.wav",
+    0.57,
+    "no match"
+   ],
+   [
+    "strands__tape-peel_0.wav",
+    0.07,
+    "no match"
+   ]
+  ]
+ },
+ "tear": {
+  "wet flesh tearing": [
+   [
+    "tear__step-puddle_1.wav",
+    4.52,
+    "strong"
+   ],
+   [
+    "tear__envelope-tear_0.wav",
+    4.1,
+    "strong"
+   ],
+   [
+    "tear__velcro-rip_1.wav",
+    3.94,
+    "strong"
+   ],
+   [
+    "tear__step-mud_2.wav",
+    3.79,
+    "strong"
+   ],
+   [
+    "tear__paper-rip_0.wav",
+    3.55,
+    "strong"
+   ],
+   [
+    "tear__cloth-tear_1.wav",
+    2.6,
+    "plausible"
+   ],
+   [
+    "tear__tape-peel_1.wav",
+    1.99,
+    "no match"
+   ]
+  ],
+  "something wet ripping open": [
+   [
+    "tear__envelope-tear_0.wav",
+    3.41,
+    "strong"
+   ],
+   [
+    "tear__velcro-rip_1.wav",
+    3.3,
+    "strong"
+   ],
+   [
+    "tear__paper-rip_0.wav",
+    3.23,
+    "strong"
+   ],
+   [
+    "tear__step-puddle_1.wav",
+    2.68,
+    "plausible"
+   ],
+   [
+    "tear__step-mud_2.wav",
+    2.61,
+    "plausible"
+   ],
+   [
+    "tear__cloth-tear_1.wav",
+    2.18,
+    "weak"
+   ],
+   [
+    "tear__tape-peel_1.wav",
+    1.25,
+    "no match"
+   ]
+  ]
+ },
+ "catch": {
+  "a heavy iron hook crunching into a wooden boat": [
+   [
+    "catch__tree-fall_0.wav",
+    1.66,
+    "no match"
+   ],
+   [
+    "catch__break-crate_1.wav",
+    1.55,
+    "no match"
+   ],
+   [
+    "catch__pot-clang_0.wav",
+    1.32,
+    "no match"
+   ],
+   [
+    "catch__metal-drop_0.wav",
+    0.54,
+    "no match"
+   ],
+   [
+    "catch__gate-metal_0.wav",
+    0.45,
+    "no match"
+   ],
+   [
+    "catch__hit-metal_0.wav",
+    -0.69,
+    "no match"
+   ],
+   [
+    "catch__impact-metal_0.wav",
+    -0.9,
+    "no match"
+   ],
+   [
+    "catch__anvil-strike_0.wav",
+    -2.38,
+    "no match"
+   ]
+  ],
+  "metal smashing into wood": [
+   [
+    "catch__break-crate_1.wav",
+    3.38,
+    "strong"
+   ],
+   [
+    "catch__pot-clang_0.wav",
+    2.75,
+    "plausible"
+   ],
+   [
+    "catch__gate-metal_0.wav",
+    2.48,
+    "weak"
+   ],
+   [
+    "catch__metal-drop_0.wav",
+    1.86,
+    "no match"
+   ],
+   [
+    "catch__tree-fall_0.wav",
+    1.08,
+    "no match"
+   ],
+   [
+    "catch__impact-metal_0.wav",
+    0.93,
+    "no match"
+   ],
+   [
+    "catch__hit-metal_0.wav",
+    0.61,
+    "no match"
+   ],
+   [
+    "catch__anvil-strike_0.wav",
+    -0.08,
+    "no match"
+   ]
+  ]
+ },
+ "timber": {
+  "wood creaking and groaning under great strain": [
+   [
+    "timber__door-creak_2.wav",
+    4.17,
+    "strong"
+   ],
+   [
+    "timber__swing-creak_0.wav",
+    3.61,
+    "strong"
+   ],
+   [
+    "timber__bed-creak_0.wav",
+    1.76,
+    "no match"
+   ],
+   [
+    "timber__door-creak_1.wav",
+    1.46,
+    "no match"
+   ],
+   [
+    "timber__step-floorboard_0.wav",
+    1.3,
+    "no match"
+   ],
+   [
+    "timber__floor-creak_0.wav",
+    0.93,
+    "no match"
+   ],
+   [
+    "timber__tree-fall_1.wav",
+    0.4,
+    "no match"
+   ]
+  ],
+  "a wooden ship groaning": [
+   [
+    "timber__door-creak_2.wav",
+    3.76,
+    "strong"
+   ],
+   [
+    "timber__swing-creak_0.wav",
+    3.18,
+    "strong"
+   ],
+   [
+    "timber__bed-creak_0.wav",
+    1.82,
+    "no match"
+   ],
+   [
+    "timber__door-creak_1.wav",
+    1.8,
+    "no match"
+   ],
+   [
+    "timber__floor-creak_0.wav",
+    1.46,
+    "no match"
+   ],
+   [
+    "timber__tree-fall_1.wav",
+    1.33,
+    "no match"
+   ],
+   [
+    "timber__step-floorboard_0.wav",
+    0.78,
+    "no match"
+   ]
+  ]
+ },
+ "pour": {
+  "water pouring and splashing": [
+   [
+    "pour__shower-run_0.wav",
+    4.31,
+    "strong"
+   ],
+   [
+    "pour__faucet-run_0.wav",
+    3.0,
+    "strong"
+   ],
+   [
+    "pour__hose-spray_0.wav",
+    2.99,
+    "plausible"
+   ],
+   [
+    "pour__rain-water_0.wav",
+    2.6,
+    "plausible"
+   ],
+   [
+    "pour__water-pour_0.wav",
+    1.91,
+    "no match"
+   ],
+   [
+    "pour__stream-river_1.wav",
+    1.8,
+    "no match"
+   ]
+  ],
+  "water running off a boat": [
+   [
+    "pour__shower-run_0.wav",
+    3.1,
+    "strong"
+   ],
+   [
+    "pour__hose-spray_0.wav",
+    2.93,
+    "plausible"
+   ],
+   [
+    "pour__faucet-run_0.wav",
+    2.68,
+    "plausible"
+   ],
+   [
+    "pour__stream-river_1.wav",
+    2.29,
+    "weak"
+   ],
+   [
+    "pour__rain-water_0.wav",
+    1.73,
+    "no match"
+   ],
+   [
+    "pour__water-pour_0.wav",
+    1.45,
+    "no match"
+   ]
+  ]
+ },
+ "breath": {
+  "a person breathing heavily and raggedly": [
+   [
+    "breath__breath-pant_2.wav",
+    7.57,
+    "strong"
+   ],
+   [
+    "breath__breath-pant_1.wav",
+    7.02,
+    "strong"
+   ],
+   [
+    "breath__gasp-breath_2.wav",
+    4.09,
+    "strong"
+   ],
+   [
+    "breath__reverse_swell-breath_0.wav",
+    2.16,
+    "weak"
+   ],
+   [
+    "breath__rise-breath_0.wav",
+    2.05,
+    "weak"
+   ],
+   [
+    "breath__suck-in_0.wav",
+    2.0,
+    "weak"
+   ],
+   [
+    "breath__sigh-person_1.wav",
+    0.91,
+    "no match"
+   ],
+   [
+    "breath__gasp-breath_3.wav",
+    0.8,
+    "no match"
+   ]
+  ],
+  "heavy frightened breathing": [
+   [
+    "breath__breath-pant_2.wav",
+    6.51,
+    "strong"
+   ],
+   [
+    "breath__breath-pant_1.wav",
+    5.93,
+    "strong"
+   ],
+   [
+    "breath__gasp-breath_2.wav",
+    4.37,
+    "strong"
+   ],
+   [
+    "breath__gasp-breath_3.wav",
+    3.08,
+    "strong"
+   ],
+   [
+    "breath__suck-in_0.wav",
+    2.13,
+    "weak"
+   ],
+   [
+    "breath__rise-breath_0.wav",
+    1.54,
+    "no match"
+   ],
+   [
+    "breath__reverse_swell-breath_0.wav",
+    1.42,
+    "no match"
+   ],
+   [
+    "breath__sigh-person_1.wav",
+    0.87,
+    "no match"
+   ]
+  ]
+ },
+ "song": {
+  "a bowed metal wire singing": [
+   [
+    "song__swell-gong_0.wav",
+    2.78,
+    "plausible"
+   ],
+   [
+    "song__note-singing_bowl_0.wav",
+    2.41,
+    "weak"
+   ],
+   [
+    "song__reverse_swell-ring_0.wav",
+    1.95,
+    "no match"
+   ],
+   [
+    "song__note-wine_glass_0.wav",
+    1.72,
+    "no match"
+   ],
+   [
+    "song__swell-cymbal_0.wav",
+    1.47,
+    "no match"
+   ],
+   [
+    "song__riser-tension_0.wav",
+    0.82,
+    "no match"
+   ],
+   [
+    "song__swing-creak_1.wav",
+    0.35,
+    "no match"
+   ]
+  ],
+  "a high taut string vibrating": [
+   [
+    "song__swell-gong_0.wav",
+    2.24,
+    "weak"
+   ],
+   [
+    "song__note-singing_bowl_0.wav",
+    1.96,
+    "no match"
+   ],
+   [
+    "song__reverse_swell-ring_0.wav",
+    1.54,
+    "no match"
+   ],
+   [
+    "song__swing-creak_1.wav",
+    1.52,
+    "no match"
+   ],
+   [
+    "song__note-wine_glass_0.wav",
+    1.49,
+    "no match"
+   ],
+   [
+    "song__swell-cymbal_0.wav",
+    1.19,
+    "no match"
+   ],
+   [
+    "song__riser-tension_0.wav",
+    0.98,
+    "no match"
+   ]
+  ]
+ }
+}

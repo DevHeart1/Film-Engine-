@@ -1,0 +1,122 @@
+{
+ "timeline": [
+  {
+   "start_s": 0.0,
+   "end_s": 9.0,
+   "what_you_hear": "Complete dead silence with minimal room tone.",
+   "emotion": "Uneasy anticipation",
+   "intensity_0_10": 1
+  },
+  {
+   "start_s": 9.0,
+   "end_s": 24.0,
+   "what_you_hear": "Sparse, metallic and wooden clock-like ticking accompanied by a low, subterranean rumble.",
+   "emotion": "Creeping dread",
+   "intensity_0_10": 3
+  },
+  {
+   "start_s": 24.0,
+   "end_s": 39.0,
+   "what_you_hear": "Rapid, insectoid wood chattering and frantic rattling layered beneath a rising dissonant drone.",
+   "emotion": "Claustrophobic panic",
+   "intensity_0_10": 6
+  },
+  {
+   "start_s": 39.0,
+   "end_s": 48.0,
+   "what_you_hear": "Sudden drop into hollow silence punctuated by sparse metallic scrapes and a fading sub-bass tail.",
+   "emotion": "False calm and vulnerability",
+   "intensity_0_10": 2
+  },
+  {
+   "start_s": 48.0,
+   "end_s": 102.5,
+   "what_you_hear": "Low industrial braam hit, followed by a terrifying accelerating crescendo of distorted screeching textures and sub-bass growl.",
+   "emotion": "Overwhelming terror",
+   "intensity_0_10": 8
+  },
+  {
+   "start_s": 102.5,
+   "end_s": 104.5,
+   "what_you_hear": "Sharp abrupt cut to silence\u2014the gasp before the impact.",
+   "emotion": "Shocked suspense",
+   "intensity_0_10": 4
+  },
+  {
+   "start_s": 104.5,
+   "end_s": 116.0,
+   "what_you_hear": "Massive jump-scare slam followed by brutal, pounding industrial trailer percussion, distorted brass hits, and piercing screeches.",
+   "emotion": "Visceral horror and aggression",
+   "intensity_0_10": 10
+  },
+  {
+   "start_s": 116.0,
+   "end_s": 118.0,
+   "what_you_hear": "Sub-boom tail and metallic resonance quickly decaying into black silence.",
+   "emotion": "Grim aftermath",
+   "intensity_0_10": 2
+  }
+ ],
+ "silences": [
+  {
+   "start_s": 0.0,
+   "end_s": 9.0
+  },
+  {
+   "start_s": 102.8,
+   "end_s": 104.5
+  }
+ ],
+ "scariest_moment_s": 104.5,
+ "scary_0_10": 8.5,
+ "bright_or_heroic_0_10": 0.0,
+ "sad_or_pretty_0_10": 0.5,
+ "voices": {
+  "present": true,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "Heavily distorted, processed vocal screeches and ethereal choir whispers buried within the riser texture between 0:52 and 1:02, purely sound design rather than speech."
+ },
+ "sounds_cheap_or_synthetic": [
+  {
+   "time_s": 24.0,
+   "what": "The rapid chattering percussion sounds slightly quantized and sampled rather than an organic Foley acoustic rattle."
+  },
+  {
+   "time_s": 105.0,
+   "what": "The trailer braam impact has a familiar stock synth sample pack character."
+  }
+ ],
+ "generic_trailer_cliches": [
+  {
+   "time_s": 9.0,
+   "what": "Ticking clock motif signifying running out of time."
+  },
+  {
+   "time_s": 102.5,
+   "what": "Sudden total drop-out right before the loud jump-scare impact."
+  },
+  {
+   "time_s": 104.5,
+   "what": "Massive low-frequency 'braam' / sub-boom impact paired with heavy rhythmic trailer hits."
+  }
+ ],
+ "arc": "Classic horror tension arc: long silence sets a high-vigilance baseline, slow rhythmic ticking introduces paranoia, frantic chattering accelerates anxiety, a deceptive sudden lull lowers the guard, an escalating riser mounts panic, an abrupt pre-scare vacuum cuts all sound, and a concussive shock impact unloads the climax.",
+ "would_you_turn_the_lights_on": "Yes. The sudden stop at 1:03 followed by the explosive hit at 1:05 effectively exploits primal startle reflexes.",
+ "fixes": [
+  {
+   "time_s": 9.0,
+   "fix": "Shorten the opening silence from 9 seconds down to around 4\u20135 seconds unless the film uses the empty space for title cards, as 9 seconds can feel like broken audio."
+  },
+  {
+   "time_s": 24.0,
+   "fix": "Humanize the velocity and micro-timing of the rapid clicking/chattering to avoid feeling like a looping MIDI pattern."
+  },
+  {
+   "time_s": 105.0,
+   "fix": "Layer an unexpected acoustic texture (like bowing a waterphone or prepared piano) over the generic trailer hit to make the climax sound less like a template library."
+  }
+ ],
+ "_model": "gemini-3.8-flash",
+ "_file": "out/sound/score_v3.wav",
+ "_kind": "stem"
+}
