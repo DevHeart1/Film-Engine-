@@ -434,7 +434,7 @@ L('breath_look_up', 'body', 'the breath catching as he looks up', 'he sees it', 
 L('heart', 'body', 'his heartbeat, felt more than heard, from the shadow to the seam',
   'the audience\'s own pulse is pulled along: 58 bpm in the calm, 130 by the seam; it stops dead when the seam '
   'tears', 'earshot\'s new take of a public-domain heartbeat (one lub-dub) placed at each beat, each a little '
-  'different, over a soft 46 Hz thud',
+  'different, over a faint 46 Hz thud',
   {'gen': 'heart', 'bpm': [['shadow_whistle', 0, 58], ['look_up', 0, 78], ['hook_splash', 0, 104],
                            ['seam_tears', 0, 132]]}, -9, span=('shadow_whistle', 'seam_tears'), offset=0.5,
   fade=(1.5, 0.004), auto=[['shadow_whistle', 0.5, -10], ['look_up', 0, -4], ['seam_tears', 0, 0]])

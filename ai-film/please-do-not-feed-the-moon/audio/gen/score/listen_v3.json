@@ -29,44 +29,44 @@
     46.59,
     50.98
    ],
-   "describe": "4.38 s 5 separate events, tonal, pitch ~72 Hz (D2) (attack 179 ms). Music (AudioSet Music 0.52). Unvalidated hints - genre: epic trailer music (z +2.5), cinematic orchestral music (z +1.8); mood (wrong for ~1 in 5 tracks in a test): suspenseful build-up music (z +1.6), energetic and driving music (z +1.6). Sounds most like: a cinematic hit with a long tail (z +3.3), a tape stop slowing down (z +3.0), a rising riser building tension (z +2.7) [clear reading]. Other readings: a printer printing (everyday, z +2.1). AudioSet: Music 0.52, Siren 0.08, Animal 0.07. peak -4.5 dBFS, -20.2 LUFS, brightness 1.1 kHz, bandwidth 10.2 kHz, noise floor -41 dBFS, side/mid -6 dB.",
-   "match": "score_v3.wav [46.592-50.975 s]: 'dark, tense, menacing, scary horror film music' -> weak (unvalidated: music / instrument / voice description) (z +2.2; would rank #7 among 322 vocabulary descriptions; cosine 0.13). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 79%, 'bright, epic, heroic orchestral music' 21%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'a cinematic hit with a long tail",
-   "z": 2.25,
+   "describe": "4.38 s 4 separate events, tonal, pitch ~72 Hz (D2) (attack 186 ms). Sounds most like: a cinematic hit with a long tail (z +3.2), a tape stop slowing down (z +3.1), a rising riser building tension (z +2.7) [clear reading]. Other readings: a printer printing (everyday, z +2.2). AudioSet: Music 0.44, Explosion 0.09, Burst, pop 0.09. peak -3.5 dBFS, -20.0 LUFS, brightness 1.1 kHz, bandwidth 10.2 kHz, noise floor -41 dBFS, side/mid -5 dB.",
+   "match": "score_v3.wav [46.592-50.975 s]: 'dark, tense, menacing, scary horror film music' -> weak (unvalidated: music / instrument / voice description) (z +2.2; would rank #7 among 322 vocabulary descriptions; cosine 0.13). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 77%, 'bright, epic, heroic orchestral music' 23%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'a cinematic hit with a long tail",
+   "z": 2.22,
    "verdict": "weak",
-   "p_vs_alts": 0.787
+   "p_vs_alts": 0.767
   },
   "L4": {
    "span": [
     50.33,
     61.58
    ],
-   "describe": "11.26 s 4 separate events, tonal, pitch ~55 Hz (A1) (attack 133 ms). Music (AudioSet Music 0.79). Unvalidated hints - genre: epic trailer music (z +2.5), cinematic orchestral music (z +2.4); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.2), aggressive music (z +2.0). Sounds most like: a cinematic hit with a long tail (z +2.8), a rising riser building tension (z +2.3), a big braam (z +2.3) [plausible reading]. Other readings: a cow mooing (everyday, z +1.8). AudioSet: Music 0.79, Scary music 0.36, Ambient music 0.15. peak -1.5 dBFS, -17.1 LUFS, brightness 681 Hz, bandwidth 8.1 kHz, noise floor -34 dBFS, side/mid -3 dB.",
-   "match": "score_v3.wav [50.325-61.583 s]: 'dark, tense, menacing, scary horror film music' -> strong (unvalidated: music / instrument / voice description) (z +3.2; would rank #1 among 322 vocabulary descriptions; cosine 0.27). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 99%, 'bright, epic, heroic orchestral music' 1%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'a cinematic hit with a long tai",
-   "z": 3.22,
+   "describe": "11.26 s 4 separate events, tonal, pitch ~56 Hz (A1) (attack 122 ms). Music (AudioSet Music 0.75). Unvalidated hints - genre: epic trailer music (z +2.6), cinematic orchestral music (z +2.4); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.3), aggressive music (z +2.1). Sounds most like: a cinematic hit with a long tail (z +2.9), a big braam (z +2.4), a rising riser building tension (z +2.4) [plausible reading]. Other readings: a cow mooing (everyday, z +1.8). AudioSet: Music 0.76, Scary music 0.38, Sound effect 0.14. peak -1.5 dBFS, -16.8 LUFS, brightness 768 Hz, bandwidth 10.2 kHz, noise floor -34 dBFS, side/mid -3 dB.",
+   "match": "score_v3.wav [50.325-61.583 s]: 'dark, tense, menacing, scary horror film music' -> strong (unvalidated: music / instrument / voice description) (z +3.3; would rank #1 among 322 vocabulary descriptions; cosine 0.29). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 99%, 'bright, epic, heroic orchestral music' 1%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'a cinematic hit with a long tai",
+   "z": 3.34,
    "verdict": "strong",
-   "p_vs_alts": 0.99
+   "p_vs_alts": 0.993
   },
   "L5": {
    "span": [
     57.58,
     62.33
    ],
-   "describe": "4.75 s sustained, tonal, pitch ~77 Hz (Eb2) (attack 91 ms). Music (AudioSet Music 0.76). Unvalidated hints - genre: epic trailer music (z +2.7), cinematic orchestral music (z +2.3); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.1), dreamy and ethereal music (z +2.1). Sounds most like: a cinematic hit with a long tail (z +3.2), a big braam (z +2.4), a rising riser building tension (z +2.4) [clear reading]. Other readings: a sustained glass harp tone (chimes, z +1.5). AudioSet: Music 0.76, Scary music 0.17, Bang 0.14. peak -1.5 dBFS, -14.8 LUFS, brightness 1.3 kHz, bandwidth 10.2 kHz, noise floor -32 dBFS, side/mid -5 dB.",
-   "match": "score_v3.wav [57.583-62.333 s]: 'dark, tense, menacing, scary horror film music' -> strong (unvalidated: music / instrument / voice description) (z +3.2; would rank #1 among 322 vocabulary descriptions; cosine 0.27). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 96%, 'bright, epic, heroic orchestral music' 4%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'a cinematic hit with a long tai",
+   "describe": "4.75 s sustained, tonal, pitch ~70 Hz (C#2) (attack 114 ms). Music (AudioSet Music 0.71). Unvalidated hints - genre: epic trailer music (z +2.7), cinematic orchestral music (z +2.3); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.1), aggressive music (z +2.0). Sounds most like: a cinematic hit with a long tail (z +3.2), a big braam (z +2.4), a deep cinematic whoosh (z +2.3) [clear reading]. Other readings: a car engine starting (everyday, z +1.5). AudioSet: Music 0.71, Bang 0.14, Burst, pop 0.14. peak -1.5 dBFS, -14.8 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -32 dBFS, side/mid -5 dB.",
+   "match": "score_v3.wav [57.583-62.333 s]: 'dark, tense, menacing, scary horror film music' -> strong (unvalidated: music / instrument / voice description) (z +3.2; would rank #2 among 322 vocabulary descriptions; cosine 0.27). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 96%, 'bright, epic, heroic orchestral music' 4%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'a cinematic hit with a long tai",
    "z": 3.25,
    "verdict": "strong",
-   "p_vs_alts": 0.958
+   "p_vs_alts": 0.96
   },
   "L6": {
    "span": [
     65.67,
     68.75
    ],
-   "describe": "3.08 s busy, 5.2 onsets/s, tonal, pitch ~55 Hz (A1) (attack 98 ms). Music (AudioSet Music 0.59). Unvalidated hints - genre: ambient synth pad music (z +2.5), cinematic orchestral music (z +2.5); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.2), suspenseful build-up music (z +2.0). Sounds most like: a rising riser building tension (z +2.1), footsteps on gravel (z +1.6), a cinematic hit with a long tail (z +1.6) [weak reading]. Other readings: a power drill (everyday, z +1.5). AudioSet: Music 0.59, Theme music 0.09, Sound effect 0.06. peak -1.5 dBFS, -16.2 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -24 dBFS, side/mid 0 dB.",
-   "match": "score_v3.wav [65.667-68.750 s]: 'dark, tense, menacing, scary horror film music' -> plausible (unvalidated: music / instrument / voice description) (z +2.8; would rank #1 among 322 vocabulary descriptions; cosine 0.17). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 86%, 'bright, epic, heroic orchestral music' 14%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'ambient synth pad music' (z",
-   "z": 2.84,
-   "verdict": "plausible",
-   "p_vs_alts": 0.858
+   "describe": "3.08 s busy, 5.2 onsets/s, tonal, pitch ~54 Hz (A1) (attack 98 ms). Music (AudioSet Music 0.58). Unvalidated hints - genre: cinematic orchestral music (z +2.8), epic trailer music (z +2.7); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.4), suspenseful build-up music (z +2.3). Sounds most like: a rising riser building tension (z +2.3), a cinematic hit with a long tail (z +1.7), footsteps on gravel (z +1.7) [weak reading]. Other readings: a microwave beep (everyday, z +1.4). AudioSet: Music 0.58, Theme music 0.11, Video game music 0.07. peak -1.5 dBFS, -16.2 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -24 dBFS, side/mid 0 dB.",
+   "match": "score_v3.wav [65.667-68.750 s]: 'dark, tense, menacing, scary horror film music' -> strong (unvalidated: music / instrument / voice description) (z +3.1; would rank #1 among 322 vocabulary descriptions; cosine 0.20). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 86%, 'bright, epic, heroic orchestral music' 14%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'cinematic orchestral music' (z",
+   "z": 3.1,
+   "verdict": "strong",
+   "p_vs_alts": 0.864
   },
   "S1": {
    "span": [
@@ -139,44 +139,44 @@
     49.21,
     65.67
    ],
-   "describe": "16.46 s 5 separate events, tonal, pitch ~63 Hz (B1) (attack 204 ms, decays in 7.4 s). Music (AudioSet Music 0.80). Unvalidated hints - genre: epic trailer music (z +2.4), ambient synth pad music (z +2.3); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.2), suspenseful build-up music (z +2.1). Sounds most like: a rising riser building tension (z +2.8), a cinematic hit with a long tail (z +2.7), a big braam (z +2.3) [plausible reading]. Other readings: a saw cutting wood (everyday, z +2.2), footsteps on gravel (foley, z +1.6). AudioSet: Sine wave 0.90, Music 0.80, Scary music 0.26. peak -1.5 dBFS, -16.0 LUFS, brightness 883 Hz, bandwidth 10.2 kHz, noise floor -36 dBFS, side/mid -4 dB.",
-   "match": "score_v3.wav [49.208-65.667 s]: 'dark, tense, menacing, scary horror film music' -> strong (unvalidated: music / instrument / voice description) (z +3.2; would rank #1 among 322 vocabulary descriptions; cosine 0.28). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 99%, 'bright, epic, heroic orchestral music' 1%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'a rising riser building tension",
-   "z": 3.2,
+   "describe": "16.46 s 4 separate events, tonal, pitch ~62 Hz (B1) (attack 201 ms, decays in 7.0 s). Music (AudioSet Music 0.79). Unvalidated hints - genre: epic trailer music (z +2.5), cinematic orchestral music (z +2.3); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.3), suspenseful build-up music (z +2.1). Sounds most like: a rising riser building tension (z +2.8), a cinematic hit with a long tail (z +2.7), a big braam (z +2.4) [plausible reading]. Other readings: a saw cutting wood (everyday, z +2.2), footsteps on gravel (foley, z +1.6). AudioSet: Sine wave 0.89, Music 0.79, Scary music 0.27. peak -1.5 dBFS, -15.8 LUFS, brightness 925 Hz, bandwidth 10.2 kHz, noise floor -36 dBFS, side/mid -3 dB.",
+   "match": "score_v3.wav [49.208-65.667 s]: 'dark, tense, menacing, scary horror film music' -> strong (unvalidated: music / instrument / voice description) (z +3.2; would rank #1 among 322 vocabulary descriptions; cosine 0.29). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 99%, 'bright, epic, heroic orchestral music' 1%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'a rising riser building tension",
+   "z": 3.27,
    "verdict": "strong",
    "p_vs_alts": 0.99
   },
   "S9": {
    "span": [
     62.33,
-    66.88
+    66.38
    ],
-   "describe": "4.55 s busy, 1.5 onsets/s, tonal, pitch ~1172 Hz (D6) (attack 54 ms). Sounds most like: a microwave beep (z +2.6), a power drill (z +2.2), a balloon squeak (z +2.0) [plausible reading]. Other readings: a rising riser building tension (transitions, z +1.9), a phone vibration buzz (ui, z +1.8). AudioSet: Sine wave 0.55, Music 0.35, Beep, bleep 0.16. peak -7.9 dBFS, -24.8 LUFS, brightness 4.3 kHz, bandwidth 20.5 kHz, noise floor -38 dBFS, side/mid 0 dB.",
-   "match": "score_v3.wav [62.333-66.883 s]: 'dark, tense, menacing, scary horror film music' -> no match (unvalidated: music / instrument / voice description) (z +1.8; would rank #15 among 322 vocabulary descriptions; cosine 0.13). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 62%, 'bright, epic, heroic orchestral music' 35%, 'sad, pretty, gentle music' 2%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' 1%. It sounds most like: 'a microwave beep' (z +2.6), '",
-   "z": 1.82,
+   "describe": "4.05 s busy, 1.7 onsets/s, tonal, pitch ~1172 Hz (D6) (attack 43 ms). Sounds most like: a phone vibration buzz (z +3.0), a microwave beep (z +2.9), an error buzz (z +2.4) [clear reading]. Other readings: a balloon squeak (foley, z +2.3), an electrical hum (ambience, z +1.7). AudioSet: Music 0.45, Sine wave 0.34, Beep, bleep 0.27. peak -7.9 dBFS, -27.1 LUFS, brightness 4.3 kHz, bandwidth 16.3 kHz, noise floor -38 dBFS, side/mid 1 dB.",
+   "match": "score_v3.wav [62.333-66.383 s]: 'dark, tense, menacing, scary horror film music' -> no match (unvalidated: music / instrument / voice description) (z +1.1; would rank #40 among 322 vocabulary descriptions; cosine 0.11). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 43%, 'bright, epic, heroic orchestral music' 42%, 'sad, pretty, gentle music' 12%, 'happy, upbeat music' 1%, 'calm, peaceful ambient music' 2%. It sounds most like: 'a phone vibration buzz' (z +3",
+   "z": 1.18,
    "verdict": "no match",
-   "p_vs_alts": 0.625
+   "p_vs_alts": 0.434
   },
   "S10": {
    "span": [
     65.67,
     68.75
    ],
-   "describe": "3.08 s busy, 5.2 onsets/s, tonal, pitch ~55 Hz (A1) (attack 98 ms). Music (AudioSet Music 0.59). Unvalidated hints - genre: ambient synth pad music (z +2.5), cinematic orchestral music (z +2.5); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.2), suspenseful build-up music (z +2.0). Sounds most like: a rising riser building tension (z +2.1), footsteps on gravel (z +1.6), a cinematic hit with a long tail (z +1.6) [weak reading]. Other readings: a power drill (everyday, z +1.5). AudioSet: Music 0.59, Theme music 0.09, Sound effect 0.06. peak -1.5 dBFS, -16.2 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -24 dBFS, side/mid 0 dB.",
-   "match": "score_v3.wav [65.667-68.750 s]: 'dark, tense, menacing, scary horror film music' -> plausible (unvalidated: music / instrument / voice description) (z +2.8; would rank #1 among 322 vocabulary descriptions; cosine 0.17). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 86%, 'bright, epic, heroic orchestral music' 14%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'ambient synth pad music' (z",
-   "z": 2.84,
-   "verdict": "plausible",
-   "p_vs_alts": 0.858
+   "describe": "3.08 s busy, 5.2 onsets/s, tonal, pitch ~54 Hz (A1) (attack 98 ms). Music (AudioSet Music 0.58). Unvalidated hints - genre: cinematic orchestral music (z +2.8), epic trailer music (z +2.7); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.4), suspenseful build-up music (z +2.3). Sounds most like: a rising riser building tension (z +2.3), a cinematic hit with a long tail (z +1.7), footsteps on gravel (z +1.7) [weak reading]. Other readings: a microwave beep (everyday, z +1.4). AudioSet: Music 0.58, Theme music 0.11, Video game music 0.07. peak -1.5 dBFS, -16.2 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -24 dBFS, side/mid 0 dB.",
+   "match": "score_v3.wav [65.667-68.750 s]: 'dark, tense, menacing, scary horror film music' -> strong (unvalidated: music / instrument / voice description) (z +3.1; would rank #1 among 322 vocabulary descriptions; cosine 0.20). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 86%, 'bright, epic, heroic orchestral music' 14%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'cinematic orchestral music' (z",
+   "z": 3.1,
+   "verdict": "strong",
+   "p_vs_alts": 0.864
   },
   "S11": {
    "span": [
     65.67,
     68.75
    ],
-   "describe": "3.08 s busy, 5.2 onsets/s, tonal, pitch ~55 Hz (A1) (attack 98 ms). Music (AudioSet Music 0.59). Unvalidated hints - genre: ambient synth pad music (z +2.5), cinematic orchestral music (z +2.5); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.2), suspenseful build-up music (z +2.0). Sounds most like: a rising riser building tension (z +2.1), footsteps on gravel (z +1.6), a cinematic hit with a long tail (z +1.6) [weak reading]. Other readings: a power drill (everyday, z +1.5). AudioSet: Music 0.59, Theme music 0.09, Sound effect 0.06. peak -1.5 dBFS, -16.2 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -24 dBFS, side/mid 0 dB.",
-   "match": "score_v3.wav [65.667-68.750 s]: 'dark, tense, menacing, scary horror film music' -> plausible (unvalidated: music / instrument / voice description) (z +2.8; would rank #1 among 322 vocabulary descriptions; cosine 0.17). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 86%, 'bright, epic, heroic orchestral music' 14%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'ambient synth pad music' (z",
-   "z": 2.84,
-   "verdict": "plausible",
-   "p_vs_alts": 0.858
+   "describe": "3.08 s busy, 5.2 onsets/s, tonal, pitch ~54 Hz (A1) (attack 98 ms). Music (AudioSet Music 0.58). Unvalidated hints - genre: cinematic orchestral music (z +2.8), epic trailer music (z +2.7); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.4), suspenseful build-up music (z +2.3). Sounds most like: a rising riser building tension (z +2.3), a cinematic hit with a long tail (z +1.7), footsteps on gravel (z +1.7) [weak reading]. Other readings: a microwave beep (everyday, z +1.4). AudioSet: Music 0.58, Theme music 0.11, Video game music 0.07. peak -1.5 dBFS, -16.2 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -24 dBFS, side/mid 0 dB.",
+   "match": "score_v3.wav [65.667-68.750 s]: 'dark, tense, menacing, scary horror film music' -> strong (unvalidated: music / instrument / voice description) (z +3.1; would rank #1 among 322 vocabulary descriptions; cosine 0.20). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 86%, 'bright, epic, heroic orchestral music' 14%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'cinematic orchestral music' (z",
+   "z": 3.1,
+   "verdict": "strong",
+   "p_vs_alts": 0.864
   },
   "S12": {
    "span": [
@@ -205,11 +205,11 @@
     58.08,
     62.33
    ],
-   "describe": "4.25 s sustained, tonal, pitch ~89 Hz (F2) (attack 47 ms). Music (AudioSet Music 0.71). Unvalidated hints - genre: cinematic orchestral music (z +2.3), epic trailer music (z +2.2); mood (wrong for ~1 in 5 tracks in a test): dreamy and ethereal music (z +2.2). Sounds most like: a cinematic hit with a long tail (z +2.7), a rising riser building tension (z +2.3), a deep cinematic whoosh (z +2.0) [plausible reading]. Other readings: a sustained glass harp tone (chimes, z +2.0), a car engine starting (everyday, z +1.7). AudioSet: Music 0.71, Scary music 0.20, Television 0.06. peak -1.5 dBFS, -14.8 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -31 dBFS, side/mid -5 dB.",
-   "match": "score_v3.wav [58.083-62.333 s]: 'dark, tense, menacing, scary horror film music' -> plausible (unvalidated: music / instrument / voice description) (z +2.9; would rank #1 among 322 vocabulary descriptions; cosine 0.19). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 87%, 'bright, epic, heroic orchestral music' 13%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'strings ensemble' (z +2.9),",
-   "z": 2.95,
+   "describe": "4.25 s sustained, tonal, pitch ~90 Hz (F#2) (attack 78 ms). Music (AudioSet Music 0.67). Unvalidated hints - genre: cinematic orchestral music (z +2.3), epic trailer music (z +2.3); mood (wrong for ~1 in 5 tracks in a test): dreamy and ethereal music (z +2.1). Sounds most like: a cinematic hit with a long tail (z +2.7), a rising riser building tension (z +2.3), a deep cinematic whoosh (z +2.1) [plausible reading]. Other readings: a sustained glass harp tone (chimes, z +2.0), a car engine starting (everyday, z +1.7). AudioSet: Music 0.67, Scary music 0.19. peak -1.5 dBFS, -14.8 LUFS, brightness 1.4 kHz, bandwidth 12.9 kHz, noise floor -31 dBFS, side/mid -5 dB.",
+   "match": "score_v3.wav [58.083-62.333 s]: 'dark, tense, menacing, scary horror film music' -> plausible (unvalidated: music / instrument / voice description) (z +2.9; would rank #1 among 322 vocabulary descriptions; cosine 0.20). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 89%, 'bright, epic, heroic orchestral music' 11%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'strings ensemble' (z +2.8),",
+   "z": 2.99,
    "verdict": "plausible",
-   "p_vs_alts": 0.869
+   "p_vs_alts": 0.89
   },
   "S17": {
    "span": [
@@ -279,9 +279,9 @@
     46.79,
     50.38
    ],
-   "describe": "3.58 s busy, 6.7 onsets/s, tonal, pitch ~75 Hz (D2) (attack 141 ms). Sounds most like: a rising riser building tension (z +3.5), a downlifter falling sweep (z +2.9), a cinematic hit with a long tail (z +2.8) [clear reading]. Other readings: a car engine starting (everyday, z +2.3). AudioSet: Siren 0.43, Civil defense siren 0.39, Music 0.22. peak -8.1 dBFS, -26.2 LUFS, brightness 1.1 kHz, bandwidth 8.1 kHz, noise floor -40 dBFS, side/mid -9 dB.",
-   "match": "score_v3.wav [46.792-50.375 s]: 'dark, tense, menacing, scary horror film music' -> weak (unvalidated: music / instrument / voice description) (z +2.1; would rank #9 among 322 vocabulary descriptions; cosine 0.12). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 86%, 'bright, epic, heroic orchestral music' 13%, 'sad, pretty, gentle music' 1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'a rising riser building tension' ",
-   "z": 2.17,
+   "describe": "3.58 s busy, 6.1 onsets/s, tonal, pitch ~75 Hz (D2) (attack 0 ms). Sounds most like: a rising riser building tension (z +3.5), a downlifter falling sweep (z +2.8), a reverse cymbal swell (z +2.7) [clear reading]. Other readings: a cinematic hit with a long tail (impacts, z +2.7), a car engine starting (everyday, z +2.2). Unvalidated hint: strings ensemble (z +3.0). AudioSet: Siren 0.43, Civil defense siren 0.39, Music 0.21. peak -9.6 dBFS, -26.2 LUFS, brightness 1.1 kHz, bandwidth 8.1 kHz, noise floor -40 dBFS, side/mid -9 dB.",
+   "match": "score_v3.wav [46.792-50.375 s]: 'dark, tense, menacing, scary horror film music' -> weak (unvalidated: music / instrument / voice description) (z +2.4; would rank #7 among 322 vocabulary descriptions; cosine 0.13). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 89%, 'bright, epic, heroic orchestral music' 10%, 'sad, pretty, gentle music' 0%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'a rising riser building tension' ",
+   "z": 2.41,
    "verdict": "weak"
   },
   "8": {
@@ -289,9 +289,9 @@
     50.38,
     58.58
    ],
-   "describe": "8.21 s 4 separate events, tonal, pitch ~50 Hz (G1) (attack 83 ms). Music (AudioSet Music 0.78). Unvalidated hints - genre: ambient synth pad music (z +2.2), epic trailer music (z +1.7); mood (wrong for ~1 in 5 tracks in a test): aggressive music (z +1.6). Sounds most like: a cinematic hit with a long tail (z +3.5), a deep cinematic boom (z +2.7), a deep cinematic whoosh (z +2.5) [clear reading]. Other readings: a cow mooing (everyday, z +1.6). AudioSet: Music 0.78, Scary music 0.21, Sound effect 0.21. peak -1.5 dBFS, -17.3 LUFS, brightness 482 Hz, bandwidth 8.1 kHz, noise floor -35 dBFS, side/mid -3 dB.",
-   "match": "score_v3.wav [50.375-58.583 s]: 'dark, tense, menacing, scary horror film music' -> no match (unvalidated: music / instrument / voice description) (z +1.8; would rank #9 among 322 vocabulary descriptions; cosine 0.14). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 92%, 'bright, epic, heroic orchestral music' 6%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' 2%. It sounds most like: 'a cinematic hit with a long ta",
-   "z": 1.85,
+   "describe": "8.21 s 4 separate events, tonal, pitch ~50 Hz (G1) (attack 72 ms). Music (AudioSet Music 0.76). Unvalidated hints - genre: ambient synth pad music (z +2.0), epic trailer music (z +1.8); mood (wrong for ~1 in 5 tracks in a test): aggressive music (z +1.7). Sounds most like: a cinematic hit with a long tail (z +3.6), a deep cinematic boom (z +2.9), a deep cinematic whoosh (z +2.6) [clear reading]. Other readings: a car engine starting (everyday, z +1.5). AudioSet: Music 0.76, Sound effect 0.24, Scary music 0.19. peak -1.5 dBFS, -16.8 LUFS, brightness 507 Hz, bandwidth 10.2 kHz, noise floor -35 dBFS, side/mid -2 dB.",
+   "match": "score_v3.wav [50.375-58.583 s]: 'dark, tense, menacing, scary horror film music' -> no match (unvalidated: music / instrument / voice description) (z +1.9; would rank #7 among 322 vocabulary descriptions; cosine 0.16). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 94%, 'bright, epic, heroic orchestral music' 5%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' 1%. It sounds most like: 'a cinematic hit with a long ta",
+   "z": 1.94,
    "verdict": "no match"
   },
   "9": {
@@ -299,9 +299,9 @@
     58.58,
     62.33
    ],
-   "describe": "3.75 s busy, 6.9 onsets/s, tonal, pitch ~78 Hz (Eb2) (attack 51 ms). Music (AudioSet Music 0.62). Unvalidated hints - genre: epic trailer music (z +2.4), cinematic orchestral music (z +2.4); mood (wrong for ~1 in 5 tracks in a test): dreamy and ethereal music (z +2.3), dark and tense music (z +2.1). Sounds most like: a cinematic hit with a long tail (z +2.8), a deep cinematic whoosh (z +2.5), a rising riser building tension (z +2.3) [plausible reading]. Other readings: a sustained glass harp tone (chimes, z +1.6). AudioSet: Music 0.62, Scary music 0.11. peak -1.5 dBFS, -14.6 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -23 dBFS, side/mid -5 dB.",
-   "match": "score_v3.wav [58.583-62.333 s]: 'dark, tense, menacing, scary horror film music' -> strong (unvalidated: music / instrument / voice description) (z +3.5; would rank #1 among 322 vocabulary descriptions; cosine 0.30). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 99%, 'bright, epic, heroic orchestral music' 1%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'a cinematic hit with a long tai",
-   "z": 3.53,
+   "describe": "3.75 s busy, 7.5 onsets/s, tonal, pitch ~78 Hz (Eb2) (attack 88 ms). Music (AudioSet Music 0.59). Unvalidated hints - genre: epic trailer music (z +2.6), cinematic orchestral music (z +2.4); mood (wrong for ~1 in 5 tracks in a test): dreamy and ethereal music (z +2.2), dark and tense music (z +2.2). Sounds most like: a cinematic hit with a long tail (z +3.0), a deep cinematic whoosh (z +2.6), a rising riser building tension (z +2.2) [clear reading]. Other readings: a horse neighing (everyday, z +1.5). AudioSet: Music 0.59, Scary music 0.08. peak -1.5 dBFS, -14.6 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -23 dBFS, side/mid -5 dB.",
+   "match": "score_v3.wav [58.583-62.333 s]: 'dark, tense, menacing, scary horror film music' -> strong (unvalidated: music / instrument / voice description) (z +3.6; would rank #1 among 322 vocabulary descriptions; cosine 0.32). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 99%, 'bright, epic, heroic orchestral music' 1%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'a cinematic hit with a long tai",
+   "z": 3.64,
    "verdict": "strong"
   },
   "10": {
@@ -309,10 +309,10 @@
     65.67,
     68.75
    ],
-   "describe": "3.08 s busy, 5.2 onsets/s, tonal, pitch ~55 Hz (A1) (attack 98 ms). Music (AudioSet Music 0.59). Unvalidated hints - genre: ambient synth pad music (z +2.5), cinematic orchestral music (z +2.5); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.2), suspenseful build-up music (z +2.0). Sounds most like: a rising riser building tension (z +2.1), footsteps on gravel (z +1.6), a cinematic hit with a long tail (z +1.6) [weak reading]. Other readings: a power drill (everyday, z +1.5). AudioSet: Music 0.59, Theme music 0.09, Sound effect 0.06. peak -1.5 dBFS, -16.2 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -24 dBFS, side/mid 0 dB.",
-   "match": "score_v3.wav [65.667-68.750 s]: 'dark, tense, menacing, scary horror film music' -> plausible (unvalidated: music / instrument / voice description) (z +2.8; would rank #1 among 322 vocabulary descriptions; cosine 0.17). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 86%, 'bright, epic, heroic orchestral music' 14%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'ambient synth pad music' (z",
-   "z": 2.84,
-   "verdict": "plausible"
+   "describe": "3.08 s busy, 5.2 onsets/s, tonal, pitch ~54 Hz (A1) (attack 98 ms). Music (AudioSet Music 0.58). Unvalidated hints - genre: cinematic orchestral music (z +2.8), epic trailer music (z +2.7); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +2.4), suspenseful build-up music (z +2.3). Sounds most like: a rising riser building tension (z +2.3), a cinematic hit with a long tail (z +1.7), footsteps on gravel (z +1.7) [weak reading]. Other readings: a microwave beep (everyday, z +1.4). AudioSet: Music 0.58, Theme music 0.11, Video game music 0.07. peak -1.5 dBFS, -16.2 LUFS, brightness 1.4 kHz, bandwidth 10.2 kHz, noise floor -24 dBFS, side/mid 0 dB.",
+   "match": "score_v3.wav [65.667-68.750 s]: 'dark, tense, menacing, scary horror film music' -> strong (unvalidated: music / instrument / voice description) (z +3.1; would rank #1 among 322 vocabulary descriptions; cosine 0.20). Forced choice vs your alternatives: 'dark, tense, menacing, scary horror film music' 86%, 'bright, epic, heroic orchestral music' 14%, 'sad, pretty, gentle music' <1%, 'happy, upbeat music' <1%, 'calm, peaceful ambient music' <1%. It sounds most like: 'cinematic orchestral music' (z",
+   "z": 3.1,
+   "verdict": "strong"
   },
   "11": {
    "span": [
@@ -453,5 +453,5 @@
   "choir": "Ranked 6 files for 'an eerie dissonant wordless choir and strings swelling to a terrifying climax, horror film score'. Best: C6.mp3 (z +3.3, strong), C2.mp3 (z +3.1, strong), C3.mp3 (z +3.1, strong). 3 strong, 3 plausible, 0 weak match(es). In a held-out test 'strong' was right 98% of the time, 61% when a close variant (a mouth pop for a cork pop) counts as wrong.",
   "haul": "Ranked 2 files for 'a relentless, dark, driving low ostinato in strings and brass with deep drums, menacing horror film score'. Best: H2.mp3 (z +4.2, strong), H1.mp3 (z +4.1, strong). 2 strong, 0 plausible, 0 weak match(es). In a held-out test 'strong' was right 98% of the time, 61% when a close variant (a mouth pop for a cork pop) counts as wrong."
  },
- "timeline": "score_v3.wav: 0:00.00-1:17.17 (77.2 s). Loudness -17.4 LUFS integrated, true peak -1.5 dBTP, LRA 19.6 LU; loudest 0:34.50-0:37.50 (-11.6 LUFS short-term). 2 stop-down(s)/gap(s): 0:37.65 9.4 s drop, 1:08.80 7.9 s drop. Quiet lead-in 3.0 s (drop). No steady beat grid (pulse clarity 0.09 < 0.15). 6 section(s): 0:00.00-0:09.88 also: sine wave, chirp tone (AST); 0:09.88-0:37.66 ambient synth pad music?, strings ensemble, dark and tense | also: violin, fiddle, bowed string instrument, scary music (AST); 0:37.66-0:46.68 minimal electronic music?, synthesizer lead; 0:46.68-1:02.36 epic trailer music, strings ensemble | also: scary music, ambient music, soundtrack music (AST); 1:02.36-1:08.78 epic trailer music?, synthesizer lead; 1:08.78-1:17.17 trap beat?, deep sub bass. 174 events (2.3/s); 20 tagged (8 note, 6 hit, 6 riser; tags are hints). Strongest accents over a running bed: 1:07.03 +20 dB (orchestral stab), 0:54.44 +20 dB (deep cinematic boom), 0:58.56 +17 dB. Sync to 23 cuts: 17% have an onset within 1 frame (chance 17%), 17% within 100 ms, median |offset| 73 ms; 0% land on a strong accent (>= 8 dB over the bed) within 1 frame (chance 4%); 1 met by a whoosh / riser peak; 3 only by a level peak (soft whoosh / swell?); 15 without a hit: 0:02.71, 0:04.92, 0:14.00, 0:20.88, 0:30.17, 0:36.62."
+ "timeline": "score_v3.wav: 0:00.00-1:17.17 (77.2 s). Loudness -17.3 LUFS integrated, true peak -1.5 dBTP, LRA 19.5 LU; loudest 0:34.50-0:37.50 (-11.6 LUFS short-term). 2 stop-down(s)/gap(s): 0:37.65 9.4 s drop, 1:08.80 7.9 s drop. Quiet lead-in 3.1 s (drop). No steady beat grid (pulse clarity 0.09 < 0.15). 6 section(s): 0:00.00-0:09.88 also: sine wave, chirp tone (AST); 0:09.88-0:37.66 ambient synth pad music?, strings ensemble, dark and tense | also: violin, fiddle, bowed string instrument, scary music (AST); 0:37.66-0:46.68 minimal electronic music?, synthesizer lead; 0:46.68-1:02.36 epic trailer music, strings ensemble | also: scary music (AST); 1:02.36-1:08.78 epic trailer music?, synthesizer lead; 1:08.78-1:17.17 trap beat?, deep sub bass. 174 events (2.3/s); 20 tagged (7 hit, 6 note, 6 riser, 1 ui; tags are hints). Strongest accents over a running bed: 0:54.54 +20 dB (deep cinematic boom), 0:58.69 +18 dB, 0:03.96 +15 dB (sub bass drop). Sync to 23 cuts: 13% have an onset within 1 frame (chance 17%), 22% within 100 ms, median |offset| 76 ms; 0% land on a strong accent (>= 7 dB over the bed) within 1 frame (chance 4%); 1 met by a whoosh / riser peak; 3 only by a level peak (soft whoosh / swell?); 14 without a hit: 0:02.71, 0:04.92, 0:14.00, 0:20.88, 0:30.17, 0:36.62."
 }

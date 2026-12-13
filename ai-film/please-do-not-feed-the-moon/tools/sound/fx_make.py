@@ -123,6 +123,13 @@ EARSHOT = {
     'whoosh_rope': ('whoosh/rope', 0, {}),
     'wind_gale': ('wind/gale', 0, {'dur': 12}),
     'suck_in': ('suck/in', 0, {}),
+    # the line snap, second design (the first read as 'reverse cymbal / swish')
+    'whip_crack0': ('whip/crack', 0, {}),
+    'whip_crack1': ('whip/crack', 1, {}),
+    'bow_shot0': ('bow/shot', 0, {}),
+    'bow_shot1': ('bow/shot', 1, {}),
+    'crossbow0': ('crossbow/shot', 0, {}),
+    'whip_swish0': ('whip/swish', 0, {}),
 }
 
 
@@ -427,16 +434,18 @@ def g_sea_inhale(ck, r, dur, t0, top=2400.0):
 
 
 # ========================================================================= MOON generators
-def g_pressure(ck, r, dur, t0, f0=None, rumble=0.9, breath_depth=0.5, harm_amps=(1, .8, .55, .4, .28, .18),
-               drive=1.8, quake=0.8):
+def g_pressure(ck, r, dur, t0, f0=None, rumble=1.4, breath_depth=0.5, harm_amps=(1, .8, .55, .4, .28, .18),
+               drive=1.8, quake=1.4, wobble=0.5):
     """the moon's presence: sub pressure (25-45 Hz) with inharmonic partials up to ~200 Hz (they rub, so it
     is a pressure, not a chord), a noise rumble and earshot's new take of a public-domain thunder roll lowered
     an octave and smeared into a texture; breathing with the moon. The partials above 60 Hz are what a laptop
-    or phone can still play, so the pressure reads there."""
+    or phone can still play, so the pressure reads there. Each partial drifts on its own (wobble 0.5, about
+    +-7 %) and the noise and thunder sit as loud as the tones: with steady partials earshot heard an
+    'ambient synth pad' (AudioSet Music 0.18); drifting and rougher it reads as rumble only (Music gone)."""
     n = ns(dur)
     t = tt(n)
     f = curve(ck, t0, n, f0, 31.0)
-    y = L.sub_voice(dur, f, r, harm=(1, 2.03, 3.07, 4.13, 5.3, 6.55), amps=harm_amps, wobble=0.08, drive=drive)
+    y = L.sub_voice(dur, f, r, harm=(1, 2.03, 3.07, 4.13, 5.3, 6.55), amps=harm_amps, wobble=wobble, drive=drive)
     mb = moon_breath(ck, t0 + t)
     breathe = 1 - breath_depth + breath_depth * (0.25 + 0.75 * mb)
     g = lambda ff, tf: L.logband(ff, 34, 0.8) + 0.5 * L.logband(ff, 90, 0.7)
@@ -476,7 +485,7 @@ def g_withdraw(ck, r, dur, t0, f_from=33.0, f_to=17.0):
     t = tt(n)
     x = t / dur
     f = f_from * (f_to / f_from) ** (x ** 0.8)
-    y = L.sub_voice(dur, f, r, drive=1.5)
+    y = L.sub_voice(dur, f, r, harm=(1, 2.03, 3.07, 4.13, 5.3, 6.55), wobble=0.4, drive=1.5)
     env = L.smoothstep(x / 0.15) * (1 - x) ** 1.6
     hop = L.HOP / SR
     nfr = int(np.ceil(n / L.HOP)) + 2
@@ -518,7 +527,7 @@ def g_inhale(ck, r, dur, t0):
     g = lambda ff, tf: L.logband(ff, fc[None, :], 0.7) + 0.4 * L.logband(ff, 2.5 * fc[None, :], 0.5)
     air = L.snoise2(n, g, r, corr=0.2)
     f = 27 + 9 * x ** 2
-    sub = L.sub_voice(dur, f, r, drive=1.4)
+    sub = L.sub_voice(dur, f, r, harm=(1, 2.03, 3.07, 4.13, 5.3, 6.55), wobble=0.4, drive=1.4)
     env = x ** 1.8
     y = 0.6 * sea + 0.5 * L.norm(air) * env + 0.6 * np.vstack([sub, sub]) * env
     return L.norm(y)
@@ -530,7 +539,9 @@ def g_haul_pressure(ck, r, dur, t0, f_from=26.0, f_to=38.0):
     t = tt(n)
     x = t / dur
     f = f_from * (f_to / f_from) ** x
-    y = L.sub_voice(dur, f, r, amps=(1, .9, .7, .5, .35, .25), drive=2.2)
+    # inharmonic and drifting: with whole-number harmonics and drive 2.2 earshot heard 'rock music with
+    # electric guitars, deep sub bass' under the haul
+    y = L.sub_voice(dur, f, r, harm=(1, 2.03, 3.07, 4.13, 5.3, 6.55), wobble=0.4, amps=(1, .9, .7, .5, .35, .25), drive=1.8)
     g = lambda ff, tf: L.logband(ff, 40, 0.9)
     rum = L.snoise(n, g, r)
     s = L.norm(y) + 0.5 * L.norm(rum)
@@ -1221,7 +1232,7 @@ def g_heart(ck, r, dur, t0, bpm=None, dub=0.55):
         tm = tt(ns(0.3))
         th = np.sin(L.phase_from_freq(np.full(len(tm), 46.0))) * np.exp(-tm / 0.07) * (1 - np.exp(-tm / 0.01))
         m = min(len(th), n - b)
-        y[b:b + m] += 0.35 * th[:m]
+        y[b:b + m] += 0.2 * th[:m]   # was 0.35: with it the beat read as a kick-drum pattern
     return L.norm(np.vstack([y, y])), 0.0
 
 

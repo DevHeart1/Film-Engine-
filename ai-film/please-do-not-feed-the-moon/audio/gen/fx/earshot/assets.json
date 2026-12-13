@@ -1327,5 +1327,131 @@
     }
    ]
   }
+ },
+ "whip_crack0": {
+  "design": "whip/crack",
+  "seed": 0,
+  "summary": "whip_crack0.wav: whip/crack (0.98 s, peak at 0.22 s, -16 LUFS, clean) [named]",
+  "peak_s": 0.217,
+  "onset_s": 0.015,
+  "dur_s": 0.985,
+  "member": {
+   "n": 1,
+   "of": 2,
+   "recording": "recording 1 of 2"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 15 dB (a second event, a roll or a double member)"
+    },
+    {
+     "code": "pre_swell",
+     "msg": "165 ms of build before the hit (a lead-in stacked onto it)"
+    }
+   ]
+  }
+ },
+ "whip_crack1": {
+  "design": "whip/crack",
+  "seed": 1,
+  "summary": "whip_crack1.wav: whip/crack (0.56 s, peak at 0.03 s, -21 LUFS, clean) [named]",
+  "peak_s": 0.033,
+  "onset_s": 0.0,
+  "dur_s": 0.555,
+  "member": {
+   "n": 2,
+   "of": 2,
+   "recording": "recording 2 of 2"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": []
+  }
+ },
+ "bow_shot0": {
+  "design": "bow/shot",
+  "seed": 0,
+  "summary": "bow_shot0.wav: bow/shot (0.29 s, peak at 0.05 s, -17 LUFS, clean) [named]",
+  "peak_s": 0.048,
+  "onset_s": 0.017,
+  "dur_s": 0.29,
+  "member": {
+   "n": 1,
+   "of": 1,
+   "recording": "recording 1 of 1"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": []
+  }
+ },
+ "bow_shot1": {
+  "design": "bow/shot",
+  "seed": 1,
+  "summary": "bow_shot1.wav: bow/shot (0.29 s, peak at 0.04 s, -17 LUFS, clean) [named]",
+  "peak_s": 0.045,
+  "onset_s": 0.003,
+  "dur_s": 0.29,
+  "member": {
+   "n": 1,
+   "of": 1,
+   "recording": "recording 1 of 1"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": []
+  }
+ },
+ "crossbow0": {
+  "design": "crossbow/shot",
+  "seed": 0,
+  "summary": "crossbow0.wav: crossbow/shot (1.78 s, peak at 0.41 s, -21 LUFS, clean) [named]",
+  "peak_s": 0.413,
+  "onset_s": 0.042,
+  "dur_s": 1.781,
+  "member": {
+   "n": 1,
+   "of": 1,
+   "recording": "recording 1 of 1"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": [
+    {
+     "code": "tail",
+     "msg": "the tail rises again by 50 dB (a second event, a roll or a double member)"
+    },
+    {
+     "code": "pre_swell",
+     "msg": "345 ms of build before the hit (a lead-in stacked onto it)"
+    }
+   ]
+  }
+ },
+ "whip_swish0": {
+  "design": "whip/swish",
+  "seed": 0,
+  "summary": "whip_swish0.wav: whip/swish (0.51 s, peak at 0.06 s, -16 LUFS, clean) [named]",
+  "peak_s": 0.064,
+  "onset_s": 0.003,
+  "dur_s": 0.506,
+  "member": {
+   "n": 1,
+   "of": 1,
+   "recording": "recording 1 of 1"
+  },
+  "checks": {
+   "ok": true,
+   "warnings": [],
+   "notes": []
+  }
  }
 }

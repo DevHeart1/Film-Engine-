@@ -1,0 +1,122 @@
+{
+ "timeline": [
+  {
+   "start_s": 0.0,
+   "end_s": 8.5,
+   "what_you_hear": "Near total silence with virtually inaudible low-frequency room tone.",
+   "emotion": "Uneasy anticipation, waiting in the dark",
+   "intensity_0_10": 0.5
+  },
+  {
+   "start_s": 8.5,
+   "end_s": 15.5,
+   "what_you_hear": "Dry, rhythmic metallic clicking and mechanical ratcheting sound, reminiscent of winding a jack-in-the-box or a sinister mechanism.",
+   "emotion": "Creeping dread, suspense",
+   "intensity_0_10": 3.0
+  },
+  {
+   "start_s": 15.5,
+   "end_s": 36.5,
+   "what_you_hear": "Ominous low drone enters underneath, swelling into a high-pitched, abrasive bowed metallic screech that rises continuously in dissonance and volume.",
+   "emotion": "Suffocating anxiety, escalating terror",
+   "intensity_0_10": 6.5
+  },
+  {
+   "start_s": 36.5,
+   "end_s": 49.5,
+   "what_you_hear": "Sudden vacuum drop: screech cuts out, leaving hollow sub-bass thuds resembling a slow heartbeat, faint resonant metallic resonance, and sparse spatial clicks.",
+   "emotion": "Paralyzing vulnerability, false sense of safety",
+   "intensity_0_10": 3.5
+  },
+  {
+   "start_s": 49.5,
+   "end_s": 61.5,
+   "what_you_hear": "Heavy, distorted percussive boom followed by relentless, accelerating riser synths, chaotic shrieking frequencies, and rising low-end pressure.",
+   "emotion": "Panic, inescapable doom",
+   "intensity_0_10": 8.0
+  },
+  {
+   "start_s": 61.5,
+   "end_s": 66.5,
+   "what_you_hear": "Explosive jump-scare stinger: piercing ear-shredding shriek/alarm layered with a violent bass slam and tearing metallic distortion.",
+   "emotion": "Visceral shock, terror",
+   "intensity_0_10": 9.5
+  },
+  {
+   "start_s": 66.5,
+   "end_s": 71.0,
+   "what_you_hear": "Rumbling distorted decay and guttural sub tail dissolving into darkness.",
+   "emotion": "Grim aftermath, shock wearing off",
+   "intensity_0_10": 4.0
+  },
+  {
+   "start_s": 71.0,
+   "end_s": 77.0,
+   "what_you_hear": "Complete dead silence.",
+   "emotion": "Cold emptiness",
+   "intensity_0_10": 0.0
+  }
+ ],
+ "silences": [
+  {
+   "start_s": 0.0,
+   "end_s": 8.5
+  },
+  {
+   "start_s": 71.0,
+   "end_s": 77.0
+  }
+ ],
+ "scariest_moment_s": 61.8,
+ "scary_0_10": 8.5,
+ "bright_or_heroic_0_10": 0.0,
+ "sad_or_pretty_0_10": 0.0,
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "No vocal performances or processed vocal sounds are present; the texture relies strictly on mechanical clicks, bowed metal textures, sub-bass impacts, and aggressive synthesizer sound design."
+ },
+ "sounds_cheap_or_synthetic": [
+  {
+   "time_s": 54.0,
+   "what": "The pitch riser leading up to the stinger sounds like a stock synth riser preset from an off-the-shelf sound effects library rather than an acoustic or organic instrument."
+  },
+  {
+   "time_s": 61.8,
+   "what": "The piercing high-frequency peak of the stinger leans slightly digital and harsh, verging on generic modern DAW distortion plugins."
+  }
+ ],
+ "generic_trailer_cliches": [
+  {
+   "time_s": 8.5,
+   "what": "Clock-like/ratchet winding sound to signal tension building."
+  },
+  {
+   "time_s": 37.0,
+   "what": "Classic 'drop to silence with subtle heartbeat' fake-out right before the true climax."
+  },
+  {
+   "time_s": 61.8,
+   "what": "Standard high-register screech/siren layered over a sub boom jump-scare hit."
+  }
+ ],
+ "arc": "The track follows a textbook two-stage horror scare arc: an initial mechanical build that abruptly cuts to a sparse, breathing false-drop, followed immediately by an aggressive, accelerating second build that detonates into a violent jump scare stinger and a trailing sub-bass decay into dead silence.",
+ "would_you_turn_the_lights_on": "Yes, especially if listening with headphones in an empty room\u2014the extreme dynamic swing and piercing stinger at 1:02 deliver an authentic physiological shock.",
+ "fixes": [
+  {
+   "time_s": 6.0,
+   "fix": "Shorten the front dead silence by 3 to 4 seconds so the film does not feel stalled before the atmosphere sets in."
+  },
+  {
+   "time_s": 42.0,
+   "fix": "Layer a subtle, organic textural element (such as distant room reverberation, water drop, or wood stress) into the drop section so it feels like a real claustrophobic physical space rather than muted synth tracks."
+  },
+  {
+   "time_s": 61.8,
+   "fix": "Roll off a touch of the piercing 3-4 kHz harshness on the peak screech and layer a deeply distorted acoustic cello scrape or metallic impact to give the jump scare more physical weight and originality."
+  }
+ ],
+ "_model": "gemini-3.8-flash",
+ "_file": "out/sound/score_v3.wav",
+ "_kind": "stem"
+}
