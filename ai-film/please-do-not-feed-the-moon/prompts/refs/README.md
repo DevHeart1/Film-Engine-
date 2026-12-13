@@ -19,6 +19,6 @@ One file per reference image, filled from the author's templates (`.claude/skill
 | 5 | `ENV_E05_disturbed.md` | Disturbed ocean, 02 DISTURBANCE (one change to E01) | E01 |
 | 5 | `ENV_E02_overhead.md` | Overhead water plate | P01 |
 | 5 | `ENV_E03_water-level.md` | Low water-level plate | P01 |
-| 6 | `SHEETS_author-sheets.md` | The author's three sheets: the moon entity, the celestial rig, the fisherman's rig (her prompts, 13 December) | her images |
+| 6 | `SHEETS_author-sheets.md` | The author's three sheets: the moon entity, the celestial rig, the fisherman's rig (her prompts, 13 December); round 2 on GPT Image 2.6 adds the eye close-up | her images |
 
 When one is sent, the exact text goes in `prompts/sent/<ID>_v1.txt` and the take is logged under its file's "Takes".
