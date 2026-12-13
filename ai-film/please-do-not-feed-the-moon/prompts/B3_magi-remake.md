@@ -148,3 +148,36 @@ The moon's seam, across its middle well above the rope, tears open: the crust pe
   - From his face (0–3 s) the camera tilts up to the closed moon. Weed, then the colossal hook, then the float come down out of the moon's bottom rim on the rope; the hook goes into the sea first (7.6–7.9 s), and the float lands with a huge splash (8.2–8.8 s) right of the boat.
   - He grips the oar and stares up the rope, which hangs from the bottom rim. Its last frame matches S3.
   - Off: the hook hangs on a rigid shank under the float, as on the rig sheet, not further down the rope.
+- **M2b t1** (job `56925c0e-de9a-45b3-8fd6-c508a7e574e4`, `out/magi/M2b_t1.mp4`, 10.00 s, 25 credits): **kept.**
+  - From M2a's last frame (the float upright right of the boat, the rope from the closed moon's bottom rim), the seam tears (1.2–2.0 s), wet red strands snap off the lids, and one vast emerald eye opens (fully by 3.2 s). The rope stays at the bottom rim, under the lower lid.
+  - The float lifts (5.2 s); the hook comes up out of the sea under it and takes the bow (6.0–6.6 s); the boat is hauled up bow-first, water pouring off it, him clinging, while the eye watches. Its last frame matches S2.
+  - Off: for about 0.9 s (frames 48–70, 1.9–2.8 s) the tear also runs straight down from the seam through the lower crust to where the rope meets the rim, and strands drip past the rope's top, so the rope briefly looks joined to the eye by the crack. It is small in a wide frame and gone by 2.9 s.
+  - Off: from 6.4 s the rope between the float and the moon is gone; the float hangs just under the bottom rim (as in S2) and rises to it, as if reeled in tight.
+
+### Cut v4, 13 December: how the takes are joined (tools/cut_v4.py)
+
+**M1b did not start on its start frame.** It was given F2 (beat 1's last frame: him at rest, the moon high and small), but its first frame has him in the stern with the moon still enormous behind him; from there the moon draws back and the camera pulls out to F0 as asked. (M1a, M2a and M2b start on their frames, to within 2.6 of 255.)
+
+**So the order around shot 11 changed.** Beat 1's own frames either side of the knife (841–878 and 909–968) show the moon high and ordinary, which would make it shrink, grow and shrink again between M1a and M1b. Only the knife close-up (beat 1 879–908: the blade comes in, parts the line, the line flies) has no moon in it, so the cut goes:
+- M1a: the moon comes down enormous;
+- the knife close-up: he cuts the line;
+- M1b: the moon goes back;
+- shot 13.
+
+That is the author's note exactly: the moon comes down close, huge, and goes back when he cuts the line. Shot 11's wide reactions (the fight before the knife, falling back after) are out.
+
+**The clock** (`python3 tools/cut_v4.py --clock`):
+
+| Piece | v4 (s) |
+| --- | --- |
+| shots 1–8 | 0–26.167 |
+| M1a | 26.167–35.542 |
+| knife close-up | 35.542–36.792 |
+| M1b | 36.792–41.208 |
+| shots 13–14 | 41.208–51.042 |
+| M2a | 51.042–62.750 |
+| M2b | 62.750–73.125 |
+| shot 21 | 73.125–78.167 |
+| title | 78.167–81.167 |
+
+The MAGI takes are conformed (every frame kept, played at 24 fps, 4 % slower) and scaled from 1080p to 720p.
