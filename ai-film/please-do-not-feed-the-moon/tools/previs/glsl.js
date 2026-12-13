@@ -46,7 +46,9 @@ float craters(vec2 q, float scale, float density){
 }
 
 // The moon's albedo: maria, craters, Tycho and its rays, in disc coordinates q (unit disc, +y up).
-float lunarAlb(vec2 q, float z){
+float lunarAlb(vec2 q0, float z){
+  // the maria's shores are irregular: measure them in a warped space
+  vec2 q = q0 + 0.16*(vec2(fbm(q0*2.6 + 1.3), fbm(q0*2.6 + 7.9)) - 0.5) + 0.05*(vec2(fbm3(q0*9.0), fbm3(q0*9.0 + 4.0)) - 0.5);
   float mar = 0.;
   mar += smoothstep(0.40, 0.0, length((q-vec2(-0.30,0.36))*vec2(1.0,1.25)));
   mar += 0.9*smoothstep(0.26, 0.0, length(q-vec2(0.10,0.30)));
@@ -57,13 +59,20 @@ float lunarAlb(vec2 q, float z){
   mar += 0.7*smoothstep(0.18, 0.0, length(q-vec2(0.40,-0.24)));
   float nz = fbm(q*4.0 + z*1.7);
   mar = clamp(mar*(0.55+0.9*nz) - 0.08, 0., 1.);
-  float alb = mix(0.86, 0.46, mar);
-  alb *= 0.90 + 0.20*fbm3(q*18.0);
-  alb += craters(q, 14.0, 0.35) * (1.0-0.6*mar);
-  alb += 0.6*craters(q, 34.0, 0.25) * (1.0-0.6*mar);
+  mar = smoothstep(0.0, 0.85, mar);
+  float alb = mix(0.88, 0.42, mar);
+  q = q0;
+  alb *= 0.84 + 0.18*fbm3(q*18.0) + 0.10*fbm3(q*47.0 + 3.0);
+  alb += 0.30*craters(q, 14.0, 0.35) * (1.0-0.6*mar);
+  alb += 0.22*craters(q, 34.0, 0.25) * (1.0-0.6*mar);
+  // bright rayed craters: Tycho, Copernicus, Kepler
   vec2 ty = q - vec2(-0.13, -0.62); float tr = length(ty);
   float rays = pow(abs(sin(atan(ty.y, ty.x)*9.0 + 3.0*fbm3(ty*6.0))), 18.0) * smoothstep(0.42, 0.05, tr);
-  alb += 0.10*rays + 0.25*smoothstep(0.035, 0.0, tr);
+  alb += 0.12*rays + 0.25*smoothstep(0.035, 0.0, tr);
+  vec2 cp = q - vec2(-0.30, 0.17); float cr = length(cp);
+  alb += 0.07*pow(abs(sin(atan(cp.y, cp.x)*7.0 + 2.0*fbm3(cp*8.0))), 14.0)*smoothstep(0.22, 0.03, cr) + 0.18*smoothstep(0.025, 0.0, cr);
+  vec2 kp = q - vec2(-0.58, 0.12); float kr = length(kp);
+  alb += 0.05*pow(abs(sin(atan(kp.y, kp.x)*6.0 + 2.0*fbm3(kp*8.0))), 14.0)*smoothstep(0.15, 0.02, kr) + 0.14*smoothstep(0.018, 0.0, kr);
   return alb;
 }
 
@@ -89,19 +98,19 @@ vec3 moonSurface(vec2 q, out float eyeMask){
   // It magnifies the surface over it, stretching the craters, and is lit from the upper left.
   vec2 cq = g.xy;
   vec2 dv = q - cq;
-  float R0 = sAI*0.62;
+  float R0 = 0.30;
   float hB = uFoldWave * (1.0 - uEye) * exp(-1.6*dot(dv, dv)/(R0*R0));
-  vec2 qa = cq + dv*(1.0 - 0.24*hB);
+  vec2 qa = cq + dv*(1.0 - 0.45*hB);
   float alb = lunarAlb(qa, z);
   vec2 grad = hB * (-3.2*dv/(R0*R0));
-  alb *= 1.0 + 0.34*dot(-grad*R0, normalize(vec2(-0.6, 0.8)));
+  alb *= 1.0 + 0.70*dot(-grad*R0, normalize(vec2(-0.6, 0.8)));
 
   // the seam, and the lids' margins: both meet the limb at the corners (x = -1 and +1).
   // Open, the upper lid hangs low over the iris (a predator's stare) and rides up when the eye looks up.
   float w = sqrt(max(1.0 - q.x*q.x, 0.0));
   float seam = -0.05*w + 0.10*hB*sign(dv.y + 0.5*R0) + uFoldWave*0.010*sin(q.x*9.0 - uTime*4.0)*w;
-  float Au = clamp(0.58 + 1.1*uGaze.y, 0.40, 0.97) * uEye;
-  float Al = 0.68 * pow(uEye, 1.3);
+  float Au = clamp(0.84 + 1.1*uGaze.y, 0.60, 0.97) * uEye;
+  float Al = 0.82 * pow(uEye, 1.3);
   float rag = smoothstep(0.0, 0.08, uEye)*w;
   float yU = seam + Au*w + 0.045*rag*(fbm3(vec2(q.x*13.0, 2.0)) - 0.5) + 0.012*rag*(vnoise(vec2(q.x*60.0, 5.0)) - 0.5);
   float yL = seam - Al*w + 0.036*rag*(fbm3(vec2(q.x*11.0, 8.0)) - 0.5) + 0.012*rag*(vnoise(vec2(q.x*55.0, 9.0)) - 0.5);
@@ -117,13 +126,13 @@ vec3 moonSurface(vec2 q, out float eyeMask){
   // open: the crust bunched into a thick, torn, wrinkled rim along each margin, raw and dark red underneath
   float lidU = max(dU, 0.0), lidL = max(dL, 0.0);
   float dm = min(lidU + step(dU, 0.0)*9.0, lidL + step(dL, 0.0)*9.0);   // distance onto the nearer lid
-  float rimTerm = 0.10*exp(-pow((dm - 0.036)/0.018, 2.0)) - 0.12*exp(-pow((dm - 0.078)/0.022, 2.0));
+  float rimTerm = 0.17*exp(-pow((dm - 0.050)/0.024, 2.0)) - 0.16*exp(-pow((dm - 0.105)/0.028, 2.0));
   float wrink = pow(abs(sin(dm*150.0 + 5.0*fbm3(q*vec2(9.0, 3.0)))), 5.0) * exp(-dm/0.14);
   float openTerm = rimTerm * (0.5 + 1.0*fbm3(vec2(q.x*7.0, dm*20.0))) - 0.14*wrink;
   float o = smoothstep(0.0, 0.12, uEye);
   alb += mix(foldA*closedTerm, openTerm, o);
   vec3 col = vec3(alb) * mix(vec3(1.0), vec3(0.93, 0.97, 1.02), 0.6);
-  float raw = o * exp(-pow(dm/0.016, 2.0));
+  float raw = o * exp(-pow(dm/0.028, 2.0));
   col = mix(col, vec3(0.16, 0.035, 0.03) * (0.6 + 0.8*fbm3(q*40.0)), 0.9*raw);
 
   if (uEye > 0.0 && dU < 0.0 && dL < 0.0) {
@@ -171,10 +180,10 @@ vec3 moonSurface(vec2 q, out float eyeMask){
     iris *= mix(1.0, 0.08, smoothstep(0.82, 1.0, rho));                                // thick dark limbal ring
 
     // the pupil: black, a hole, a little ragged; a few faint stars deep inside
-    float pj = uPupil * (1.0 + 0.05*(vnoise(dir*6.0 + vec2(uTime*0.25, 0.0)) - 0.5));
+    float pj = uPupil * (1.0 + 0.12*(vnoise(dir*7.0 + vec2(uTime*0.25, 0.0)) - 0.5));
     vec3 hole = vec3(0.002, 0.003, 0.006);
-    vec3 sp = n*700.0; float hs = hash13(floor(sp));
-    if (hs > 0.9988) hole += vec3(0.45, 0.52, 0.65) * smoothstep(0.34, 0.0, length(fract(sp) - 0.5)) * (hs - 0.9988)/0.0012;
+    vec3 sp = (n - 0.8*g)*650.0; float hs = hash13(floor(sp));
+    if (hs > 0.9975) hole += vec3(0.45, 0.52, 0.65) * smoothstep(0.34, 0.0, length(fract(sp) - 0.5)) * pow((hs - 0.9975)/0.0025, 2.0);
     float ruff = exp(-pow((rho - pj - 0.03)/0.025, 2.0));
     float inPupil = smoothstep(pj + 0.014, pj - 0.014, rho);
 
@@ -191,7 +200,7 @@ vec3 moonSurface(vec2 q, out float eyeMask){
       if (alive <= 0.0) continue;
       float k = clamp((q.y - yL) / max(yU - yL, 1e-4), 0.0, 1.0);
       float sag = (0.05 + 0.06*(1.0 - alive))*sin(k*3.14159)*(hash12(vec2(fi, 1.3)) - 0.5)*2.0;
-      float wdt = (0.016 + 0.016*hash12(vec2(fi, 5.5))) * (1.0 - 0.45*sin(k*3.14159)) * mix(0.4, 1.0, alive);
+      float wdt = (0.020 + 0.018*hash12(vec2(fi, 5.5))) * (1.0 - 0.45*sin(k*3.14159)) * mix(0.4, 1.0, alive);
       float sd = abs(q.x - sx - sag);
       float strand = smoothstep(wdt, wdt*0.2, sd) * alive;
       vec3 sc = vec3(0.26, 0.15, 0.14) * (0.6 + 0.4*k) + vec3(0.60) * smoothstep(wdt*0.30, 0.0, abs(sd - wdt*0.40));
@@ -203,14 +212,12 @@ vec3 moonSurface(vec2 q, out float eyeMask){
     eye *= shade;
     eye += vec3(0.24, 0.20, 0.20) * exp(-pow((-dL - 0.010)/0.005, 2.0));
     eye += vec3(0.09) * exp(-pow((-dU - 0.014)/0.006, 2.0));
-    // wet: a tear film's sheen brightening toward the edge of the sphere, one sharp, uneven highlight of the
-    // sun behind the camera, and a few glints; none on the pupil
-    vec2 h0 = vec2(-0.21, 0.24);
-    eye += vec3(0.10) * pow(1.0 - z, 2.5) + vec3(0.05) * exp(-length(q - h0)/0.30);
-    float hd = length((q - h0) * vec2(1.0, 1.5)) + 0.010*(vnoise(q*70.0) - 0.5);
-    eye += vec3(1.1) * smoothstep(0.024, 0.014, hd) * (1.0 - inPupil);
-    float gl = pow(vnoise(q*37.0 + vec2(7.0, 2.0)), 22.0) * exp(-length(q - h0)/0.30);
-    eye += vec3(0.8) * gl * (1.0 - inPupil);
+    // a sphere: the wet eyeball darkens toward its edge; on its tear film, a faint sheen and the line of the
+    // sea's horizon curving across its lower half (no single round highlight)
+    eye *= 0.40 + 0.60*pow(z, 0.8);
+    float hz = q.y + 0.30 - 0.20*q.x*q.x;
+    eye += vec3(0.07, 0.08, 0.09) * exp(-pow(hz/0.035, 2.0)) * (1.0 - inPupil*0.5);
+    eye += vec3(0.04) * smoothstep(0.0, 0.25, hz) * exp(-length(q - vec2(-0.2, 0.25))/0.35);
     float edge = smoothstep(0.0, 0.006, min(-dU, -dL));
     col = mix(col, eye, edge);
   }

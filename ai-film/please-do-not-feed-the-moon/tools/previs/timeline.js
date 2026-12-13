@@ -72,8 +72,8 @@ function microSaccades(t, amp) {
   return [amp * lerp(hashT(i - 1, 1), hashT(i, 1), k), amp * lerp(hashT(i - 1, 2), hashT(i, 2), k)];
 }
 // shot 12: the eye rolling under the closed skin, in jerks, like a sleeper's under the lid
-const REM = [[46.6, [-0.55, 0.05]], [47.12, [-0.55, 0.05]], [47.2, [-0.12, -0.10]], [47.52, [-0.10, -0.08]], [47.6, [0.36, 0.12]],
-  [47.88, [0.38, 0.10]], [47.95, [0.04, -0.03]], [48.12, [0.02, 0.0]], [48.2, [0.50, 0.06]], [48.6, [0.52, 0.05]]];
+const REM = [[46.6, [-0.58, -0.03]], [47.12, [-0.58, -0.03]], [47.2, [-0.14, -0.06]], [47.52, [-0.12, -0.05]], [47.6, [0.36, -0.01]],
+  [47.88, [0.38, -0.02]], [47.95, [0.04, -0.06]], [48.12, [0.02, -0.05]], [48.2, [0.52, -0.02]], [48.6, [0.54, -0.03]]];
 export function eyeState(t) {
   if (t >= 80) return { eye: 0, gaze: [0, 0], pupil: 0.5 };
   if (t < 69) return { eye: 0, gaze: kf(t, REM), pupil: 0.5 };
@@ -81,7 +81,8 @@ export function eyeState(t) {
   const eye = kf(t, [[70.15, 0], [70.4, 0.10], [70.55, 0.09], [70.85, 0.34], [71.0, 0.32], [71.5, 0.92], [71.75, 1]]);
   // it wakes looking away, up and to the side; then it finds him: one fast turn, the pupil snaps small,
   // and it holds on him, the pupil slowly widening; when the boat is lifted it rolls up to watch it come
-  let gaze = kf(t, [[70.15, [0.56, 0.42]], [71.25, [0.48, 0.36]], [71.42, [0.0, -0.07]], [76.3, [0.0, -0.07]], [79.5, [0.04, 0.30]]]);
+  // (a little to the side, so the boat never hangs over the pupil like a keyhole)
+  let gaze = kf(t, [[70.15, [0.78, 0.50]], [71.25, [0.70, 0.44]], [71.42, [0.0, -0.07]], [76.3, [0.0, -0.07]], [77.0, [0.30, 0.02]], [79.5, [0.28, 0.26]]]);
   if (t > 71.42) { const j = microSaccades(t, 0.016); gaze = [gaze[0] + j[0], gaze[1] + j[1]]; }
   let pupil = kf(t, [[70.15, 0.30], [71.36, 0.30], [71.62, 0.17], [72.2, 0.19], [76.3, 0.27], [79.5, 0.42]]);
   pupil *= 1 + 0.05 * Math.sin(t * 2.3) * clamp01((t - 71.7) * 2);   // the slow tremor of a pupil
