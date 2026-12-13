@@ -200,4 +200,15 @@ A shaking old man alone on a calm black sea under a moon that is suddenly far to
 
 ## Takes
 
-- t1, 13 December, at the author's go ("720p"): Happy Wan, generate, 16:9, 45 s, 720p, native sound on, the seven references above in that order, 90 credits. Job `e4c9b755-6cc5-49ac-a59e-9d11604c7370`. The sent text is `prompts/sent/B1_v1.txt`, the prompt above verbatim. Verdict: rendering.
+- t1, 13 December, at the author's go ("720p"): Happy Wan, generate, 16:9, 45 s, 720p, native sound on, the seven references above in that order, 90 credits. Job `e4c9b755-6cc5-49ac-a59e-9d11604c7370`. The sent text is `prompts/sent/B1_v1.txt`, the prompt above verbatim. Done after about 40 minutes: 45.04 s, 1280×720, 24 fps, 1081 frames, AAC sound.
+  - **Checked:** ffprobe; scene cuts (threshold 0.10: 2.71, 4.92, 6.38, 7.9, 11.83, 16.63, 19.67, 24.54, 29.83, 33.83, 38.83, 41.29, 42.54 s, close to the planned times); two 42-frame contact sheets; a detail sheet of the bite (10.4–11.7 s) and the cut (39.5–44.9 s); spectrograms of the whole track and of both moments; loudness. Nobody has watched it straight through at speed, and nobody has listened to it.
+  - **Works:** the man matches C01a C in every shot, bare-headed, in the brown fleece and bib overalls; the float and hook look like the author's rig and lift out of the water and climb to the moon; the moon is closed (no eye), with the M01 seam in shots 9–11; the line runs from the rod to the moon; the wide in shot 10 and the cast in shot 3 hold up; no text anywhere.
+  - **Off:**
+    - Knitted grey-blue gloves, not long navy rubber ones. In shot 11 the hand that holds the knife looks bare.
+    - The bucket has water in it.
+    - The boat is bigger than "small".
+    - He grins through the struggle in shot 5 and at the start of shot 11. The arc asked for effort, then fear.
+    - In the top shot (07) the moon's reflection slides about 100 px while the boat stays still, and it reads as a cratered disc lying on the water.
+    - The float sinks at about 10.4 s, before his face reacts, as planned. After the cut the hook flies up toward the moon (42.6 s), as planned. A short slack end hangs from the rod tip until about 43.4 s. A stray rod-like shape shows at the top-left edge at 42.6 s.
+  - **Sound:** no music found in the spectrogram. A sustained harmonic tone at 37.5–39.3 s fits "strained harmonics sing in the line". There are voice-like sounds at about 11.6 s and between 39.5 and 44.2 s, probably gasps and grunts; whether any is a word is not known until someone listens. −20.2 LUFS integrated, LRA 10.7 LU, true peak +0.6 dBTP. Fine for a raw take; the final mix sets the level.
+  - **Verdict:** kept as the working take of beat 1, pending the author's view. The worst faults (gloves, grin) are wardrobe and performance, not story.
