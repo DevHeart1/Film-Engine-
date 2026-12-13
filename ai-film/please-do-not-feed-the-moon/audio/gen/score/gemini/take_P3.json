@@ -1,0 +1,75 @@
+{
+ "mood_words": [
+  "ominous",
+  "menacing",
+  "suspenseful",
+  "aggressive",
+  "apocalyptic",
+  "tense",
+  "brooding"
+ ],
+ "scary_0_10": 7,
+ "tense_0_10": 9,
+ "bright_or_heroic_0_10": 2,
+ "sad_or_pretty_0_10": 1,
+ "instruments": [
+  "hybrid synthesizers",
+  "sub-bass",
+  "brass braams",
+  "french horns",
+  "trombones",
+  "cinematic percussion",
+  "taiko drums",
+  "orchestral strings",
+  "risers and sound effects"
+ ],
+ "voices": {
+  "present": true,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "Heavily processed choral pad textures layered under the climactic brass section"
+ },
+ "drums_or_percussion": true,
+ "tonal_centre_guess": "D minor",
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 9.0,
+   "description": "Minimal atmospheric drone with sub-bass hum and faint metallic ticking sounds.",
+   "intensity_0_10": 2
+  },
+  {
+   "start_s": 9.0,
+   "end_s": 26.0,
+   "description": "Slow tension build with deep brass swells, pulsing bass, and an ascending pitch riser.",
+   "intensity_0_10": 5
+  },
+  {
+   "start_s": 26.0,
+   "end_s": 41.0,
+   "description": "Driving cinematic percussion and brass braams enter, accompanied by urgent string motifs.",
+   "intensity_0_10": 7
+  },
+  {
+   "start_s": 41.0,
+   "end_s": 52.0,
+   "description": "Peak trailer climax featuring explosive percussive impacts, soaring brass, and choral textures.",
+   "intensity_0_10": 9
+  },
+  {
+   "start_s": 52.0,
+   "end_s": 63.0,
+   "description": "Abrupt cutoff into decaying reverb, low sub rumble, and atmospheric release.",
+   "intensity_0_10": 2
+  }
+ ],
+ "loudest_climax_s": 48.0,
+ "quietest_stretch": {
+  "start_s": 0.0,
+  "end_s": 8.0
+ },
+ "cheap_or_generic_moments": "Relies heavily on well-worn Hollywood trailer tropes, notably the ticking clock motif, stock low brass braams, and generic whoosh risers.",
+ "overall": "A formulaic but technically solid hybrid cinematic trailer cue that builds methodically from sparse, ominous ambience into a heavy, impact-driven climax.",
+ "_model": "gemini-3.8-flash",
+ "_file": "audio/gen/score/takes/P3.mp3",
+ "_kind": "take"
+}

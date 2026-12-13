@@ -1,0 +1,9 @@
+{
+ "id": "P1",
+ "family": "pressure",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental horror film-score cue, about 60 seconds. Low brass (tubas, contrabass trombones, horns) and low strings (double basses, cellos) playing dense dissonant clusters in their lowest register, very slow and sustained, one enormous crescendo that keeps rising from very quiet to overwhelming, unbearable pressure, with high strings joining in screaming sustained clusters near the end. A huge, heavy low-end weight, like something vast coming very close. No melody, no pulse, no drums, no percussion, no vocals, no choir, no synthesizer, no piano. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]\n[[D3]]",
+ "synthid": true
+}

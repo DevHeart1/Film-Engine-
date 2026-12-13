@@ -1,0 +1,9 @@
+{
+ "id": "D3",
+ "family": "dread",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental horror film-score cue, about 70 seconds. String orchestra alone, recorded close in a large dark hall. It begins almost silent: one very high violin harmonic, barely audible, then cold sul ponticello tremolo in the violas, slow sliding glissandi in the cellos, scattered col legno taps, dissonant atonal clusters that slowly thicken and grow more and more uneasy. Very slow, no pulse, no melody, no resolution. Menacing, cold, dread. No drums, no percussion, no vocals, no choir, no synthesizer, no piano. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]\n[[D3]]",
+ "synthid": true
+}

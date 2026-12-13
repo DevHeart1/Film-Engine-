@@ -1,0 +1,9 @@
+{
+ "id": "H2",
+ "family": "haul",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental horror film-score cue, about 60 seconds. A relentless, slow, driving ostinato in the low strings and low brass, like a colossal machine winding something in: repeated heavy col legno strikes and low staccato brass hammering one obsessive note, a deep bass drum on every beat, around 60 BPM, getting heavier and heavier, with dissonant high strings sliding upward above it. Dark, mechanical, inexorable, terrifying. No melody, no vocals, no choir, no synthesizer. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]\n[[D3]]",
+ "synthid": true
+}

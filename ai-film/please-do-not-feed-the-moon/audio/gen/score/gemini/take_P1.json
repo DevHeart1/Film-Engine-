@@ -1,0 +1,67 @@
+{
+ "mood_words": [
+  "ominous",
+  "menacing",
+  "tense",
+  "apocalyptic",
+  "dread",
+  "aggressive",
+  "suspenseful"
+ ],
+ "scary_0_10": 8,
+ "tense_0_10": 9,
+ "bright_or_heroic_0_10": 1,
+ "sad_or_pretty_0_10": 0,
+ "instruments": [
+  "synthesizer braams",
+  "sub-bass boom",
+  "trailer percussion",
+  "metallic impacts",
+  "risers",
+  "clock ticking effects",
+  "ambient drone pads"
+ ],
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "None present."
+ },
+ "drums_or_percussion": true,
+ "tonal_centre_guess": "D minor",
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 15.5,
+   "description": "Quiet, creeping ambient drone intro with eerie low frequencies, metallic scraping textures, and subtle rising pitch.",
+   "intensity_0_10": 3
+  },
+  {
+   "start_s": 15.5,
+   "end_s": 31.0,
+   "description": "First massive trailer hit and low braam, accompanied by steady ticking clock pulses and eerie atmospheric synths.",
+   "intensity_0_10": 6
+  },
+  {
+   "start_s": 31.0,
+   "end_s": 47.0,
+   "description": "Secondary heavy swell with escalating risers, distorted low-end pulses, and metallic whoosh hits raising anticipation.",
+   "intensity_0_10": 8
+  },
+  {
+   "start_s": 47.0,
+   "end_s": 63.5,
+   "description": "Peak explosive trailer climax featuring maximum-volume distorted braams, sub drops, and reverberant decaying tail.",
+   "intensity_0_10": 9
+  }
+ ],
+ "loudest_climax_s": 48.0,
+ "quietest_stretch": {
+  "start_s": 0.0,
+  "end_s": 14.0
+ },
+ "cheap_or_generic_moments": "Highly formulaic modern film trailer sound design relying almost entirely on stock soundbank tropes: ticking clock, Hans Zimmer-style braams, whoosh risers, and sub drops without any melodic development.",
+ "overall": "A standard, dark cinematic trailer cue designed to induce dread and impending doom through heavily compressed sub-bass hits, braams, and rising tension textures.",
+ "_model": "gemini-3.8-flash",
+ "_file": "audio/gen/score/takes/P1.mp3",
+ "_kind": "take"
+}

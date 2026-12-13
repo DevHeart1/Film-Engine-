@@ -1,0 +1,67 @@
+{
+ "mood_words": [
+  "suspenseful",
+  "ominous",
+  "foreboding",
+  "tense",
+  "eerie",
+  "dreadful",
+  "atmospheric"
+ ],
+ "scary_0_10": 8,
+ "tense_0_10": 9,
+ "bright_or_heroic_0_10": 0,
+ "sad_or_pretty_0_10": 1,
+ "instruments": [
+  "synthesizer pads",
+  "sub bass",
+  "ticking percussion",
+  "orchestral percussion",
+  "strings",
+  "french horns",
+  "trombones"
+ ],
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "None present."
+ },
+ "drums_or_percussion": true,
+ "tonal_centre_guess": "D minor",
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 16.5,
+   "description": "Minimal opening featuring a clockwork ticking pulse, distant low rumble, and sparse high ambient pads.",
+   "intensity_0_10": 3
+  },
+  {
+   "start_s": 16.5,
+   "end_s": 42.0,
+   "description": "Menacing low brass tones swell into the mix alongside deep sub hits and rising dissonant string textures.",
+   "intensity_0_10": 5
+  },
+  {
+   "start_s": 42.0,
+   "end_s": 53.5,
+   "description": "Intense cinematic riser and massive brass crescendo accompanied by pounding percussion, peaking sharply.",
+   "intensity_0_10": 8
+  },
+  {
+   "start_s": 53.5,
+   "end_s": 68.0,
+   "description": "Sudden drop back to the sparse ticking pulse, resonant low decay, and lingering eerie string tone.",
+   "intensity_0_10": 3
+  }
+ ],
+ "loudest_climax_s": 51.5,
+ "quietest_stretch": {
+  "start_s": 0.0,
+  "end_s": 15.0
+ },
+ "cheap_or_generic_moments": "Relies heavily on standard trailer-music horror tropes, notably the ticking clock motif and the foghorn-style brass braam riser.",
+ "overall": "A classic cinematic tension cue designed for thriller or horror trailers, balancing an unsettling ticking pulse with slow-burning brass swells and an explosive dissonant crescendo.",
+ "_model": "gemini-3.8-flash",
+ "_file": "audio/gen/score/takes/D1.mp3",
+ "_kind": "take"
+}

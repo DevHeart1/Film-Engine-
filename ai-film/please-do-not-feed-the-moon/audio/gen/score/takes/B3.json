@@ -1,0 +1,9 @@
+{
+ "id": "B3",
+ "family": "blows",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental, about 60 seconds, for a large symphony orchestra in a concert hall, not a trailer, no sound design and no synthesizer: six enormous, slow tutti strokes, each one fortissimo chord of low brass, contrabassoons and double basses with a very large bass drum and timpani struck together, each followed by about six seconds of ringing silence and the hall's natural decay. Dark, heavy, cold. No melody, no pulse, no risers, no vocals, no choir.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[A1]]\n[[A2]]\n[[A3]]\n[[A4]]\n[[A5]]",
+ "synthid": true
+}

@@ -1,0 +1,9 @@
+{
+ "id": "B1",
+ "family": "blows",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental horror film-score cue, about 60 seconds. Very slow, enormous single blows, one every four or five seconds with silence between: a huge bass drum and low toms struck together with a low brass chord and the lowest notes of a grand piano hammered in a cluster, each blow left to ring and decay in a vast dark hall, nothing between the blows but the decaying tail. Dark, heavy, menacing, colossal. No melody, no vocals, no choir, no synthesizer. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]",
+ "synthid": true
+}

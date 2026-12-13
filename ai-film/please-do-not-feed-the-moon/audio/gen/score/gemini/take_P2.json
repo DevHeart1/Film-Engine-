@@ -1,0 +1,59 @@
+{
+ "mood_words": [
+  "dark",
+  "foreboding",
+  "tense",
+  "ominous",
+  "tragic",
+  "unsettling",
+  "cinematic"
+ ],
+ "scary_0_10": 7,
+ "tense_0_10": 8,
+ "bright_or_heroic_0_10": 1,
+ "sad_or_pretty_0_10": 5,
+ "instruments": [
+  "violins",
+  "cellos",
+  "double bass",
+  "synthesizer pad",
+  "sub drone"
+ ],
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "No vocal elements present."
+ },
+ "drums_or_percussion": false,
+ "tonal_centre_guess": "D minor",
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 29.5,
+   "description": "Minimal, eerie low-end drone with faint ambient textures and quiet sub-bass pulses building quiet dread.",
+   "intensity_0_10": 2
+  },
+  {
+   "start_s": 29.5,
+   "end_s": 47.0,
+   "description": "Dramatic entrance of sustained, swelling orchestral strings playing a somber minor harmony, gathering weight and volume.",
+   "intensity_0_10": 6
+  },
+  {
+   "start_s": 47.0,
+   "end_s": 63.0,
+   "description": "Peak crescendo of full string ensemble holding a piercing, tragic chord that gradually decrescendos into reverberant space.",
+   "intensity_0_10": 7
+  }
+ ],
+ "loudest_climax_s": 49.0,
+ "quietest_stretch": {
+  "start_s": 0.0,
+  "end_s": 15.0
+ },
+ "cheap_or_generic_moments": "Relies heavily on the standard film trailer trope of an extended low atmospheric rumble followed by a slow-motion sustained string swell.",
+ "overall": "A well-produced, minimalist dark cinematic cue that builds suspense effectively from a subterranean rumble into a rich, lamenting orchestral string climax.",
+ "_model": "gemini-3.8-flash",
+ "_file": "audio/gen/score/takes/P2.mp3",
+ "_kind": "take"
+}

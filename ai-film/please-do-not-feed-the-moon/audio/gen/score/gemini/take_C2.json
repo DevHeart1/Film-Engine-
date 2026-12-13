@@ -1,0 +1,68 @@
+{
+ "mood_words": [
+  "haunting",
+  "mystical",
+  "epic",
+  "melancholy",
+  "majestic",
+  "cinematic",
+  "ethereal"
+ ],
+ "scary_0_10": 3,
+ "tense_0_10": 5,
+ "bright_or_heroic_0_10": 6,
+ "sad_or_pretty_0_10": 8,
+ "instruments": [
+  "solo soprano voice",
+  "choir",
+  "french horns",
+  "brass section",
+  "string section",
+  "timpani",
+  "cymbal swell",
+  "synth pad"
+ ],
+ "voices": {
+  "present": true,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "Wordless female solo vocalise opening with haunting vibrato, followed by supportive choral choir pads in the orchestral swell."
+ },
+ "drums_or_percussion": true,
+ "tonal_centre_guess": "D minor",
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 17.5,
+   "description": "Atmospheric intro with ambient wind drone and solo operatic soprano singing a sorrowful, lyrical vocalise.",
+   "intensity_0_10": 3
+  },
+  {
+   "start_s": 17.5,
+   "end_s": 44.0,
+   "description": "Full symphonic strings and brass enter with sustained dramatic chords, accompanied by choral harmonies and subtle percussion.",
+   "intensity_0_10": 6
+  },
+  {
+   "start_s": 44.0,
+   "end_s": 56.5,
+   "description": "Grand orchestral climax with prominent horn swell, high soaring strings, and full choir reaching peak emotional volume.",
+   "intensity_0_10": 8
+  },
+  {
+   "start_s": 56.5,
+   "end_s": 61.0,
+   "description": "Sustained final chord decaying with ambient reverb tail.",
+   "intensity_0_10": 4
+  }
+ ],
+ "loudest_climax_s": 52.5,
+ "quietest_stretch": {
+  "start_s": 0.0,
+  "end_s": 7.0
+ },
+ "cheap_or_generic_moments": "Relies heavily on the quintessential fantasy trailer trope: a solo ethnic/operatic soprano over ambient pads that predictably swells into high brass and choir sample-library chords.",
+ "overall": "A polished, archetypal fantasy/cinematic cue that transitions smoothly from intimate ethereal solo singing to a massive, emotionally resonant orchestral climax.",
+ "_model": "gemini-3.8-flash",
+ "_file": "audio/gen/score/takes/C2.mp3",
+ "_kind": "take"
+}

@@ -1,0 +1,66 @@
+{
+ "mood_words": [
+  "suspenseful",
+  "ominous",
+  "dark",
+  "brooding",
+  "cinematic",
+  "menacing",
+  "tense"
+ ],
+ "scary_0_10": 7,
+ "tense_0_10": 8,
+ "bright_or_heroic_0_10": 1,
+ "sad_or_pretty_0_10": 1,
+ "instruments": [
+  "synthesizer",
+  "sub-bass",
+  "distorted brass / braam",
+  "trailer percussion",
+  "clock ticking effect",
+  "sound design risers"
+ ],
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "None"
+ },
+ "drums_or_percussion": true,
+ "tonal_centre_guess": "D minor",
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 15.0,
+   "description": "Atmospheric intro with low resonant sub hits, dark drones, and subtle metallic ticking.",
+   "intensity_0_10": 3
+  },
+  {
+   "start_s": 15.0,
+   "end_s": 45.0,
+   "description": "Tension builds with steady ticking percussion, low braam stabs, and rumbling bass pulses.",
+   "intensity_0_10": 5
+  },
+  {
+   "start_s": 45.0,
+   "end_s": 56.0,
+   "description": "Acceleration and crescendo driven by rapid percussion rolls and rising synth textures.",
+   "intensity_0_10": 8
+  },
+  {
+   "start_s": 56.0,
+   "end_s": 64.0,
+   "description": "Massive trailer downbeat impact decaying into a low reverberant sub tail.",
+   "intensity_0_10": 3
+  }
+ ],
+ "loudest_climax_s": 56.0,
+ "quietest_stretch": {
+  "start_s": 0.0,
+  "end_s": 8.0
+ },
+ "cheap_or_generic_moments": "Highly formulaic modern film trailer structure relying heavily on stock braam hits, a ticking clock motif, and a textbook riser-to-hit build.",
+ "overall": "A dark, utilitarian cinematic sound-design piece built around textbook suspense tropes: sparse atmospheric pulses, ticking clock percussion, and sweeping risers culminating in a heavy sub-bass impact.",
+ "_model": "gemini-3.8-flash",
+ "_file": "audio/gen/score/takes/B2.mp3",
+ "_kind": "take"
+}

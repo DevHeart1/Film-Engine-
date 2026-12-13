@@ -1,0 +1,9 @@
+{
+ "id": "C2",
+ "family": "choir",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental horror film-score cue, about 60 seconds. A vast, inhuman wordless choir singing only open vowels, with no words and no lyrics: very high sopranos holding piercing dissonant clusters and very low basses holding a deep drone, with a string orchestra in extreme registers, the highest violin harmonics and the lowest double basses, all in one massive slow swell from a whisper to an overwhelming, terrifying climax. Atonal, cold, cosmic awe and dread. No drums, no percussion, no synthesizer, no melody. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]",
+ "synthid": true
+}

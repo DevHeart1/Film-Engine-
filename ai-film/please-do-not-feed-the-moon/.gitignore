@@ -3,3 +3,6 @@ audio/gen/*.wav
 *.log
 node_modules/
 tools/previs/test/*/out/
+audio/gen/**/*.wav
+audio/gen/**/*.mp3
+audio/gen/**/*.flac

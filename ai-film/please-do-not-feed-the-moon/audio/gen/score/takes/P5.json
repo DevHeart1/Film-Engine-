@@ -1,0 +1,9 @@
+{
+ "id": "P5",
+ "family": "pressure",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental, about 60 seconds, avant-garde orchestral sound mass, not a trailer and no sound design: low brass (tubas, contrabass trombones, horns) and divided double basses and cellos holding one dense chromatic cluster in the lowest register, every player on a different semitone, the whole mass very slowly rising in pitch and growing from almost nothing to an overwhelming, unbearable fortissimo; near the end the violins join in their highest register with a screaming cluster. One continuous crescendo with no hits, no pulse, no percussion, no risers, no melody, no vocals, no synthesizer.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[B2]]\n[[C3]]",
+ "synthid": true
+}

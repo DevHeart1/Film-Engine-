@@ -1,0 +1,53 @@
+{
+ "mood_words": [
+  "eerie",
+  "chilling",
+  "ominous",
+  "suspenseful",
+  "dark",
+  "foreboding",
+  "haunting"
+ ],
+ "scary_0_10": 8,
+ "tense_0_10": 8,
+ "bright_or_heroic_0_10": 0,
+ "sad_or_pretty_0_10": 2,
+ "instruments": [
+  "piano",
+  "sub bass drone",
+  "bowed metallic textures",
+  "ambient synth pads",
+  "sound design impacts"
+ ],
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "None"
+ },
+ "drums_or_percussion": true,
+ "tonal_centre_guess": "C minor",
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 19.5,
+   "description": "Sparse, isolated piano notes ringing out slowly over a deep, rumbling sub bass drone, establishing a cold and suspenseful atmosphere.",
+   "intensity_0_10": 3
+  },
+  {
+   "start_s": 19.5,
+   "end_s": 42.0,
+   "description": "Dissonant bowed metal textures and eerie scrapes emerge and slowly swell alongside repeated low piano chords, building quiet dread before decaying into silence.",
+   "intensity_0_10": 6
+  }
+ ],
+ "loudest_climax_s": 35.0,
+ "quietest_stretch": {
+  "start_s": 0.0,
+  "end_s": 7.5
+ },
+ "cheap_or_generic_moments": "Relies heavily on standard horror trailer tropes: single high piano notes drenched in reverb accompanied by sub-bass swells and dissonant bowed metallic scrapings.",
+ "overall": "A classic horror cue focused on tension and stillness, driven by isolated piano keystrokes echoing over dark drones and unsettling metallic sound design.",
+ "_model": "gemini-3.8-flash",
+ "_file": "audio/gen/score/takes/B1.mp3",
+ "_kind": "take"
+}

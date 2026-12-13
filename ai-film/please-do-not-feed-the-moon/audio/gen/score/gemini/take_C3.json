@@ -1,0 +1,66 @@
+{
+ "mood_words": [
+  "operatic",
+  "soaring",
+  "dramatic",
+  "melancholic",
+  "cinematic",
+  "epic",
+  "expressive"
+ ],
+ "scary_0_10": 2,
+ "tense_0_10": 6,
+ "bright_or_heroic_0_10": 6,
+ "sad_or_pretty_0_10": 8,
+ "instruments": [
+  "solo female soprano vocal",
+  "orchestral strings",
+  "brass pads",
+  "timpani roll",
+  "cymbal swell",
+  "sub bass"
+ ],
+ "voices": {
+  "present": true,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "Solo operatic female soprano delivering dramatic, wordless open-vowel vocalises ('ah', 'oh') ascending to powerful high notes."
+ },
+ "drums_or_percussion": true,
+ "tonal_centre_guess": "D minor",
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 22.0,
+   "description": "Intimate opening phrase with solo soprano weaving expressive melismas over warm sustained strings.",
+   "intensity_0_10": 4
+  },
+  {
+   "start_s": 22.0,
+   "end_s": 46.0,
+   "description": "Vocal line leaps into the upper register as string orchestration expands and dynamic tension mounts.",
+   "intensity_0_10": 7
+  },
+  {
+   "start_s": 46.0,
+   "end_s": 58.0,
+   "description": "Dramatic peak climax featuring full orchestral swell, soaring high soprano belt, and cymbal/timpani surge.",
+   "intensity_0_10": 9
+  },
+  {
+   "start_s": 58.0,
+   "end_s": 62.8,
+   "description": "Sudden stop and short natural hall reverb tail decay.",
+   "intensity_0_10": 1
+  }
+ ],
+ "loudest_climax_s": 51.5,
+ "quietest_stretch": {
+  "start_s": 0.0,
+  "end_s": 8.0
+ },
+ "cheap_or_generic_moments": "Follows the quintessential Hollywood trailer vocalise trope; evokes stock cinematic solo vocal sample libraries, though executed with authentic vocal agility.",
+ "overall": "A brief, emotive cinematic cue built around an athletic operatic soprano vocalise that steadily builds into a sweeping, heroic orchestral crescendo.",
+ "_model": "gemini-3.8-flash",
+ "_file": "audio/gen/score/takes/C3.mp3",
+ "_kind": "take"
+}
