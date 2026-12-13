@@ -5,15 +5,24 @@
 - "use even the sound effects and other parts that will work, and use earshot to hear it. So it should be very terrifying... you could feel the horror."
 - "when the judges are watching it, they should turn on their lights. They shouldn't be able to watch it in the dark because of how... horrifying the sound would be."
 
-**The bible's rule** (`design/BIBLE.md` §Sound, from her PDF):
-- No dialogue, narration or *conventional* score.
-- Natural ocean ambience (water lapping timber, soft wind, reel clicks, one small splash) → strained line harmonics and deep pressure tones → a descending whistle with the moving shadow → the hook's splash and a returning reel motif.
-- At 01:20 all sound cuts: five seconds of silent ocean, then the silent title.
+**The bible's sound rules are dropped.** The author, 13 December: "Drop the rules pls".
 
-**How the two fit together:**
-- Her new request asks for score as well as sound. The bible forbids only a *conventional* one.
-- So the score is an **unconventional horror score**: no melody, no themes, no drums, no orchestral cues, no choir singing words. It is texture, pressure and dissonance, grown out of the film's own sounds: the sea, the line, wood, rope, breath, the moon.
-- The bible's arc and its silence before the title stay. The silence is the last scare: everything cuts, and the dark is left.
+The bible (`design/BIBLE.md` §Sound) had asked for:
+- no conventional score;
+- natural ocean, then line harmonics and pressure tones, then a descending whistle, then the hook's splash and a reel motif;
+- all sound cut for five seconds of silent ocean and a silent title.
+
+None of that binds any more. What is still true:
+- **No dialogue or narration.** The film stays wordless; a choir may sing, but no words.
+- **Anything that terrifies may be used:** a real horror score (strings, low brass, choir, prepared piano, braams, hits, risers), sound running over the empty ocean and the title, or silence where silence is scarier.
+- The old arc is still a good skeleton to build on, not a rule.
+
+**The score is a real horror score.**
+- Grammar, never imitation: no quoting or recreating any existing film's score or motif (for example, no two-note shark ostinato).
+- Make the film's own motifs. Suggestions:
+  - a "moon" motif, impossibly low, slow and tidal;
+  - a "line" motif, a high bowed-wire harmonic that rises with tension;
+  - a "reel" motif, a clicking pulse that returns wrong at the end.
 
 ## What makes it terrifying (the target)
 
@@ -52,8 +61,18 @@
 | Shot 14 | 46.083–50.208 | 50.083–54.208 | A shadow crosses his face; the whistle; he looks up |
 | Shots 15–17 | 50.208–61.125 | 54.208–65.208 (M2a) | v4: the closed moon near; the immense rope drops from its bottom rim on a long cast; the hook hits the sea first; the giant float lands beside the boat; he grabs the oar |
 | Shots 18–20 | 61.125–69.125 | 65.208–75.208 (M2b) | v4: the seam tears open into one vast eye; it looks away, then fixes on him; the hook takes the bow; the boat is hauled up into the sky |
-| Shot 21 | 69.125–74.167 | 75.208–80.25 | Empty ocean: **all sound cut** |
-| Title | 74.167–77.167 | 80.25–83.25 | Black, white title, silence |
+| Shot 21 | 69.125–74.167 | 75.208–80.25 | Empty ocean, matching shot 1: he is gone. Silence, or whatever is scariest |
+| Title | 74.167–77.167 | 80.25–83.25 | Black, white title |
+
+**Event names** (every agent uses these keys):
+- `cast_splash`, `bite`, `reel_lock`, `reflection_slides`, `line_rises`
+- `moon_descends`, `rod_bends`, `knife_out`, `line_cut`, `moon_recedes`
+- `relief`, `shadow_whistle`, `look_up`
+- `rope_drop`, `hook_splash`, `float_lands`, `grab_oar`
+- `seam_tears`, `eye_fixes`, `hook_catch`, `haul`, `vanish`
+- `empty_ocean`, `title`, `end`
+
+Shot boundaries are events too: `shot01` … `shot21`. In cut v4 the remade stretches have no measured times until the takes arrive. Give each event in them a provisional v4 time, in proportion within its stretch, and mark it `"provisional": true`.
 
 More detail is in `design/SHOTS.md`. Exact moments (the splash, the bite, the line cut, the hook's splash, the eye's first opening, the catch) must be measured from frames, with `.claude/skills/cines-engine/scripts/contact_sheet.py` or an ffmpeg frame select, and recorded in `audio/events.json`.
 
