@@ -60,8 +60,9 @@ const waterLevel = (c) => {
   return look(p, p.clone().add(dirAE(-20, 3).multiplyScalar(10)), 27);
 };
 const floatMacro = (c) => {
-  // side-lit: the moon off frame left, so the emerald reads
-  const p = ride(F.clone().addScaledVector(dirAE(70, 0), -1.4).add(V(0, 0.07, 0)), c.t, c.st.swell, 0.9);
+  // from the float's starboard side, the master's side of the line (the boat off frame left, as in 01 and 03b);
+  // side-lit, the moon off frame right, so the emerald reads
+  const p = ride(F.clone().addScaledVector(dirAE(-70, 0), -1.4).add(V(0, 0.07, 0)), c.t, c.st.swell, 0.9);
   const tg = F.clone(); tg.y = waveH(F.x, F.z, c.t, c.st.swell) * 0.7 + 0.015;
   return look(p, tg, 100, { exposure: 1.6, fill: 2.2, bounce: 1.0 });
 };
