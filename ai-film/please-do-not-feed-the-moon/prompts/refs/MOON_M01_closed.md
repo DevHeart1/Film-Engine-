@@ -467,4 +467,4 @@ v1, 13 December, at the author's go ("lets start generating the reference here..
 
 All three are round (measured width to height 0.99 to 1.00). The disc is about 0.8 of the frame height, where two thirds was asked. The maria are plausible, not the real moon's exact map, and the bright rayed crater is in the southern highlands. There is no glow and no colour.
 
-Chosen: waiting for the author.
+Chosen, 13 December, by Claude after the author asked for "Only one image pls" and then "from the ones you have generated, pick the best": **C** (job `71114945-ab9e-4551-8758-b9c555a864da`), the soft lips of a closed eye, the most visible seam. The author can swap it.

@@ -63,4 +63,4 @@ v1, 13 December, at the author's go ("lets start generating the reference here..
 
 All three are close to one man. Each one keeps the brief: bare head, short grey beard, charcoal bib-and-brace overalls over a brown fleece with the hood down, navy gloves, brown boots with tan soles, and the knife at his right hip (frame left). The profile faces frame right. The buckles are black clip buckles, not plain dull ones (minor).
 
-Chosen: waiting for the author.
+Chosen, 13 December, by Claude after the author asked for "Only one image pls" and then "from the ones you have generated, pick the best": **C** (job `e3b9fdda-6659-405c-bdaa-58fa5c42d783`), the most weathered face. He is the film's fisherman: no other image of him is to be made, and every shot with him takes this image as his reference. The author can swap it.

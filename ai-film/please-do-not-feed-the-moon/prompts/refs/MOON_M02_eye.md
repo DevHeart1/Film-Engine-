@@ -35,4 +35,10 @@ A second eye, a mouth, teeth, a face, eyebrows, eyelashes, tentacles, a body, li
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, one image only (the author: "Only one image pls"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 4K (5440 × 3060), 2 credits. Attached: @Image 1 = M01 C. The sent text is `prompts/sent/M02_v1.txt`. Image in `out/refs/wave2/` (not committed); board `out/refs/BOARD_refs_final.jpg`.
+
+- M02: job `de760af4-c8f3-4024-afb4-17b7247b0fce`.
+
+Iris C, the grey one the previs uses, picked by Claude. The whole moon is the eye: the lids are torn lunar crust with raw red lips, the white is veined and cratered, the iris silver-grey, a black pupil. No green.
+
+Chosen: this image, the only take (by Claude; the author can swap it).

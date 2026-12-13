@@ -369,4 +369,10 @@ Photoreal live-action night at sea, shot on an ARRI ALEXA 35 with Zeiss Master P
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, one image only (the author: "Only one image pls"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 4K (5440 × 3060), 2 credits. Attached: @Image 1 = P01 v2. The sent text is `prompts/sent/E02_v1.txt`. Image in `out/refs/wave2/` (not committed); board `out/refs/BOARD_refs_final.jpg`.
+
+- E02: job `fc8fe6dd-ef6f-4b71-94dc-ee515a75d9fd`.
+
+The layout matches P01: bucket and bait tin by the stern seat, oar along the gunwale, the beam's ends out through both sides. He is bare-headed with grey hair. Rod over the side, line into the water by the reflection. Off the brief: the camera looks down at an angle, not straight down, and the boat is larger than a third of the frame. Kept.
+
+Chosen: this image, the only take (by Claude; the author can swap it).

@@ -22,4 +22,10 @@ Nothing rises from the water: no drops, no spray, nothing in the air. No float, 
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, one image only (the author: "Only one image pls"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 4K (5440 × 3060), 2 credits. Attached: @Image 1 = E01. The sent text is `prompts/sent/E05_v1.txt`. Image in `out/refs/wave2/` (not committed); board `out/refs/BOARD_refs_final.jpg`. The opening description of @Image 1 was matched to the E01 made, as for E04.
+
+- E05: job `da006d50-4424-48b8-8af1-3d608a74366e`.
+
+The sea is mirror-still with the boat reflected, the reflection one smooth path, the clouds drawn out toward the moon. The moon is an ordinary full moon with no eye. Off the brief: it is about twice as large, not three times. Kept.
+
+Chosen: this image, the only take (by Claude; the author can swap it).

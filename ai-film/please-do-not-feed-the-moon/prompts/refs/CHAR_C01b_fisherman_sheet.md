@@ -37,4 +37,8 @@ No text, labels, typography, logos, measurements, props, furniture, environmenta
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, one image only (the author: "Only one image pls"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 2K (2720 × 1530), 0.75 credits. Attached: @Image 1 = C01a C. The sent text is `prompts/sent/C01b_v1.txt`. Image in `out/refs/wave2/` (not committed); board `out/refs/BOARD_refs_final.jpg`.
+
+- C01b: job `5aad4d69-724f-4cd8-a321-b3fe29cc6df6`.
+
+Not used. It was sent just before the author said "Why are you generating new characters?... from the ones you have generated, pick the best" (13 December). She wants no second image of the man: C01a C is his only reference, and C01b is not attached to anything. Its credit was already spent.

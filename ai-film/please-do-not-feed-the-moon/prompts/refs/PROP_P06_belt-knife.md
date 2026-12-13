@@ -575,4 +575,4 @@ v1, 13 December, at the author's go ("lets start generating the reference here..
 
 The prompt forbids text, but A and B print it anyway. In C both rivets show above the sheath, the blade has a grey patina with a bright edge, and the sheath is worn brown leather with a belt loop. The patina is greyer than the grey-black that was asked for.
 
-Chosen: waiting for the author.
+Chosen, 13 December, by Claude after the author asked for "Only one image pls" and then "from the ones you have generated, pick the best": **C** (job `ce77e930-cd54-438a-b8db-e85e5bb23eb5`), the only take with no printed text. The author can swap it.

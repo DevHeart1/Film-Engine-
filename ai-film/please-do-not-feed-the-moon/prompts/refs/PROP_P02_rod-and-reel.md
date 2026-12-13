@@ -581,4 +581,4 @@ v1, 13 December, at the author's go ("lets start generating the reference here..
 
 All three have 4 guides where 6 were asked for. Each stands on its reel rather than lying flat on its side. The rest is as asked: a dark brown blank, a long cork handle, a dark grey fixed-spool reel worn at its edges, clear line and nothing on the end.
 
-Chosen: waiting for the author.
+Chosen, 13 December, by Claude after the author asked for "Only one image pls" and then "from the ones you have generated, pick the best": **B** (job `2349900b-0e91-4526-afe2-80ef8c184c1d`). It has 4 guides, not 6 (all three takes do); kept, too small to read in a shot. The author can swap it.

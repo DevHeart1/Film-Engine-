@@ -375,4 +375,14 @@ Photoreal live-action night at sea, shot on an ARRI ALEXA 35 with Zeiss Master P
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, one image. Nano Banana 3, 16:9 at 4K (5440 × 3060), 2 credits. Attached: @Image 1 = P01 v2. Sent text `prompts/sent/E03_v1.txt`.
+
+- E03 v1: job `fa6399fb-00be-4986-97c7-9ed4f4bbe1c5`. Rejected: the man wears a dark hat (the author's decision is no hat), and the camera is at eye height, not at the waterline, so it nearly repeats E01. Image kept as `out/refs/wave2/E03_v1_rejected.png`.
+
+v2, 13 December, the one redo (the author's rule: redo only what comes out wrong). Same settings, 2 credits. Attached: @Image 1 = P01 v2, @Image 2 = C01a C. Sent text `prompts/sent/E03_v2.txt`: v1 with the fisherman attached and described as bare-headed, the waterline camera stated more strongly in the composition, and "a hat, cap or hood" and "a view from eye height" added to the negatives.
+
+- E03 v2: job `c38f3749-e7a3-4e84-a26a-200f74e68720`.
+
+The hat is gone: bare grey head and beard, as C01a C. The camera is still above the waterline (about eye height); the model did not go lower. Kept rather than paid for again: the video prompts for shots 03 and 08 can bring the lens down to the water.
+
+Chosen: v2, by Claude; the author can swap it.

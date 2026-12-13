@@ -585,4 +585,10 @@ Avoid:
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, one image only (the author: "Only one image pls"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 2K (2720 × 1530), 0.75 credits. Attached: @Image 1 = P04. The sent text is `prompts/sent/P05_v1.txt`. Image in `out/refs/wave2/` (not committed); board `out/refs/BOARD_refs_final.jpg`.
+
+- P05: job `c479b584-7941-402a-a8a2-5e983e3522fb`.
+
+A clear J with one barb, a closed ring eye and the wrapped knot, near-black hammered iron; four views and the full rig with the giant float above the hook. No rust, no bait, no text.
+
+Chosen: this image, the only take (by Claude; the author can swap it).

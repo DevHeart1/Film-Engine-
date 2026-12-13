@@ -380,4 +380,10 @@ Photoreal live-action night at sea, shot on an ARRI ALEXA 35 with Zeiss Master P
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, one image only (the author: "Only one image pls"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 4K (5440 × 3060), 2 credits. Attached: @Image 1 = P01 v2, @Image 2 = C01a C (his only image; it stands in for the C01b sheet). The sent text is `prompts/sent/E01_v1.txt`. Image in `out/refs/wave2/` (not committed); board `out/refs/BOARD_refs_final.jpg`.
+
+- E01: job `a51429c3-82ab-4101-9955-a2ae66e605e0`.
+
+The man matches C01a C: bare head, grey hair and beard, brown fleece, charcoal overalls. The boat matches P01 v2, the beam end under the rail. One moon, no land, no green. Off the brief: the horizon is across the middle, not two thirds down; the boat is seen three-quarter from the stern and is larger than a fifth of the frame; the moon is a little larger than a twentieth. Kept: the author asked for one image each.
+
+Chosen: this image, the only take (by Claude; the author can swap it).

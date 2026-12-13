@@ -637,4 +637,10 @@ v1, 13 December, at the author's go ("lets start generating the reference here..
 
 In all three the crossbeam rests on top of the gunwale, with its ends standing out beyond the hull. The author asked for it just under the gunwale (12 December). An edit of the chosen sheet can lower it. The rest is as asked: clinker planks with rivet rows, the oar along the starboard gunwale, and the bucket and bait tin to port by the stern seat.
 
-Chosen: waiting for the author.
+Chosen, 13 December, by Claude after the author asked for "Only one image pls" and then "from the ones you have generated, pick the best": **B** (job `b9d13183-c017-4d76-beda-515b1b68c383`), then edited once (v2, below) to lower the crossbeam under the gunwale, as she decided on 12 December. The v2 edit is the boat reference. The author can swap it.
+
+v2, 13 December: one edit of P01 B to lower the crossbeam, as the author decided on 12 December. Nano Banana 3, 16:9 at 2K, 0.75 credits. Attached: @Image 1 = P01 B. Sent text `prompts/sent/P01_v2.txt`.
+
+- P01 v2: job `ab015beb-86d6-4dab-9430-dfc66c3c20e1`.
+
+The beam now sits just under the gunwale, its iron-plated ends standing out through the hull, the rail unbroken above it; the rest of the boat is unchanged. This is the boat reference that E01, E02 and E03 attach.

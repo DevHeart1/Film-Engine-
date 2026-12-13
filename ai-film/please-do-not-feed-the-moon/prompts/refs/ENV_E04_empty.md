@@ -19,4 +19,10 @@ No people, no boat, no other boats, no lights, no land, no float, nothing green,
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, one image only (the author: "Only one image pls"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 4K (5440 × 3060), 2 credits. Attached: @Image 1 = E01. The sent text is `prompts/sent/E04_v1.txt`. Image in `out/refs/wave2/` (not committed); board `out/refs/BOARD_refs_final.jpg`. Before sending, its opening description of @Image 1 was matched to the E01 made: "a level horizon across the middle of the frame" and the boat "in the left half" (the v1 file said two thirds down and the left third).
+
+- E04: job `bca98da9-90d2-4193-b15d-e9b7aad5856e`.
+
+The boat and the man are gone with no trace. A pixel difference against E01 shows the sky, the stars and the horizon unchanged; the moon and the reflection's sparkle are redrawn in place.
+
+Chosen: this image, the only take (by Claude; the author can swap it).

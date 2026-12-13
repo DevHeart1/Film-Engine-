@@ -584,4 +584,10 @@ Avoid:
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, one image only (the author: "Only one image pls"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 2K (2720 × 1530), 0.75 credits. Attached: @Image 1 = P03 A. The sent text is `prompts/sent/P04_v1.txt`. Image in `out/refs/wave2/` (not committed); board `out/refs/BOARD_refs_final.jpg`.
+
+- P04: job `63e5185c-95c7-4b90-886d-d62bd6e769a3`.
+
+The float A silhouette, cracked green paint, iron band and wrapped knot, five views and a close one. The line reads thinner than a forearm against the float's size. No text.
+
+Chosen: this image, the only take (by Claude; the author can swap it).

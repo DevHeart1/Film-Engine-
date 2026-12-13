@@ -575,4 +575,4 @@ v1, 13 December, at the author's go ("lets start generating the reference here..
 
 All three are matte emerald with one dark band, a wire eye on top and a loop below, scuffs on the front, and no glow. Each is about 1.6 to 1 rather than the 1.9 to 1 that was asked, and the bottom loop is a round eye rather than a short narrow loop.
 
-Chosen: waiting for the author.
+Chosen, 13 December, by Claude after the author asked for "Only one image pls" and then "from the ones you have generated, pick the best": **A** (job `1ea80c4f-5170-47d7-a625-6c9535eb6cc9`), the one whose iron band sits where the brief puts it. Its shape is about 1.6:1, a little fatter than the 1.9:1 asked; kept, as she asked for no new takes of what exists. The author can swap it.
