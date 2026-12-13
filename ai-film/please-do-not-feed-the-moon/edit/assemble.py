@@ -2,9 +2,9 @@
 """Please Do Not Feed the Moon: assemble the cut from its parts and master its sound.
 
     python3 edit/assemble.py                         # the defaults below; beat 2 a placeholder until it exists
-    python3 edit/assemble.py --beat1 out/beat1/B1_t1_fix1.mp4 --beat2 out/beat2/B2_t1.mp4 \\
-        --title out/edit/title.mp4 --out out/edit/PDNFTM_cut_v1.mp4
-    python3 edit/assemble.py --placeholder           # beat 2 as a placeholder even if its file exists
+    python3 edit/assemble.py --beat1 out/beat1/B1_t1_fix1.mp4 \\
+        --beat2 out/beat2/B2A_t1.mp4 out/beat2/B2B_t1.mp4 --title out/edit/title.mp4 --out out/edit/PDNFTM_cut_v2.mp4
+    python3 edit/assemble.py --placeholder           # beat 2 as a placeholder even if its files exist
 
 Paths are relative to the current folder; the defaults are absolute, inside the production folder.
 
@@ -12,15 +12,17 @@ THE CUT. Three parts joined end to end with hard cuts (design/SHOTS.md has no tr
 hard into the title at 85 s):
 
   1. beat 1, shots 01-11  (default out/beat1/B1_t1_fix1.mp4, 1024 frames, 42.667 s)
-  2. beat 2, shots 12-21  (default out/beat2/B2_t1.mp4). If the file is missing, or with --placeholder,
-     a placeholder: black for --placeholder-seconds (36), a small grey "BEAT 2 — not yet generated" in
-     the middle, and digital silence.
+  2. beat 2, shots 12-21: one file or several, in order, hard cut to each other (prompts/B2_second-beat.md
+     plans part A, shots 12-19, 30 s at 720p, and part B, shots 20-21, 9 s at 480p). Without --beat2:
+     out/beat2/B2_t1.mp4 if it exists, else out/beat2/B2A_t1.mp4 and B2B_t1.mp4 if both exist. If none
+     is found, or with --placeholder, a placeholder: black for --placeholder-seconds (36), a small grey
+     "BEAT 2 — not yet generated" in the middle, and digital silence.
   3. the title, shot 22   (default out/edit/title.mp4, 3 s; made by tools/title.py if missing). Its
      picture only: its sound is taken as silence, as SHOTS.md 22 has it.
 
 Each part is conformed without touching a part that already fits: retimed to 24 fps (frames dropped or
-repeated, with a warning) only if it is not 24 fps; scaled to 1280x720 (Lanczos, padded if not 16:9, with
-a warning) only if it is not that size; frame-exact (its own frame count, padded by repeating its last
+repeated, with a warning) only if it is not 24 fps; scaled to 1280x720 (Lanczos, with a warning; padded
+only if its shape is more than 1 % from 16:9, so 854x480 is scaled, not padded) only if it is not that size; frame-exact (its own frame count, padded by repeating its last
 frame if the decoder gives fewer). Beat 1's picture is passed through as it is; it is re-encoded once.
 
 THE SOUND. Each part's track is decoded to 48 kHz stereo float (soxr if it must be resampled; mono is
@@ -99,10 +101,12 @@ def run(args):
 
 
 def rel(p):
+    """A path as it reads from the production folder, or absolute if it is outside it."""
     try:
-        return os.path.relpath(p, PROD)
+        r = os.path.relpath(p, PROD)
     except ValueError:
         return p
+    return p if r.startswith('..') else r
 
 
 # ------------------------------------------------------------------ probing
@@ -309,7 +313,7 @@ def describe_file_part(name, path, gain_db):
     w, h = int(v['width']), int(v['height'])
     if (w, h) != (W, H):
         msg = f'{name} is {w}x{h}: scaled to {W}x{H} with Lanczos'
-        if abs(w / h - W / H) > 0.01:
+        if abs(w / h / (W / H) - 1) > 0.01:
             msg += ', padded with black (not 16:9)'
         warn(msg)
     if a is None:
@@ -333,8 +337,11 @@ def part_video_filter(i, p):
             chain.append(f'fps={FPS}')
         chain.append(f'setpts=N/({FPS}*TB)')
         if (p['width'], p['height']) != (W, H):
-            chain.append(f'scale={W}:{H}:flags=lanczos:force_original_aspect_ratio=decrease,'
-                         f'pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=black')
+            if abs(p['width'] / p['height'] / (W / H) - 1) <= 0.01:  # 16:9 to within 1 % (854x480): scale
+                chain.append(f'scale={W}:{H}:flags=lanczos')
+            else:
+                chain.append(f'scale={W}:{H}:flags=lanczos:force_original_aspect_ratio=decrease,'
+                             f'pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=black')
         chain += ['setsar=1', 'format=yuv420p']
     chain += [f'tpad=stop={n}:stop_mode=clone', f'trim=end_frame={n}', f'setpts=N/({FPS}*TB)']
     return f'[{i}:v]{",".join(chain)}[v{i}]'
@@ -440,11 +447,12 @@ def clean(o):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--beat1', default=os.path.join(PROD, 'out/beat1/B1_t1_fix1.mp4'))
-    ap.add_argument('--beat2', default=os.path.join(PROD, 'out/beat2/B2_t1.mp4'))
+    ap.add_argument('--beat2', nargs='+', default=None, metavar='CLIP',
+                    help='beat 2, one or more clips in order (default: see above)')
     ap.add_argument('--title', default=os.path.join(PROD, 'out/edit/title.mp4'))
     ap.add_argument('--out', default=os.path.join(PROD, 'out/edit/PDNFTM_cut_v1.mp4'))
     ap.add_argument('--report', default=None, help='JSON report (default: --out with .json)')
-    ap.add_argument('--placeholder', action='store_true', help='use the beat 2 placeholder even if --beat2 exists')
+    ap.add_argument('--placeholder', action='store_true', help='use the beat 2 placeholder even if its files exist')
     ap.add_argument('--placeholder-seconds', type=float, default=36.0)
     ap.add_argument('--remake-title', action='store_true', help='render the title with tools/title.py first')
     ap.add_argument('--beat1-gain', type=float, default=0.0, help='dB on all of beat 1 before the master (default 0)')
@@ -475,16 +483,28 @@ def main():
     if not os.path.exists(a.beat1):
         raise SystemExit(f'beat 1 not found: {a.beat1}')
     parts = [describe_file_part('beat 1', os.path.abspath(a.beat1), a.beat1_gain)]
-    if a.placeholder or not os.path.exists(a.beat2):
+    if a.beat2:
+        beat2 = [os.path.abspath(c) for c in a.beat2]
+        missing = [c for c in beat2 if not os.path.exists(c)]
+        if missing and not a.placeholder:
+            raise SystemExit(f'beat 2 not found: {", ".join(missing)}')
+    else:
+        d = os.path.join(PROD, 'out/beat2')
+        one, two = [os.path.join(d, 'B2_t1.mp4')], [os.path.join(d, 'B2A_t1.mp4'), os.path.join(d, 'B2B_t1.mp4')]
+        beat2 = next((c for c in (one, two) if all(os.path.exists(f) for f in c)), None)
+    if a.placeholder or not beat2:
         if not a.placeholder:
-            warn(f'beat 2 not found ({a.beat2}): a {a.placeholder_seconds:g} s placeholder in its place')
+            warn(f'beat 2 not found (out/beat2/B2_t1.mp4, or B2A_t1.mp4 and B2B_t1.mp4): '
+                 f'a {a.placeholder_seconds:g} s placeholder in its place')
         png = os.path.join(tmp, 'placeholder.png')
         placeholder_png(png, a.placeholder_seconds)
         parts.append({'name': 'beat 2 (placeholder)', 'kind': 'png', 'path': png, 'label': PLACEHOLDER_LABEL,
                       'frames': int(round(a.placeholder_seconds * FPS)), 'width': W, 'height': H, 'fps': FPS,
                       'audio': None, 'gain_db': 0.0})
     else:
-        parts.append(describe_file_part('beat 2', os.path.abspath(a.beat2), a.beat2_gain))
+        for k, c in enumerate(beat2):
+            name = 'beat 2' if len(beat2) == 1 else f'beat 2 part {"ABCDEFGH"[k] if k < 8 else k + 1}'
+            parts.append(describe_file_part(name, c, a.beat2_gain))
     title = os.path.abspath(a.title)
     if a.remake_title or not os.path.exists(title):
         print(f'title:   rendering {rel(title)} with tools/title.py')
