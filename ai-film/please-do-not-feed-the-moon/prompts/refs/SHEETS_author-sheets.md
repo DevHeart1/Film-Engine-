@@ -66,3 +66,5 @@ Checked at full size: no text, label or watermark on any of them. The panel coun
 **Fisherman's rig v3:** five panels: the rig hanging, the float macro, the hook and knot, the rig in his palm (hand and brown sleeve only, five fingers), and the float on the moonlit sea. The float is a matte green sphere with an off-white stripe. It has small pale end caps at top and bottom, where the giant float has metal rings. In the palm the float looks smaller than the 4–5 cm asked. The hand is more tanned than C01a C's pale skin.
 
 Kept: moon entity v2, eye v1, celestial rig v2, fisherman's rig v3 (one image each, no further takes).
+
+**Chosen by the author, 13 December, the fisherman's rig: round 1 (Nano Banana 3, job `9b79bfa9-1b0c-4e22-aaf2-36191ab90891`, `out/refs/sheets/SHEET_fisherman-rig_v1.png`).** Her words, with that sheet attached: "We will use this fisherman hook". It replaces the GPT v3 sheet. In it the float is a brighter green with metal eyes at top and bottom, as on the giant float; the hand is pale like C01a C's, and its sleeve is darker than his brown fleece.
