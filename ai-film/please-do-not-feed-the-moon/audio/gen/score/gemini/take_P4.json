@@ -1,0 +1,68 @@
+{
+ "mood_words": [
+  "ominous",
+  "dreadful",
+  "suspenseful",
+  "dissonant",
+  "threatening",
+  "foreboding",
+  "apocalyptic"
+ ],
+ "scary_0_10": 8.5,
+ "tense_0_10": 9.0,
+ "bright_or_heroic_0_10": 0.0,
+ "sad_or_pretty_0_10": 0.5,
+ "instruments": [
+  "french horns",
+  "trombones",
+  "tuba",
+  "orchestral strings (violins, cellos, contrabasses)",
+  "timpani",
+  "cinematic bass drum",
+  "cymbals",
+  "sub bass drone / braam"
+ ],
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "No vocal elements present; purely orchestral and sound design."
+ },
+ "drums_or_percussion": true,
+ "tonal_centre_guess": "Atonal / D minor cluster",
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 17.0,
+   "description": "Murky, low string drone and swelling dissonant brass chords establishing uneasy suspense.",
+   "intensity_0_10": 4.0
+  },
+  {
+   "start_s": 17.0,
+   "end_s": 32.0,
+   "description": "Rising chromatic brass swells and tense tremolo strings with distant low impacts.",
+   "intensity_0_10": 6.5
+  },
+  {
+   "start_s": 32.0,
+   "end_s": 51.5,
+   "description": "Accelerating dissonant orchestral build with screaming brass clusters and massive percussion impacts driving to a terrifying peak.",
+   "intensity_0_10": 9.5
+  },
+  {
+   "start_s": 51.5,
+   "end_s": 60.0,
+   "description": "Massive culminating hit, low rumble, and decaying reverb tail lingering into silence.",
+   "intensity_0_10": 3.0
+  }
+ ],
+ "loudest_climax_s": 51.0,
+ "quietest_stretch": {
+  "start_s": 0.0,
+  "end_s": 8.0
+ },
+ "cheap_or_generic_moments": "Relies heavily on standard trailer-library dissonant brass cluster risers and generic horror braam impacts, but the execution and orchestration are convincingly punchy.",
+ "overall": "A well-crafted, intensely suspenseful cinematic horror/thriller cue built around chromatic brass swells, screeching string clusters, and low cinematic impacts culminating in a violent peak.",
+ "_model": "gemini-3.8-flash",
+ "_file": "audio/gen/score/takes/P4.mp3",
+ "_kind": "take"
+}

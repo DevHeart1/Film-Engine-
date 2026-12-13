@@ -1,0 +1,73 @@
+{
+ "mood_words": [
+  "haunting",
+  "operatic",
+  "tragic",
+  "climactic",
+  "dramatic",
+  "cinematic",
+  "ominous"
+ ],
+ "scary_0_10": 4,
+ "tense_0_10": 7,
+ "bright_or_heroic_0_10": 3,
+ "sad_or_pretty_0_10": 8,
+ "instruments": [
+  "female solo vocals",
+  "choir",
+  "orchestral strings",
+  "brass",
+  "cinematic percussion",
+  "sub drone",
+  "cymbal swell"
+ ],
+ "voices": {
+  "present": true,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "Dramatic solo female vocalise opening with soft humming before opening into full operatic 'ah' vowels, augmented by full choral layers during the build and climax."
+ },
+ "drums_or_percussion": true,
+ "tonal_centre_guess": "D minor",
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 10.0,
+   "description": "Intimate, mournful solo female vocal humming over a low sub drone.",
+   "intensity_0_10": 2
+  },
+  {
+   "start_s": 10.0,
+   "end_s": 24.0,
+   "description": "Vocal transitions to open vowels, climbing melodically as atmospheric pads widen the stereo field.",
+   "intensity_0_10": 4
+  },
+  {
+   "start_s": 24.0,
+   "end_s": 40.0,
+   "description": "Dramatic orchestral and choral crescendo with rising string lines and mounting harmonic tension.",
+   "intensity_0_10": 7
+  },
+  {
+   "start_s": 40.0,
+   "end_s": 54.0,
+   "description": "Explosive trailer-style climax triggered by an orchestral impact, sustained brass, heavy choir, and soaring soprano high note.",
+   "intensity_0_10": 9
+  },
+  {
+   "start_s": 54.0,
+   "end_s": 63.5,
+   "description": "Gradual release and reverberant decay of the choral chord and solo vocal sustain.",
+   "intensity_0_10": 3
+  }
+ ],
+ "loudest_climax_s": 41.0,
+ "quietest_stretch": {
+  "start_s": 0.0,
+  "end_s": 7.5
+ },
+ "cheap_or_generic_moments": "The transition into the climax around 0:40 follows a standard blockbuster trailer music formula\u2014the classic hit-and-brass chord swell feels functional and somewhat stock rather than compositionally surprising.",
+ "overall": "A professionally executed cinematic cue centered on a haunting operatic female vocalise that builds from fragile sorrow to a powerful, apocalyptic orchestral climax.",
+ "_model": "gemini-3.8-flash",
+ "_file": "audio/gen/score/takes/C5.mp3",
+ "_kind": "take"
+}

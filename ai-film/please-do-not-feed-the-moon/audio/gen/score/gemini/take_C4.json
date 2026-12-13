@@ -1,0 +1,62 @@
+{
+ "mood_words": [
+  "terrifying",
+  "nightmarish",
+  "breathless",
+  "haunting",
+  "hysterical",
+  "visceral",
+  "unsettling"
+ ],
+ "scary_0_10": 9,
+ "tense_0_10": 9,
+ "bright_or_heroic_0_10": 0,
+ "sad_or_pretty_0_10": 2,
+ "instruments": [
+  "female vocals",
+  "breath sounds"
+ ],
+ "voices": {
+  "present": true,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "Solo and multi-tracked female vocalizations, starting with hyperventilating breaths, rising into sustained microtonal glissandi, and peaking in frantic operatic wails and shrieks."
+ },
+ "drums_or_percussion": false,
+ "tonal_centre_guess": "Atonal",
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 11.0,
+   "description": "Rhythmic, panicked female panting and gasping alone in close perspective.",
+   "intensity_0_10": 4
+  },
+  {
+   "start_s": 11.0,
+   "end_s": 42.0,
+   "description": "Eerie open-vowel vocal drones enter and steadily slide upward in pitch, layering tension.",
+   "intensity_0_10": 6
+  },
+  {
+   "start_s": 42.0,
+   "end_s": 59.5,
+   "description": "Full chaotic climax featuring high-register shrieking, rapid vibrato, and overlapping cries.",
+   "intensity_0_10": 9
+  },
+  {
+   "start_s": 59.5,
+   "end_s": 64.0,
+   "description": "Sudden cutoff to an exhausted, lingering exhale decaying into dead silence.",
+   "intensity_0_10": 1
+  }
+ ],
+ "loudest_climax_s": 53.0,
+ "quietest_stretch": {
+  "start_s": 60.0,
+  "end_s": 64.0
+ },
+ "cheap_or_generic_moments": "Panicked breathing escalating into avant-garde vocal horror glissandi is a well-worn modern horror film sound-design trope.",
+ "overall": "An intense, purely vocal horror cue that moves from claustrophobic panting into a terrifying crescendo of ascending microtones and operatic shrieks, evoking acute panic and dread.",
+ "_model": "gemini-3.8-flash",
+ "_file": "audio/gen/score/takes/C4.mp3",
+ "_kind": "take"
+}

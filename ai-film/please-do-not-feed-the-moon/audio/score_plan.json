@@ -175,7 +175,7 @@
  ],
  "ending": "Silence, then one tone. The score cuts dead as the eye shuts (vanish), so the empty ocean, the same sea as the opening, plays with no music at all: the world goes on as if nothing happened, and the absence of the bait tone that opened the film is the loss. On the black title the eye's thin D7 comes back, very quiet, and is left hanging into the last frame, unresolved: the eye is still open and now it is looking at the audience. A sting or a hit on the title would be a jump-scare; a held note that does not end is the dread the judges take home.",
  "events_fallback": {
-  "_note": "v3: the sound designer's measured table (audio/events.json, copied here so the score renders without it); the composer's own frame measurements (`how_measured`) agree within a few frames except reflection_slides (16.0, the shot; 17.83, the slide's onset), look_up (49.0 against 49.71), moon_recedes (38.5 against 40.375) and eye_fixes (63.125, the pupil narrowing in the wide, against 62.333, the pupil holding after it opens), where the shared table wins so the score's drops land on the effects. The render reads events.json first, then out/edit/<clock>/clock.json, then these; an events.json clock whose length differs from `end` is ignored as stale. v4 is the coordinator's cut v4 clock of 13 December (shots 1-8 as v3; M1a 26.167-35.542; the knife close-up 35.542-36.792 with knife_out 35.58 and line_cut 36.50; M1b 36.792-41.208, the moon recedes; shots 13-14 at v3 + 0.833; M2a 51.042-62.750 with rope_drop about 55.0, hook_splash 58.92, float_lands 59.54, grab_oar about 60.9-61.4; M2b 62.750-73.125 with seam_tears 63.96, eye_fixes about 66-67, hook_catch 68.96, haul 69.58; empty ocean 73.125; title 78.167; end 81.167). Names in v4_provisional are mid-range or estimated until measured on PDNFTM_cut_v4.mp4.",
+  "_note": "v3: the sound designer's measured table (audio/events.json, copied here so the score renders without it); the composer's own frame measurements (`how_measured`) agree within a few frames except reflection_slides (16.0, the shot; 17.83, the slide's onset), look_up (49.0 against 49.71), moon_recedes (38.5 against 40.375) and eye_fixes (63.125, the pupil narrowing in the wide, against 62.333, the pupil holding after it opens), where the shared table wins so the score's drops land on the effects. The render reads events.json first, then out/edit/<clock>/clock.json, then these; an events.json clock whose length differs from `end` is ignored as stale. v4 is the coordinator's cut v4 clock of 13 December (shots 1-8 as v3; M1a 26.167-35.542; the knife close-up 35.542-36.792 with knife_out 35.58 and line_cut 36.50; M1b 36.792-41.208, the moon recedes; shots 13-14 at v3 + 0.833; M2a 51.042-62.750 with rope_drop about 55.0, hook_splash 58.92, float_lands 59.54, grab_oar about 60.9-61.4; M2b 62.750-73.125 with seam_tears 63.96, eye_fixes about 66-67, hook_catch 68.96, haul 69.58; empty ocean 73.125; title 78.167; end 81.167). Checked by the composer on PDNFTM_cut_v4.mp4 (frame strips): the tackle first shows at the rim at 55.75 (frame 1338), the eye is open by 66.17 and holds from about 66.33 (eye_fixes, by analogy with the shared v3 definition), and in v4 the boat is still rising when the picture cuts to the empty ocean, so vanish = the cut, 73.125. Names in v4_provisional are estimates (grab_oar: he is already rowing from 59.0).",
   "v3": {
    "shot01": 0.0,
    "shot02": 2.708,
@@ -252,19 +252,19 @@
    "look_up": 50.541,
    "shot15": 51.042,
    "shot16": 58.8,
-   "rope_drop": 55.0,
+   "rope_drop": 55.75,
    "shot17": 60.5,
    "grab_oar": 61.15,
    "hook_splash": 58.92,
    "float_lands": 59.54,
    "shot18": 62.75,
    "seam_tears": 63.96,
-   "eye_fixes": 66.5,
+   "eye_fixes": 66.33,
    "shot19": 68.1,
    "hook_catch": 68.96,
    "shot20": 69.58,
    "haul": 69.58,
-   "vanish": 72.9,
+   "vanish": 73.125,
    "shot21": 73.125,
    "empty_ocean": 73.125,
    "title": 78.167,
@@ -277,7 +277,6 @@
    "shot17",
    "shot19",
    "eye_fixes",
-   "vanish",
    "grab_oar"
   ]
  },
@@ -513,17 +512,49 @@
    ]
   }
  },
- "chosen_takes": {},
+ "chosen_takes": {
+  "dread": {
+   "take": "D2",
+   "transpose_st": 0,
+   "tune_cents": -1.7,
+   "why": "Gemini: scary 8.5, tense 9, bright 0.5, sad 1.5, no voices; it opens with high solo violin tremolo and microtonal glissandi (0-15 s) and lets low strings and brass in under the dissonance from 15 s: unease to dread by itself. D1 has a ticking clock, D3 a music box (both clich\u00e9s by Gemini's ear). Centre G# (the moon's tritone): left there."
+  },
+  "pressure": {
+   "take": "P4",
+   "transpose_st": -1,
+   "tune_cents": 2.0,
+   "why": "the reworded sound-mass prompt. Gemini: scary 8.5, tense 9, bright 0, sad 0.5; chromatic brass swells and tremolo rising to screaming brass clusters (32-51.5 s), a culminating tutti at 55.3 s. P1 and P3 are trailer braams and ticking, P2 a tragic minor chord (sad 5), P5 a ticking clock. A minor, moved down a semitone onto G#, the tritone against the moon's D."
+  },
+  "blows": {
+   "take": "B4",
+   "transpose_st": 0,
+   "tune_cents": -1.3,
+   "why": "the only take with isolated blows: seven impacts exactly 8 s apart (0.07, 8.03 ... 48.02 s), each a heavy low body ringing about 4 s; already on D. Gemini: scary 7, bright 0, sad 1; it calls the hits 'conventional low thuds', so each blow is cut alone, pitched a semitone lower than the last (the tackle coming down) and given the moon's sub."
+  },
+  "choir": {
+   "take": "C6",
+   "transpose_st": 0,
+   "tune_cents": 0.3,
+   "why": "the reworded choir prompt. Gemini: scary 9, tense 9, bright 0, sad 3, voices present, no words or syllables like language; a massive dissonant crescendo with microtonal vocal glissandi and shrieking strings (36.5-50.5 s) that cuts off by itself at 51.25 s. C4 (scary 9) is voices only and opens with panting; C1-C3 and C5 are operatic soprano solos (sad or pretty 4-8)."
+  },
+  "haul": {
+   "take": "H1",
+   "transpose_st": 0,
+   "tune_cents": 1.0,
+   "why": "Gemini: tense 8.5, scary 6, bright 3: driving staccato string ostinato and taiko (32-48 s), on D. H2 is a ticking clock. Under the huge reel and the moon it is the engine of the haul, never alone."
+  }
+ },
  "cues": [
   {
    "id": "L1",
    "family": "dread",
+   "take": "D2",
    "stem": "high",
    "start": "bite-0.40",
    "end": "moon_descends+1.50",
-   "level_db": -10.0,
-   "listen_for": "a quiet, cold string texture with high harmonics and sul ponticello tremolo, slowly growing",
-   "align": "start_quiet",
+   "level_db": 1.0,
+   "anchor": "start",
+   "src_s": 0.5,
    "fade_in_s": 2.0,
    "fade_out_s": 1.5,
    "shape": [
@@ -533,7 +564,7 @@
     ],
     [
      "reel_lock-0.05",
-     -4
+     -5
     ],
     [
      "reel_lock+0.05",
@@ -556,17 +587,19 @@
      -4
     ]
    ],
-   "why": "Unease to dread in one continuous window of the take, which thickens by itself; it drops away on the lock (the lock is a held breath) and grows back as the reflection slides and the line rises, handing over to the pressure."
+   "listen_for": "high violin tremolo and microtonal glissandi, cold and quiet, slowly thickening",
+   "why": "Unease to dread in one continuous window of the take from its first bar, which thickens by itself (low strings and brass arrive under it just as the moon comes down); it drops away on the lock, a held breath, and grows back as the reflection slides and the line rises."
   },
   {
    "id": "L2",
    "family": "pressure",
+   "take": "P4",
    "stem": "low",
    "start": "moon_descends-0.50",
    "end": "line_cut",
-   "level_db": -2.0,
-   "listen_for": "overwhelming low brass and strings in dissonant clusters, rising crescendo",
-   "align": "end_at_peak",
+   "level_db": 11.0,
+   "anchor": "end",
+   "src_s": 55.25,
    "fade_in_s": 2.5,
    "fade_out_s": 0.0,
    "hard_end": true,
@@ -581,7 +614,7 @@
     ],
     [
      "knife_out",
-     -4
+     -3
     ],
     [
      "line_cut-0.40",
@@ -592,17 +625,19 @@
      0
     ]
    ],
-   "why": "The moon comes down: the take's own crescendo, ending at its loudest, rising without release, cut dead on the knife's stroke."
+   "listen_for": "screaming dissonant brass clusters and tremolo strings, an unbearable crescendo",
+   "why": "The moon comes down: the take's screaming brass clusters, rising without release, cut on the knife's stroke one breath before the take's own culminating tutti, so the hit never comes: only silence."
   },
   {
    "id": "L3",
    "family": "dread",
+   "take": "D2",
    "stem": "high",
    "start": "shadow_whistle-0.20",
    "end": "rope_drop+0.60",
-   "level_db": -9.0,
-   "listen_for": "a dense, dark, dissonant cluster of sustained strings",
-   "align": "find",
+   "level_db": 0.0,
+   "anchor": "start",
+   "src_s": 26.0,
    "fade_in_s": 0.6,
    "fade_out_s": 0.5,
    "process": "shepard_fall",
@@ -624,11 +659,13 @@
      -6
     ]
    ],
-   "why": "The answer to the whistle: real strings dragged down in pitch forever (a Shepard-Risset fall made from the take: four octave-spaced copies, each slowed through an octave and faded in and out over log pitch)."
+   "listen_for": "a dense dark cluster of strings and low brass, falling",
+   "why": "The answer to the whistle: the dread take's dense strings dragged down in pitch forever (a Shepard-Risset fall made from the take: two copies an octave apart, each slowed through two octaves and faded in and out over log pitch)."
   },
   {
    "id": "L4",
    "family": "blows",
+   "take": "B4",
    "stem": "low",
    "kind": "hits",
    "at": [
@@ -638,26 +675,43 @@
     "float_lands",
     "grab_oar"
    ],
-   "hit_len_s": 3.6,
-   "level_db": [
-    -3,
-    -4,
-    0,
-    -2,
-    -1
+   "src_onsets": [
+    8.03,
+    16.02,
+    24.03,
+    32.02,
+    40.03
    ],
-   "listen_for": "a single huge deep orchestral impact of drums and low brass",
-   "why": "The cast: five slow enormous blows (the tackle drops, swings, the hook strikes the sea, the float lands, he grabs the oar), the hook and float a hammer-blow pair."
+   "hit_len_s": 4.2,
+   "hit_fade_s": 1.2,
+   "pitch_st": [
+    0,
+    -1,
+    -2,
+    -3,
+    -4
+   ],
+   "level_db": 6.0,
+   "hit_db": [
+    -1,
+    -2,
+    1,
+    0,
+    1
+   ],
+   "listen_for": "a single huge deep impact with a long low body",
+   "why": "The cast: five slow enormous blows (the tackle drops, swings, the hook strikes the sea, the float lands, he grabs the oar), each a semitone lower than the last as the tackle comes down; the hook and the float make a hammer-blow pair."
   },
   {
    "id": "L5",
    "family": "choir",
+   "take": "C6",
    "stem": "choir",
    "start": "grab_oar-1.00",
    "end": "eye_fixes",
-   "level_db": 0.0,
-   "listen_for": "a massive dissonant wordless choir and strings at a terrifying climax",
-   "align": "end_at_peak",
+   "level_db": 12.0,
+   "anchor": "end",
+   "src_s": 51.22,
    "fade_in_s": 2.0,
    "fade_out_s": 0.0,
    "hard_end": true,
@@ -683,17 +737,19 @@
      0
     ]
    ],
-   "why": "The eye: the choir creeps in under the oar and swells over the tearing seam to the climax, then is cut dead as the pupil fixes on him."
+   "listen_for": "a massive dissonant wordless choir with microtonal glissandi and shrieking strings",
+   "why": "The eye: the choir creeps in under the oar and swells over the tearing seam to its peak, and the window ends on the take's own cutoff, so as the pupil fixes on him the choir is gone in one frame."
   },
   {
    "id": "L6",
    "family": "haul",
+   "take": "H1",
    "stem": "low",
    "start": "hook_catch",
    "end": "vanish",
-   "level_db": -3.0,
-   "listen_for": "a relentless heavy driving low ostinato with drums",
-   "align": "find",
+   "level_db": 9.0,
+   "anchor": "start",
+   "src_s": 44.05,
    "fade_in_s": 0.05,
    "fade_out_s": 0.0,
    "hard_end": true,
@@ -715,7 +771,8 @@
      0
     ]
    ],
-   "why": "The haul: relentless, under the reel's huge slow return; cut dead as the eye shuts."
+   "listen_for": "a relentless driving low string ostinato with deep drums",
+   "why": "The haul: relentless, under the reel's huge slow return; cut dead as the eye shuts (v3) or on the cut to the empty ocean (v4)."
   }
  ],
  "synth": [
@@ -727,7 +784,7 @@
    "end": "bite+0.10",
    "bend_at": "bite-0.05",
    "freq": 880.0,
-   "level_db": -33.0,
+   "level_db": -42.0,
    "why": "the bait: the one tender tone under the calm sea; at the bite it is hooked and bends upward into the line"
   },
   {
@@ -777,15 +834,15 @@
     ],
     [
      "moon_descends",
-     -24
+     -26
     ],
     [
      "line_cut-0.30",
-     -16
+     -20
     ],
     [
      "line_cut",
-     -16
+     -20
     ]
    ],
    "hard_end": true,
@@ -883,7 +940,7 @@
    "fall_at": "shadow_whistle-0.20",
    "freq": 880.0,
    "detune_cents": -22.0,
-   "level_db": -35.0,
+   "level_db": -43.0,
    "why": "false relief: the bait returns flat, beating against itself and wavering; the shadow drags it down into the fall"
   },
   {
@@ -1019,7 +1076,7 @@
    "start": "title+0.60",
    "end": "end",
    "freq": 2349.3,
-   "level_db": -44.0,
+   "level_db": -50.0,
    "fade_in_s": 1.4,
    "fade_out_s": 0.0,
    "hard_end": true,
@@ -1027,6 +1084,16 @@
   }
  ],
  "silences": [
+  {
+   "from": "eye_fixes",
+   "to": "hook_catch",
+   "except": [
+    "S9"
+   ],
+   "ramp_in_ms": 8,
+   "ramp_out_ms": 30,
+   "why": "as the eye fixes on him everything drops to its one thin note (and the blows' tails with it)"
+  },
   {
    "from": "line_cut",
    "to": "relief+0.60",

@@ -1,0 +1,65 @@
+{
+ "mood_words": [
+  "ominous",
+  "dark",
+  "suspenseful",
+  "creeping",
+  "foreboding",
+  "atmospheric",
+  "unsettling"
+ ],
+ "scary_0_10": 7,
+ "tense_0_10": 8,
+ "bright_or_heroic_0_10": 0,
+ "sad_or_pretty_0_10": 1,
+ "instruments": [
+  "sub-bass synth drone",
+  "bowed metal textures",
+  "cinematic low impact hits",
+  "reverberant percussion",
+  "dissonant string harmonics"
+ ],
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "None"
+ },
+ "drums_or_percussion": true,
+ "tonal_centre_guess": "D minor / atonal drone",
+ "sections": [
+  {
+   "start_s": 0.0,
+   "end_s": 15.0,
+   "description": "Subterranean drone opens with sparse, reverberant sub impacts and high metallic scrape textures.",
+   "intensity_0_10": 4
+  },
+  {
+   "start_s": 15.0,
+   "end_s": 35.0,
+   "description": "Rhythmic low booming impacts recur under a swelling, resonant drone and eerie friction sounds.",
+   "intensity_0_10": 6
+  },
+  {
+   "start_s": 35.0,
+   "end_s": 48.0,
+   "description": "Tension tightens with higher frequency metallic screeches layering over heavy bass pulses.",
+   "intensity_0_10": 7
+  },
+  {
+   "start_s": 48.0,
+   "end_s": 58.0,
+   "description": "A final heavy resonant impact rings out, dissipating into a lingering low drone decay.",
+   "intensity_0_10": 5
+  }
+ ],
+ "loudest_climax_s": 48.0,
+ "quietest_stretch": {
+  "start_s": 0.0,
+  "end_s": 6.5
+ },
+ "cheap_or_generic_moments": "Relies heavily on conventional horror sound-library tropes: standard low trailer thuds and bowed cymbal/metal scrape patches without much harmonic evolution.",
+ "overall": "A minimalist, atmospheric horror/thriller underscore track driven by low sub-bass drones, metallic friction sound design, and reverberant percussive impacts that establish immediate dread.",
+ "_model": "gemini-3.8-flash",
+ "_file": "audio/gen/score/takes/B4.mp3",
+ "_kind": "take"
+}
