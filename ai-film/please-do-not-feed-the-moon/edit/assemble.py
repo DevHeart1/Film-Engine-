@@ -36,11 +36,13 @@ is worth being. One gain for the whole programme, so the beats keep their balanc
 inside themselves; if the peaks would pass the ceiling, a gentle true-peak limiter (4x oversampled,
 linked stereo, 5 ms lookahead with a Hann-shaped attack, 150 ms release; the earshot skill's settings).
 "Gentle" is checked, not assumed: the limiter may lower no 400 ms window's momentary loudness by more
-than --max-drop (1.0 LU) below plain gain, and may take more than 3 dB less than 0.5 % of the sounding
-time (the earshot rule). If the target needs more than that, the gain is lowered to the most the guard
-allows, the target is NOT reached, and the script says so and by how much, rather than squash the film:
-the remedy is in the mix (raise the quiet sound against the hits), or --max-drop if the author prefers
-loudness to dynamics. The limiter works before the AAC encode to a ceiling 0.5 dB under --ceiling; the
+than --max-drop (1.0 LU) below plain gain, and may take more than 3 dB for at most --max-over-3db
+(0.5 %) of the sounding time (the earshot rule). If the target needs more than that, the gain is lowered
+to the most the guard allows, the target is NOT reached, and the script says so and by how much, rather
+than squash the film: the remedy is in the mix (raise the quiet sound against the hits), or --max-drop and
+--max-over-3db if the author prefers loudness to dynamics. (Beat 1 as it stands, test cut v1: -24.9 LUFS.
+Pushed to -14, the limiter would take up to 16 dB, over 3 dB for 9 % of the time, and pull its loudest
+moments, the cast, the bite and the line snapping, down by up to 10 LU.) The limiter works before the AAC encode to a ceiling 0.5 dB under --ceiling; the
 encoded file is measured and, if its true peak is over --ceiling, the ceiling is lowered and the sound
 encoded again (up to four times).
 
@@ -52,7 +54,7 @@ the delivered file's ffprobe facts, its loudness by ffmpeg's ebur128 (an indepen
 A/V alignment of its decoded sound against the master (0 samples expected).
 
 CHECKS (the run fails if one fails): the frame count is the sum of the parts' and the video lasts exactly
-frames/24 s; the sound is no shorter than the picture and longer by at most one AAC frame (21.3 ms);
+frames/24 s; the sound lasts as long as the picture, at most 1 ms shorter or one AAC frame (21.3 ms) longer;
 1280x720, 24 fps, yuv420p, H.264 High, AAC 48 kHz stereo; true peak at most --ceiling; the decoded sound
 lines up with the master. Not reaching the loudness target is a warning, not a failure.
 
@@ -205,11 +207,12 @@ def limiter_gain(x, ceiling_db, lookahead_ms=5.0, release_ms=150.0, os_=4):
     return np.minimum(g, 1.0)
 
 
-def master(x, target, pre_ceiling, max_drop, lookahead_ms, release_ms):
+def master(x, target, pre_ceiling, max_drop, lookahead_ms, release_ms, max_over3=0.005):
     """One gain for the programme, plus the limiter if needed and allowed. Returns (y, facts)."""
     I0, TP0 = integrated(x), true_peak_db(x)
     f = {'in_lufs': I0, 'in_true_peak_dbtp': TP0, 'target_lufs': target, 'pre_encode_ceiling_dbtp': pre_ceiling,
-         'max_drop_lu': max_drop, 'lookahead_ms': lookahead_ms, 'release_ms': release_ms}
+         'max_drop_lu': max_drop, 'max_time_over_3db': max_over3, 'lookahead_ms': lookahead_ms,
+         'release_ms': release_ms}
     if not math.isfinite(I0):
         warn('the programme is silent: no master gain')
         f.update(gain_db=0.0, limiter=False, out_lufs=I0, out_true_peak_dbtp=TP0, target_met=False)
@@ -229,19 +232,22 @@ def master(x, target, pre_ceiling, max_drop, lookahead_ms, release_ms):
 
     cache = {}
 
-    def evaluate(G):
+    def limited(G):
+        y0 = x * 10 ** (G / 20)
+        g = limiter_gain(y0, pre_ceiling, lookahead_ms, release_ms)
+        return y0 * g[:, None], g
+
+    def evaluate(G):  # the figures only; the chosen output is made again at the end
         key = round(G, 4)
         if key in cache:
             return cache[key]
-        y0 = x * 10 ** (G / 20)
-        g = limiter_gain(y0, pre_ceiling, lookahead_ms, release_ms)
-        y = y0 * g[:, None]
+        y, g = limited(G)
         m = block_power(kpower(y), 0.4)
         drop = (lufs(base[live]) + G - lufs(m[live])) if live.any() else np.zeros(1)
         gr = -20 * np.log10(g)
-        e = {'G': G, 'y': y, 'I': integrated(y), 'drop': float(drop.max()), 'gr_max': float(gr.max()),
+        e = {'G': G, 'I': integrated(y), 'drop': float(drop.max()), 'gr_max': float(gr.max()),
              'gr1': float((gr[sounding] > 1).sum() / n_sounding), 'gr3': float((gr[sounding] > 3).sum() / n_sounding)}
-        e['gentle'] = e['drop'] <= max_drop + 1e-9 and e['gr3'] < 0.005
+        e['gentle'] = e['drop'] <= max_drop + 1e-9 and e['gr3'] <= max_over3
         cache[key] = e
         return e
 
@@ -268,7 +274,7 @@ def master(x, target, pre_ceiling, max_drop, lookahead_ms, release_ms):
                 hi = mid
         best = evaluate(lo)
         met = best['I'] >= target - 0.05
-    y = best['y']
+    y, _ = limited(best['G'])
     f.update(gain_db=best['G'], limiter=best['gr_max'] > 0.01, limiter_max_gr_db=best['gr_max'],
              limiter_time_over_1db=best['gr1'], limiter_time_over_3db=best['gr3'],
              max_momentary_drop_lu=best['drop'], out_lufs=best['I'], out_true_peak_dbtp=true_peak_db(y),
@@ -320,7 +326,7 @@ def describe_file_part(name, path, gain_db):
 def part_video_filter(i, p):
     n = p['frames']
     if p['kind'] == 'png':
-        chain = [f'setpts=N/({FPS}*TB)', 'scale=out_color_matrix=bt709:out_range=tv', 'format=yuv420p']
+        chain = [f'setpts=N/({FPS}*TB)', 'scale=out_color_matrix=bt709:out_range=tv', 'setsar=1', 'format=yuv420p']
     else:
         chain = []
         if abs(p['fps'] - FPS) > 1e-3:
@@ -399,7 +405,8 @@ def decoded_lag(path, ref, tmp):
     _, d = wavfile.read(wav)
     d = d.astype(np.float64).mean(axis=1)
     r = ref.mean(axis=1)
-    e = np.convolve(r * r, np.ones(SR // 2), 'valid')
+    c = np.concatenate([[0.0], np.cumsum(r * r)])
+    e = c[SR // 2:] - c[:-(SR // 2)] if len(r) > SR // 2 else np.zeros(0)  # energy of each half second
     if not len(e) or e.max() <= 0:
         return None, len(d)
     s0 = int(np.argmax(e))  # the loudest half second
@@ -412,6 +419,21 @@ def decoded_lag(path, ref, tmp):
         if c > best:
             best, lag = c, L
     return lag, len(d)
+
+
+def clean(o):
+    """JSON-safe: numpy numbers to Python, infinities and NaN to None."""
+    if isinstance(o, dict):
+        return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [clean(v) for v in o]
+    if isinstance(o, (np.bool_, bool)):
+        return bool(o)
+    if isinstance(o, (np.integer, int)):
+        return int(o)
+    if isinstance(o, (np.floating, float)):
+        return float(o) if math.isfinite(o) else None
+    return o
 
 
 # ------------------------------------------------------------------ main
@@ -431,6 +453,8 @@ def main():
     ap.add_argument('--ceiling', type=float, default=-1.0, help='true peak of the delivered file, dBTP')
     ap.add_argument('--max-drop', type=float, default=1.0,
                     help='most the limiter may lower any 400 ms window below plain gain, LU')
+    ap.add_argument('--max-over-3db', type=float, default=0.5,
+                    help='most of the sounding time the limiter may take over 3 dB, percent (earshot rule)')
     ap.add_argument('--lookahead-ms', type=float, default=5.0)
     ap.add_argument('--release-ms', type=float, default=150.0)
     ap.add_argument('--declick-ms', type=float, default=4.0)
@@ -514,7 +538,7 @@ def main():
     # ---- master, encode, measure; lower the pre-encode ceiling if the AAC overshoots
     pre = a.ceiling - 0.5
     for attempt in range(1, 5):
-        y, mf = master(prog, a.target_lufs, pre, a.max_drop, a.lookahead_ms, a.release_ms)
+        y, mf = master(prog, a.target_lufs, pre, a.max_drop, a.lookahead_ms, a.release_ms, a.max_over_3db / 100)
         wav = os.path.join(tmp, 'master.wav')
         wavfile.write(wav, SR, y.astype(np.float32))
         run(['ffmpeg', '-v', 'error', '-y', '-i', video_tmp, '-i', wav, '-map', '0:v:0', '-map', '1:a:0',
@@ -535,8 +559,9 @@ def main():
              f'{a.target_lufs:g}. The programme\'s peaks stand {mf["peak_to_loudness_db"]:.1f} dB over its loudness; '
              f'{a.target_lufs:g} LUFS under a {a.ceiling:g} dBTP ceiling leaves room for '
              f'{a.ceiling - a.target_lufs:.0f}. Reaching it needs {mf["gain_target_needs_db"]:+.1f} dB, which '
-             f'would make the limiter lower the loudest moments by more than {a.max_drop:g} LU. The remedy is '
-             f'in the mix (raise the quiet sound against the hits); --max-drop pushes harder instead.')
+             f'would make the limiter lower the loudest moments by more than {a.max_drop:g} LU, or take over 3 dB '
+             f'for more than {a.max_over_3db:g} % of the time. The remedy is in the mix (raise the quiet sound '
+             f'against the hits); --max-drop and --max-over-3db push harder instead.')
 
     # ---- checks on the delivered file
     v, au, fdur = probe(out)
@@ -562,8 +587,8 @@ def main():
 
     rep = {
         'out': out, 'frames': total, 'seconds': dur, 'fps': FPS, 'size': [W, H], 'cuts': 'hard',
-        'parts': [{k: v_ for k, v_ in p.items() if k not in ('kind',)} | {'kind': p['kind']} for p in parts],
-        'master': {k: (None if isinstance(v_, float) and not math.isfinite(v_) else v_) for k, v_ in mf.items()},
+        'parts': [dict(p, path=rel(p['path']) if p['kind'] == 'file' else 'generated') for p in parts],
+        'master': mf,
         'delivered': {'video': {k: v.get(k) for k in ('codec_name', 'profile', 'width', 'height', 'pix_fmt',
                                                       'r_frame_rate', 'duration', 'color_space', 'color_primaries',
                                                       'color_transfer', 'color_range')} | {'frames': n},
@@ -572,7 +597,7 @@ def main():
         'checks': checks, 'warnings': WARNINGS,
     }
     with open(report_path, 'w', encoding='utf-8') as fh:
-        json.dump(rep, fh, indent=2, ensure_ascii=False, default=float)
+        json.dump(clean(rep), fh, indent=2, ensure_ascii=False)
     print(f'report:  {rel(report_path)}')
     if not a.keep_temp:
         shutil.rmtree(tmp, ignore_errors=True)
