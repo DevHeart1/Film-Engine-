@@ -322,4 +322,10 @@ An ordinary moon over an empty, silent sea, exactly as the film began: the old m
 ## Takes
 
 - A t1, 13 December, at the author's "Go": Happy Wan, generate, 16:9, 30 s, 720p, native sound on, A's eight references in order, 60 credits. Job `b4eaf74c-9ae6-499f-96b8-a733f2d9bba6`. Sent text: `prompts/sent/B2A_v1.txt`. Verdict: rendering.
-- B t1, same time: Happy Wan, generate, 16:9, 9 s, 480p, native sound on, B's six references in order, 9 credits. Job `da6d71e1-d924-4eb0-92fd-75fcc6c1b127`. Sent text: `prompts/sent/B2B_v1.txt`. Verdict: rendering.
+- B t1, same time: Happy Wan, generate, 16:9, 9 s, 480p, native sound on, B's six references in order, 9 credits. Job `da6d71e1-d924-4eb0-92fd-75fcc6c1b127`. Sent text: `prompts/sent/B2B_v1.txt`. Done about 9 minutes after sending: `out/beat2/B2B_t1.mp4`, 9.04 s, 854×480, 24 fps, 217 frames, AAC; one cut, at 4.0 s, as planned.
+  - **Checked:** a 12-frame contact sheet, loudness over time, Gemini listening.
+  - **Shot 20:** the open eye fills the upper frame, close to her moon sheet: emerald iris, red-rimmed crust lids. The giant green float and the rusted hook hold the boat by the bow. The boat is hauled up out of a heavy sea, pouring water, and the small grey-haired man clings on bare-headed. It rises in front of the iris and pupil, though the prompt said never over the pupil. At 3.9 s the eye shuts and the moon goes dark, leaving a rope hanging to the sea: the boat taken into the eye.
+  - **Off in shot 20:** the shot is not the planned low, far extreme wide; the moon is near and enormous. The float sits right on top of the hook, as on her sheet, instead of 6 m of rope. His gloves read blue, closer to the rubber gloves than to beat 1's knitted ones.
+  - **Shot 21:** an empty sea, an ordinary small moon upper right, its reflection, close to E04. No boat, rope or eye. No text anywhere. No spoken words.
+  - **Sound in shot 21:** not silent. A sea bed and what Gemini calls a soft synth pad fade from about −24 to −40 LUFS momentary. The plan asks for absolute silence; the edit will mute it from the cut at 4.0 s.
+  - **Verdict:** kept, pending the author.
