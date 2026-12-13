@@ -567,4 +567,12 @@ Avoid:
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, at the author's go ("lets start generating the reference here... using nano banana 3"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 2K (2720 × 1530), medium thinking, no reference images. Three candidates at 0.75 credits each. The sent text is `prompts/sent/P06_v1.txt`; Higgsfield stores the same prompt, checked character for character. Images in `out/refs/wave1/P06_1-3.png` (not committed); board `out/refs/BOARD_refs_wave1.jpg`.
+
+- P06 A: job `e9de2131-6b0b-4036-a40d-3bbb1143378e`: unusable: printed view labels and a title.
+- P06 B: job `67e118eb-eb62-46e8-b2a3-36ea14bc0579`: unusable: a printed title and view labels.
+- P06 C: job `ce77e930-cd54-438a-b8db-e85e5bb23eb5`: no text; the only usable one.
+
+The prompt forbids text, but A and B print it anyway. In C both rivets show above the sheath, the blade has a grey patina with a bright edge, and the sheath is worn brown leather with a belt loop. The patina is greyer than the grey-black that was asked for.
+
+Chosen: waiting for the author.

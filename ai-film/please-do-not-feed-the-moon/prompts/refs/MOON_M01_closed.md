@@ -459,4 +459,12 @@ Avoid:
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, at the author's go ("lets start generating the reference here... using nano banana 3"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 4K (5440 × 3060), medium thinking, no reference images. Three candidates at 2 credits each. The sent text is `prompts/sent/M01_v1.txt`; Higgsfield stores the same prompt, checked character for character. Images in `out/refs/wave1/M01_1-3.png` (not committed); board `out/refs/BOARD_refs_wave1.jpg`.
+
+- M01 A: job `77d5f9ae-30dd-4e14-94e5-5a7bd6407502`: the seam a thin dark line, the faintest; reads more as a crack than a fold.
+- M01 B: job `c8e15d50-cb05-49e1-bd76-97397f71f278`: a thin line with a slight sag.
+- M01 C: job `71114945-ab9e-4551-8758-b9c555a864da`: soft lips on the seam, the most visible; reads as a closed eye.
+
+All three are round (measured width to height 0.99 to 1.00). The disc is about 0.8 of the frame height, where two thirds was asked. The maria are plausible, not the real moon's exact map, and the bright rayed crater is in the southern highlands. There is no glow and no colour.
+
+Chosen: waiting for the author.

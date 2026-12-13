@@ -573,4 +573,12 @@ Avoid:
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, at the author's go ("lets start generating the reference here... using nano banana 3"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 2K (2720 × 1530), medium thinking, no reference images. Three candidates at 0.75 credits each. The sent text is `prompts/sent/P02_v1.txt`; Higgsfield stores the same prompt, checked character for character. Images in `out/refs/wave1/P02_1-3.png` (not committed); board `out/refs/BOARD_refs_wave1.jpg`.
+
+- P02 A: job `160619f5-30f1-4ee5-91b7-3ea2a49ed6fd`: 4 guides and a tip ring.
+- P02 B: job `2349900b-0e91-4526-afe2-80ef8c184c1d`: 4 guides and a tip ring; the cleanest sheet.
+- P02 C: job `b23ede9a-3834-44cf-ae3f-66e704ba5054`: 4 guides and a tip ring; the darkest cork.
+
+All three have 4 guides where 6 were asked for. Each stands on its reel rather than lying flat on its side. The rest is as asked: a dark brown blank, a long cork handle, a dark grey fixed-spool reel worn at its edges, clear line and nothing on the end.
+
+Chosen: waiting for the author.

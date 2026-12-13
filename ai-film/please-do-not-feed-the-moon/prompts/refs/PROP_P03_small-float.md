@@ -567,4 +567,12 @@ Avoid:
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, at the author's go ("lets start generating the reference here... using nano banana 3"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 2K (2720 × 1530), medium thinking, no reference images. Three candidates at 0.75 credits each. The sent text is `prompts/sent/P03_v1.txt`; Higgsfield stores the same prompt, checked character for character. Images in `out/refs/wave1/P03_1-3.png` (not committed); board `out/refs/BOARD_refs_wave1.jpg`.
+
+- P03 A: job `1ea80c4f-5170-47d7-a625-6c9535eb6cc9`: the band a little below the middle, as asked.
+- P03 B: job `a8e8b5e9-3317-4767-b534-cd1029097638`: the band near the middle.
+- P03 C: job `9c62671f-51e8-4566-a9b8-fcabc95f7dbf`: the band too high, above the middle.
+
+All three are matte emerald with one dark band, a wire eye on top and a loop below, scuffs on the front, and no glow. Each is about 1.6 to 1 rather than the 1.9 to 1 that was asked, and the bottom loop is a round eye rather than a short narrow loop.
+
+Chosen: waiting for the author.

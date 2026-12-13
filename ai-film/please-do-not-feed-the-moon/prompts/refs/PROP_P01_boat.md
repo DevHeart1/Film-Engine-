@@ -629,4 +629,12 @@ Avoid:
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, at the author's go ("lets start generating the reference here... using nano banana 3"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 2K (2720 × 1530), medium thinking, no reference images. Three candidates at 0.75 credits each. The sent text is `prompts/sent/P01_v1.txt`; Higgsfield stores the same prompt, checked character for character. Images in `out/refs/wave1/P01_1-3.png` (not committed); board `out/refs/BOARD_refs_wave1.jpg`.
+
+- P01 A: job `4a040dc3-73a7-44bb-bff6-73d95182a185`: the beam sits on the gunwale.
+- P01 B: job `b9d13183-c017-4d76-beda-515b1b68c383`: the beam sits on the gunwale; the cleanest sheet.
+- P01 C: job `bd00fd2f-0d0a-41e7-b3e0-877ebc6104d7`: the beam sits on the gunwale; the plan view is turned sideways.
+
+In all three the crossbeam rests on top of the gunwale, with its ends standing out beyond the hull. The author asked for it just under the gunwale (12 December). An edit of the chosen sheet can lower it. The rest is as asked: clinker planks with rivet rows, the oar along the starboard gunwale, and the bucket and bait tin to port by the stern seat.
+
+Chosen: waiting for the author.

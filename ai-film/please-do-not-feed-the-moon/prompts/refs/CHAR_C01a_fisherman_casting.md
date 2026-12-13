@@ -55,4 +55,12 @@ No text, labels, captions, names, numbers or typography anywhere. No props in hi
 ```
 
 ## Takes
-(none yet)
+v1, 13 December, at the author's go ("lets start generating the reference here... using nano banana 3"). Nano Banana 3 on Higgsfield, project Runtime Hackathon, 16:9 at 2K (2720 × 1530), medium thinking, no reference images. Three candidates at 0.75 credits each. The sent text is `prompts/sent/C01a_v1.txt`; Higgsfield stores the same prompt, checked character for character. Images in `out/refs/wave1/C01a_1-3.png` (not committed); board `out/refs/BOARD_refs_wave1.jpg`.
+
+- C01a A: job `d3b0753a-a891-4b56-a2a9-252721c0f7b4`: the fullest, whitest beard.
+- C01a B: job `6fc094da-749f-4fd6-9747-b9da0a22e1fb`: the ruddiest cheeks.
+- C01a C: job `e3b9fdda-6659-405c-bdaa-58fa5c42d783`: the most weathered face.
+
+All three are close to one man. Each one keeps the brief: bare head, short grey beard, charcoal bib-and-brace overalls over a brown fleece with the hood down, navy gloves, brown boots with tan soles, and the knife at his right hip (frame left). The profile faces frame right. The buckles are black clip buckles, not plain dull ones (minor).
+
+Chosen: waiting for the author.
