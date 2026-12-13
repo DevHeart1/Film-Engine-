@@ -1,4 +1,4 @@
-// Shared GLSL for the previs: noise, the night sky, the moon (closed, folding, open eye).
+// Shared GLSL for the previs: noise, the night sky, the moon (closed, the eye rolling under its skin, the whole moon an open eye).
 // The sky function is used by the sky dome and by the sea (reflections), so the moon's
 // reflection on the water always comes from the same moon.
 
@@ -12,7 +12,9 @@ uniform float uStarInt;
 uniform float uFold;       // how readable the closed fold is (0..1)
 uniform float uFoldWave;   // the fold moving like skin (0..1)
 uniform float uEye;        // 0 closed .. 1 open
-uniform vec2 uGaze;        // iris offset, in eye units
+uniform vec2 uGaze;        // where the eye looks: the gaze direction is normalize(uGaze, 1) in disc axes
+uniform float uPupil;      // pupil radius, fraction of the iris
+uniform float uIrisLook;   // 0 emerald, 1 lunar grey with an emerald ring, 2 lunar grey
 uniform float uCloudAmt;
 uniform float uCloudPull;  // clouds drawn toward the moon (0..1)
 uniform float uTime;
@@ -43,11 +45,8 @@ float craters(vec2 q, float scale, float density){
   return s;
 }
 
-// The moon's surface in disc coordinates q (unit disc, +y up as seen from Earth).
-vec3 moonSurface(vec2 q, out float eyeMask){
-  eyeMask = 0.;
-  float r2 = dot(q,q); float z = sqrt(max(1.-r2, 0.));
-  // dark maria, placed roughly where the real near side has them
+// The moon's albedo: maria, craters, Tycho and its rays, in disc coordinates q (unit disc, +y up).
+float lunarAlb(vec2 q, float z){
   float mar = 0.;
   mar += smoothstep(0.40, 0.0, length((q-vec2(-0.30,0.36))*vec2(1.0,1.25)));
   mar += 0.9*smoothstep(0.26, 0.0, length(q-vec2(0.10,0.30)));
@@ -62,58 +61,158 @@ vec3 moonSurface(vec2 q, out float eyeMask){
   alb *= 0.90 + 0.20*fbm3(q*18.0);
   alb += craters(q, 14.0, 0.35) * (1.0-0.6*mar);
   alb += 0.6*craters(q, 34.0, 0.25) * (1.0-0.6*mar);
-  // Tycho and its rays in the southern highlands
   vec2 ty = q - vec2(-0.13, -0.62); float tr = length(ty);
   float rays = pow(abs(sin(atan(ty.y, ty.x)*9.0 + 3.0*fbm3(ty*6.0))), 18.0) * smoothstep(0.42, 0.05, tr);
   alb += 0.10*rays + 0.25*smoothstep(0.035, 0.0, tr);
+  return alb;
+}
 
-  // ---- the fold, and the eye that opens in it ----
-  vec2 c = vec2(0.0, 0.30);
-  float halfLen = 0.40;
-  float t = (q.x - c.x)/halfLen;
-  float inside = step(abs(t), 1.0);
-  float lid = max(1.0 - t*t, 0.0);
-  float wave = uFoldWave * 0.018 * sin(t*7.0 - uTime*3.2) * lid;
-  float crease = c.y - 0.012*lid + wave;          // the closed line, slightly curved
-  float dy = q.y - crease;
-  float H = uEye * 0.092 * pow(lid, 0.85);        // half-height of the open eye
-  float foldA = uFold * inside * sqrt(lid);
-  // closed: a soft crease with a rounded upper lip and a shaded lower lip
-  float cw = 0.009 + 0.006*uFoldWave;
-  float closedTerm = -(0.20+0.12*uFoldWave)*exp(-pow(dy/cw,2.0)) + 0.07*exp(-pow((dy-0.020)/0.012,2.0)) - 0.07*exp(-pow((dy+0.020)/0.014,2.0));
-  // fine wrinkles at the corners
-  float corner = smoothstep(0.65, 1.0, abs(t)) * inside;
-  closedTerm += -0.05*corner*pow(abs(sin(dy*180.0 + t*6.0)), 6.0) * exp(-abs(dy)/0.04);
-  // lids thicken as it opens
-  float lidFold = -0.10*exp(-pow((abs(dy) - H - 0.030)/0.012, 2.0)) + 0.05*exp(-pow((abs(dy) - H - 0.050)/0.012, 2.0));
-  alb += mix(foldA*closedTerm, (uEye>0.0 ? inside*lid*(lidFold*smoothstep(0.0,0.3,uEye)) : 0.0), smoothstep(0.0, 0.25, uEye));
+// The moon is the eye. The whole sphere is an eyeball under a skin of lunar crust; the crust's seam runs
+// across the full disc, limb to limb. Closed (uEye 0), the seam is a faint crease, and when uFoldWave is up
+// the cornea can be seen rolling under the skin, following uGaze. Opening, the crust peels back toward the
+// top and bottom limbs as two lids, and the eyeball fills the disc: a pale wet sclera that is still the
+// moon (its maria ghosting through), veins reaching in from the corners, an iris over a third of the sphere
+// and a pupil that is a hole onto stars. uGaze turns the eye on its sphere (the iris foreshortens);
+// uPupil is the pupil's radius as a fraction of the iris; uIrisLook 0 emerald, 1 lunar grey with an
+// emerald ring round the pupil, 2 lunar grey.
+vec3 moonSurface(vec2 q, out float eyeMask){
+  eyeMask = 0.;
+  float r2 = dot(q,q); float z = sqrt(max(1.-r2, 0.));
+  vec3 n = vec3(q, z);
+
+  vec3 g = normalize(vec3(uGaze, 1.0));
+  float A = acos(clamp(dot(n, g), -1.0, 1.0));
+  const float AI = 0.67;                       // the iris: 38 deg of the sphere (62 % of the disc's width)
+  float sAI = sin(AI);
+
+  // the cornea under the closed skin (shot 12): a convex lump where the eye points, moving in jerks.
+  // It magnifies the surface over it, stretching the craters, and is lit from the upper left.
+  vec2 cq = g.xy;
+  vec2 dv = q - cq;
+  float R0 = sAI*0.62;
+  float hB = uFoldWave * (1.0 - uEye) * exp(-1.6*dot(dv, dv)/(R0*R0));
+  vec2 qa = cq + dv*(1.0 - 0.24*hB);
+  float alb = lunarAlb(qa, z);
+  vec2 grad = hB * (-3.2*dv/(R0*R0));
+  alb *= 1.0 + 0.34*dot(-grad*R0, normalize(vec2(-0.6, 0.8)));
+
+  // the seam, and the lids' margins: both meet the limb at the corners (x = -1 and +1).
+  // Open, the upper lid hangs low over the iris (a predator's stare) and rides up when the eye looks up.
+  float w = sqrt(max(1.0 - q.x*q.x, 0.0));
+  float seam = -0.05*w + 0.10*hB*sign(dv.y + 0.5*R0) + uFoldWave*0.010*sin(q.x*9.0 - uTime*4.0)*w;
+  float Au = clamp(0.58 + 1.1*uGaze.y, 0.40, 0.97) * uEye;
+  float Al = 0.68 * pow(uEye, 1.3);
+  float rag = smoothstep(0.0, 0.08, uEye)*w;
+  float yU = seam + Au*w + 0.045*rag*(fbm3(vec2(q.x*13.0, 2.0)) - 0.5) + 0.012*rag*(vnoise(vec2(q.x*60.0, 5.0)) - 0.5);
+  float yL = seam - Al*w + 0.036*rag*(fbm3(vec2(q.x*11.0, 8.0)) - 0.5) + 0.012*rag*(vnoise(vec2(q.x*55.0, 9.0)) - 0.5);
+  float dU = q.y - yU, dL = yL - q.y;            // > 0 on the lids, < 0 inside the eye
+
+  // closed: one long crease across the disc, a rounded upper lip, a shaded lower lip
+  float foldA = uFold * pow(w, 0.6);
+  float dy = q.y - seam;
+  float cw = 0.008 + 0.006*uFoldWave;
+  float closedTerm = -(0.22+0.14*uFoldWave)*exp(-pow(dy/cw,2.0)) + 0.07*exp(-pow((dy-0.020)/0.012,2.0)) - 0.07*exp(-pow((dy+0.020)/0.014,2.0));
+  float corner = smoothstep(0.7, 0.98, abs(q.x));
+  closedTerm += -0.06*corner*pow(abs(sin(dy*170.0 + q.x*9.0)), 6.0) * exp(-abs(dy)/0.05);
+  // open: the crust bunched into a thick, torn, wrinkled rim along each margin, raw and dark red underneath
+  float lidU = max(dU, 0.0), lidL = max(dL, 0.0);
+  float dm = min(lidU + step(dU, 0.0)*9.0, lidL + step(dL, 0.0)*9.0);   // distance onto the nearer lid
+  float rimTerm = 0.10*exp(-pow((dm - 0.036)/0.018, 2.0)) - 0.12*exp(-pow((dm - 0.078)/0.022, 2.0));
+  float wrink = pow(abs(sin(dm*150.0 + 5.0*fbm3(q*vec2(9.0, 3.0)))), 5.0) * exp(-dm/0.14);
+  float openTerm = rimTerm * (0.5 + 1.0*fbm3(vec2(q.x*7.0, dm*20.0))) - 0.14*wrink;
+  float o = smoothstep(0.0, 0.12, uEye);
+  alb += mix(foldA*closedTerm, openTerm, o);
   vec3 col = vec3(alb) * mix(vec3(1.0), vec3(0.93, 0.97, 1.02), 0.6);
+  float raw = o * exp(-pow(dm/0.016, 2.0));
+  col = mix(col, vec3(0.16, 0.035, 0.03) * (0.6 + 0.8*fbm3(q*40.0)), 0.9*raw);
 
-  if (uEye > 0.0 && inside > 0.5 && abs(dy) < H) {
+  if (uEye > 0.0 && dU < 0.0 && dL < 0.0) {
     eyeMask = 1.0;
-    vec2 e = vec2(q.x - c.x, q.y - crease) - uGaze*0.03;
-    float er = length(e);
-    float edge = smoothstep(H, H*0.55, abs(dy));          // dark under the lids
-    // wet, pale grey-cream eyeball with faint veins toward the corners
-    vec3 sclera = vec3(0.70, 0.66, 0.58);
-    float vein = pow(abs(sin(fbm3(e*vec2(30.0,60.0))*14.0)), 30.0) * smoothstep(0.05, 0.35, abs(e.x));
-    sclera = mix(sclera, vec3(0.45,0.25,0.22), 0.35*vein);
-    sclera *= 0.55 + 0.45*smoothstep(0.42, 0.0, abs(e.x));
-    // the iris: deep emerald with fibres and crypts, a darker limbal ring
-    float ir = 0.078, pr = 0.030;
-    float ang = atan(e.y, e.x);
-    float fib = fbm3(vec2(ang*9.0, er*55.0));
-    vec3 iris = C_EMERALD * (0.55 + 0.9*fib) * 2.2;
-    iris = mix(iris, C_EMERALD*0.35, smoothstep(ir*0.72, ir, er));       // limbal ring
-    iris = mix(iris, iris*0.45, smoothstep(0.55, 0.85, vnoise(vec2(ang*5.0, er*30.0))) * smoothstep(pr, ir, er)); // crypts
-    vec3 eye = er < ir ? iris : sclera;
-    eye = mix(eye, vec3(0.012), smoothstep(pr*1.05, pr*0.85, er));       // pupil
-    // one small soft reflection of sunlight on the wet surface
-    eye += vec3(0.9) * smoothstep(0.016, 0.0, length(e - vec2(-0.028, 0.026)));
-    eye *= mix(0.25, 1.0, edge);
-    // wet line along the lower lid
-    eye += 0.25*exp(-pow((dy + H*0.92)/0.006, 2.0)) * lid;
-    col = mix(col, eye, smoothstep(H, H*0.9, abs(dy)));
+    // polar coordinates on the sphere round the gaze: rho 1 at the iris's rim
+    float rho = A / AI;
+    vec3 e1 = normalize(cross(vec3(0.0, 1.0, 0.0), g)); vec3 e2 = cross(g, e1);
+    float phi = atan(dot(n, e2), dot(n, e1));
+    vec2 dir = vec2(cos(phi), sin(phi));
+    float lun = alb / 0.68;                      // the moon's own map, carried over the eye
+
+    // the sclera: the moon itself, wet, a shade darker than its dust, flushed red toward the rim, with
+    // hair-thin red-black capillaries that run in from the rim and taper toward the iris
+    vec3 sclera = vec3(alb * alb * 1.08) * vec3(0.95, 0.90, 0.85);   // the maria darker on the wet eye
+    sclera *= mix(vec3(1.0), vec3(0.85, 0.48, 0.42), smoothstep(1.15, 2.3, rho) * 0.75);
+    float rr = log(max(rho, 1e-3));
+    vec2 wv = vec2(fbm3(dir*5.0 + rr*2.0), fbm3(dir*5.0 - rr*2.0 + 3.0));
+    float vt = 1.0 - abs(2.0*fbm3(dir*11.0 + vec2(rr*1.4, 0.0) + 1.2*wv) - 1.0);   // trunks
+    float vc = 1.0 - abs(2.0*fbm3(dir*29.0 + vec2(rr*3.0, 2.0) + 1.6*wv) - 1.0);   // capillaries
+    float taper = smoothstep(1.02, 1.8, rho);
+    float veins = smoothstep(0.955 - 0.05*taper, 0.990, vt) + 0.8*smoothstep(0.972 - 0.03*taper, 0.995, vc) * smoothstep(1.15, 1.9, rho);
+    veins = clamp(veins, 0.0, 1.0) * smoothstep(1.0, 1.12, rho);
+    sclera = mix(sclera, vec3(0.09, 0.012, 0.010), 0.9*veins);
+    float cornerK = smoothstep(0.66, 0.97, abs(q.x));
+    sclera = mix(sclera, vec3(0.20, 0.05, 0.045) * (0.7 + 0.6*fbm3(q*30.0)), 0.85*cornerK);   // the raw corners
+
+    // the iris: engraved, branching fibres like roots, the moon's craters and maria through it
+    vec2 wi = vec2(fbm3(dir*6.0 + rho*3.0), fbm3(dir*6.3 - rho*2.0 + 5.0));
+    float fA = fbm3(dir*18.0 + vec2(rho*2.4, 0.0) + 1.1*wi);
+    float fibres = smoothstep(0.80, 0.985, 1.0 - abs(2.0*fA - 1.0));
+    float fB = fbm3(dir*52.0 + vec2(rho*5.0, 1.0) + 1.4*wi);
+    float fine = smoothstep(0.86, 0.99, 1.0 - abs(2.0*fB - 1.0));
+    float crypts = smoothstep(0.56, 0.68, fbm3(dir*8.0 + vec2(rho*7.0, 2.0))) * smoothstep(0.28, 0.42, rho) * smoothstep(0.95, 0.72, rho);
+    float colR = 0.42 + 0.08*(vnoise(dir*9.0 + 4.0) - 0.5)*2.0;                         // the ragged collarette
+    float collar = exp(-pow((rho - colR)/0.035, 2.0));
+    float tex = (0.22 + 0.85*fibres + 0.40*fine + 0.25*collar) * mix(1.0, lun, 0.5);
+    vec3 iris;
+    if (uIrisLook < 0.5) {
+      iris = C_EMERALD * 1.7 * tex;
+    } else {
+      iris = vec3(0.62, 0.66, 0.70) * tex;
+      if (uIrisLook < 1.5) iris = mix(iris, C_EMERALD * 1.8 * tex, smoothstep(colR + 0.05, colR - 0.08, rho) * 0.8);
+    }
+    iris *= 1.0 - 0.80*crypts;
+    iris *= mix(1.0, 0.08, smoothstep(0.82, 1.0, rho));                                // thick dark limbal ring
+
+    // the pupil: black, a hole, a little ragged; a few faint stars deep inside
+    float pj = uPupil * (1.0 + 0.05*(vnoise(dir*6.0 + vec2(uTime*0.25, 0.0)) - 0.5));
+    vec3 hole = vec3(0.002, 0.003, 0.006);
+    vec3 sp = n*700.0; float hs = hash13(floor(sp));
+    if (hs > 0.9988) hole += vec3(0.45, 0.52, 0.65) * smoothstep(0.34, 0.0, length(fract(sp) - 0.5)) * (hs - 0.9988)/0.0012;
+    float ruff = exp(-pow((rho - pj - 0.03)/0.025, 2.0));
+    float inPupil = smoothstep(pj + 0.014, pj - 0.014, rho);
+
+    vec3 eye = rho < 1.0 ? iris : sclera * mix(0.55, 1.0, smoothstep(1.0, 1.10, rho));  // shadowed just outside the rim
+    eye *= 1.0 - 0.55*ruff;
+    eye = mix(eye, hole, inPupil);
+
+    // wet strands of tissue across the opening: stretched, sagging, snapping before it is half open
+    for (int i = 0; i < 8; i++) {
+      float fi = float(i);
+      float sx = -0.80 + 1.6*hash12(vec2(fi, 3.7));
+      float snapAt = 0.26 + 0.30*hash12(vec2(fi, 8.1));
+      float alive = 1.0 - smoothstep(snapAt - 0.05, snapAt, uEye);
+      if (alive <= 0.0) continue;
+      float k = clamp((q.y - yL) / max(yU - yL, 1e-4), 0.0, 1.0);
+      float sag = (0.05 + 0.06*(1.0 - alive))*sin(k*3.14159)*(hash12(vec2(fi, 1.3)) - 0.5)*2.0;
+      float wdt = (0.016 + 0.016*hash12(vec2(fi, 5.5))) * (1.0 - 0.45*sin(k*3.14159)) * mix(0.4, 1.0, alive);
+      float sd = abs(q.x - sx - sag);
+      float strand = smoothstep(wdt, wdt*0.2, sd) * alive;
+      vec3 sc = vec3(0.26, 0.15, 0.14) * (0.6 + 0.4*k) + vec3(0.60) * smoothstep(wdt*0.30, 0.0, abs(sd - wdt*0.40));
+      eye = mix(eye, sc, strand * 0.85);
+    }
+
+    // the lids overhang it: deep shadow under the upper, less over the lower; wet lines along both margins
+    float shade = mix(0.10, 1.0, smoothstep(0.0, 0.20, -dU)) * mix(0.35, 1.0, smoothstep(0.0, 0.09, -dL));
+    eye *= shade;
+    eye += vec3(0.24, 0.20, 0.20) * exp(-pow((-dL - 0.010)/0.005, 2.0));
+    eye += vec3(0.09) * exp(-pow((-dU - 0.014)/0.006, 2.0));
+    // wet: a tear film's sheen brightening toward the edge of the sphere, one sharp, uneven highlight of the
+    // sun behind the camera, and a few glints; none on the pupil
+    vec2 h0 = vec2(-0.21, 0.24);
+    eye += vec3(0.10) * pow(1.0 - z, 2.5) + vec3(0.05) * exp(-length(q - h0)/0.30);
+    float hd = length((q - h0) * vec2(1.0, 1.5)) + 0.010*(vnoise(q*70.0) - 0.5);
+    eye += vec3(1.1) * smoothstep(0.024, 0.014, hd) * (1.0 - inPupil);
+    float gl = pow(vnoise(q*37.0 + vec2(7.0, 2.0)), 22.0) * exp(-length(q - h0)/0.30);
+    eye += vec3(0.8) * gl * (1.0 - inPupil);
+    float edge = smoothstep(0.0, 0.006, min(-dU, -dL));
+    col = mix(col, eye, edge);
   }
   return col * (0.86 + 0.14*z);
 }

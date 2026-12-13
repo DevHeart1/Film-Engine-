@@ -84,7 +84,7 @@ Per sequence, keep only the films that sequence learns from (`design/REFERENCES_
 - **Line rule:** the line pulls the fisherman, not the boat. Water and small objects rise; the hull stays on the sea until the final capture.
 - The initial line pulls down, locks, then rises. The small float is lost with the cut line and never seen in his boat again.
 - The giant float sits above the hook on the same line: framing shows the float first, but the hook, lower, reaches the water first.
-- **The eye stays closed until 01:10.** Shot 12 shows a fold moving across the lunar surface, no eye. The full eye is only in the second encounter.
+- **The eye stays closed until 01:10.** Shot 12 shows a fold moving across the lunar surface, no eye: something round rolls under the closed lunar skin, like an eye under a sleeper's lid. The whole moon is the eye (the author, 13 December), so when it opens in shot 18 the crust peels back as lids and the eyeball fills the disc. The full eye is only in the second encounter.
 - The hook catches the bow crossbeam mechanically, seen, before the hull rises. No tractor beam.
 - Green is material, never light. No unexplained green illumination. No mouth, no tentacles, no full body on the moon.
 - The second encounter starts with a shadow and a whistle, not a glow.

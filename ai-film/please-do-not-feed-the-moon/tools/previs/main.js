@@ -54,7 +54,7 @@ async function init() {
   const U = {
     uMoonDir: { value: MOON_DIR.clone() }, uMoonRad: { value: 0.018 }, uMoonInt: { value: LOOK.moonDisc }, uHaloInt: { value: 1 },
     uSkyInt: { value: 1 }, uStarInt: { value: 1 }, uFold: { value: 0.2 }, uFoldWave: { value: 0 }, uEye: { value: 0 },
-    uGaze: { value: new THREE.Vector2() }, uCloudAmt: { value: 0.9 }, uCloudPull: { value: 0 }, uTime: { value: 0 },
+    uGaze: { value: new THREE.Vector2() }, uPupil: { value: 0.5 }, uIrisLook: { value: qs.has('iris') ? +qs.get('iris') : 2 /* C, lunar grey, until the author picks */ }, uCloudAmt: { value: 0.9 }, uCloudPull: { value: 0 }, uTime: { value: 0 },
   };
   const seaU = Object.assign({}, U, {
     uW: { value: WAVES.map((w) => new THREE.Vector4(w.dx, w.dz, w.k, w.A)) },
@@ -230,7 +230,7 @@ function renderFrame(t) {
   U.uSkyInt.value = 1 + 0.55 * (st.moonLight - 1);
   U.uStarInt.value = st.stars;
   U.uFold.value = st.fold; U.uFoldWave.value = st.foldWave; U.uEye.value = st.eye;
-  U.uGaze.value.set(st.gaze[0], st.gaze[1]);
+  U.uGaze.value.set(st.gaze[0], st.gaze[1]); U.uPupil.value = st.pupil;
   U.uCloudAmt.value = st.cloudAmt; U.uCloudPull.value = st.cloudPull; U.uTime.value = t;
   seaU.uSwell.value = st.swell; seaU.uRipple.value = st.ripple; seaU.uTime2.value = t;
   seaU.uSpark.value = clamp01(0.08 + st.ripple);

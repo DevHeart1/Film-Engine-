@@ -119,7 +119,8 @@ const moonFrame = (c, qy, vfovDeg) => {
   const p = V(0, 1.2, 0);
   return { pos: p, target: p.clone().add(d.multiplyScalar(100)), vfov: vfovDeg, up: UU.clone(), moonExp: 0.42, bloom: 0.12 };
 };
-const moonFold = (c) => moonFrame(c, 0.22, 2.3 * 1.58);
+// the whole moon in frame: the seam runs across its middle, and the eye can be seen rolling under the skin
+const moonFold = (c) => ({ ...moonFrame(c, 0.0, 2.3 * 1.58), moonExp: 0.33 });
 const reliefMS = (c) => {
   const p = ride(V(0.5, 1.05, -2.25), c.t, c.st.swell, 0.5).add(drift(c.t, 0.012, 12));
   const tg = c.head.clone().lerp(c.toW(V(-1.5, 0.45, 0)), 0.45);
@@ -144,7 +145,11 @@ const lineTilt = (c) => {
   const up = FLOAT_REST.clone().add(V(0, 3.3, 0)).addScaledVector(LINE_DIR, 1.5); // ends with the float's top low in frame and the line going on up
   return look(p, base.lerp(up, k), 27, { exposure: 1.5, bounce: 1.5 });
 };
-const moonEye = (c) => moonFrame(c, 0.30, 0.78 * c.st.moonRadDeg * (1 - 0.08 * smooth((c.t - 70) / 2)));
+// the whole moon fills the frame as the lids peel back; then a slow push toward the pupil as it fixes on him
+const moonEye = (c) => {
+  const k = smooth((c.t - 70.6) / 1.4);
+  return { ...moonFrame(c, lerp(0.0, -0.07, k), c.st.moonRadDeg * lerp(2.3, 1.3, k)), moonExp: 0.33 };
+};
 const wsEye = (c) => {
   const p = ride(V(-16, 1.6, 17), c.t, c.st.swell, 0.4);
   return look(p, p.clone().add(dirAE(-28, 8).multiplyScalar(20)), 32, { moonExp: 0.62, bloom: 0.2 });
@@ -187,7 +192,7 @@ export const CUTS = [
   { shot: '11', t0: 43.4, t1: 44.05, frame: 'CU', lens: '100 mm insert', action: 'The cut', cam: cutCU },
   { shot: '11', t0: 44.05, t1: 46, frame: 'MS', lens: '40 mm', action: 'Thrown back; the float is lost', cam: fallenMS },
   { shot: '12', t0: 46, t1: 47.2, frame: 'WS', lens: '32 mm', action: 'The water falls back', cam: wsFall },
-  { shot: '12', t0: 47.2, t1: 48.2, frame: 'ECU', lens: 'moon insert', action: 'The fold in the moon moves', cam: moonFold },
+  { shot: '12', t0: 47.2, t1: 48.2, frame: 'ECU', lens: 'moon insert', action: 'Something moves under the moon\'s skin', cam: moonFold },
   { shot: '12', t0: 48.2, t1: 49, frame: 'WS', lens: '32 mm', action: 'The moon recedes', cam: wsFall },
   { shot: '13', t0: 49, t1: 55, frame: 'MS', lens: '50 mm', action: 'False relief; breathing', cam: reliefMS },
   { shot: '14', t0: 55, t1: 59, frame: 'CU', lens: '75 mm', action: 'A shadow crosses his face; he looks up', cam: face14(1.15, 75, 14) },
@@ -195,7 +200,7 @@ export const CUTS = [
   { shot: '16', t0: 63, t1: 66, frame: 'WS', lens: '32 mm', action: 'The hook hits the water; the float settles', cam: wsHit },
   { shot: '17', t0: 66, t1: 68.2, frame: 'CU', lens: '75 mm', action: 'Recognition', cam: faceFrontRight(1.1, 75, 17) },
   { shot: '17', t0: 68.2, t1: 70, frame: 'LOW', lens: '27 mm, tilting up', action: 'Up the immense line; he reaches for the oar', cam: lineTilt },
-  { shot: '18', t0: 70, t1: 72, frame: 'ECU', lens: '100 mm macro', action: "The moon's surface opens: the green iris", cam: moonEye },
+  { shot: '18', t0: 70, t1: 72, frame: 'ECU', lens: '100 mm macro', action: "The moon's skin peels back: the whole moon is an eye", cam: moonEye },
   { shot: '18', t0: 72, t1: 73, frame: 'WS', lens: '32 mm', action: 'The eye over the boat', cam: wsEye },
   { shot: '19', t0: 73, t1: 76, frame: 'UW', lens: '32 mm, under the surface', action: 'The hook catches the bow crossbeam', cam: underwater },
   { shot: '20', t0: 76, t1: 80, frame: 'EWS', lens: '25 mm, extreme wide', action: 'Float and boat rise and vanish into the sky', cam: ewsLift },

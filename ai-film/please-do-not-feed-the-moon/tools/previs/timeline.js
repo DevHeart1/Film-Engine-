@@ -62,6 +62,32 @@ export function waveGrad(x, z, t, swell) {
   return [gx * swell + e * x, gz * swell + e * z];
 }
 
+// The moon is the eye (the author, 13 December: "the entire moon should be an eyeball"; a cosmic horror).
+// gaze: where it looks, in disc axes (the gaze direction is normalize(x, y, 1); 0, 0 is straight at him).
+// eye: the lids of lunar crust, 0 shut .. 1 peeled back to the limb. pupil: radius as a fraction of the iris.
+const hashT = (k, s) => { const x = Math.sin(k * 127.1 + s * 311.7) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; };
+function microSaccades(t, amp) {
+  // a living eye never holds still: small jumps every ~0.55 s, each made in 0.07 s
+  const T = 0.55, i = Math.floor(t / T), k = smooth((t - i * T) / 0.07);
+  return [amp * lerp(hashT(i - 1, 1), hashT(i, 1), k), amp * lerp(hashT(i - 1, 2), hashT(i, 2), k)];
+}
+// shot 12: the eye rolling under the closed skin, in jerks, like a sleeper's under the lid
+const REM = [[46.6, [-0.55, 0.05]], [47.12, [-0.55, 0.05]], [47.2, [-0.12, -0.10]], [47.52, [-0.10, -0.08]], [47.6, [0.36, 0.12]],
+  [47.88, [0.38, 0.10]], [47.95, [0.04, -0.03]], [48.12, [0.02, 0.0]], [48.2, [0.50, 0.06]], [48.6, [0.52, 0.05]]];
+export function eyeState(t) {
+  if (t >= 80) return { eye: 0, gaze: [0, 0], pupil: 0.5 };
+  if (t < 69) return { eye: 0, gaze: kf(t, REM), pupil: 0.5 };
+  // the lids peel back in jerks
+  const eye = kf(t, [[70.15, 0], [70.4, 0.10], [70.55, 0.09], [70.85, 0.34], [71.0, 0.32], [71.5, 0.92], [71.75, 1]]);
+  // it wakes looking away, up and to the side; then it finds him: one fast turn, the pupil snaps small,
+  // and it holds on him, the pupil slowly widening; when the boat is lifted it rolls up to watch it come
+  let gaze = kf(t, [[70.15, [0.56, 0.42]], [71.25, [0.48, 0.36]], [71.42, [0.0, -0.07]], [76.3, [0.0, -0.07]], [79.5, [0.04, 0.30]]]);
+  if (t > 71.42) { const j = microSaccades(t, 0.016); gaze = [gaze[0] + j[0], gaze[1] + j[1]]; }
+  let pupil = kf(t, [[70.15, 0.30], [71.36, 0.30], [71.62, 0.17], [72.2, 0.19], [76.3, 0.27], [79.5, 0.42]]);
+  pupil *= 1 + 0.05 * Math.sin(t * 2.3) * clamp01((t - 71.7) * 2);   // the slow tremor of a pupil
+  return { eye, gaze, pupil };
+}
+
 // Everything that is not a camera.
 export function worldState(t) {
   const s = {};
@@ -73,8 +99,7 @@ export function worldState(t) {
   s.moonLight = kf(t, [[0, 1], [27, 1], [31, 1.55], [40, 1.8], [44.3, 1.8], [48.4, 1], [70, 1], [72, 1.25], [80, 1.3], [80.01, 1]]);
   s.fold = kf(t, [[0, 0.22], [28, 0.22], [32, 0.5], [46, 0.6], [48.5, 0.35], [62, 0.35], [69, 0.9], [80, 0.9], [80.01, 0.22]]);
   s.foldWave = kf(t, [[46.6, 0], [47.0, 1], [48.2, 1], [48.6, 0]]);
-  s.eye = t >= 80 ? 0 : kf(t, [[70.15, 0], [71.6, 1]]);
-  s.gaze = t < 72 ? [kf(t, [[70.5, 0.6], [71.9, -0.35]]), kf(t, [[70.5, 0.3], [71.9, -0.45]])] : [-0.35, -0.45];
+  Object.assign(s, eyeState(t));
   s.cloudPull = kf(t, [[0, 0], [33, 0], [39, 1], [44.5, 1], [48.5, 0.15], [60, 0.0]]);
   s.cloudAmt = kf(t, [[0, 0.9], [33, 0.9], [38, 1.4], [46, 1.4], [49, 0.9]]);
   s.stars = kf(t, [[0, 1], [29, 1], [33, 0.55], [46, 0.55], [49, 1], [70, 1], [73, 0.6], [80, 0.6], [80.01, 1]]);

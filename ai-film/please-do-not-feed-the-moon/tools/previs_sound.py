@@ -53,10 +53,10 @@ CUES = [
     (15.2, 'spray'), (16.6, 'groan'), (17.5, 'reel stops'), (18.6, 'tug'),
     (18.8, 'silence'), (20.5, 'line tone'), (24.0, 'rumble'), (34.0, 'pressure'),
     (35.0, 'rattle'), (36.2, 'groan'), (39.0, 'groan'), (41.8, 'groan'),
-    (44.0, 'SNAP'), (44.6, 'water falls'), (49.0, 'false peace'),
+    (44.0, 'SNAP'), (44.6, 'water falls'), (47.0, 'under the skin'), (49.0, 'false peace'),
     (55.0, 'WHISTLE'), (59.0, 'rush'), (63.2, 'HUGE SPLASH'), (64.1, 'slap'),
     (64.4, 'float'), (64.8, 'slap'), (65.6, 'slap'), (66.0, 'immense line'),
-    (70.0, 'eyelid'), (73.0, 'underwater'), (74.6, 'THUNK'), (76.0, 'colossal reel'),
+    (70.0, 'eyelid'), (70.4, 'tear'), (71.4, 'LOCK'), (73.0, 'underwater'), (74.6, 'THUNK'), (76.0, 'colossal reel'),
     (80.0, 'CUT'),
 ]
 
@@ -621,6 +621,10 @@ def build():
     zz = norm(zing) + 0.5 * norm(zw)
     M.add(pan_mono(fade(norm(zz), 0.001, 0.1), np.linspace(0.1, -0.7, n)), 44.005, -10)
 
+    # ---- 47.0-48.6 something rolls under the moon's closed skin: a deep, slow, fleshy movement --
+    r = rng('under-skin')
+    M.add(groan(r, 1.7, low=0.45, rate=(5, 14)), 47.0, -19, 0.0)
+
     # ---- 44.6-48.5 heavy water falling back, his hard breathing -----------------------------
     r = rng('fallback')
     a0, a1 = 44.6, 48.6
@@ -779,6 +783,28 @@ def build():
         lid[i:i + len(g_)] += 0.25 * g_[:n - i]
     lid *= np.sin(np.pi * u) ** 0.7
     M.add(pan_mono(fade(norm(lid), 0.2, 0.2), 0.0), a0, -17)
+
+    # ---- 70.4-71.1 the moon's skin tears at each jerk of the lids: wet, fibrous rips ----------
+    r = rng('tear')
+    for t_r, d_r, g_r in [(70.36, 0.40, -15), (70.82, 0.50, -13), (71.02, 0.55, -15)]:
+        n = int(d_r * SR)
+        t = tt(n)
+        fib = creak(r, d_r, rate=(60, 160), modes=(240, 410, 700, 1150, 1800), q=6, wobble=3,
+                    grain=0.7, attack=0.05)
+        wet = bp(r.standard_normal(n), 400, 2600) * np.abs(lp(r.standard_normal(n), 25)) * np.exp(-t / (0.4 * d_r))
+        M.add(fade(norm(0.8 * norm(fib) + 0.6 * norm(wet)), 0.003, 0.08), t_r, g_r, r.uniform(-0.2, 0.2))
+
+    # ---- 71.42 it finds him: a sub-bass blow as the eye locks on, and a small wet click --------
+    r = rng('lock')
+    n = int(2.2 * SR)
+    t = tt(n)
+    f = 28 + 46 * np.exp(-t / 0.09)
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.75)
+    sub += 0.35 * lp(r.standard_normal(n), 90, 2) * np.exp(-t / 0.5)
+    M.add(fade(norm(sub), 0.002, 0.3), 71.40, -8)
+    n = int(0.05 * SR)
+    click = bp(r.standard_normal(n), 900, 4200) * np.exp(-tt(n) / 0.008)
+    M.add(norm(click), 71.40, -20)
 
     # ---- 73-76 underwater: the hook scrapes wood, THUNK at 74.6, the line tightens -----------
     r = rng('under')

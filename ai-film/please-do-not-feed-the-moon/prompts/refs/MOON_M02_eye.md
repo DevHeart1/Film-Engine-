@@ -4,21 +4,34 @@ Shots: 18–20 only.
 
 **Only shots 18, 19 and 20 ever receive this image. The eye stays closed until 01:10.** Shot 18 opens on M01 (closed) and the eye opens in the take; every shot before 18 gets M01 or no moon reference, and shot 21's moon is the normal one again (E04).
 
-Prompt v1, for the author's go. Not generated. An edit of the approved M01 with exactly one change, so the moon, the sky, the stars and the light stay exactly as they are. 16:9 at 4K (3840 × 2160) if the model allows, the same size as M01; one candidate. Reference images: @Image 1 = the approved M01 (the moon, closed). Model and price: to be chosen and quoted when the author says go. Waits for: the author's approval of M01.
+**v2, 13 December: the whole moon is the eye.** The author: "The entire moon should be an eyeball", and "this film is a cosmic horror so it should be so terrifying". v1 opened a 40 % almond eye in the upper middle of the moon; v2 opens the whole moon. The seam of M01 runs edge to edge across the disc, and the lunar crust peels back from it, so the eyeball is the moon itself. The iris colour waits for the author's pick from `out/previs/BOARD_moon_eye.jpg` (A emerald, B lunar grey with an emerald ring round the pupil, C lunar grey): the prompt carries all three, and only the picked one goes in.
+
+Prompt v2, for the author's go. Not generated. An edit of the approved M01 with exactly one change, so the sky, the stars, the halo and the light stay exactly as they are. 16:9 at 4K (3840 × 2160) if the model allows, the same size as M01; one candidate. Reference images: @Image 1 = the approved M01 (the moon, closed). The author's own eye images are study only: never attached and never committed. Model and price: to be chosen and quoted when the author says go. Waits for: the author's approval of M01 and her pick of the iris.
 
 ```text
-Edit @Image 1: the full moon on a black night sky, with one long, faint, almond-shaped fold in the upper middle of its surface. Make exactly ONE change. Everything else in the image stays exactly as it is.
+Edit @Image 1: the full moon on a black night sky, with one long, faint seam running across its whole disc from edge to edge. Make exactly ONE change. The sky, the stars, the halo, the light and the moon's size and place stay exactly as they are.
 
 THE ONE CHANGE
-The fold opens into one vast organic eye, in exactly the fold's place, along its line and at its length: about 40 % of the moon's width. The lids are the moon's own surface, grey lunar skin under its dust, folding back above and below the eye in thick, soft, wrinkled lids; their inner edges are moist where they meet the eyeball. The eyeball is wet and pale grey-cream, with faint thin veins toward its corners. In its middle, a deep emerald-green iris (#18864D) with the fibres and crypts of a real iris and a darker ring at its rim, and a round dark pupil. The iris and pupil sit in the middle of the eye: it looks straight out. A thin wet sheen along the lower lid's edge and one small, soft reflection of the sunlight on the eye's surface; nothing else shines.
+The seam has torn open and the moon's crust has peeled back from it: the whole moon is one colossal eye, looking straight out of the frame at the viewer. The lunar crust, grey and cratered under its dust, is the lids: it has split along the seam and pulled back toward the top and the bottom of the disc, bunched into thick, wrinkled, torn rims along each edge, with a dark, wet, raw underside where they leave the eyeball. Only thin crescents of cratered crust remain at the top and the bottom of the disc; the corners of the eye are at the disc's left and right edges, raw and dark red, wet.
 
-The eye is lit by the same sunlight as the rest of the moon, from behind the camera. The iris is material colour, like paint on a surface: it does not glow and no light comes from it. No green light falls on the moon or into the sky.
+The eyeball fills the disc. It is the moon itself: grey and wet, its maria and craters still faintly there under a glistening film, darker than the dusty crust. Thin, branching red-black veins spread over it from the corners and the lid edges toward the iris, with bruised, blotched patches near the corners.
+
+The iris is enormous: about two thirds of the moon's width, round, in the middle of the disc. [IRIS: the picked look, below.] It has the fibres of a real iris, branching outward from the pupil like roots or rivers, with dark crypts and pits between them like craters, a ragged ring of raised tissue a little out from the pupil, and a thick dark ring at its rim. The pupil is about a fifth of the iris's width, a little ragged at its edge, not quite round, and black: not dark, black, a hole, with a few faint stars deep inside it.
+
+The surface is wet: a broad, soft sheen and a few small scattered glints of the sunlight on the upper left of the eye, and a thin wet line along the lower lid's edge. No single round highlight. The eye is lit by the same sunlight as the rest of the moon, from behind the camera. Nothing on it glows and no light comes from it.
+
+[IRIS A, emerald] The iris is a deep emerald green (#18864D), the green of painted wood, darker toward its rim, its fibres paler green and its crypts near black, the lunar grey showing through it faintly like dust.
+[IRIS B, lunar grey with an emerald ring] The iris is lunar silver-grey, its fibres bright grey like the moon's rays and its crypts dark like craters, and round the pupil, out to the ragged ring, it turns a deep emerald green (#18864D) that fades into the grey along the fibres.
+[IRIS C, lunar grey] The iris is lunar silver-grey only, its fibres bright grey like the moon's rays and its crypts dark like craters: the moon's own surface, drawn into an iris.
 
 EVERYTHING ELSE STAYS EXACTLY AS IT IS
-The moon's size and place in the frame, its round edge, the maria, craters and rays, all the surface around the eye, the black sky, the stars, the light, the halo, the grain and the colour.
+The moon's size and place in the frame, its round edge, the black sky, the stars, the light, the halo, the grain and the colour of everything but the eye.
+
+THE FEELING
+Cosmic dread: this is not a face in the moon, it is the moon, and it is awake, and it is looking at you. Photoreal and physical, never cartoon.
 
 NEVER
-A second eye, a mouth, teeth, a face, eyebrows, eyelashes, tentacles, a body, limbs, blood, any glow, coloured light, green anywhere but the iris, text, labels or typography.
+A second eye, a mouth, teeth, a face, eyebrows, eyelashes, tentacles, a body, limbs, dripping blood, any glow, coloured light, a cartoon or toy eye, a clean white sclera, a single round highlight, green anywhere but the iris, text, labels or typography.
 ```
 
 ## Takes

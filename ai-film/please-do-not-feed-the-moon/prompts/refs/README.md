@@ -13,7 +13,7 @@ One file per reference image, filled from the author's templates (`.claude/skill
 | 3 | `PROP_P02_rod-and-reel.md` | The rod and reel | none |
 | 3 | `PROP_P06_belt-knife.md` | The belt knife in its sheath | none |
 | 4 | `MOON_M01_closed.md` | The moon, closed, on the night sky | none |
-| 4 | `MOON_M02_eye.md` | The moon's eye open (one change to M01) | M01 |
+| 4 | `MOON_M02_eye.md` | The whole moon an open eye (one change to M01; v2, 13 December; iris A, B or C to pick) | M01 |
 | 5 | `ENV_E01_ocean-master.md` | Ocean master, 01 PEACE (shot 01's first frame) | P01, C01b |
 | 5 | `ENV_E04_empty.md` | Empty ocean, 04 ABSENCE (one change to E01) | E01 |
 | 5 | `ENV_E05_disturbed.md` | Disturbed ocean, 02 DISTURBANCE (one change to E01) | E01 |

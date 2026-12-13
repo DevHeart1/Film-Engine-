@@ -6,7 +6,7 @@ Prompt v1, for the author's go. Not generated. 16:9 at 4K (3840 × 2160) if the 
 
 Why the template is adapted: the prop template has no form for a body in the sky. This prompt keeps its sections in its order (identity, core design, material, colour, age and condition, unique identity markers, component geometry, scale, functional state and moving parts, composition, photorealism, identity consistency, physics, continuity, negative). It replaces the grey background, the studio light, the close lens and the four views with the film's night: one 16:9 frame of the full moon on a black sky with sparse stars, lit by the sun as a real full moon is, seen through the film's camera (BIBLE.md). The moon opens shots, and a take copies the light of its first frame and of its references, so a moon lit flat on grey would come back flat on grey (REFERENCE_PLAN.md). SCREEN / DISPLAY LOCK and the optional detail view are left out (not electronic; one view only), and so are the template's lists of examples, as in The Forest on the Wall's P01. The camera, texture and palette words of the film's look string are carried into the camera section; its sea and moonlight clauses are not, because this frame holds only the sky.
 
-The fold must be faint and readable only when looked for. The eye stays closed until 01:10: no eye, no mouth, no glow here. The open eye is M02, an edit of this image, for shots 18–20 only.
+The whole moon is the eye (the author, 13 December: "the entire moon should be an eyeball"), so the fold is the seam of a closed eye as wide as the moon. It must be faint and readable only when looked for. The eye stays closed until 01:10: no eye, no mouth, no glow here. The open eye is M02, an edit of this image, for shots 18–20 only.
 
 ```text
 # PLEASE DO NOT FEED THE MOON — MOON REFERENCE PROMPT
@@ -64,7 +64,7 @@ OVERALL SHAPE:
 A perfect round disc with a crisp edge against the black sky.
 
 PROPORTIONS:
-The disc fills about two thirds of the frame's height, centred in the frame. The fold is about 40 % of the disc's width and about a quarter as tall as it is long.
+The disc fills about two thirds of the frame's height, centred in the frame. The fold runs across the whole disc, from its left edge to its right edge, through its middle: the whole moon is one closed eye.
 
 DIMENSIONS / SCALE:
 The real moon, about 3,474 km across, seen from very far away. In this frame its disc is about two thirds of the frame's height (about 1,440 of 2,160 pixels).
@@ -79,7 +79,7 @@ CONSTRUCTION:
 The real lunar surface as a full moon shows it from Earth: bright cratered highlands, the dark, smooth maria in their real places, the bright rayed crater in the southern highlands with its long rays. One thing is added to the real moon: the fold.
 
 DISTINCTIVE GEOMETRY:
-In the upper middle of the disc, across a smooth stretch of surface, lying almost level: one long, faint, almond-shaped fold, like the crease of a closed eyelid pressed into the lunar dust. A shallow crease with a soft, rounded upper lip resting on a soft lower lip, its two ends tapering to fine corners. It is readable only when you look for it.
+Across the whole disc, from its left edge to its right edge, through the middle and sagging very slightly below it: one long, faint seam, like the line where two closed eyelids meet, pressed into the lunar dust. The whole moon is a closed eye. A shallow crease with a soft, rounded upper lip resting on a soft lower lip, its two ends running into the disc's edge at its left and right, tapering to fine corners there. It is readable only when you look for it.
 
 The disc must be immediately recognizable as the real full moon.
 
@@ -165,8 +165,8 @@ The object must not appear artificially distressed.
 Preserve these exact identifying features:
 
 1. The real full moon's maria and craters in their real places, with the bright rayed crater in the southern highlands
-2. One faint, almond-shaped fold, lying almost level in the upper middle of the disc, about 40 % of its width
-3. The fold's two tapering corners with fine wrinkles, like the corners of a closed eye
+2. One faint seam across the whole disc, edge to edge through its middle, sagging very slightly
+3. The seam's two tapering corners at the disc's left and right edges, with fine wrinkles, like the corners of a closed eye
 4. The whole disc fully lit, perfectly round, bright to its edge
 
 These details distinguish this specific prop from generic versions of the same object.
@@ -199,10 +199,10 @@ About two thirds of the frame's height
 ## COMPONENT 2 — THE FOLD
 
 Shape:
-A long, shallow, almond-shaped crease: a soft, rounded upper lip resting on a soft lower lip, tapering to a fine corner at each end
+A long, shallow crease running edge to edge across the disc: a soft, rounded upper lip resting on a soft lower lip, tapering to a fine corner where it meets the disc's edge at each end
 
 Position:
-In the upper middle of the disc, across a smooth stretch of surface, lying almost level; its middle on the disc's vertical centre line, about a third of the way down from the disc's top edge
+Across the middle of the disc, edge to edge, lying almost level; it sags very slightly, its middle about a fortieth of the disc's width below the disc's centre
 
 Material:
 The lunar surface itself, creased, under the same dust
@@ -211,7 +211,7 @@ Color:
 The same grey as the surface around it, a shade darker in the crease
 
 Scale:
-About 40 % of the disc's width; about a quarter as tall as it is long
+The full width of the disc, edge to edge; its lips very shallow, a hair's breadth each side of the crease
 
 ## COMPONENT 3 — THE MARIA AND CRATERS
 
