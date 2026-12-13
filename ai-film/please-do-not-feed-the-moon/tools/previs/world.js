@@ -2,7 +2,7 @@
 // thrown into the air. Pure functions of t, so any frame renders the same whichever worker draws it.
 import * as THREE from 'three';
 import { BOAT } from './spec.js';
-import { kf, ramp, smooth, lerp, clamp01, F, H, LINE_DIR, MOON_DIR, waveH, worldState, boatMotion } from './timeline.js';
+import { kf, ramp, smooth, lerp, clamp01, F, H, lineDir, MOON_H, waveH, worldState, boatMotion } from './timeline.js';
 
 const DEG = Math.PI / 180;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -38,7 +38,8 @@ const pivotW = () => (_pivot || (_pivot = beamEndLocal().applyMatrix4(M_CATCH)))
 export function liftDistance(t) {
   const tug = 0.18 * smooth((t - CATCH_T) / 0.5) - 0.05 * ramp(t, 75.0, 75.4);
   const tau = Math.max(0, t - 75.6);
-  return (t > CATCH_T ? tug : 0) + 2.6 * tau * tau + 0.5 * tau * tau * tau;
+  // reeled in: slow to start, then hauled toward the pupil faster and faster (about 220 m by the hard cut)
+  return (t > CATCH_T ? tug : 0) + 2.6 * tau * tau + 0.5 * tau * tau * tau + 0.35 * tau * tau * tau * tau;
 }
 export function boatMatrix(t) {
   if (t <= CATCH_T) return floatingMatrix(t);
@@ -48,7 +49,8 @@ export function boatMatrix(t) {
   const R = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(ph, 0, th, 'XZY'));
   const L = liftDistance(t);
   const PV = pivotW();
-  const T1 = new THREE.Matrix4().makeTranslation(PV.x + LINE_DIR.x * L, PV.y + LINE_DIR.y * L, PV.z + LINE_DIR.z * L);
+  const D = lineDir(t); // the taut line, into the pupil
+  const T1 = new THREE.Matrix4().makeTranslation(PV.x + D.x * L, PV.y + D.y * L, PV.z + D.z * L);
   const T0 = new THREE.Matrix4().makeTranslation(-PV.x, -PV.y, -PV.z);
   return T1.multiply(R).multiply(T0).multiply(M_CATCH);
 }
@@ -59,7 +61,7 @@ export function boatVisible(t) { return t < 80; }
 export const ROD_DIR = {
   REEL: [38, 24], REEL_STOP: [30, 42], PACK: [46, 14], HESITATE: [36, 30], CAST_BACK: [170, 62], CAST_FWD: [52, 12],
   HOLD: [52, 22], EXCITE: [52, 34], FIGHT: [52, 42], FIGHT_LOCK: [52, 30], TUG: [50, 52], HOLD_TAUT: [50, 6],
-  LOOKUP_ROD: [28, 50], YANKED: [22, 62], BRACE: [24, 58], BRACE_KNIFE: [24, 60], CUT: [24, 60], FALLEN: [10, 30],
+  LOOKUP_ROD: [8, 44], YANKED: [2, 52], BRACE: [6, 50], BRACE_KNIFE: [6, 52], CUT: [6, 52], FALLEN: [10, 30],
   SIT_UP: [30, 22], CHECK_LINE: [55, 18], LOOKUP: [45, 14], FLINCH: [40, 10], LOOK_TACKLE: [45, 14],
   REACH_OAR: [45, 10], HOLD_OAR: [45, 10], CLING: [45, 10],
 };
@@ -72,6 +74,9 @@ export function rodDirLocal(a, b, k) {
 export const ROD_REST = { butt: V(-1.25, -0.06, 0.28), dir: V(Math.cos(6 * DEG), Math.sin(8 * DEG), -Math.sin(6 * DEG)).normalize() };
 export const ROD_DROP_T = 69.4;
 
+// a line runs this far toward the moon before it stops (inside the camera's far plane, past the sky dome,
+// far enough that from anywhere in the film it ends inside the moon's disc)
+const LINE_FAR = 12000;
 // ---------------------------------------------------------------- the small float and its line (world)
 const N_NEAR = V(2.25, 0, 1.15);       // where the reeled-in float leaves the water, under the rod tip
 export const CUT_T = 44.0;
@@ -109,8 +114,12 @@ export function smallFloat(t, tipW, sw) {
   } else if (t < 25.6) {
     out.p.copy(fightEntry(t)); out.p.y = -0.35; out.visible = false;
   } else {
-    // rising out of the water and up the line into the sky
-    out.p.copy(F).addScaledVector(LINE_DIR, riseS(t));
+    // rising out of the water where it went under, then drawn into line between his rod tip and the moon,
+    // and up that taut line toward the moon, into the moon
+    const D = lineDir(t), sr = riseS(t);
+    const onF = F.clone().addScaledVector(D, sr);
+    const onTip = tipW.clone().addScaledVector(D, tipW.distanceTo(F) + sr);
+    out.p.lerpVectors(onF, onTip, smooth((t - 26.6) / 2.4));
     out.p.y += -0.35 + 0.35 * ramp(t, 25.6, 25.95);
     out.visible = t < 60;
   }
@@ -145,14 +154,15 @@ export function smallLine(t, reelW, tipW, flt, sw) {
     if (t > 17.5) res.main.push(e.clone().add(V(0, -0.6, 0)));
   } else if (t < CUT_T) {
     const A = flt.p.clone();
-    res.main.push(tipW.clone(), A.clone().add(V(0, 0.03, 0)), A.clone().addScaledVector(LINE_DIR, 1500));
+    res.main.push(tipW.clone(), A.clone().add(V(0, 0.03, 0)), A.clone().addScaledVector(lineDir(t), LINE_FAR));
   } else {
     // cut: the free end whips out through the rod and away into the sky
     const tau = t - CUT_T;
     if (tau < 2.0) {
-      const lower = tipW.clone().addScaledVector(LINE_DIR, 30 * tau * tau + 3 * tau);
+      const D = lineDir(t);
+      const lower = tipW.clone().addScaledVector(D, 30 * tau * tau + 3 * tau);
       lower.x += 0.4 * Math.sin(tau * 30) * Math.exp(-tau * 4);
-      res.main.push(lower, lower.clone().addScaledVector(LINE_DIR, 1500));
+      res.main.push(lower, lower.clone().addScaledVector(D, LINE_FAR));
     }
     res.stub = [reelW.clone(), reelW.clone().add(V(0.03, -0.12, 0.02)), reelW.clone().add(V(0.05, -0.2, 0.06))];
   }
@@ -162,38 +172,59 @@ export function smallLine(t, reelW, tipW, flt, sw) {
 // ---------------------------------------------------------------- the colossal tackle (world)
 // geometry facts filled in by main.js from the models: eye-to-bend distance, float centre-to-loops
 const HOOK_HIT = 63.2, FLOAT_SET = 64.4;
-// height of the hook's bend bottom above the sea while it comes down
-function hookBendY(t) {
-  if (t < HOOK_HIT) { const tau = HOOK_HIT - t; return 19.6 * Math.pow(tau, 1.2); }
-  // after the hit: sinks, decelerating (Hermite from v = -14 m/s to rest at -7.5 m)
-  const s = clamp01((t - HOOK_HIT) / 1.9);
-  return herm(0, -7.5, -14 * 1.9, 0, s);
+// The moon casts it, and it comes in on a cast's arc. Far out the arc runs along the line's own direction, so from
+// anywhere in the film it, and the line behind it, vanish into the moon at the lock point; close in it drops at
+// ARC_S onto the sea beside the boat, so the hook goes in first. Heights y above a base point; h(y) is the distance
+// toward the moon. bend 1 is the cast's curve, bend 0 the taut straight line.
+const ARC_S = 72 * DEG, ARC_Y0 = 9;
+function arcAt(t, bend = 1) {
+  const D = lineDir(t);
+  const hz = Math.hypot(D.x, D.z), tanE = D.y / hz;
+  const dirH = V(D.x / hz, 0, D.z / hz);
+  const K = (1 / tanE - 1 / Math.tan(ARC_S)) * ARC_Y0 * bend;
+  const h = (y) => y / tanE - K * (1 - Math.exp(-y / ARC_Y0));
+  const dh = (y) => 1 / tanE - (K / ARC_Y0) * Math.exp(-y / ARC_Y0);
+  const at = (base, y) => base.clone().addScaledVector(dirH, h(y)).add(V(0, y, 0));
+  const tangent = (y) => { const d = dh(y); return V(dirH.x * d, 1, dirH.z * d).normalize(); };
+  // the height reached after s metres along the arc from its base
+  const yAtS = (s) => {
+    let y = 0, acc = 0; const dy = 0.25;
+    while (y < 4000) { const g = Math.hypot(1, dh(y + dy / 2)) * dy; if (acc + g >= s) return y + dy * (s - acc) / g; acc += g; y += dy; }
+    return y;
+  };
+  return { D, at, tangent, yAtS };
 }
+// arc distance of the hook's bend from where it will hit, while it comes in (it whistles in at about 30 m/s)
+const hookArcS = (t) => { const tau = Math.max(0, HOOK_HIT - t); return 30 * tau + 3 * tau * tau; };
+// height of the hook's bend after the hit: sinks, decelerating (Hermite from v = -14 m/s to rest at -7.5 m)
+function hookSinkY(t) { return herm(0, -7.5, -14 * 1.9, 0, clamp01((t - HOOK_HIT) / 1.9)); }
 function herm(p0, p1, m0, m1, s) {
   const s2 = s * s, s3 = s2 * s;
   return (2 * s3 - 3 * s2 + 1) * p0 + (s3 - 2 * s2 + s) * m0 + (-2 * s3 + 3 * s2) * p1 + (s3 - s2) * m1;
 }
 const FLOAT_REST = V(H.x + 0.6, 0.85, H.z + 0.7);
-function floatCentreY(t) {
-  if (t < HOOK_HIT) return hookBendY(t) + GIANT.eyeToBend + GIANT.gapDescent + GIANT.floatToBottom;
-  if (t < FLOAT_SET) {
-    const p0 = GIANT.eyeToBend + GIANT.gapDescent + GIANT.floatToBottom;
-    return herm(p0, FLOAT_REST.y, -14 * (FLOAT_SET - HOOK_HIT), 0, (t - HOOK_HIT) / (FLOAT_SET - HOOK_HIT));
-  }
+// the float's height after the hook has stopped: it comes on down its arc to the surface and bobs
+function floatCentreY(t, p0) {
+  if (t < FLOAT_SET) return herm(p0, FLOAT_REST.y, -14 * (FLOAT_SET - HOOK_HIT), 0, clamp01((t - HOOK_HIT) / (FLOAT_SET - HOOK_HIT)));
   const tau = t - FLOAT_SET;
   return FLOAT_REST.y + 0.35 * Math.exp(-tau * 0.9) * Math.sin(tau * 2.4) + 0.05 * Math.sin(t * 0.9);
 }
 const qFromTo = (a, b) => new THREE.Quaternion().setFromUnitVectors(a, b);
+// the line's curve: the cast's arc until the hook bites, straightening as it takes the boat's weight
+const lineBend = (t) => 1 - smooth((t - 72.0) / 2.6);
 
 // boatM: the boat's world matrix at t; returns transforms for hook and giant float, and the big line points
 export function giantTackle(t, boatM) {
   const r = { visible: t >= 54 && t < 80, hook: { pos: V(), quat: new THREE.Quaternion() }, float: { pos: V(), quat: new THREE.Quaternion() }, line: [] };
   if (!r.visible) return r;
+  const arc = arcAt(t, 1);
+  const D = arc.D;
+  const dHF = GIANT.eyeToBend + GIANT.gapDescent + GIANT.floatToBottom; // hook bend to float centre, along the arc
+  const p0 = arc.yAtS(dHF);                                            // the float's height when the hook hits
   // --- hook
-  const stub = beamEndLocal().applyMatrix4(boatM);
   const boatZ = V(0, 0, 1).transformDirection(boatM);
   const catchQuat = (() => { // shank along the line, hook plane square to the stub
-    const y = LINE_DIR.clone();
+    const y = D.clone();
     const z = boatZ.clone().addScaledVector(y, -boatZ.dot(y)).normalize();
     const x = new THREE.Vector3().crossVectors(y, z).normalize();
     return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
@@ -201,16 +232,19 @@ export function giantTackle(t, boatM) {
   // bendBottom relative to the eye, in hook coordinates (filled from the model)
   const bendRel = GIANT.bendRel || V(-0.5, -GIANT.eyeToBend, 0);
   const eyeForBendAt = (bendW, q) => bendW.clone().sub(bendRel.clone().applyQuaternion(q));
+  const spin = new THREE.Quaternion().setFromAxisAngle(UP, 0.4 + 0.25 * Math.sin(t * 0.31));
   if (t < 73.0) {
-    const y = hookBendY(t);
-    // coming down the slanted line until it hits the sea; then hanging under the float
-    const p = H.clone().addScaledVector(LINE_DIR, Math.max(y, 0) / LINE_DIR.y); p.y = y;
-    const spin = new THREE.Quaternion().setFromAxisAngle(UP, 0.4 + 0.25 * Math.sin(t * 0.31));
-    const along = qFromTo(UP, LINE_DIR).multiply(spin);
+    let p, along;
+    if (t < HOOK_HIT) { // coming in on the arc, shank first along it
+      const y = arc.yAtS(hookArcS(t));
+      p = arc.at(H, y); along = qFromTo(UP, arc.tangent(y)).multiply(spin);
+    } else {           // in the sea: it sinks straight down under where it went in
+      p = V(H.x, hookSinkY(t), H.z); along = qFromTo(UP, arc.tangent(0)).multiply(spin);
+    }
     const hang = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.05 * Math.sin(t * 0.7), 0.4 + 0.25 * Math.sin(t * 0.31), 0.04 * Math.sin(t * 0.9)));
     r.hook.quat.copy(along).slerp(hang, smooth((t - 63.2) / 0.8));
     if (t > 64.4) {
-      const fy = floatCentreY(t);
+      const fy = floatCentreY(t, p0);
       const under = V(FLOAT_REST.x, fy - GIANT.floatToBottom - GIANT.gapDescent - GIANT.eyeToBend, FLOAT_REST.z);
       p.lerp(under, smooth((t - 64.4) / 1.5));
     }
@@ -218,7 +252,7 @@ export function giantTackle(t, boatM) {
   } else {
     const cp = GIANT.catchPose;
     const poseW = (M) => {
-      if (!cp) return { pos: eyeForBendAt(stub.clone().add(V(0, -BOAT.beamSize * 0.5 - 0.06, 0)), catchQuat), quat: catchQuat.clone() };
+      if (!cp) { const stub = beamEndLocal().applyMatrix4(M); return { pos: eyeForBendAt(stub.add(V(0, -BOAT.beamSize * 0.5 - 0.06, 0)), catchQuat), quat: catchQuat.clone() }; }
       const m = new THREE.Matrix4().compose(cp.position, cp.quaternion, V(1, 1, 1)).premultiply(M);
       const pos = V(), quat = new THREE.Quaternion(); m.decompose(pos, quat, V()); return { pos, quat };
     };
@@ -239,30 +273,38 @@ export function giantTackle(t, boatM) {
   // --- float
   if (t < 72.0) {
     if (t < 63.75) {
-      r.float.quat.copy(qFromTo(UP, LINE_DIR));
-      r.float.pos.copy(r.hook.pos).addScaledVector(LINE_DIR, GIANT.gapDescent + GIANT.floatToBottom);
-      if (t > HOOK_HIT) { // the hook has stopped in the water; the float comes on down the line to the surface
-        const yc = floatCentreY(t);
-        r.float.pos.copy(H).addScaledVector(LINE_DIR, Math.max(yc, 0) / LINE_DIR.y); r.float.pos.y = yc;
-      }
+      let y;
+      if (t < HOOK_HIT) y = arc.yAtS(hookArcS(t) + dHF);        // trailing the hook on the arc
+      else y = Math.max(floatCentreY(t, p0), 0);               // the hook has stopped; it comes on down to the surface
+      r.float.pos.copy(arc.at(H, y));
+      r.float.quat.copy(qFromTo(UP, arc.tangent(y)));
+      if (t >= HOOK_HIT) r.float.pos.y = floatCentreY(t, p0);
     } else {
       const k = smooth((t - 63.75) / 1.6);
-      r.float.pos.set(lerp(H.x, FLOAT_REST.x, k), floatCentreY(t), lerp(H.z, FLOAT_REST.z, k));
+      const y0 = Math.max(floatCentreY(63.75, p0), 0);
+      const from = arc.at(H, y0);
+      r.float.pos.set(lerp(from.x, FLOAT_REST.x, k), floatCentreY(t, p0), lerp(from.z, FLOAT_REST.z, k));
       const wob = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.06 * Math.sin(t * 0.8), 0.2, 0.05 * Math.sin(t * 1.1 + 1)));
-      r.float.quat.copy(qFromTo(UP, LINE_DIR)).slerp(wob, smooth((t - 63.75) / 0.6));
+      r.float.quat.copy(qFromTo(UP, arc.tangent(y0))).slerp(wob, smooth((t - 63.75) / 0.6));
     }
   } else {
-    const taut = r.hook.pos.clone().addScaledVector(LINE_DIR, GIANT.gapTaut + GIANT.floatToBottom);
+    // the line takes up: the float is drawn off the water toward the moon, into line between hook and pupil
+    const taut = r.hook.pos.clone().addScaledVector(D, GIANT.gapTaut + GIANT.floatToBottom);
     const k = smooth((t - 72.0) / (CATCH_T - 72.0 + 0.2));
-    const rest = V(FLOAT_REST.x, floatCentreY(72.0), FLOAT_REST.z);
+    const rest = V(FLOAT_REST.x, floatCentreY(72.0, p0), FLOAT_REST.z);
     r.float.pos.lerpVectors(rest, taut, k);
-    r.float.quat.copy(qFromTo(UP, LINE_DIR)).slerp(new THREE.Quaternion(), 1 - k);
+    r.float.quat.copy(qFromTo(UP, D)).slerp(new THREE.Quaternion(), 1 - k);
   }
-  // --- the immense line: sky -> float top; float bottom -> hook eye
+  // --- the immense line: float top -> along the arc -> into the moon; float bottom -> hook eye
   const top = V(0, GIANT.floatToTop, 0).applyQuaternion(r.float.quat).add(r.float.pos);
   const bot = V(0, -GIANT.floatToBottom, 0).applyQuaternion(r.float.quat).add(r.float.pos);
-  const sky = top.clone().addScaledVector(LINE_DIR, 2500);
-  const upper = [sky, top.clone().addScaledVector(LINE_DIR, 40), top];
+  const la = arcAt(t, lineBend(t));
+  const yTop = Math.max(top.y, 0);
+  const shift = top.clone().sub(la.at(H, yTop));
+  const upper = [top];
+  for (const dy of [0.6, 1.5, 3, 5, 8, 12, 17, 24, 33, 45, 62, 85, 120, 170, 240, 340]) upper.push(la.at(H, yTop + dy).add(shift));
+  upper.push(upper[upper.length - 1].clone().addScaledVector(D, LINE_FAR));
+  upper.reverse(); // sky first, as before
   const eye = r.hook.pos.clone();
   const slack = t > 64.4 && t < 73.8 ? 1.2 : 0.0;
   const lower = [];
@@ -324,16 +366,22 @@ const POURS = (() => {
 })();
 const DRIPS = (() => {
   const R = rng(51), list = [];
-  for (let i = 0; i < 90; i++) list.push({ te: lerp(25.75, 28.0, Math.pow(R(), 1.4)), dx: (R() - 0.5) * 0.02, dz: (R() - 0.5) * 0.02, size: lerp(0.003, 0.008, R()), b: lerp(0.6, 1, R()) });
+  for (let i = 0; i < 90; i++) list.push({ te: lerp(25.75, 26.9, Math.pow(R(), 1.4)), dx: (R() - 0.5) * 0.02, dz: (R() - 0.5) * 0.02, size: lerp(0.003, 0.008, R()), b: lerp(0.6, 1, R()) });
   return list;
 })();
-export const MAX_PARTICLES = BURSTS.length + RISERS.length + POURS.length + DRIPS.length;
+// the hook breaking the surface under the beam's end (74.4): made on first use, once the beam's place is known
+let CATCH_SPLASH = null;
+const catchSplash = () => CATCH_SPLASH || (CATCH_SPLASH = [
+  ...burst(26, 520, 74.38, V(pivotW().x + 0.2, 0, pivotW().z + 0.15), { up: [1.2, 4.5], upPow: 1.6, out: [0.2, 1.6], size: [0.012, 0.06], r: 0.35, spread: 0.12 }),
+  ...burst(27, 60, 74.40, V(pivotW().x + 0.2, 0, pivotW().z + 0.15), { up: [0.8, 3.0], out: [0.2, 1.0], size: [0.04, 0.1], r: 0.3, spread: 0.15 }),
+]);
+export const MAX_PARTICLES = BURSTS.length + RISERS.length + POURS.length + DRIPS.length + 580;
 
 // fills arrays (positions xyz, size, brightness); returns the count
 export function particles(t, pos, size, bright) {
   let n = 0;
   const put = (x, y, z, s, b) => { pos[n * 3] = x; pos[n * 3 + 1] = y; pos[n * 3 + 2] = z; size[n] = s; bright[n] = b; n++; };
-  for (const d of BURSTS) {
+  for (const d of (t > 74.3 && t < 77 ? BURSTS.concat(catchSplash()) : BURSTS)) {
     const tau = t - d.t0; if (tau < 0 || tau > 4) continue;
     const y = d.p.y + d.v.y * tau - 0.5 * G * tau * tau;
     if (y < -0.02) continue;
@@ -343,7 +391,7 @@ export function particles(t, pos, size, bright) {
     for (const d of RISERS) {
       const tr = Math.min(t, 44.2) - d.t0; if (tr < 0) continue;
       let y = d.v * tr + 0.5 * d.acc * tr * tr;
-      let x = d.p.x + LINE_DIR.x * y * 0.12, z = d.p.z + LINE_DIR.z * y * 0.12;
+      let x = d.p.x + MOON_H.x * y * 0.25, z = d.p.z + MOON_H.z * y * 0.25; // drawn toward the moon
       if (t > 44.2) { const tf = Math.max(0, t - 44.2 - d.drop); y -= 0.5 * G * tf * tf; }
       if (y < 0) continue;
       put(x, y, z, d.size * (t > 44.2 ? 1.4 : 1), d.b);
@@ -352,7 +400,7 @@ export function particles(t, pos, size, bright) {
   if (t > 25.7 && t < 30) {
     for (const d of DRIPS) {
       const tau = t - d.te; if (tau < 0) continue;
-      const p0 = F.clone().addScaledVector(LINE_DIR, riseS(d.te)); p0.y += -0.35 + 0.35 * ramp(d.te, 25.6, 25.95) - 0.032;
+      const p0 = F.clone().addScaledVector(lineDir(d.te), riseS(d.te)); p0.y += -0.35 + 0.35 * ramp(d.te, 25.6, 25.95) - 0.032;
       const y = p0.y - 0.5 * G * tau * tau; if (y < 0) continue;
       put(p0.x + d.dx, y, p0.z + d.dz, d.size, d.b);
     }

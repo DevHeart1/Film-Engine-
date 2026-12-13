@@ -1190,9 +1190,9 @@ export function makeRod() {
     tip.copy(C).addScaledVector(D, blankR(L) + 0.0035);
     tipRing.position.copy(tip); tipRing.quaternion.copy(basisQuat(S, tmp.copy(D).negate(), T));
     lp(tip);
-    if (opts.cut) { // a short loose end hanging from the tip ring
-      lp(tmp.copy(tip).add(new V3(0.004, -0.035, 0.002))); lp(tmp.copy(tip).add(new V3(0.009, -0.075, 0.006))); lp(tmp.copy(tip).add(new V3(0.011, -0.11, 0.012)));
-    }
+    // cut between the reel and the first guide: the pull whips the rest out through the guides and away,
+    // leaving bare guides and a short end at the reel (drawn by the scene)
+    line.visible = !opts.cut;
     lineGeo.setDrawRange(0, nl); lineGeo.attributes.position.needsUpdate = true; lineGeo.computeBoundingSphere();
     return api;
   }
@@ -1444,16 +1444,30 @@ export function makeBigLine({ radius = 0.04, segments = 200, radial = 10 } = {})
     object.visible = true;
     if (pts.length === 2) pts.splice(1, 0, pts[0].clone().lerp(pts[1], 0.5));
     const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
-    const fr = curve.computeFrenetFrames(segments, false);
-    const len = curve.getLength(); const P = new V3();
+    // rings spaced by control point, not by length: a line kilometres long keeps a fine bend where its points are dense
+    const PS = [], TS = [], NS = [], BS = [];
+    for (let i = 0; i <= segments; i++) PS.push(curve.getPoint(i / segments));
     for (let i = 0; i <= segments; i++) {
-      curve.getPointAt(i / segments, P); const N = fr.normals[i], B = fr.binormals[i];
+      const tg = PS[Math.min(segments, i + 1)].clone().sub(PS[Math.max(0, i - 1)]);
+      TS.push(tg.lengthSq() > 1e-12 ? tg.normalize() : (TS[i - 1] || new V3(0, 1, 0)).clone());
+    }
+    // normals carried along the line without twisting
+    let nrm = Math.abs(TS[0].y) > 0.9 ? new V3(1, 0, 0) : new V3(0, 1, 0);
+    for (let i = 0; i <= segments; i++) {
+      const n = nrm.clone().addScaledVector(TS[i], -nrm.dot(TS[i]));
+      if (n.lengthSq() > 1e-10) nrm = n.normalize();
+      NS.push(nrm.clone()); BS.push(new V3().crossVectors(TS[i], nrm).normalize());
+    }
+    let len = 0;
+    for (let i = 0; i <= segments; i++) {
+      if (i > 0) len += PS[i].distanceTo(PS[i - 1]);
+      const P = PS[i], N = NS[i], B = BS[i];
       for (let j = 0; j <= radial; j++) {
         const a = (j / radial) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), k = i * (radial + 1) + j;
         const nx = N.x * ca + B.x * sa, ny = N.y * ca + B.y * sa, nz = N.z * ca + B.z * sa;
         pos[k * 3] = P.x + nx * radius; pos[k * 3 + 1] = P.y + ny * radius; pos[k * 3 + 2] = P.z + nz * radius;
         nor[k * 3] = nx; nor[k * 3 + 1] = ny; nor[k * 3 + 2] = nz;
-        uv[k * 2] = j / radial; uv[k * 2 + 1] = (i / segments) * len;
+        uv[k * 2] = j / radial; uv[k * 2 + 1] = len;
       }
     }
     geo.attributes.position.needsUpdate = true; geo.attributes.normal.needsUpdate = true; geo.attributes.uv.needsUpdate = true;

@@ -40,14 +40,15 @@ const FOOT_Y = BOAT.floorY + B.ankleH;             // ankle height with the boot
 const ROD_LEN = 2.1, ROD_GRIP = 0.20;              // his right fist is 20 cm up from the butt, at the reel seat
 const REEL_AT = 0.25;                              // the reel stands just in front of the fist (P02)
 // Same numbers as timeline.js (repeated so this module needs only spec.js).
-const LINE_UP = V(Math.sin(15 * D) * Math.cos(-20 * D), Math.cos(15 * D), Math.sin(15 * D) * Math.sin(-20 * D)).normalize();
+// his eyes follow the line from the rod tip to the moon (ahead and 20 degrees to port, about 12 degrees up; timeline.js)
+const LINE_UP = V(Math.cos(12 * D) * Math.cos(-20 * D), Math.sin(12 * D), Math.cos(12 * D) * Math.sin(-20 * D)).normalize();
 const FLOAT = V(2.8, 0, 6.0), HOOK = V(3.6, 0, 2.8);
 // The rod's direction in each pose, [azimuth from the bow toward starboard, elevation] in degrees:
 // the same table as world.js ROD_DIR, so the hands sit on the rod the scene draws.
 const ROD_DIR = {
   REEL: [38, 24], REEL_STOP: [30, 42], PACK: [46, 14], HESITATE: [36, 30], CAST_BACK: [170, 62], CAST_FWD: [52, 12],
   HOLD: [52, 22], EXCITE: [52, 34], FIGHT: [52, 42], FIGHT_LOCK: [52, 30], TUG: [50, 52], HOLD_TAUT: [50, 6],
-  LOOKUP_ROD: [28, 50], YANKED: [22, 62], BRACE: [24, 58], BRACE_KNIFE: [24, 60], CUT: [24, 60], FALLEN: [10, 30],
+  LOOKUP_ROD: [8, 44], YANKED: [2, 52], BRACE: [6, 50], BRACE_KNIFE: [6, 52], CUT: [6, 52], FALLEN: [10, 30],
   SIT_UP: [30, 22], CHECK_LINE: [55, 18], LOOKUP: [45, 14], FLINCH: [40, 10], LOOK_TACKLE: [45, 14],
   REACH_OAR: [45, 10], HOLD_OAR: [45, 10], CLING: [45, 10],
 };

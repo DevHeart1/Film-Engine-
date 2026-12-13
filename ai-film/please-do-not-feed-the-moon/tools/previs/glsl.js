@@ -376,8 +376,18 @@ void main(){
       vec2 lp = P.xz - uPatchPos.xz; float ca=cos(uPatch.z), sa=sin(uPatch.z);
       lp = vec2(ca*lp.x + sa*lp.y, -sa*lp.x + ca*lp.y);
       float e = exp(-(lp.x*lp.x/(uPatch.x*uPatch.x) + lp.y*lp.y/(uPatch.y*uPatch.y)));
-      float gl = 0.45 + 0.35*vnoise(P.xz*7.0 + vec2(uTime2*1.3, -uTime2*0.9)) + 0.7*step(0.86, hash12(floor(P.xz*28.0 + floor(uTime2*12.0)*3.7)));
-      col += C_SILVER * e * gl * uPatch.w * 1.6;
+      // not a blob: short silver dashes, scattered (not on a grid) and laid along its slide, flickering as the facets
+      // turn, over a faint sheen
+      vec2 sc = vec2(lp.x*2.2 + uTime2*0.6, lp.y*16.0);
+      vec2 ci = floor(sc);
+      vec2 fc = fract(sc) - 0.5 - 0.55*(hash22(ci + 3.1) - 0.5);
+      float on = step(0.66, hash12(ci + floor(uTime2*7.0 + hash12(ci)*7.0)*1.31));
+      float dash = smoothstep(0.42, 0.12, abs(fc.x)) * smoothstep(0.5, 0.12, abs(fc.y));
+      float gl = 0.12 + 0.12*vnoise(P.xz*5.0 + vec2(uTime2*1.3, -uTime2*0.9)) + 1.9*on*dash;
+      col += C_SILVER * e * gl * uPatch.w * 1.4;
+      // a few of the same flecks round it: the water reads as moving water, not a void
+      float e2 = exp(-(lp.x*lp.x/(5.0*uPatch.x*uPatch.x) + lp.y*lp.y/(5.0*uPatch.y*uPatch.y)));
+      col += C_SILVER * e2 * on * dash * step(0.82, hash12(ci + 5.3)) * uPatch.w * 0.45;
     }
     { // rain on the sea: small round splashes that come and go
       vec2 rc = P.xz*9.0; vec2 ci = floor(rc); float ph = floor(uTime2*10.0);
@@ -391,12 +401,20 @@ void main(){
     vec3 I = -V;
     vec3 T = refract(I, Nb, 1.33);
     float cosI = dot(I, vec3(0,1,0));
+    // the underside must read as a surface: a moving ceiling of silver-blue ripples, brightest at the window's rim
+    float rip = vnoise(P.xz*1.6 + vec2(uTime2*0.35, -uTime2*0.22)) * 0.6 + vnoise(P.xz*4.3 - vec2(uTime2*0.6, uTime2*0.4)) * 0.4;
+    float caus = pow(smoothstep(0.45, 0.95, rip), 2.0);
+    float rim = exp(-pow((acos(clamp(cosI, -1.0, 1.0)) - 0.848)/0.06, 2.0)); // 48.6 deg from straight up: the edge of Snell's window
     if (dot(T,T) > 0.0) {
-      col = skyColor(normalize(T), mW, 1.0) * 1.8 + C_MIDNIGHT*0.06;
-      alphaOut = 0.55; // what is above the water shows dimly through Snell's window
+      // the sky above, softened and dimmed by the moving surface; a little moonlight caustic on top
+      vec3 sk = skyColor(normalize(T + 0.06*vec3(N.x, 0.0, N.z)), mW, 1.0);
+      col = mix(sk, vec3(dot(sk, vec3(0.33))), 0.35) * 1.1 + C_MIDNIGHT*0.22 + C_SILVER*caus*0.05*uMoonInt;
+      alphaOut = 0.62;
     } else {
-      col = C_ABYSS*0.25;
+      // total internal reflection: the dark water mirrored, with moonlit ripples moving across it
+      col = C_ABYSS*0.35 + C_MIDNIGHT*(0.18 + 0.55*rip) + C_SILVER*caus*0.06;
     }
+    col += C_SILVER * rim * 0.20;
     float fogd = 1.0 - exp(-dist*0.11);
     col = mix(col, vec3(0.003, 0.008, 0.014), fogd);
     alphaOut = mix(alphaOut, 1.0, fogd);

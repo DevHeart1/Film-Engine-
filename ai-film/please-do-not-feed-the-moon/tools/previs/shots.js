@@ -1,13 +1,12 @@
 // The cut: every shot of the author's timed shot map, with its camera as a function of film time.
 // Lenses are Zeiss Master Primes on a Super 35 16:9 gate (24.9 x 14.0 mm): vertical FOV = 2 atan(7 / f).
 import * as THREE from 'three';
-import { MOON_DIR, F, H, LINE_DIR, waveH, moundH, MOUND_R, kf, ramp, smooth, lerp } from './timeline.js';
+import { MOON_DIR, MOON_H, MOON_RR, moonDirAt, lineDir, F, H, waveH, moundH, MOUND_R, kf, ramp, smooth, lerp } from './timeline.js';
 import { boatMatrix, liftDistance, FLOAT_REST, beamEndLocal } from './world.js';
 
 const DEG = Math.PI / 180;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 export const mmToVfov = (mm) => 2 * Math.atan(7.0 / mm) / DEG;
-const MOON_H = V(MOON_DIR.x, 0, MOON_DIR.z).normalize();
 // a direction from azimuth (0 = +X, +90 = +Z) and elevation, degrees
 const dirAE = (az, el) => V(Math.cos(el * DEG) * Math.cos(az * DEG), Math.sin(el * DEG), Math.cos(el * DEG) * Math.sin(az * DEG));
 // slow, small, seeded operator drift
@@ -44,13 +43,17 @@ const faceFrontRight = (dist, mm, seed) => (c) => {
 // his profile, bowed over the line, while the shadow crosses; as he tips his head back the camera cranes up so his face stays in it
 const face14 = (dist, mm, seed) => (c) => {
   const k = smooth((c.t - 57.1) / 1.3);
-  const dir = V(0.25, 0.05, 1.0).normalize().lerp(V(0.7, 1.5, 0.45).normalize(), k).normalize(); // starts on his profile, bowed over the line
+  const dir = V(0.35, -0.22, 1.0).normalize().lerp(V(0.7, 1.5, 0.45).normalize(), k).normalize(); // starts a little under his profile, bowed over the line
   const p = c.head.clone().add(dir.multiplyScalar(dist)).add(drift(c.t, 0.006, seed));
-  return look(p, c.head.clone().add(V(0, 0.02 * k - 0.02 * (1 - k), 0)), mm);
+  // his face lit first (the moon on it, the sea's bounce under it); when the shadow takes him the fill goes with it
+  const dk = ramp(c.t, 56.05, 56.6);
+  return look(p, c.head.clone().add(V(0, 0.02 * k - 0.02 * (1 - k), 0)), mm,
+    { exposure: 1.45, fill: lerp(1.9, 0.75, dk), bounce: lerp(0.9, 0.35, dk) });
 };
 const castMS = (c) => {
-  const p = ride(V(1.25, 1.3, -2.9), c.t, c.st.swell, 0.5).add(drift(c.t, 0.01, 3));
-  return look(p, c.toW(V(-1.4, 0.72, 0.1)), 40);
+  // starboard bow quarter: the master's side of the line (E01 and the face close-ups are all starboard)
+  const p = ride(V(1.25, 1.3, 2.9), c.t, c.st.swell, 0.5).add(drift(c.t, 0.01, 3));
+  return look(p, c.toW(V(-1.4, 0.72, -0.1)), 40);
 };
 const waterLevel = (c) => {
   const p = ride(F.clone().addScaledVector(MOON_H, -4.0).add(V(0, 0.24, 0)), c.t, c.st.swell, 0.9);
@@ -63,21 +66,21 @@ const floatMacro = (c) => {
   return look(p, tg, 100, { exposure: 1.6, fill: 2.2, bounce: 1.0 });
 };
 const struggle = (c) => {
-  // from the port side, far enough back to hold him braced in profile AND the line going into the water
-  const p = ride(V(-0.6, 1.4, -6.5), c.t, c.st.swell, 0.5).add(drift(c.t, 0.02, 5));
-  return look(p, ride(V(-0.35, 1.31, 2.0), c.t, c.st.swell, 0.3), 40);
+  // from the starboard side, far enough back to hold him braced in profile AND the line going into the water
+  const p = ride(V(-0.6, 1.4, 5.3), c.t, c.st.swell, 0.5).add(drift(c.t, 0.02, 5));
+  return look(p, ride(V(-0.8, 1.05, -2.0), c.t, c.st.swell, 0.3), 40);
 };
 const reelCU = (c) => {
   const p = c.reelW.clone().add(V(0.5, 0.36, 0.62).normalize().multiplyScalar(0.92)).add(drift(c.t, 0.004, 6));
   return look(p, c.reelW.clone(), 100, { exposure: 1.8, fill: 3, bounce: 1.2 });
 };
-const overhead = () => look(V(1.4, 18, 3.0), V(1.4, 0, 3.0001), 32, { up: V(0.91, 0, -0.42) });
+const overhead = () => look(V(1.4, 18, 3.0), V(1.4, 0, 3.0001), 32, { up: V(0.91, 0, -0.42), exposure: 1.7, fill: 2.2 });
 const lowTilt = (c) => {
   // low at the water, the moon path behind the float: it lifts out of the silver as a silhouette,
   // the camera tilts after it, ending nearly along the line as the float shrinks into the sky
   const p = ride(F.clone().addScaledVector(MOON_H, -1.8).add(V(0, 0.16, 0)), c.t, c.st.swell, 0.8);
   const lag = c.riseAt(Math.max(25.6, c.t - 0.12));
-  const tg = F.clone().addScaledVector(LINE_DIR, lag); tg.y = Math.max(tg.y - 0.22 + 0.22 * ramp(c.t - 0.12, 25.6, 25.9), 0.03);
+  const tg = F.clone().addScaledVector(lineDir(c.t), lag); tg.y = Math.max(tg.y - 0.22 + 0.22 * ramp(c.t - 0.12, 25.6, 25.9), 0.03);
   const d = tg.clone().sub(p); const hz = Math.hypot(d.x, d.z);
   // follow until the moon would leave the bottom of frame, then a slow creep: the float flies out of the top
   const el = THREE.MathUtils.clamp(Math.atan2(d.y, hz), 2 * DEG, (22 + 6 * ramp(c.t, 27.8, 30)) * DEG);
@@ -93,17 +96,21 @@ const ewsPull = (c) => {
   return look(p, p.clone().add(dirAE(-28, lerp(8, 10.5, smooth((c.t - 34) / 6))).multiplyScalar(30)), 25);
 };
 const braceMS = (c) => {
-  const p = ride(V(0.65, 1.32, -2.35), c.t, c.st.swell, 0.5).add(drift(c.t, 0.015, 8));
-  return look(p, c.toW(V(-1.4, 0.82, -0.05)), 40);
+  const p = ride(V(0.65, 1.32, 2.35), c.t, c.st.swell, 0.5).add(drift(c.t, 0.015, 8));
+  return look(p, c.toW(V(-1.4, 0.82, 0.05)), 40);
 };
 const cutCU = (c) => {
-  // the blade on the line: from the starboard bow side, his dark body behind it
-  const tg = c.toW(V(-1.19, 0.46, 0.03)); // between the reel and the blade on the line (boat frame), locked off
-  const p = tg.clone().add(V(0.55, 0.28, 0.8).normalize().multiplyScalar(1.9)).add(drift(c.t, 0.003, 9));
-  return look(p, tg, 100, { exposure: 1.6, fill: 2.2, bounce: 1.0 });
+  // the blade on the line in silhouette against the swollen moon: low behind his right hand, 35 cm off it, looking up
+  // past it into the moon; the blade comes to the line, pulls it taut, and it parts and whips away up the rod
+  const fixed = c.toW(V(-1.17, 0.46, -0.05)); // where the blade meets the line (probed 43.0-44.0)
+  const tg = fixed.clone().lerp(c.blade || fixed, 0.8); // follows the blade a little, so it stays on the moon
+  const md = moonDirAt(c.st.moonElDeg);
+  const p = tg.clone().addScaledVector(md, -0.35).addScaledVector(MOON_RR, -0.06).add(drift(c.t, 0.002, 9));
+  const aim = tg.clone().lerp(p.clone().addScaledVector(md, 0.35), 0.4);
+  return look(p, aim, 40, { exposure: 1.3, fill: 1.4, moonExp: 0.45, bloom: 0.15 });
 };
 const fallenMS = (c) => {
-  const p = ride(V(1.7, 1.45, -0.75), c.t, c.st.swell, 0.4).add(drift(c.t, 0.02, 10));
+  const p = ride(V(1.7, 1.45, 0.75), c.t, c.st.swell, 0.4).add(drift(c.t, 0.02, 10));
   return look(p, c.toW(V(-1.65, 0.38, 0.0)), 40);
 };
 const wsFall = (c) => {
@@ -111,18 +118,19 @@ const wsFall = (c) => {
   return look(p, p.clone().add(dirAE(-30, 6).multiplyScalar(20)), 32);
 };
 // the moon, framed on its fold / eye. Disc coordinates: +x along rr, +y along uu (glsl.js skyColor)
-const RR = new THREE.Vector3().crossVectors(MOON_DIR, V(0, 1, 0)).normalize();
-const UU = new THREE.Vector3().crossVectors(RR, MOON_DIR).normalize();
+// (the moon climbs as it swells, so the frame follows its centre at time t)
 const moonFrame = (c, qy, vfovDeg) => {
   const r = c.st.moonRadDeg * DEG;
-  const d = MOON_DIR.clone().addScaledVector(UU, qy * Math.sin(r)).normalize();
+  const md = moonDirAt(c.st.moonElDeg);
+  const uu = new THREE.Vector3().crossVectors(MOON_RR, md).normalize();
+  const d = md.clone().addScaledVector(uu, qy * Math.sin(r)).normalize();
   const p = V(0, 1.2, 0);
-  return { pos: p, target: p.clone().add(d.multiplyScalar(100)), vfov: vfovDeg, up: UU.clone(), moonExp: 0.42, bloom: 0.12 };
+  return { pos: p, target: p.clone().add(d.multiplyScalar(100)), vfov: vfovDeg, up: uu, moonExp: 0.42, bloom: 0.12 };
 };
 // the whole moon in frame: the seam runs across its middle, and the eye can be seen rolling under the skin
 const moonFold = (c) => ({ ...moonFrame(c, 0.0, 2.3 * 1.58), moonExp: 0.33 });
 const reliefMS = (c) => {
-  const p = ride(V(0.5, 1.05, -2.25), c.t, c.st.swell, 0.5).add(drift(c.t, 0.012, 12));
+  const p = ride(V(0.5, 1.05, 2.25), c.t, c.st.swell, 0.5).add(drift(c.t, 0.012, 12));
   const tg = c.head.clone().lerp(c.toW(V(-1.5, 0.45, 0)), 0.45);
   return look(p, tg, 50);
 };
@@ -132,18 +140,32 @@ const povUp = (c) => {
   // never quite vertical
   const d = aim.clone().sub(p); const hz = Math.hypot(d.x, d.z); const minH = d.y * Math.tan(4 * DEG);
   if (hz < minH) { const s = minH / Math.max(hz, 1e-4); d.x *= s; d.z *= s; if (hz < 1e-3) d.x = minH; }
-  return look(p, p.clone().add(d), 32, { bounce: 3, exposure: 2.4 });
+  return look(p, p.clone().add(d), 32, { bounce: 1.2, exposure: 1.25 }); // it comes out of the moon dark, eclipsing it
 };
 const wsHit = (c) => {
   const p = ride(V(-19, 2.5, 18), c.t, c.st.swell, 0.4);
-  return look(p, V(2.4, 4.5, 1.6), 32);
+  return look(p, V(2.4, 4.5, 1.6), 32, { fill: 2.4, bounce: 1.8, exposure: 1.2 }); // the float must read as a float, not a hole
 };
+// along the immense line from the float's top: the point d metres up it (line points are stored sky first)
+function alongLine(c, d) {
+  const L = c.tackle && c.tackle.line && c.tackle.line.upper;
+  if (!L || L.length < 2) return FLOAT_REST.clone().add(V(0, 3.3, 0));
+  let acc = 0;
+  for (let i = L.length - 1; i > 0; i--) {
+    const a = L[i], b = L[i - 1], seg = a.distanceTo(b);
+    if (acc + seg >= d) return a.clone().lerp(b, (d - acc) / seg);
+    acc += seg;
+  }
+  return L[0].clone();
+}
 const lineTilt = (c) => {
-  const p = c.toW(V(-2.75, 0.6, -0.95));
-  const k = smooth((c.t - 68.75) / 1.25);
-  const base = FLOAT_REST.clone().add(V(0, 0.3, 0));
-  const up = FLOAT_REST.clone().add(V(0, 3.3, 0)).addScaledVector(LINE_DIR, 1.5); // ends with the float's top low in frame and the line going on up
-  return look(p, base.lerp(up, k), 27, { exposure: 1.5, bounce: 1.5 });
+  // behind his left shoulder: the colossal float beyond the gunwale; he looks from it up its line, and the camera
+  // follows the line up and over until it goes into the moon (the cut to the eye is on the moon)
+  const p = c.toW(V(-2.55, 1.55, -0.55));
+  const k = smooth((c.t - 68.6) / 1.35);
+  const base = FLOAT_REST.clone().add(V(0, 1.2, 0));
+  const tg = k <= 0 ? base : base.clone().lerp(alongLine(c, 900 * k * k * k), smooth(k * 3));
+  return look(p, tg, 27, { exposure: 1.4, bounce: 1.6 });
 };
 // the whole moon fills the frame as the lids peel back; then a slow push toward the pupil as it fixes on him
 const moonEye = (c) => {
@@ -151,24 +173,37 @@ const moonEye = (c) => {
   return { ...moonFrame(c, lerp(0.0, -0.07, k), c.st.moonRadDeg * lerp(2.3, 1.3, k)), moonExp: 0.33 };
 };
 const wsEye = (c) => {
-  const p = ride(V(-16, 1.6, 17), c.t, c.st.swell, 0.4);
-  return look(p, p.clone().add(dirAE(-28, 8).multiplyScalar(20)), 32, { moonExp: 0.62, bloom: 0.2 });
+  const p = ride(V(0, 1.7, 0).addScaledVector(MOON_H, -24).addScaledVector(MOON_RR, 9), c.t, c.st.swell, 0.4);
+  return look(p, p.clone().add(dirAE(-28, 11.5).multiplyScalar(20)), 25, { moonExp: 0.62, bloom: 0.2, bounce: 1.6, exposure: 1.15 });
 };
 const underwater = (c) => {
-  // below the starboard bow, looking forward and up: the hull dark against Snell's window, the hook rising
+  // below the starboard bow, side-on: the bow's profile and the beam's end dark against the moving silver ceiling
+  // of the surface (Snell's window and the moon in it stay above frame); the hook comes up in profile, takes the
+  // beam's end, and the bow starts up out of the water
   const stub = beamEndLocal().applyMatrix4(boatMatrix(74.6));
-  // steep enough (about 50 deg up) that Snell's window and the moon in it sit behind the hull and the hook
-  const p = stub.clone().add(V(-1.8, -3.55, 1.35)).add(drift(c.t, 0.02, 19));
-  const tg = stub.clone().add(V(0.2, -0.3, -0.15));
-  return look(p, tg, 32);
+  const p = stub.clone().add(V(0.7, -2.3, 3.5)).add(drift(c.t, 0.015, 19));
+  const tg = stub.clone().add(V(-0.25, -0.55, 0));
+  return look(p, tg, 27, { fill: 1.6 });
+};
+// at the waterline off the starboard bow: the hook breaks the surface in a cascade, takes the crossbeam's end,
+// the line comes taut and the bow starts up; the camera tilts up with the beam's end as the lift begins
+const catchCU = (c) => {
+  const stub = beamEndLocal().applyMatrix4(boatMatrix(74.6));
+  const p = stub.clone().add(V(2.6, 0, 8.2)); p.y = 0.75; p.add(drift(c.t, 0.008, 20));
+  const tg = stub.clone().add(V(-0.6, 0.35, 0));
+  const k = smooth((c.t - 75.2) / 0.8);
+  tg.lerp(beamEndLocal().applyMatrix4(boatMatrix(c.t)).add(V(-0.6, 0.8, 0)), k);
+  return look(p, tg, 27, { fill: 2.4, bounce: 2.0, exposure: 1.35 });
 };
 const ewsLift = (c) => {
   const piv = beamEndLocal().applyMatrix4(boatMatrix(74.6));
-  const p = piv.clone().addScaledVector(MOON_H, -60); p.y = 1.5;
-  // locked off on the moon: the boat rises out of the water, crosses the moon's face and leaves the top of frame
+  // starts close enough to see him clinging to the bow, then pulls back to the extreme wide as the boat rises across
+  // the moon's face toward the pupil and leaves the top of frame
+  const dist = lerp(26, 60, smooth((c.t - 76) / 3.2));
+  const p = piv.clone().addScaledVector(MOON_H, -dist); p.y = 1.5;
   const el = 11 + 1.2 * ramp(c.t, 76, 80);
   const az = Math.atan2(piv.z - p.z, piv.x - p.x) / DEG;
-  return look(p, p.clone().add(dirAE(az, el).multiplyScalar(30)), 25, { moonExp: 0.62, bloom: 0.2 });
+  return look(p, p.clone().add(dirAE(az, el).multiplyScalar(30)), 25, { moonExp: 0.62, bloom: 0.2, fill: 2.2, bounce: 1.8, exposure: 1.15 });
 };
 const black = (c) => ({ ...E01(c), black: true });
 
@@ -188,9 +223,9 @@ export const CUTS = [
   { shot: '08', t0: 25, t1: 30, frame: 'LOW', lens: '27 mm, tilting up', action: 'The line and the float rise into the sky', cam: lowTilt },
   { shot: '09', t0: 30, t1: 34, frame: 'WS', lens: '32 mm', action: 'The moon is closer; the rod bends upward', cam: wsNear },
   { shot: '10', t0: 34, t1: 40, frame: 'EWS', lens: '25 mm, low and far', action: 'Water rises; clouds draw in; he is pulled up', cam: ewsPull },
-  { shot: '11', t0: 40, t1: 43.4, frame: 'MS', lens: '40 mm', action: 'He slips, braces, draws the knife', cam: braceMS },
-  { shot: '11', t0: 43.4, t1: 44.05, frame: 'CU', lens: '100 mm insert', action: 'The cut', cam: cutCU },
-  { shot: '11', t0: 44.05, t1: 46, frame: 'MS', lens: '40 mm', action: 'Thrown back; the float is lost', cam: fallenMS },
+  { shot: '11', t0: 40, t1: 42.9, frame: 'MS', lens: '40 mm', action: 'He slips, braces, draws the knife', cam: braceMS },
+  { shot: '11', t0: 42.9, t1: 44.35, frame: 'CU', lens: '40 mm insert, against the moon', action: 'The knife parts the line', cam: cutCU },
+  { shot: '11', t0: 44.35, t1: 46, frame: 'MS', lens: '40 mm', action: 'Thrown back; the float is lost', cam: fallenMS },
   { shot: '12', t0: 46, t1: 47.2, frame: 'WS', lens: '32 mm', action: 'The water falls back', cam: wsFall },
   { shot: '12', t0: 47.2, t1: 48.2, frame: 'ECU', lens: 'moon insert', action: 'Something moves under the moon\'s skin', cam: moonFold },
   { shot: '12', t0: 48.2, t1: 49, frame: 'WS', lens: '32 mm', action: 'The moon recedes', cam: wsFall },
@@ -202,7 +237,8 @@ export const CUTS = [
   { shot: '17', t0: 68.2, t1: 70, frame: 'LOW', lens: '27 mm, tilting up', action: 'Up the immense line; he reaches for the oar', cam: lineTilt },
   { shot: '18', t0: 70, t1: 72, frame: 'ECU', lens: '100 mm macro', action: "The moon's skin peels back: the whole moon is an eye", cam: moonEye },
   { shot: '18', t0: 72, t1: 73, frame: 'WS', lens: '32 mm', action: 'The eye over the boat', cam: wsEye },
-  { shot: '19', t0: 73, t1: 76, frame: 'UW', lens: '32 mm, under the surface', action: 'The hook catches the bow crossbeam', cam: underwater },
+  { shot: '19', t0: 73, t1: 74.35, frame: 'UW', lens: '27 mm, under the surface', action: 'The hook rises out of the dark beside the bow', cam: underwater },
+  { shot: '19', t0: 74.35, t1: 76, frame: 'CU', lens: '27 mm, at the waterline', action: 'It breaks the surface and takes the bow crossbeam; the bow starts up', cam: catchCU },
   { shot: '20', t0: 76, t1: 80, frame: 'EWS', lens: '25 mm, extreme wide', action: 'Float and boat rise and vanish into the sky', cam: ewsLift },
   { shot: '21', t0: 80, t1: 85, frame: 'EWS', lens: '32 mm (shot 01 exactly)', action: 'The empty ocean; silence', cam: E01 },
   { shot: '22', t0: 85, t1: 88, frame: 'TITLE', lens: '-', action: 'Black; the title; silence', cam: black },

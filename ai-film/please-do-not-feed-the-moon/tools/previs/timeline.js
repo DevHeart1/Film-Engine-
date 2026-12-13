@@ -21,13 +21,34 @@ export function kf(t, keys) {
 }
 
 const DEG = Math.PI / 180;
-// The moon: low, ahead of the bow and a little to port; fixed in the world for the whole film.
+// The moon: low, ahead of the bow and a little to port, always on that bearing (the bible's "consistent horizon axis",
+// PDF p.6). When it is far (the opening, the false relief, the empty ocean) it sits 10 degrees up with a 1.05 degree
+// radius. In the two encounters it comes toward the boat: it swells, and its centre climbs just enough that its lower
+// limb stays above the horizon (p.6 frames 02 and 03: enlarged, then colossal with its rim on the sea).
 export const MOON_EL = 10 * DEG, MOON_AZ = -20 * DEG;
-export const MOON_DIR = new THREE.Vector3(Math.cos(MOON_EL) * Math.cos(MOON_AZ), Math.sin(MOON_EL), Math.cos(MOON_EL) * Math.sin(MOON_AZ)).normalize();
+export function moonDirAt(elDeg, out = new THREE.Vector3()) {
+  const e = elDeg * DEG;
+  return out.set(Math.cos(e) * Math.cos(MOON_AZ), Math.sin(e), Math.cos(e) * Math.sin(MOON_AZ)).normalize();
+}
+export const MOON_DIR = moonDirAt(10);          // the far moon
+export const moonElDeg = (radDeg) => 10 + 0.55 * (radDeg - 1.05);
+// horizontal unit vectors: toward the moon's bearing, and to its right as seen from the boat (disc +x)
+export const MOON_H = new THREE.Vector3(Math.cos(MOON_AZ), 0, Math.sin(MOON_AZ));
+export const MOON_RR = new THREE.Vector3().crossVectors(MOON_DIR, new THREE.Vector3(0, 1, 0)).normalize();
+// Where every line enters the moon, in disc coordinates: just under the seam at its middle, the spot the pupil
+// rolls to when it locks on him (timeline eyeState, gaze [0, -0.07]). Before the eye opens, the line goes into the fold.
+export const LOCK_Q = [0.0, -0.07];
+// world direction to the lock point for a moon of this radius (degrees)
+export function lineDirFor(radDeg, out = new THREE.Vector3()) {
+  const d = moonDirAt(moonElDeg(radDeg), out);
+  const uu = new THREE.Vector3().crossVectors(MOON_RR, d).normalize();
+  const s = Math.sin(radDeg * DEG);
+  return d.addScaledVector(MOON_RR, LOCK_Q[0] * s).addScaledVector(uu, LOCK_Q[1] * s).normalize();
+}
 // Where the small float lands: off the starboard bow, inside the moon's reflection as the master sees it.
 export const F = new THREE.Vector3(2.8, 0, 6.0);
-// The line into the sky: steep, leaning 15 degrees toward the moon.
-export const LINE_DIR = new THREE.Vector3(Math.sin(15 * DEG) * Math.cos(MOON_AZ), Math.cos(15 * DEG), Math.sin(15 * DEG) * Math.sin(MOON_AZ)).normalize();
+// The far moon's line direction (kept for code that wants a constant); the film uses lineDir(t).
+export const LINE_DIR = lineDirFor(1.05);
 // Where the colossal hook hits the sea: beside the boat, off the starboard bow.
 export const H = new THREE.Vector3(3.6, 0, 2.8);
 
@@ -89,6 +110,15 @@ export function eyeState(t) {
   return { eye, gaze, pupil };
 }
 
+// The moon's angular radius (degrees): far, then coming toward him twice.
+export function moonRadAt(t) {
+  return kf(t, [[0, 1.05], [27, 1.05], [30, 4.4], [40, 5.6], [44.3, 5.8], [48.4, 1.05],
+    [55.4, 1.05], [59, 2.4], [63.2, 5.2], [66, 7.0], [69, 9.0], [72, 13.0], [76, 14.8], [80, 15.8], [80.01, 1.05]]);
+}
+// Where the lines point at film time t: into the moon at the lock point.
+export function lineDir(t, out = new THREE.Vector3()) { return lineDirFor(moonRadAt(t), out); }
+export function moonDir(t, out = new THREE.Vector3()) { return moonDirAt(moonElDeg(moonRadAt(t)), out); }
+
 // Everything that is not a camera.
 export function worldState(t) {
   const s = {};
@@ -96,7 +126,10 @@ export function worldState(t) {
   s.swell = kf(t, [[0, 1], [19.2, 1], [21.5, 0.05], [44.6, 0.05], [46.5, 0.9], [49, 0.75], [80, 0.75], [80.01, 1]]);
   s.ripple = kf(t, [[0, 1], [18.8, 1], [20.5, 0.04], [44.6, 0.04], [46, 0.5], [55, 0.45], [80, 0.45], [80.01, 1]]);
   // the moon: size (angular radius, degrees), light, fold, eye
-  s.moonRadDeg = kf(t, [[0, 1.05], [27, 1.05], [30, 3.2], [40, 3.6], [44.3, 3.6], [48.4, 1.05], [61, 1.05], [69, 3.0], [72, 5.6], [80, 6.2], [80.01, 1.05]]);
+  // it comes toward him twice: the first time to about 6 degrees (p.6 frame 02); after the cut it backs off to normal;
+  // the second time it follows its cast in and keeps coming, colossal by the lift (frame 03); hard cut back to normal
+  s.moonRadDeg = moonRadAt(t);
+  s.moonElDeg = moonElDeg(s.moonRadDeg);
   s.moonLight = kf(t, [[0, 1], [27, 1], [31, 1.55], [40, 1.8], [44.3, 1.8], [48.4, 1], [70, 1], [72, 1.25], [80, 1.3], [80.01, 1]]);
   s.fold = kf(t, [[0, 0.22], [28, 0.22], [32, 0.5], [46, 0.6], [48.5, 0.35], [62, 0.35], [69, 0.9], [80, 0.9], [80.01, 0.22]]);
   s.foldWave = kf(t, [[46.6, 0], [47.0, 1], [48.2, 1], [48.6, 0]]);
@@ -163,7 +196,8 @@ export function poseAt(t) {
   const [t0, a] = POSES[i];
   const next = POSES[Math.min(i + 1, POSES.length - 1)];
   // blend into the next pose over its last 0.35 s (fast moves over 0.15 s)
-  const dur = next[1] === 'CAST_FWD' || next[1] === 'CUT' || next[1] === 'FLINCH' ? 0.15 : 0.45;
+  // (bracing the rod against the seat takes him most of a second: it must not look like a jump)
+  const dur = next[1] === 'CAST_FWD' || next[1] === 'CUT' || next[1] === 'FLINCH' ? 0.15 : next[1] === 'BRACE' ? 0.95 : 0.45;
   // never start blending away before this pose has been reached (HESITATE lasts only 0.25 s)
   const d = Math.min(dur, next[0] - t0);
   const k = next[0] > t0 ? smooth((t - (next[0] - d)) / d) : 0;

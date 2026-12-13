@@ -7,7 +7,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { SKY_VERT, SKY_FRAG, SEA_VERT, SEA_FRAG, FINISH_FRAG } from './glsl.js';
 import { COL, BOAT } from './spec.js';
-import { MOON_DIR, F, LINE_DIR, WAVES, waveH, moundH, MOUND_R, worldState, poseAt, ramp, smooth, clamp01, lerp } from './timeline.js';
+import { MOON_DIR, moonDir, lineDir, F, WAVES, waveH, moundH, MOUND_R, worldState, poseAt, ramp, smooth, clamp01, lerp } from './timeline.js';
 import * as W from './world.js';
 import { CUTS, cutAt } from './shots.js';
 import * as STUB from './stubs.js';
@@ -48,7 +48,7 @@ async function init() {
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x03090c, 0.0);
-  const camera = new THREE.PerspectiveCamera(30, WIDTH / HEIGHT, 0.03, 6000);
+  const camera = new THREE.PerspectiveCamera(30, WIDTH / HEIGHT, 0.03, 20000);
 
   // ---- sky and sea share one moon
   const U = {
@@ -123,8 +123,9 @@ async function init() {
   });
 
   // the tackle's shadow passing over him (shot 14): an invisible card in the moon's beam
-  const occluder = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.0, 0.2), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
-  occluder.castShadow = true; occluder.visible = false; scene.add(occluder);
+  const occluder = new THREE.Mesh(new THREE.BoxGeometry(8.0, 5.0, 0.2), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+  // (on layer 1 too: the shadow map is drawn during the reflection pass, whose camera sees layer 1 only)
+  occluder.castShadow = true; occluder.visible = false; occluder.layers.enable(1); scene.add(occluder);
 
   // ---- water in the air
   const PN = W.MAX_PARTICLES;
@@ -205,9 +206,9 @@ function lineTension(t, flt) {
     st.k = 0.06 + 0.32 * ramp(t, 10.2, 10.7) + 0.08 * Math.sin(t * 7.0) * ramp(t, 10.5, 11) * (1 - ramp(t, 17.3, 17.6));
     st.k += 0.28 * Math.exp(-Math.pow((t - 18.65) / 0.18, 2));
   } else if (t < W.CUT_T) {
-    st.dir.copy(LINE_DIR); st.k = 0.42 + 0.3 * ramp(t, 30, 36) + 0.025 * Math.sin(t * 41) * ramp(t, 34, 36);
+    lineDir(t, st.dir); st.k = 0.42 + 0.3 * ramp(t, 30, 36) + 0.025 * Math.sin(t * 41) * ramp(t, 34, 36);
   } else {
-    const tau = t - W.CUT_T; st.dir.copy(LINE_DIR); st.k = -0.38 * Math.exp(-tau * 4.5) * Math.cos(tau * 22);
+    const tau = t - W.CUT_T; lineDir(t, st.dir); st.k = -0.38 * Math.exp(-tau * 4.5) * Math.cos(tau * 22);
   }
   return st;
 }
@@ -225,6 +226,7 @@ function renderFrame(t) {
 
   // ---- moon and sky
   U.uMoonRad.value = st.moonRadDeg * DEG;
+  const MD = moonDir(t, U.uMoonDir.value); // it comes toward the boat on its bearing, and climbs as it swells
   U.uMoonInt.value = LOOK.moonDisc * (0.9 + 0.1 * st.moonLight);
   U.uHaloInt.value = 0.55 * (1 + 0.3 * (st.moonLight - 1));
   U.uSkyInt.value = 1 + 0.55 * (st.moonLight - 1);
@@ -340,9 +342,11 @@ function renderFrame(t) {
   // ---- camera
   const ctx = {
     t, st, boatM, toW, head, handR, reelW, tipW, rodDirW, flt, blade, smallHook: hookW.clone().add(V(0, 0.0, 0)),
+    tackle: g,
     riseAt: (tt) => W.riseS(tt),
     aimTackle: (tt) => { const gg = W.giantTackle(tt, W.boatMatrix(tt)); return gg.hook.pos.clone().lerp(gg.float.pos, 0.45); },
   };
+  S.ctx = ctx; // for probes
   const c = cut.cam(ctx);
   camera.position.copy(c.pos);
   camera.up.copy(c.up || UP);
@@ -369,16 +373,17 @@ function renderFrame(t) {
   // ---- the moon light and its shadow; the tackle's shadow crossing him in shot 14
   const focus = S.boatRoot.visible ? V(0, 0.3, 0).applyMatrix4(boatM) : V(0, 0, 0);
   S.moonLight.target.position.copy(focus);
-  S.moonLight.position.copy(focus).addScaledVector(MOON_DIR, 60);
+  S.moonLight.position.copy(focus).addScaledVector(MD, 60);
   S.moonLight.intensity = LOOK.moonLight * st.moonLight * (under ? 0.55 : 1);
   S.hemi.intensity = LOOK.hemi * (1 + 0.4 * (st.moonLight - 1)) * (under ? 1.6 : 1) * (c.fill || 1);
   S.bounce.intensity = c.bounce || 0; // moonlight off the sea, from below: only where a cut asks for it
-  S.occluder.visible = t > 55.2 && t < 58.2;
+  S.occluder.visible = t > 55.2 && t < 59.0;
   if (S.occluder.visible) {
-    const side = new THREE.Vector3().crossVectors(MOON_DIR, UP).normalize();
-    const s = lerp(-3.0, 3.0, ramp(t, 55.6, 57.4));
-    S.occluder.position.copy(head).addScaledVector(MOON_DIR, 7).addScaledVector(side, s).add(V(0, 0.6, 0));
-    S.occluder.lookAt(S.occluder.position.clone().add(MOON_DIR));
+    // a broad card: its edge crosses his face slowly (about 56.0-56.6 s), and then he stays in its shadow
+    const side = new THREE.Vector3().crossVectors(MD, UP).normalize();
+    const s = lerp(-4.45, -3.55, ramp(t, 55.7, 56.9));
+    S.occluder.position.copy(head).addScaledVector(MD, 7).addScaledVector(side, s).add(V(0, 0.6, 0));
+    S.occluder.lookAt(S.occluder.position.clone().add(MD));
   }
   S.moonLight.target.updateMatrixWorld(); S.moonLight.updateMatrixWorld();
   if (S.occluder.visible) S.occluder.updateMatrixWorld();
