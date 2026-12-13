@@ -1,0 +1,24 @@
+{
+ "mood_words": [
+  "jarring",
+  "terrifying",
+  "suspenseful",
+  "chilling",
+  "shocking",
+  "foreboding"
+ ],
+ "scary_0_10": 8.5,
+ "tense_0_10": 9.0,
+ "bright_or_heroic_0_10": 0.0,
+ "sad_or_pretty_0_10": 0.0,
+ "what_you_hear": "A dissonant, high-pitched screeching riser swells rapidly into a violent jump-scare stinger around three seconds in, followed by a heavy low-end sub drop, dark ambient drone, and subtle metallic ticking pulses.",
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false
+ },
+ "sounds_cheap_or_synthetic": "It relies on familiar synthetic trailer sound-design elements rather than live acoustic instruments, but the production is punchy and sufficiently polished for cinematic horror.",
+ "verdict": "With its sudden shrill crescendo and jarring low-end impact, this stinger would reliably startle and unnerve an audience in a dark theater.",
+ "_model": "gemini-3.8-flash",
+ "_file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/e_e1_cut.wav",
+ "_kind": "cue"
+}

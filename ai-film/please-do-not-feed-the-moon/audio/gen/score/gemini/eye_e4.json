@@ -1,0 +1,25 @@
+{
+ "mood_words": [
+  "startling",
+  "jarring",
+  "piercing",
+  "dissonant",
+  "chaotic",
+  "frightening",
+  "abrasive"
+ ],
+ "scary_0_10": 8,
+ "tense_0_10": 8,
+ "bright_or_heroic_0_10": 0,
+ "sad_or_pretty_0_10": 0,
+ "what_you_hear": "A piercing, dissonant string screech and synthesized riser that builds rapidly to a chaotic crescendo, followed by a heavy low-end sub impact and metallic decay.",
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false
+ },
+ "sounds_cheap_or_synthetic": "It sounds like heavily processed digital sound design and synthesized string textures rather than an organic acoustic orchestra, typical of modern jump-scare library stingers.",
+ "verdict": "Paired with a sudden visual shock, the piercing screech and heavy sub-bass drop would reliably startle an audience in a dark theater.",
+ "_model": "gemini-3.8-flash",
+ "_file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/e_e4_cut.wav",
+ "_kind": "cue"
+}

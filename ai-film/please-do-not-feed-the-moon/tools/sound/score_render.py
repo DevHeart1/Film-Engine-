@@ -54,6 +54,14 @@ def lowpass(x, hz):
     return signal.sosfiltfilt(signal.butter(4, hz, 'lowpass', fs=SR, output='sos'), x, axis=0)
 
 
+def peaking(x, f0, gain_db, q):
+    """an RBJ peaking EQ (cut or boost) at f0, zero phase: e.g. taming 4-6 kHz glare."""
+    from scipy import signal
+    A = 10 ** (gain_db / 2 / 40); w = 2 * np.pi * f0 / SR; al = np.sin(w) / (2 * q)      # half the gain per pass (filtfilt)
+    b = [1 + al * A, -2 * np.cos(w), 1 - al * A]; a = [1 + al / A, -2 * np.cos(w), 1 - al / A]
+    return signal.filtfilt(b, a, x, axis=0)
+
+
 def true_peak(x, os_=4):
     """per-sample true peak (4x oversampled, as BS.1770 meters it) of a stereo signal."""
     from scipy import signal
@@ -95,6 +103,7 @@ def cue_audio(c, E, P):
         if len(x) < n: print(f"  {c['id']}: the take ends {(n - len(x)) / SR:.2f} s early"); x = np.vstack([x, np.zeros((n - len(x), 2))])
         x *= 10 ** ((-23 - lufs(x)) / 20)
     if c.get('lowpass_hz'): x = lowpass(x, c['lowpass_hz'])
+    for f0, g, q in c.get('eq', []): x = peaking(x, f0, g, q)
     x *= 10 ** (c['level_db'] / 20)
     if c.get('shape'): x *= 10 ** (shape_curve(c['shape'], n, t0, E) / 20)[:, None]
     x = fades(x, c.get('fade_in_s', 0), c.get('fade_out_s', 0))

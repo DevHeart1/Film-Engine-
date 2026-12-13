@@ -1,0 +1,125 @@
+{
+ "timeline": [
+  {
+   "start_s": 0,
+   "end_s": 9,
+   "what_you_hear": "Subtle low-frequency ambient rumble and low drone establishing a hollow, empty acoustic space.",
+   "emotion": "Foreboding, quiet unease",
+   "intensity_0_10": 2
+  },
+  {
+   "start_s": 9,
+   "end_s": 15,
+   "what_you_hear": "Dry, skittering rhythmic wooden clicks and bone-like shuffling percussion.",
+   "emotion": "Paranoia, creeping suspense",
+   "intensity_0_10": 4
+  },
+  {
+   "start_s": 15,
+   "end_s": 36,
+   "what_you_hear": "Abrasive, discordant string clusters and microtonal bowing sliding upwards in pitch and volume.",
+   "emotion": "Rising panic, visceral dread",
+   "intensity_0_10": 6
+  },
+  {
+   "start_s": 36,
+   "end_s": 46,
+   "what_you_hear": "High-pitched metallic harmonic resonance and bowed cymbal scrape decaying into fragile stillness.",
+   "emotion": "Held breath, acute vulnerability",
+   "intensity_0_10": 4
+  },
+  {
+   "start_s": 46,
+   "end_s": 49,
+   "what_you_hear": "Sudden drop into near-complete dead air and ambient room silence.",
+   "emotion": "Anticipatory terror",
+   "intensity_0_10": 2
+  },
+  {
+   "start_s": 49,
+   "end_s": 62,
+   "what_you_hear": "Violent, concussive sub-bass impact followed by heavy distorted low-end pulses and rising synthesized shrieks.",
+   "emotion": "Shock, adrenaline, frenzy",
+   "intensity_0_10": 9
+  },
+  {
+   "start_s": 62,
+   "end_s": 65,
+   "what_you_hear": "Ear-splitting, ultra-high metallic stinger screech mimicking a panic scream.",
+   "emotion": "Acute horror, disorientation",
+   "intensity_0_10": 10
+  },
+  {
+   "start_s": 65,
+   "end_s": 74,
+   "what_you_hear": "Pounding, resonant industrial downbeats decaying over a dark sub-bass wash.",
+   "emotion": "Grim aftermath, grim finality",
+   "intensity_0_10": 6
+  },
+  {
+   "start_s": 74,
+   "end_s": 77,
+   "what_you_hear": "Trailing acoustic reverb fading into black silence.",
+   "emotion": "Numb emptiness",
+   "intensity_0_10": 1
+  }
+ ],
+ "silences": [
+  {
+   "start_s": 47,
+   "end_s": 49
+  },
+  {
+   "start_s": 76,
+   "end_s": 77
+  }
+ ],
+ "scariest_moment_s": 50,
+ "scary_0_10": 8,
+ "bright_or_heroic_0_10": 0,
+ "sad_or_pretty_0_10": 0,
+ "voices": {
+  "present": true,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "Heavily pitched and distorted vocal screams blended into the synth riser between 0:59 and 1:02, functioning purely as texture rather than speech."
+ },
+ "sounds_cheap_or_synthetic": [
+  {
+   "time_s": 50,
+   "what": "Standard sample library sub-boom impact with heavily compressed digital saturation."
+  },
+  {
+   "time_s": 62,
+   "what": "Overly clean digital sine/FM screech stinger that feels like a generic horror sound design plugin preset."
+  }
+ ],
+ "generic_trailer_cliches": [
+  {
+   "time_s": 47,
+   "what": "Complete pre-scare drop out to utter silence right before a massive slam."
+  },
+  {
+   "time_s": 50,
+   "what": "Loud low-end 'braam' / trailer hit with distorted tail."
+  },
+  {
+   "time_s": 65,
+   "what": "Spaced-out slow trailer hits pacing the aftermath of the jump scare."
+  }
+ ],
+ "arc": "Classic jump-scare blueprint: slow atmospheric simmer and textural dread (0:00-0:46), a brief vacuum of dead silence baiting the viewer (0:47-0:49), an explosive two-stage sensory assault (0:50 and 0:62), followed by a rhythmic industrial comedown.",
+ "would_you_turn_the_lights_on": "Yes, especially in the dark on headphones; the dynamic range contrast between the dead-silence lull at 0:47 and the concussive slam at 0:50 is deliberately engineered to trigger a genuine physical startle reflex.",
+ "fixes": [
+  {
+   "time_s": 47,
+   "fix": "Avoid cutting the sound floor to absolute digital zero; leave a faint, unnatural room tone or eerie fluttering texture so the upcoming hit feels organic rather than like an obvious trailer trope."
+  },
+  {
+   "time_s": 62,
+   "fix": "Layer the piercing high-frequency screech with acoustic scraped metals or authentic bowed instruments to soften the harsh synthetic top-end digital clipping."
+  }
+ ],
+ "_model": "gemini-3.8-flash",
+ "_file": "out/sound/score_v3.wav",
+ "_kind": "stem"
+}

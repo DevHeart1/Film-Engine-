@@ -1,0 +1,113 @@
+{
+ "timeline": [
+  {
+   "start_s": 0.0,
+   "end_s": 9.0,
+   "what_you_hear": "Low subterranean sub-bass drone with eerie high-frequency shimmering texture and subtle dark ambient pads.",
+   "emotion": "Dread and creeping isolation",
+   "intensity_0_10": 3
+  },
+  {
+   "start_s": 9.0,
+   "end_s": 16.0,
+   "what_you_hear": "Rhythmic, dry mechanical ratchet clicks / winding mechanism scratching over deep atmospheric rumble.",
+   "emotion": "Nervous anticipation and claustrophobia",
+   "intensity_0_10": 4
+  },
+  {
+   "start_s": 16.0,
+   "end_s": 32.0,
+   "what_you_hear": "Dissonant microtonal string glissandi and low brass/drone cluster beginning an agonizing, slow upward swell.",
+   "emotion": "Mounting horror and inescapable tension",
+   "intensity_0_10": 6
+  },
+  {
+   "start_s": 32.0,
+   "end_s": 49.0,
+   "what_you_hear": "Intensifying orchestral and synthesized cluster riser, shrill metallic shrieks, and heavy low-end pulses cresting together.",
+   "emotion": "Panic and terror",
+   "intensity_0_10": 8
+  },
+  {
+   "start_s": 49.0,
+   "end_s": 53.0,
+   "what_you_hear": "Violent, slamming impact/stinger with long metallic sub-tail, dropping into a momentary stunned void.",
+   "emotion": "Shock and sudden trauma",
+   "intensity_0_10": 9
+  },
+  {
+   "start_s": 53.0,
+   "end_s": 101.0,
+   "what_you_hear": "Secondary deep thud at 0:54 with cavernous low-end decay, brooding suspense in the darkness.",
+   "emotion": "Suspended dread",
+   "intensity_0_10": 5
+  },
+  {
+   "start_s": 101.0,
+   "end_s": 105.0,
+   "what_you_hear": "High-pitched, piercing bowed-metal / violin stinger cutting suddenly across the silence.",
+   "emotion": "Startled terror",
+   "intensity_0_10": 8
+  },
+  {
+   "start_s": 105.0,
+   "end_s": 109.0,
+   "what_you_hear": "Final accelerated hybrid riser and aggressive distorted braam-style swell surging to a hard cutoff.",
+   "emotion": "Full-blown panic and climax",
+   "intensity_0_10": 9
+  },
+  {
+   "start_s": 109.0,
+   "end_s": 117.0,
+   "what_you_hear": "Abrupt cutoff leaving only a faint, dark acoustic reverb tail fading into complete silence.",
+   "emotion": "Chilling aftermath and cold emptiness",
+   "intensity_0_10": 1
+  }
+ ],
+ "silences": [
+  {
+   "start_s": 113.0,
+   "end_s": 117.0
+  }
+ ],
+ "scariest_moment_s": 49.0,
+ "scary_0_10": 8.5,
+ "bright_or_heroic_0_10": 0.0,
+ "sad_or_pretty_0_10": 0.5,
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "No vocal elements detected; sound design is strictly acoustic string clusters, mechanical clicks, and synthesized sub/metal textures."
+ },
+ "sounds_cheap_or_synthetic": [
+  {
+   "time_s": 105.0,
+   "what": "The final riser/braam has a somewhat processed, canned sample library sheen compared to the earlier organic acoustic scraping."
+  }
+ ],
+ "generic_trailer_cliches": [
+  {
+   "time_s": 49.0,
+   "what": "Standard trailer-style bass drop / boom stinger directly following a pitch riser."
+  },
+  {
+   "time_s": 106.0,
+   "what": "Fast braam-and-whoosh riser ending in an abrupt dead stop before the title card."
+  }
+ ],
+ "arc": "Classic two-phase horror arc: an excruciatingly slow 48-second crescendo peaking in a heavy impact stinger, followed by a deceptive lull that sets up a sharp secondary jump scare and final riser cutoff.",
+ "would_you_turn_the_lights_on": "Yes; the tactile winding ratchet from 0:09 and the piercing string screech at 1:01 tap into visceral jump-scare psychology that makes an empty, dark room feel immediately unsafe.",
+ "fixes": [
+  {
+   "time_s": 49.0,
+   "fix": "Blend the digital low-end hit with more acoustic resonance (like a prepared piano cluster or detuned gong) so it feels more grounded in physical space rather than a generic cinema boom."
+  },
+  {
+   "time_s": 105.0,
+   "fix": "Lengthen the breathing room after the 1:01 stinger by 1-2 seconds before hitting the final riser; the quick succession slightly dulls the scare value of the ending."
+  }
+ ],
+ "_model": "gemini-3.8-flash",
+ "_file": "out/sound/score_v3.wav",
+ "_kind": "stem"
+}

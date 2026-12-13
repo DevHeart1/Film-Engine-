@@ -1,0 +1,616 @@
+{
+ "match": [
+  {
+   "layer": "sea_tender",
+   "query": "gentle sea waves lapping against a small wooden boat at night",
+   "alts": [
+    "rain on a roof",
+    "static noise",
+    "wind in trees",
+    "a waterfall"
+   ],
+   "z": 2.78,
+   "verdict": "plausible",
+   "p_vs_alts": 0.213,
+   "query2": "calm ocean water moving",
+   "z2": 3.26,
+   "verdict2": "strong",
+   "summary": "sea_tender.wav: 'gentle sea waves lapping against a small wooden boat at night' -> plausible (z +2.7; would rank #6 among 322 vocabulary descriptions; cosine 0.30). Forced choice vs your alternatives: 'gentle sea waves lapping against a small wooden boat at night' 21%, 'rain on a roof' 4%, 'static noise' 1%, 'wind in trees' <1%, 'a waterfall' 74%. It sounds most like: 'ocean waves' (z +4.0), 'being underwater' (z +3.4), 'bubbles underwater' (z +3.3), 'a downlifter falling sweep' (z +2.8). Evidence for 'plausible' (held-out library search, ~3% of candidate pairs true): the right kind of sound 41% of the time, the exact variant 22% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "hull_laps",
+   "query": "water slapping against the hull of a wooden boat",
+   "alts": [
+    "footsteps on wood",
+    "a door knock",
+    "a drum"
+   ],
+   "z": 1.56,
+   "verdict": "no match",
+   "p_vs_alts": 0.26,
+   "query2": "small waves hitting a boat",
+   "z2": 0.81,
+   "verdict2": "no match",
+   "summary": "hull_laps.wav: 'water slapping against the hull of a wooden boat' -> no match (z +1.5; would rank #21 among 322 vocabulary descriptions; cosine 0.15). Forced choice vs your alternatives: 'water slapping against the hull of a wooden boat' 26%, 'footsteps on wood' <1%, 'a door knock' <1%, 'a drum' 74%. It sounds most like: 'a snare hit' (z +3.4), 'a plucked synth arpeggio' (z +3.4), 'an error buzz' (z +2.5), 'a snare roll' (z +2.2)."
+  },
+  {
+   "layer": "cast_splash",
+   "query": "a small object splashing into water",
+   "alts": [
+    "a stone hitting the ground",
+    "a cork popping",
+    "a drip"
+   ],
+   "z": 3.29,
+   "verdict": "strong",
+   "p_vs_alts": 0.237,
+   "query2": "a fishing float landing in water",
+   "z2": 2.95,
+   "verdict2": "plausible",
+   "summary": "cast_splash.wav: 'a small object splashing into water' -> strong (z +3.2; would rank #2 among 322 vocabulary descriptions; cosine 0.27). Forced choice vs your alternatives: 'a small object splashing into water' 24%, 'a stone hitting the ground' <1%, 'a cork popping' <1%, 'a drip' 76%. It sounds most like: 'an object plunging into water' (z +3.7), 'a liquid bloop' (z +3.1), 'a water drop' (z +3.0), 'bubbles underwater' (z +2.9). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "reel_lock",
+   "query": "a fishing reel ratchet clicking and locking",
+   "alts": [
+    "a gun being cocked",
+    "a door latch",
+    "a typewriter"
+   ],
+   "z": 2.24,
+   "verdict": "weak",
+   "p_vs_alts": 0.912,
+   "query2": "a metal mechanism clicking",
+   "z2": 1.92,
+   "verdict2": "no match",
+   "summary": "reel_lock.wav: 'a fishing reel ratchet clicking and locking' -> weak (z +2.2; would rank #8 among 322 vocabulary descriptions; cosine 0.20). Forced choice vs your alternatives: 'a fishing reel ratchet clicking and locking' 91%, 'a gun being cocked' <1%, 'a door latch' 8%, 'a typewriter' 1%. It sounds most like: 'a digital glitch' (z +2.7), 'a ratchet clicking' (z +2.5), 'a stutter glitch transition' (z +2.4), 'an error buzz' (z +2.4). Evidence for 'weak' (held-out library search, ~3% of candidate pairs true): the right kind of sound 28% of the time, the exact variant 17% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "line_song",
+   "query": "a bowed metal wire singing",
+   "alts": [
+    "a violin",
+    "a person screaming",
+    "audio feedback",
+    "a kettle whistling"
+   ],
+   "z": 1.89,
+   "verdict": "no match",
+   "p_vs_alts": 0.018,
+   "query2": "a high taut string vibrating",
+   "z2": 2.48,
+   "verdict2": "weak",
+   "summary": "line_song.wav: 'a bowed metal wire singing' -> no match (z +1.8; would rank #12 among 322 vocabulary descriptions; cosine 0.12). Forced choice vs your alternatives: 'a bowed metal wire singing' 2%, 'a violin' <1%, 'a person screaming' <1%, 'audio feedback' 22%, 'a kettle whistling' 76%. It sounds most like: 'a power drill' (z +3.4), 'a vacuum cleaner' (z +3.2), 'a kettle whistling' (z +2.9), 'a downlifter falling sweep' (z +2.8)."
+  },
+  {
+   "layer": "moon_pressure",
+   "query": "a deep low rumble",
+   "alts": [
+    "an engine idling",
+    "traffic",
+    "wind",
+    "music"
+   ],
+   "z": 3.06,
+   "verdict": "strong",
+   "p_vs_alts": 0.991,
+   "query2": "a very low droning pressure",
+   "z2": 3.41,
+   "verdict2": "strong",
+   "summary": "moon_pressure.wav: 'a deep low rumble' -> strong (z +3.0; would rank #1 among 322 vocabulary descriptions; cosine 0.36). Forced choice vs your alternatives: 'a deep low rumble' 99%, 'an engine idling' <1%, 'traffic' <1%, 'wind' 1%, 'music' <1%. It sounds most like: 'a deep sub bass' (z +2.7), 'a deep cinematic whoosh' (z +2.6), 'a low rumble' (z +2.6), 'a deep cinematic boom' (z +2.6). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "moon_call_1",
+   "query": "a huge deep animal groan",
+   "alts": [
+    "a ship horn",
+    "an engine",
+    "thunder",
+    "a tuba"
+   ],
+   "z": 4.11,
+   "verdict": "strong",
+   "p_vs_alts": 1.0,
+   "query2": "a giant creature calling from far away",
+   "z2": 3.06,
+   "verdict2": "strong",
+   "summary": "moon_call_1.wav: 'a huge deep animal groan' -> strong (z +4.1; would rank #1 among 322 vocabulary descriptions; cosine 0.41). Forced choice vs your alternatives: 'a huge deep animal groan' >99%, 'a ship horn' <1%, 'an engine' <1%, 'thunder' <1%, 'a tuba' <1%. It sounds most like: 'a deep cinematic boom' (z +3.3), 'a deep sub bass' (z +3.0), 'a deep cinematic whoosh' (z +2.8), 'a sub bass drop' (z +2.8). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "line_snap",
+   "query": "a taut fishing line snapping",
+   "alts": [
+    "a gunshot",
+    "a whip crack",
+    "glass breaking",
+    "a door slam"
+   ],
+   "z": 1.25,
+   "verdict": "no match",
+   "p_vs_alts": 0.646,
+   "query2": "a wire breaking under tension",
+   "z2": 0.89,
+   "verdict2": "no match",
+   "summary": "line_snap.wav: 'a taut fishing line snapping' -> no match (z +1.2; would rank #34 among 322 vocabulary descriptions; cosine 0.15). Forced choice vs your alternatives: 'a taut fishing line snapping' 65%, 'a gunshot' <1%, 'a whip crack' 31%, 'glass breaking' 4%, 'a door slam' <1%. It sounds most like: 'a reverse cymbal swell' (z +3.6), 'crisp hi-hats' (z +3.2), 'a fast whoosh' (z +3.0), 'a sword being drawn' (z +2.8)."
+  },
+  {
+   "layer": "breath_after",
+   "query": "a person breathing heavily and raggedly",
+   "alts": [
+    "wind",
+    "a vacuum cleaner",
+    "sea waves",
+    "a dog panting"
+   ],
+   "z": 7.36,
+   "verdict": "strong",
+   "p_vs_alts": 1.0,
+   "query2": "heavy frightened breathing",
+   "z2": 6.3,
+   "verdict2": "strong",
+   "summary": "breath_after.wav: 'a person breathing heavily and raggedly' -> strong (unvalidated: music / instrument / voice description) (z +7.3; would rank #1 among 322 vocabulary descriptions; cosine 0.49). Forced choice vs your alternatives: 'a person breathing heavily and raggedly' >99%, 'wind' <1%, 'a vacuum cleaner' <1%, 'sea waves' <1%, 'a dog panting' <1%. It sounds most like: 'a person breathing' (z +4.5), 'a small animal running through grass' (z +2.5), 'a spray can hissing' (z +2.3), 'a heartbeat' (z +2.2)."
+  },
+  {
+   "layer": "whistle",
+   "query": "an eerie descending whistle",
+   "alts": [
+    "a police siren",
+    "a bird singing",
+    "a kettle",
+    "a person screaming"
+   ],
+   "z": 4.22,
+   "verdict": "strong",
+   "p_vs_alts": 0.999,
+   "query2": "a falling tone that keeps falling",
+   "z2": 2.92,
+   "verdict2": "plausible",
+   "summary": "whistle.wav: 'an eerie descending whistle' -> strong (unvalidated: music / instrument / voice description) (z +4.2; would rank #2 among 322 vocabulary descriptions; cosine 0.33). Forced choice vs your alternatives: 'an eerie descending whistle' >99%, 'a police siren' <1%, 'a bird singing' <1%, 'a kettle' <1%, 'a person screaming' <1%. It sounds most like: 'a downlifter falling sweep' (z +4.2), 'a rising riser building tension' (z +2.7), 'an uplifter sweep' (z +2.6), 'a police siren' (z +2.6)."
+  },
+  {
+   "layer": "rope_whoosh",
+   "query": "a deep whoosh of something huge falling through the air",
+   "alts": [
+    "wind",
+    "a jet plane",
+    "rain",
+    "an engine"
+   ],
+   "z": 3.16,
+   "verdict": "strong",
+   "p_vs_alts": 0.897,
+   "query2": "a heavy object rushing past",
+   "z2": 2.32,
+   "verdict2": "weak",
+   "summary": "rope_whoosh.wav: 'a deep whoosh of something huge falling through the air' -> strong (z +3.1; would rank #2 among 322 vocabulary descriptions; cosine 0.22). Forced choice vs your alternatives: 'a deep whoosh of something huge falling through the air' 90%, 'wind' 10%, 'a jet plane' <1%, 'rain' 1%, 'an engine' <1%. It sounds most like: 'a downlifter falling sweep' (z +3.6), 'a gust of wind rushing past' (z +3.0), 'an uplifter sweep' (z +2.8), 'a snare roll' (z +2.3). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "hook_splash",
+   "query": "a huge heavy splash of something enormous falling into deep water",
+   "alts": [
+    "an explosion",
+    "thunder",
+    "a car crash",
+    "a small splash"
+   ],
+   "z": 4.29,
+   "verdict": "strong",
+   "p_vs_alts": 0.999,
+   "query2": "a massive splash",
+   "z2": 2.85,
+   "verdict2": "plausible",
+   "summary": "hook_splash.wav: 'a huge heavy splash of something enormous falling into deep water' -> strong (z +4.2; would rank #1 among 322 vocabulary descriptions; cosine 0.37). Forced choice vs your alternatives: 'a huge heavy splash of something enormous falling into deep water' >99%, 'an explosion' <1%, 'thunder' <1%, 'a car crash' <1%, 'a small splash' <1%. It sounds most like: 'bubbles underwater' (z +3.9), 'being underwater' (z +3.3), 'an object plunging into water' (z +3.1), 'a liquid bloop' (z +2.7). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "float_impact",
+   "query": "a large hollow object landing in water with a splash",
+   "alts": [
+    "a bell",
+    "an explosion",
+    "a door slam"
+   ],
+   "z": 3.34,
+   "verdict": "strong",
+   "p_vs_alts": 0.999,
+   "query2": "a heavy metal buoy hitting the sea",
+   "z2": 0.57,
+   "verdict2": "no match",
+   "summary": "float_impact.wav: 'a large hollow object landing in water with a splash' -> strong (z +3.3; would rank #1 among 322 vocabulary descriptions; cosine 0.26). Forced choice vs your alternatives: 'a large hollow object landing in water with a splash' >99%, 'a bell' <1%, 'an explosion' <1%, 'a door slam' <1%. It sounds most like: 'an object plunging into water' (z +3.2), 'bubbles underwater' (z +2.8), 'a liquid bloop' (z +2.5), 'a bubble pop' (z +2.5). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "seam_tear",
+   "query": "wet flesh tearing and ice cracking",
+   "alts": [
+    "paper tearing",
+    "fire crackling",
+    "footsteps in snow",
+    "a zipper"
+   ],
+   "z": 3.97,
+   "verdict": "strong",
+   "p_vs_alts": 0.981,
+   "query2": "something wet ripping open",
+   "z2": 3.5,
+   "verdict2": "strong",
+   "summary": "seam_tear.wav: 'wet flesh tearing and ice cracking' -> strong (z +3.9; would rank #2 among 322 vocabulary descriptions; cosine 0.35). Forced choice vs your alternatives: 'wet flesh tearing and ice cracking' 98%, 'paper tearing' <1%, 'fire crackling' <1%, 'footsteps in snow' <1%, 'a zipper' 1%. It sounds most like: 'a squishy wet squelch' (z +5.2), 'a rubber stretch' (z +2.7), 'a record scratch' (z +2.5), 'a zipper' (z +2.3). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "strands_snap",
+   "query": "wet elastic strands snapping",
+   "alts": [
+    "a rubber band",
+    "a whip",
+    "a gunshot"
+   ],
+   "z": 1.12,
+   "verdict": "no match",
+   "p_vs_alts": 0.283,
+   "query2": "wet tendons breaking",
+   "z2": 0.9,
+   "verdict2": "no match",
+   "summary": "strands_snap.wav: 'wet elastic strands snapping' -> no match (z +1.1; would rank #44 among 322 vocabulary descriptions; cosine 0.01). Forced choice vs your alternatives: 'wet elastic strands snapping' 28%, 'a rubber band' 2%, 'a whip' 66%, 'a gunshot' 4%. It sounds most like: 'crisp hi-hats' (z +4.1), 'an old typewriter' (z +2.9), 'a punchy kick drum pattern' (z +2.7), 'a digital glitch' (z +2.6)."
+  },
+  {
+   "layer": "eye_thump",
+   "query": "a single deep heartbeat thump",
+   "alts": [
+    "a door knock",
+    "a kick drum",
+    "an explosion",
+    "a gunshot"
+   ],
+   "z": 2.73,
+   "verdict": "plausible",
+   "p_vs_alts": 0.105,
+   "query2": "one low heavy thud",
+   "z2": 2.73,
+   "verdict2": "plausible",
+   "summary": "eye_thump.wav: 'a single deep heartbeat thump' -> plausible (z +2.7; would rank #5 among 322 vocabulary descriptions; cosine 0.23). Forced choice vs your alternatives: 'a single deep heartbeat thump' 10%, 'a door knock' <1%, 'a kick drum' 89%, 'an explosion' 1%, 'a gunshot' <1%. It sounds most like: 'a kick drum' (z +3.1), 'a punchy kick drum pattern' (z +3.1), 'a punchy impact hit' (z +2.9), 'a heavy thud' (z +2.8). Evidence for 'plausible' (held-out library search, ~3% of candidate pairs true): the right kind of sound 41% of the time, the exact variant 22% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "heart",
+   "query": "a heartbeat",
+   "alts": [
+    "a drum",
+    "footsteps",
+    "a knock on a door"
+   ],
+   "z": 4.51,
+   "verdict": "strong",
+   "p_vs_alts": 1.0,
+   "query2": "a pulse beating",
+   "z2": 4.37,
+   "verdict2": "strong",
+   "summary": "heart.wav: 'a heartbeat' -> strong (z +4.5; would rank #1 among 322 vocabulary descriptions; cosine 0.41). Forced choice vs your alternatives: 'a heartbeat' >99%, 'a drum' <1%, 'footsteps' <1%, 'a knock on a door' <1%. It sounds most like: 'a person breathing' (z +3.0), 'a punchy kick drum pattern' (z +2.8), 'a kick drum' (z +2.3). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "underwater",
+   "query": "being underwater with bubbles",
+   "alts": [
+    "rain",
+    "a shower",
+    "wind"
+   ],
+   "z": 4.15,
+   "verdict": "strong",
+   "p_vs_alts": 0.999,
+   "query2": "deep water rushing",
+   "z2": 3.93,
+   "verdict2": "strong",
+   "summary": "underwater.wav: 'being underwater with bubbles' -> strong (z +4.1; would rank #1 among 322 vocabulary descriptions; cosine 0.35). Forced choice vs your alternatives: 'being underwater with bubbles' >99%, 'rain' <1%, 'a shower' <1%, 'wind' <1%. It sounds most like: 'bubbles underwater' (z +4.0), 'being underwater' (z +3.9), 'a waterfall' (z +2.7), 'an object plunging into water' (z +2.5). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "hook_catch",
+   "query": "a heavy iron hook crunching into a wooden boat",
+   "alts": [
+    "a car crash",
+    "a gunshot",
+    "a door slam",
+    "breaking glass"
+   ],
+   "z": 1.96,
+   "verdict": "no match",
+   "p_vs_alts": 0.005,
+   "query2": "metal smashing into wood",
+   "z2": 3.88,
+   "verdict2": "strong",
+   "summary": "hook_catch.wav: 'a heavy iron hook crunching into a wooden boat' -> no match (z +1.9; would rank #14 among 322 vocabulary descriptions; cosine 0.08). Forced choice vs your alternatives: 'a heavy iron hook crunching into a wooden boat' 0%, 'a car crash' 94%, 'a gunshot' <1%, 'a door slam' <1%, 'breaking glass' 6%. It sounds most like: 'a snare hit' (z +3.1), 'an object plunging into water' (z +2.6), 'digging in soil' (z +2.5), 'a snare roll' (z +2.5)."
+  },
+  {
+   "layer": "timber_scream",
+   "query": "wood creaking and groaning under great strain",
+   "alts": [
+    "a door creak",
+    "a person screaming",
+    "a violin",
+    "an animal"
+   ],
+   "z": 2.46,
+   "verdict": "weak",
+   "p_vs_alts": 0.845,
+   "query2": "a wooden ship groaning",
+   "z2": 2.57,
+   "verdict2": "plausible",
+   "summary": "timber_scream.wav: 'wood creaking and groaning under great strain' -> weak (z +2.4; would rank #5 among 322 vocabulary descriptions; cosine 0.11). Forced choice vs your alternatives: 'wood creaking and groaning under great strain' 84%, 'a door creak' 2%, 'a person screaming' <1%, 'a violin' <1%, 'an animal' 14%. It sounds most like: 'a record scratch' (z +2.8), 'a balloon squeak' (z +2.5), 'a gust of wind rushing past' (z +2.4), 'a snare roll' (z +2.1). Evidence for 'weak' (held-out library search, ~3% of candidate pairs true): the right kind of sound 28% of the time, the exact variant 17% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "big_reel",
+   "query": "a slow huge mechanical ratchet click",
+   "alts": [
+    "a gunshot",
+    "a door slam",
+    "a drum"
+   ],
+   "z": 1.05,
+   "verdict": "no match",
+   "p_vs_alts": 0.02,
+   "query2": "a giant clock ticking",
+   "z2": 2.23,
+   "verdict2": "weak",
+   "summary": "big_reel.wav: 'a slow huge mechanical ratchet click' -> no match (z +1.0; would rank #46 among 322 vocabulary descriptions; cosine 0.13). Forced choice vs your alternatives: 'a slow huge mechanical ratchet click' 2%, 'a gunshot' <1%, 'a door slam' <1%, 'a drum' 98%. It sounds most like: 'a kick drum' (z +2.9), 'a deep sub bass' (z +2.5), 'a big drum hit' (z +2.4), 'a punchy kick drum pattern' (z +2.4)."
+  },
+  {
+   "layer": "pour",
+   "query": "water pouring and splashing",
+   "alts": [
+    "rain",
+    "applause",
+    "fire crackling"
+   ],
+   "z": 2.96,
+   "verdict": "plausible",
+   "p_vs_alts": 0.077,
+   "query2": "water running off a boat",
+   "z2": 2.84,
+   "verdict2": "plausible",
+   "summary": "pour.wav: 'water pouring and splashing' -> plausible (z +2.9; would rank #4 among 322 vocabulary descriptions; cosine 0.23). Forced choice vs your alternatives: 'water pouring and splashing' 8%, 'rain' 92%, 'applause' <1%, 'fire crackling' 1%. It sounds most like: 'heavy rain' (z +3.4), 'rain on a window' (z +3.0), 'rain on a roof' (z +3.0), 'a toilet flushing' (z +2.6). Evidence for 'plausible' (held-out library search, ~3% of candidate pairs true): the right kind of sound 41% of the time, the exact variant 22% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  },
+  {
+   "layer": "sea_empty",
+   "query": "gentle sea waves at night",
+   "alts": [
+    "rain",
+    "static noise",
+    "wind"
+   ],
+   "z": 2.25,
+   "verdict": "weak",
+   "p_vs_alts": 0.274,
+   "query2": "calm ocean water",
+   "z2": 2.74,
+   "verdict2": "plausible",
+   "summary": "sea_empty.wav: 'gentle sea waves at night' -> weak (z +2.2; would rank #11 among 322 vocabulary descriptions; cosine 0.23). Forced choice vs your alternatives: 'gentle sea waves at night' 27%, 'rain' 60%, 'static noise' 7%, 'wind' 6%. It sounds most like: 'ocean waves' (z +3.2), 'bubbles underwater' (z +3.2), 'being underwater' (z +3.0), 'a waterfall' (z +2.9). Evidence for 'weak' (held-out library search, ~3% of candidate pairs true): the right kind of sound 28% of the time, the exact variant 17% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+  }
+ ],
+ "describe": [
+  {
+   "stem": "atmos",
+   "from": 0.0,
+   "to": 8.0,
+   "note": "the tender sea",
+   "summary": "8.00 s busy, 2.0 onsets/s (attack 88 ms). Sounds most like: being underwater (z +3.5), water splashing (z +3.5), an object plunging into water (z +2.7) [clear reading]. Other readings: ocean waves (ambience, z +2.6). AudioSet tagger unsure (Waves, surf 0.17, Ocean 0.14, Eruption 0.07). peak -18.8 dBFS, -32.3 LUFS, brightness 1.8 kHz, bandwidth 12.9 kHz, noise floor -41 dBFS, side/mid -1 dB."
+  },
+  {
+   "stem": "atmos",
+   "from": 26.2,
+   "to": 35.0,
+   "note": "the sea breathing with the moon",
+   "summary": "8.80 s busy, 1.6 onsets/s (attack 241 ms). Sounds most like: a downlifter falling sweep (z +3.5), ocean waves (z +2.7), a gust of wind rushing past (z +2.5) [clear reading]. AudioSet: Eruption 0.31, Explosion 0.16, Artillery fire 0.11. peak -22.6 dBFS, -38.8 LUFS, brightness 760 Hz, bandwidth 8.1 kHz, noise floor -51 dBFS, side/mid -1 dB."
+  },
+  {
+   "stem": "atmos",
+   "from": 69.2,
+   "to": 74.1,
+   "note": "the empty ocean",
+   "summary": "4.90 s busy, 4.3 onsets/s (attack 20 ms). Sounds most like: water splashing (z +3.4), being underwater (z +3.0), ocean waves (z +2.9) [clear reading]. AudioSet: Waves, surf 0.33, Ocean 0.28, Wind noise (microphone) 0.11. peak -20.0 dBFS, -32.1 LUFS, brightness 1.8 kHz, bandwidth 12.9 kHz, noise floor -42 dBFS, side/mid -0 dB."
+  },
+  {
+   "stem": "fx",
+   "from": 14.0,
+   "to": 16.0,
+   "note": "crank and reel lock",
+   "summary": "2.00 s busy, 4.5 onsets/s (attack 98 ms, decays in 120 ms). Sounds most like: a digital glitch (z +3.1), a stutter glitch transition (z +2.8), a zipper (z +2.6) [clear reading]. AudioSet: Oink 0.21, Sound effect 0.15, Grunt 0.15. peak -12.0 dBFS, -33.2 LUFS, brightness 9.0 kHz, bandwidth 20.5 kHz, digital silence between sounds, side/mid -20 dB."
+  },
+  {
+   "stem": "fx",
+   "from": 26.2,
+   "to": 37.6,
+   "note": "the line singing",
+   "summary": "11.40 s busy, 6.7 onsets/s (attack 41 ms). Sounds most like: a spray can hissing (z +3.3), a power drill (z +3.0), a balloon squeak (z +2.9) [clear reading]. Other readings: a rising riser building tension (transitions, z +2.6). AudioSet tagger unsure (Buzz 0.09). peak -13.0 dBFS, -30.0 LUFS, brightness 5.1 kHz, bandwidth 20.5 kHz, noise floor -43 dBFS, side/mid -13 dB."
+  },
+  {
+   "stem": "fx",
+   "from": 37.6,
+   "to": 39.0,
+   "note": "the snap",
+   "summary": "1.40 s short one-shot (attack 23 ms, decays in 265 ms). Sounds most like: a reverse cymbal swell (z +3.4), a short swish (z +3.4), a fast whoosh (z +3.3) [clear reading]. Other readings: a sword being drawn (everyday, z +3.0). Unvalidated hint: crisp hi-hats (z +3.1). AudioSet: Bicycle bell 0.23, Ding 0.20, Bell 0.06. peak -3.0 dBFS, -31.3 LUFS, brightness 5.1 kHz, bandwidth 20.5 kHz, digital silence between sounds, side/mid -19 dB."
+  },
+  {
+   "stem": "fx",
+   "from": 50.4,
+   "to": 54.4,
+   "note": "the rope drop",
+   "summary": "4.00 s busy, 7.8 onsets/s, tonal, pitch ~50 Hz (G1) (attack 219 ms). Sounds most like: a downlifter falling sweep (z +3.8), an uplifter sweep (z +3.2), a gust of wind rushing past (z +2.7) [clear reading]. AudioSet: Explosion 0.46, Eruption 0.34, Burst, pop 0.17. peak -7.0 dBFS, -22.5 LUFS, brightness 964 Hz, bandwidth 6.5 kHz, noise floor -57 dBFS, side/mid -12 dB."
+  },
+  {
+   "stem": "fx",
+   "from": 54.4,
+   "to": 58.0,
+   "note": "the colossal splash and float",
+   "summary": "3.60 s busy, 4.4 onsets/s (attack 0 ms, decays in 2.3 s). Music (AudioSet Music 0.50). Unvalidated hints - genre: dubstep music (z +1.8), techno music (z +1.7); mood (wrong for ~1 in 5 tracks in a test): . Sounds most like: bubbles underwater (z +3.4), a squishy wet squelch (z +3.0), being underwater (z +2.8) [clear reading]. AudioSet: Music 0.50, Sound effect 0.14, Slosh 0.09. peak -1.1 dBFS, -19.7 LUFS, brightness 4.4 kHz, bandwidth 20.5 kHz, noise floor -40 dBFS, side/mid -11 dB."
+  },
+  {
+   "stem": "fx",
+   "from": 61.2,
+   "to": 62.3,
+   "note": "the seam tearing",
+   "summary": "1.10 s busy, 6.4 onsets/s (attack 58 ms, decays in 191 ms). Sounds most like: a squishy wet squelch (z +5.0), a record scratch (z +2.6), a digital glitch (z +2.3) [clear reading]. AudioSet: Slosh 0.22, Water 0.12, Explosion 0.07. peak -4.3 dBFS, -14.3 LUFS, brightness 5.6 kHz, bandwidth 20.5 kHz, noise floor -30 dBFS, side/mid -11 dB."
+  },
+  {
+   "stem": "fx",
+   "from": 62.3,
+   "to": 63.9,
+   "note": "the eye",
+   "summary": "1.60 s busy, 3.1 onsets/s, tonal, pitch ~50 Hz (G1) (attack 34 ms, decays in 1160 ms). Sounds most like: a kick drum (z +3.1), a punchy impact hit (z +2.8), a heavy thud (z +2.8) [clear reading]. Unvalidated hint: a punchy kick drum pattern (z +3.0). AudioSet tagger unsure (Breaking 0.17, Sound effect 0.11, Bang 0.06). peak -1.5 dBFS, -18.7 LUFS, brightness 55 Hz, bandwidth 2.0 kHz, noise floor -50 dBFS, mono."
+  },
+  {
+   "stem": "fx",
+   "from": 65.6,
+   "to": 68.8,
+   "note": "the haul",
+   "summary": "3.20 s busy, 4.4 onsets/s (attack 75 ms). Sounds most like: a squishy wet squelch (z +3.5), being underwater (z +2.5), bubbles underwater (z +2.4) [clear reading]. Other readings: a body falling on the ground (impacts, z +2.3). AudioSet: Music 0.42, Speech 0.09, Sound effect 0.05. peak -1.4 dBFS, -16.8 LUFS, brightness 2.6 kHz, bandwidth 16.3 kHz, noise floor -24 dBFS, side/mid -8 dB."
+  },
+  {
+   "stem": "moon",
+   "from": 20.0,
+   "to": 37.6,
+   "note": "the moon's presence",
+   "summary": "17.60 s busy, 9.8 onsets/s, tonal, pitch ~61 Hz (B1) (attack 0 ms). Music (AudioSet Music 0.63). Unvalidated hints - genre: ambient synth pad music (z +1.9), epic trailer music (z +1.5); mood (wrong for ~1 in 5 tracks in a test): dark and tense music (z +1.8), dreamy and ethereal music (z +1.6). Sounds most like: a deep cinematic boom (z +3.2), a deep cinematic whoosh (z +3.2), a cinematic hit with a long tail (z +3.0) [clear reading]. Other readings: an airplane flying overhead (ambience, z +2.1). AudioSet: Music 0.63, Rumble 0.41, Ambient music 0.21. peak -4.6 dBFS, -20.9 LUFS, brightness 111 Hz, bandwidth 1.0 kHz, noise floor -37 dBFS, side/mid -5 dB."
+  },
+  {
+   "stem": "moon",
+   "from": 44.9,
+   "to": 51.2,
+   "note": "the whistle",
+   "summary": "6.30 s busy, 10.8 onsets/s, tonal, pitch ~482 Hz (B4) (attack 276 ms). Sounds most like: a downlifter falling sweep (z +4.2), a rising riser building tension (z +2.8), a police siren (z +2.7) [clear reading]. Other readings: a sub bass drop (impacts, z +2.4), a balloon squeak (foley, z +2.3). AudioSet tagger unsure (Music 0.17, Sonar 0.17, Sound effect 0.13). peak -10.7 dBFS, -22.6 LUFS, brightness 1.4 kHz, bandwidth 12.9 kHz, noise floor -38 dBFS, side/mid -9 dB."
+  },
+  {
+   "stem": "moon",
+   "from": 59.6,
+   "to": 62.2,
+   "note": "the world's inhale",
+   "summary": "2.60 s busy, 5.4 onsets/s, tonal, pitch ~56 Hz (A1) (attack 0 ms). Sounds most like: a downlifter falling sweep (z +3.4), an uplifter sweep (z +3.3), a deep cinematic whoosh (z +2.8) [clear reading]. Other readings: a cinematic hit with a long tail (impacts, z +2.5). AudioSet: Music 0.33, Static 0.18, Whoosh, swoosh, swish 0.08. peak -6.0 dBFS, -19.9 LUFS, brightness 1.3 kHz, bandwidth 6.5 kHz, noise floor -53 dBFS, side/mid -12 dB."
+  },
+  {
+   "stem": "moon",
+   "from": 65.6,
+   "to": 68.8,
+   "note": "the haul pressure",
+   "summary": "3.20 s busy, 4.4 onsets/s, tonal, pitch ~50 Hz (G1) (attack 247 ms). Sounds most like: a sub bass drop (z +3.8), a low rumble (z +2.5), a phone vibration buzz (z +2.4) [clear reading]. Other readings: a motorcycle revving (everyday, z +2.2), a deep cinematic whoosh (transitions, z +2.1). Unvalidated hint: a deep sub bass (z +3.6). Character: boomy. AudioSet: Sound effect 0.27, Music 0.16, Electronic music 0.08. peak -7.2 dBFS, -15.4 LUFS, brightness 90 Hz, bandwidth 640 Hz, noise floor -16 dBFS, side/mid -24 dB."
+  },
+  {
+   "stem": "body",
+   "from": 37.6,
+   "to": 44.0,
+   "note": "his breath after the cut",
+   "summary": "6.40 s busy, 1.6 onsets/s (attack 77 ms, decays in 806 ms). Sounds most like: a small animal running through grass (z +2.6), a spray can hissing (z +2.5), a printer printing (z +2.3) [plausible reading]. Other readings: cloth whipping through the air (transitions, z +2.1), a balloon squeak (foley, z +2.1). Unvalidated hint: a person breathing (z +4.5). AudioSet: Snort 0.52, Wheeze 0.09, Gasp 0.08. peak -12.0 dBFS, -26.6 LUFS, brightness 3.8 kHz, bandwidth 20.5 kHz, noise floor -48 dBFS, side/mid -28 dB."
+  },
+  {
+   "stem": "body",
+   "from": 47.3,
+   "to": 61.2,
+   "note": "the heart",
+   "summary": "13.90 s busy, 4.6 onsets/s (attack 2 ms, decays in 300 ms). Sounds most like: a heartbeat (z +4.3), a stick swung fast through the air (z +2.2), a heavy thud (z +2.0) [clear reading]. Unvalidated hint: a person breathing (z +3.7). AudioSet: Heart sounds, heartbeat 0.74, Heart murmur 0.45, Throbbing 0.13. peak -9.5 dBFS, -26.7 LUFS, brightness 345 Hz, bandwidth 12.9 kHz, digital silence between sounds, side/mid -40 dB."
+  }
+ ],
+ "measure": {
+  "atmos": {
+   "lufs": -33.7,
+   "true_peak_dbtp": -17.8,
+   "peak_dbfs": -17.8,
+   "lra": null,
+   "short_term_max_lufs": -31.6,
+   "noise_floor_dbfs": -80.4,
+   "brightness_hz": 1640,
+   "bandwidth_hz": 20480,
+   "digital_silence_frac": 0.0002
+  },
+  "fx": {
+   "lufs": -20.8,
+   "true_peak_dbtp": -1.1,
+   "peak_dbfs": -1.1,
+   "lra": null,
+   "short_term_max_lufs": -16.8,
+   "noise_floor_dbfs": -200.0,
+   "brightness_hz": 4744,
+   "bandwidth_hz": 20480,
+   "digital_silence_frac": 0.3971
+  },
+  "moon": {
+   "lufs": -21.3,
+   "true_peak_dbtp": -4.6,
+   "peak_dbfs": -4.6,
+   "lra": null,
+   "short_term_max_lufs": -15.6,
+   "noise_floor_dbfs": -200.0,
+   "brightness_hz": 118,
+   "bandwidth_hz": 10240,
+   "digital_silence_frac": 0.2901
+  },
+  "body": {
+   "lufs": -27.6,
+   "true_peak_dbtp": -9.5,
+   "peak_dbfs": -9.5,
+   "lra": null,
+   "short_term_max_lufs": -24.4,
+   "noise_floor_dbfs": -200.0,
+   "brightness_hz": 3380,
+   "bandwidth_hz": 20480,
+   "digital_silence_frac": 0.5279
+  },
+  "preview": {
+   "lufs": -19.8,
+   "true_peak_dbtp": -1.3,
+   "peak_dbfs": -1.3,
+   "lra": null
+  }
+ },
+ "realness": [
+  {
+   "layer": "sea_tender",
+   "p_real": 0.33,
+   "verdict": "likely code-synthesized"
+  },
+  {
+   "layer": "cast_splash",
+   "p_real": 0.982,
+   "verdict": "real or pro-produced"
+  },
+  {
+   "layer": "line_snap",
+   "p_real": 0.728,
+   "verdict": "uncertain"
+  },
+  {
+   "layer": "hook_splash",
+   "p_real": 0.538,
+   "verdict": "uncertain"
+  },
+  {
+   "layer": "float_impact",
+   "p_real": 0.454,
+   "verdict": "uncertain"
+  },
+  {
+   "layer": "seam_tear",
+   "p_real": 0.982,
+   "verdict": "real or pro-produced"
+  },
+  {
+   "layer": "hook_catch",
+   "p_real": 0.988,
+   "verdict": "real or pro-produced"
+  },
+  {
+   "layer": "timber_scream",
+   "p_real": 0.341,
+   "verdict": "uncertain"
+  },
+  {
+   "layer": "breath_after",
+   "p_real": 0.928,
+   "verdict": "real or pro-produced"
+  },
+  {
+   "layer": "eye_thump",
+   "p_real": 0.225,
+   "verdict": "uncertain"
+  }
+ ],
+ "timeline": {
+  "summary": "fx_preview_v3.mp4: 0:00.00-1:17.18 (77.2 s). Loudness -19.8 LUFS integrated, true peak -1.3 dBTP, LRA 16.6 LU; loudest 1:05.50-1:08.50 (-12.9 LUFS short-term). 2 stop-down(s)/gap(s): 1:03.50 0.7 s drop, 1:14.45 0.9 s drop. Quiet tail 0.4 s (drop). No steady beat grid (pulse clarity 0.05 < 0.15). 6 section(s): 0:00.00-0:15.30 also: waves, surf, ocean, plop (AST); 0:15.30-0:22.30 also: eruption, explosion (AST); 0:22.30-0:44.05 techno music? | also: buzz (AST); 0:44.05-0:50.25 unclear (no confident music / ambience / voice tag); 0:50.25-1:04.30 glitch hop music?, snare roll | also: throbbing, hum (AST); 1:04.30-1:17.18 rock music with electric guitars?, deep sub bass | also: ocean, waves, surf (AST). 235 events (3.0/s); 96 tagged (23 voice, 18 riser, 12 drum, 12 foley, 11 whoosh, 9 ui, 5 hit, 3 step, 2 note, 1 key; tags are hints). Strongest accents over a running bed: 0:40.91 +33 dB (breath), 1:02.06 +29 dB (short swish), 1:00.17 +24 dB (paper rustling). Sync to 23 cuts: 9% have an onset within 1 frame (chance 23%), 35% within 100 ms, median |offset| 49 ms; 9% land on a strong accent (>= 8 dB over the bed) within 1 frame (chance 5%); 3 only by a level peak (soft whoosh / swell?); 12 without a hit: 0:02.71, 0:04.92, 0:11.58, 0:16.00, 0:20.88, 0:35.17. Sync to 19 cues: 79% have an onset within 1 frame (chance 23%), 95% within 100 ms, median |offset| 2 ms; 37% land on a strong accent (>= 8 dB over the bed) within 1 frame (chance 5%); 1 met by a whoosh / riser peak."
+ },
+ "critique": {
+  "summary": "fx_preview_v3.mp4 vs 7 reference films (bundled launch films): needs work - 14 of 23 scored metrics in range (weighted 51%), 2 critical and 5 major issues. Fix first: raise the master by +5.8 dB to about -14 LUFS integrated (web) with a true-peak limiter (ceiling -1 dBTP); if the limiter works harder than ~3 dB, compress the music bus first (refs -22.2 LUFS .. -7.3 LUFS)."
+ }
+}

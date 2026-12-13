@@ -144,22 +144,39 @@
      [
       "shot01",
       0,
-      2600
+      6000
      ],
      [
       "reflection_slides",
       0,
-      2400
+      5000
      ],
      [
       "moon_descends",
       0,
-      1500
+      1800
      ],
      [
       "sea_heaves",
       0,
       1100
+     ]
+    ],
+    "slow": [
+     [
+      "reflection_slides",
+      0,
+      0.0
+     ],
+     [
+      "moon_descends",
+      0,
+      0.7
+     ],
+     [
+      "sea_heaves",
+      0,
+      1.0
      ]
     ],
     "swell_tag": "open"
@@ -193,7 +210,7 @@
    "through": [],
    "what": "the sea round the boat: wash on a slow swell, the far sea, drips and a bubble now and then",
    "why": "the opening must be real and tender so that what follows can go wrong; then the same sea slows, darkens and starts breathing with the moon (its swell becomes an 8-10 s inhale-exhale), a rhythm no sea has",
-   "how": "shaped noise (STFT-sculpted, two decorrelated sides) on a swell whose period, brightness and moon-breathing follow event curves; Minnaert bubbles and drip kernels for the small water"
+   "how": "earshot's new takes of public-domain sea recordings (waves on sand and on rocks, 30 s seamless loops) as the body, crossfaded into copies slowed to 0.8x as the moon comes, sculpted frame by frame (a moving low-pass and the moon's breathing as level, by STFT); a little shaped-noise wash on a seeded swell and Minnaert bubbles under it"
   },
   {
    "id": "hull_laps",
@@ -254,17 +271,17 @@
      [
       "shot01",
       0,
-      2600
+      6000
      ],
      [
       "reflection_slides",
       0,
-      2400
+      5000
      ],
      [
       "moon_descends",
       0,
-      1500
+      1800
      ],
      [
       "sea_heaves",
@@ -410,7 +427,7 @@
      [
       "relief",
       0,
-      2300
+      5000
      ]
     ],
     "swell_tag": "relief"
@@ -425,7 +442,7 @@
    "through": [],
    "what": "the calm sea again (shots 13-14): the same tender wash",
    "why": "false relief: the ear is given back the opening's safe sea, so the shadow can take it away",
-   "how": "the sea generator with the opening's curves, its own seed; fades in over 1.5 s; drawn away at the shadow"
+   "how": "the sea generator (real waves on sand and rocks) with the opening's brightness, its own seed; fades in over 1.5 s; drawn away at the shadow"
   },
   {
    "id": "hull_relief",
@@ -507,6 +524,13 @@
       9.0
      ]
     ],
+    "slow": [
+     [
+      "shadow_whistle",
+      0,
+      1.0
+     ]
+    ],
     "wash_lp": [
      [
       "shadow_whistle",
@@ -530,7 +554,7 @@
    "through": [],
    "what": "the sea after the shadow: far, low, muffled, almost gone",
    "why": "the sea is drawn away as the shadow falls: the world empties around him before the tackle comes",
-   "how": "the sea generator, low-passed to 700 Hz, no small water"
+   "how": "the sea generator, low-passed to 700 Hz, slowed, no small water"
   },
   {
    "id": "churn",
@@ -554,12 +578,22 @@
      [
       "hook_splash",
       0,
-      4200
+      6000
      ]
     ],
     "density": 30.0,
     "chop": 0.6,
-    "swell_tag": "churn"
+    "swell_tag": "churn",
+    "beds": [
+     [
+      "waves_rocks",
+      1.0
+     ],
+     [
+      "waves_pebbles",
+      0.5
+     ]
+    ]
    },
    "level_db": -19,
    "fade": [
@@ -582,7 +616,7 @@
    "through": [],
    "what": "the sea in uproar after the splashes: chop, spray falling back, a short hard swell",
    "why": "the ocean is wounded by what fell into it; he rows through it",
-   "how": "the sea generator with a 3 s swell, chop and dense small water"
+   "how": "the sea generator with a 3 s swell, chop and dense small water, on real waves breaking on rocks"
   },
   {
    "id": "underwater",
@@ -619,6 +653,7 @@
    "end_offset": 0.0,
    "make": {
     "gen": "wind",
+    "src": "wind_gale",
     "lp_hz": 3200.0,
     "hp_hz": 200.0,
     "gust": 0.6
@@ -644,7 +679,7 @@
    "through": [],
    "what": "air rushing past as the boat is hauled up",
    "why": "he is being lifted, fast, out of the world",
-   "how": "earshot wind looped, opened to 3 kHz, rising"
+   "how": "earshot's new take of a public-domain gale (wind/gale) looped, 200 Hz-3.2 kHz, rising"
   },
   {
    "id": "sea_empty",
@@ -753,7 +788,7 @@
    "through": [],
    "what": "the moon's presence: a sub pressure (about 28-36 Hz) with harmonics at 60-180 Hz, breathing",
    "why": "felt before it is heard: it starts under the sliding reflection, swells as the moon comes down and is cut dead by the knife. The harmonics are what a laptop or phone can still play, so the pressure reads there.",
-   "how": "additive sub with soft-saturated harmonics 2-6x, each partial slowly detuned; 34 Hz noise rumble; amplitude follows the moon's 8-10 s breathing"
+   "how": "additive sub with soft-saturated inharmonic partials (1, 2.03, 3.07, 4.13, 5.3, 6.55 x), each slowly detuned; a 34/90 Hz noise rumble; earshot's new take of a public-domain thunder roll lowered an octave and granulated into a texture; amplitude follows the moon's 8-10 s breathing"
   },
   {
    "id": "moon_call_1",
@@ -1007,7 +1042,7 @@
    "make": {
     "gen": "haul_pressure"
    },
-   "level_db": -4,
+   "level_db": -7,
    "fade": [
     0.08,
     0.004
@@ -1034,7 +1069,7 @@
     "start": 1.5,
     "length": 2.6
    },
-   "level_db": -9,
+   "level_db": -11,
    "fade": [
     0.05,
     0.004
@@ -1228,7 +1263,7 @@
    "through": [],
    "what": "the reel's drag giving line in short bursts",
    "why": "the fish is strong",
-   "how": "a fast ratchet through small metal modes (2.9-6.9 kHz), bursts"
+   "how": "earshot's new take of a public-domain bicycle freewheel (the same pawl-on-teeth buzz) sped up 1.3x, in bursts, over a synthesized fast ratchet"
   },
   {
    "id": "crank_1",
@@ -1250,7 +1285,7 @@
    "through": [],
    "what": "cranking the reel",
    "why": "in sync with the crank strokes",
-   "how": "ratchet click train at 22 a second and the gear's whirr"
+   "how": "earshot's new take of a public-domain ratchet (ratchet/wrench), the length of the stroke, over a click train at 22 a second and the gear's whirr"
   },
   {
    "id": "crank_2",
@@ -1272,7 +1307,7 @@
    "through": [],
    "what": "cranking the reel, second stroke",
    "why": "in sync",
-   "how": "ratchet click train"
+   "how": "the real ratchet and a click train"
   },
   {
    "id": "reel_lock",
@@ -1293,7 +1328,7 @@
    "through": [],
    "what": "the reel locks: the pawl slams home, the rod takes the load",
    "why": "a hard full stop: the fish will not come",
-   "how": "a big ratchet click, a metal stop (1.2-6.2 kHz modes), the reel body, a short groan"
+   "how": "the last hard clicks of earshot's real ratchet (the pawl slamming home), a dull thunk of the reel body, a short creak of the rod"
   },
   {
    "id": "float_lift",
@@ -1352,27 +1387,27 @@
      [
       "line_rises",
       0,
-      380.0
+      420.0
      ],
      [
       "moon_descends",
       0,
-      520.0
+      470.0
      ],
      [
       "sea_heaves",
       0,
-      700.0
+      560.0
      ],
      [
       "knife_out",
       0,
-      920.0
+      680.0
      ],
      [
       "line_cut",
       0,
-      1150.0
+      760.0
      ]
     ],
     "creaks": [
@@ -1393,7 +1428,7 @@
      ]
     ]
    },
-   "level_db": -12,
+   "level_db": -15,
    "fade": [
     1.5,
     0.004
@@ -1427,7 +1462,7 @@
    "through": [],
    "what": "the line singing as it tightens: a bowed steel wire climbing in pitch",
    "why": "a sound with no source big enough: the line drawn to the moon sings like a bowed wire, rising with the tension until it is unbearable, and the knife ends it",
-   "how": "stiff-string harmonic series (18 partials, inharmonic) on a stick-slip bow, f0 380 -> 1150 Hz; rosin noise; rod creaks at the bends"
+   "how": "stiff-string harmonic series (18 partials, inharmonic) on a stick-slip bow, three strands a few cents apart (they beat and grind), f0 stepping 420 -> 760 Hz in quarter-tones; rosin noise; earshot's new take of a public-domain bowed-gong swell, granulated an octave up along the span (real bowed metal); rod creaks at the bends"
   },
   {
    "id": "rod_groan",
@@ -1495,7 +1530,8 @@
     "rate": [
      300,
      700
-    ]
+    ],
+    "speed": 1.8
    },
    "level_db": -14,
    "fade": [
@@ -1507,7 +1543,7 @@
    "through": [],
    "what": "the drag shrieking as line is torn off the spool",
    "why": "the moon is taking the line by force",
-   "how": "fast ratchet bursts (300-700 a second) through small metal modes"
+   "how": "earshot's freewheel sped up 1.8x over fast ratchet bursts (300-700 a second)"
   },
   {
    "id": "knife_out",
@@ -1551,7 +1587,7 @@
    ],
    "what": "the line cut: a hard steel snap, the line's last ring, its free end whipping away up",
    "why": "the snap is the trigger of the vacuum: the loudest small sound so far, then nothing",
-   "how": "a 3 ms crack, ringing wire modes (2.8-10.9 kHz), the rod's knock, a thin rising whoosh panned up and away"
+   "how": "earshot's new takes of public-domain snaps (a spring clip, a dry twig) high-passed to the crack, ringing wire modes (2.8-10.9 kHz), a little of earshot's rope whoosh high-passed and panned up and away"
   },
   {
    "id": "boat_calm",
@@ -1628,7 +1664,7 @@
    "through": [],
    "what": "the hook strikes the sea: a colossal, deep, heavy splash",
    "why": "its size is the horror: a splash slowed and lowered until it is the sound of a building falling into water",
-   "how": "earshot's new takes of public-domain big splashes (splash/big, seeds 0 and 1) lowered 12 and 19 semitones, a synthesized splash at size 3.5, a 42 Hz boom, water falling back for seconds"
+   "how": "earshot's new takes of public-domain big splashes (splash/big, seeds 0 and 1) lowered 12 and 19 semitones, a plunge lowered 14, a synthesized splash at size 3.5, a short 40 Hz thud with low noise, water falling back for seconds"
   },
   {
    "id": "float_impact",
@@ -1648,8 +1684,8 @@
    "auto": [],
    "through": [],
    "what": "the iron float lands: a hollow boom and a second huge splash",
-   "why": "a vast hollow body hitting water rings like a bell under it",
-   "how": "low modal body (46-337 Hz) struck, a synthesized splash, earshot's big splash lowered 9 semitones"
+   "why": "a vast hollow body hitting water knocks under it",
+   "how": "a short inharmonic low body (51-457 Hz) struck with low noise, a synthesized splash, earshot's big splashes lowered 6 and 9 semitones"
   },
   {
    "id": "hull_waves",
@@ -1778,7 +1814,7 @@
    "through": [],
    "what": "the seam tearing open: wet organic tearing with the crust cracking like river ice",
    "why": "a lid of rock and flesh splitting; the ice \"pew\" of long cracks is a real sound of frozen rivers, and it is uncanny because it is pitched and falls",
-   "how": "earshot's cloth tear and mud step lowered 10 and 7 semitones, granulated; rough band noise; 11 falling dispersive chirps 6.5 kHz -> 250 Hz; earshot's ice crack lowered 5"
+   "how": "earshot's new takes of public-domain tearing and wet sounds (an envelope tear, two velcro rips, a paper rip, a foot in a puddle) lowered 3-7 semitones; rough band noise; earshot's two ice cracks lowered 4-5 semitones and five falling dispersive chirps 6 kHz -> 300 Hz"
   },
   {
    "id": "strands_snap",
@@ -1799,7 +1835,7 @@
    "through": [],
    "what": "wet strands across the opening snapping, one after another",
    "why": "the eye is held shut by something organic, and it breaks",
-   "how": "short elastic cracks with modal twangs and wet low tails, four, panned"
+   "how": "four pieces of earshot's velcro rips, a zip tie pulled and a twig snap, lowered 3-5 semitones, each with a wet low tail, panned"
   },
   {
    "id": "eye_thump",
@@ -1822,7 +1858,7 @@
    ],
    "what": "the eye fixes on him: one deep, close thump, and almost nothing around it",
    "why": "not a sting: one physical beat, like a single enormous heartbeat inside the chest, then silence; the ear leans in and the eye is looking at it",
-   "how": "a 52 Hz sine dropping in pitch with a 0.32 s decay, earshot's heart beat (one beat) lowered 5 semitones, a skin transient; dry and centred"
+   "how": "a 52 Hz sine dropping in pitch with a 0.32 s decay, earshot's heart beat (its loudest beat) lowered 3 semitones, a wet low smack (earshot's mud step lowered 9), a muffled low body and a 44 Hz pressure that swells in 45 ms and sinks (no fast pitch drop, so not a drum); dry and centred"
   },
   {
    "id": "hook_surface",
@@ -1864,7 +1900,7 @@
    "through": [],
    "what": "the hook bites the bow: iron crunching into wood, an iron clank, the whole boat jolted",
    "why": "iron through timber is a sound the body understands: it is his boat breaking",
-   "how": "earshot's wooden crate smash (break/crate) lowered 5 semitones, a struck iron body (176-1980 Hz), a 48 Hz knock, splinters"
+   "how": "earshot's new takes of public-domain sounds: a wooden crate smashed (lowered 4 semitones), an iron pot clanging (lowered 7), the crack of a falling tree; a 48 Hz knock"
   },
   {
    "id": "timber_scream",
@@ -1888,7 +1924,7 @@
    "through": [],
    "what": "the boat's timber screaming under the haul",
    "why": "wood under impossible load, a groan climbing to a squeal; the only scream in the film is the wood's",
-   "how": "stick-slip creaks whose rate climbs 25 -> 285 a second through bow and plank modes, a high squeal layer, cracks"
+   "how": "earshot's new takes of a public-domain door creak and rope-swing creak laid end over end, rising from 8 to 1 semitones down; stick-slip creaks climbing 25 -> 285 a second through bow and plank modes; cracks from earshot's falling tree"
   },
   {
    "id": "pour",
@@ -1902,7 +1938,7 @@
    "make": {
     "gen": "pour"
    },
-   "level_db": -11,
+   "level_db": -15,
    "fade": [
     0.1,
     0.004
@@ -1912,7 +1948,7 @@
    "through": [],
    "what": "water pouring off the hull as it is hauled up",
    "why": "the boat leaves the sea",
-   "how": "dense patter and stream noise, thinning"
+   "how": "earshot's new takes of public-domain running water (a shower, a hose) and falling drops, thinning"
   },
   {
    "id": "big_reel",
@@ -1941,7 +1977,7 @@
    "through": [],
    "what": "the reel's click again, huge and slow: the moon winding him in",
    "why": "the opening's smallest sound returns at the size of the thing that is fishing; we hear what he heard, from the other end of the line",
-   "how": "the ratchet click model scaled 8x (slow, low) on a timber body (58-187 Hz) with a 44 Hz thud, in a 5 s space"
+   "how": "one click of earshot's real ratchet lowered 19 semitones (slowed 3x), on a timber body (58-187 Hz) with a 44 Hz thud, in a 5 s space"
   },
   {
    "id": "lid_close",
@@ -2172,7 +2208,7 @@
      ]
     ]
    },
-   "level_db": -20,
+   "level_db": -23,
    "fade": [
     0.8,
     0.05
@@ -2183,6 +2219,39 @@
    "what": "his breathing as the moon comes down: shallow, fast, ragged",
    "why": "we breathe with him; the rate climbs with the pressure",
    "how": "formant-noise breaths whose rate rises 0.5 -> 1.8 a second and roughness 0.3 -> 0.8"
+  },
+  {
+   "id": "pant_fear",
+   "group": "body",
+   "span": [
+    "sea_heaves",
+    "knife_out"
+   ],
+   "offset": 0.0,
+   "end_offset": -0.4,
+   "make": {
+    "gen": "clip",
+    "src": [
+     [
+      "pant1",
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "level_db": -20,
+   "fade": [
+    1.5,
+    0.05
+   ],
+   "band": null,
+   "auto": [],
+   "through": [],
+   "what": "real panting under the made breath as the sea heaves",
+   "why": "the body's panic, unmistakable",
+   "how": "earshot's new take of public-domain panting (breath/pant, seed 1)"
   },
   {
    "id": "breath_hold_knife",
@@ -2217,81 +2286,96 @@
   {
    "id": "breath_after",
    "group": "body",
-   "span": [
-    "line_cut",
-    "relief"
-   ],
-   "offset": 0.35,
-   "end_offset": 4.5,
+   "event": "line_cut",
+   "offset": 0.45,
+   "len": 6.3,
    "make": {
-    "gen": "breath_run",
-    "rate": [
+    "gen": "clip",
+    "src": [
      [
-      "line_cut",
-      0,
-      2.2
-     ],
-     [
-      "relief",
-      0,
-      1.0
-     ],
-     [
-      "relief",
-      3.0,
-      0.35
-     ]
-    ],
-    "rough": [
-     [
-      "line_cut",
-      0,
-      0.9
-     ],
-     [
-      "relief",
-      3.0,
-      0.3
-     ]
-    ],
-    "gain": [
-     [
-      "line_cut",
-      0,
-      1.0
-     ],
-     [
-      "relief",
-      3.0,
-      0.6
+      "pant2",
+      0.0,
+      1.0,
+      0.0,
+      0.0
      ]
     ]
    },
    "level_db": -13,
    "fade": [
     0.05,
-    1.5
+    1.6
    ],
    "band": null,
    "auto": [],
    "through": [
     "vacuum"
    ],
-   "what": "after the snap, his breath close and ragged in the vacuum, slowing into shot 13",
+   "what": "after the snap, his breath close and ragged in the vacuum",
    "why": "the vacuum is filled only by him: the most intimate sound in the film",
-   "how": "earshot's gasp then panting (breath/pant), with synthesized breaths slowing 2.2 -> 0.35 a second, close and dry"
+   "how": "earshot's new take of public-domain panting (breath/pant, the take earshot ranked first for heavy frightened breathing, z 6.5), close and dry"
+  },
+  {
+   "id": "breath_slowing",
+   "group": "body",
+   "span": [
+    "relief",
+    "relief"
+   ],
+   "offset": -0.6,
+   "end_offset": 4.6,
+   "make": {
+    "gen": "breath_run",
+    "rate": [
+     [
+      "relief",
+      -0.6,
+      0.7
+     ],
+     [
+      "relief",
+      4.0,
+      0.3
+     ]
+    ],
+    "rough": [
+     [
+      "relief",
+      -0.6,
+      0.6
+     ],
+     [
+      "relief",
+      4.0,
+      0.2
+     ]
+    ]
+   },
+   "level_db": -26,
+   "fade": [
+    0.8,
+    1.2
+   ],
+   "band": null,
+   "auto": [],
+   "through": [
+    "vacuum"
+   ],
+   "what": "his breathing slowing into the calm",
+   "why": "he thinks it is over",
+   "how": "formant-noise breaths slowing 0.7 -> 0.3 a second, softening"
   },
   {
    "id": "gasp_snap",
    "group": "body",
    "event": "thrown_back",
-   "offset": -0.05,
-   "len": 1.0,
+   "offset": -0.08,
+   "len": 1.1,
    "make": {
     "gen": "clip",
     "src": [
      [
-      "gasp1",
+      "gasp2",
       0.0,
       1.0,
       0.0,
@@ -2311,39 +2395,7 @@
    ],
    "what": "his gasp at the snap, thrown back",
    "why": "shock",
-   "how": "earshot's gasp (gasp/breath, second take)"
-  },
-  {
-   "id": "pant_after",
-   "group": "body",
-   "event": "thrown_back",
-   "offset": 0.7,
-   "len": 2.7,
-   "make": {
-    "gen": "clip",
-    "src": [
-     [
-      "pant",
-      0.0,
-      1.0,
-      0.0,
-      2.6
-     ]
-    ]
-   },
-   "level_db": -19,
-   "fade": [
-    0.1,
-    0.6
-   ],
-   "band": null,
-   "auto": [],
-   "through": [
-    "vacuum"
-   ],
-   "what": "panting after the cut",
-   "why": "real breath under the made one",
-   "how": "earshot's panting (breath/pant), first 2.6 s"
+   "how": "earshot's new take of a public-domain gasp (gasp/breath, seed 2: ranked first among gasps)"
   },
   {
    "id": "breath_shadow",
@@ -2385,7 +2437,7 @@
     "gen": "clip",
     "src": [
      [
-      "gasp0",
+      "gasp3",
       0.0,
       1.0,
       0.0,
@@ -2403,7 +2455,7 @@
    "through": [],
    "what": "the breath catching as he looks up",
    "why": "he sees it",
-   "how": "earshot's gasp (gasp/breath)"
+   "how": "earshot's gasp (gasp/breath, seed 3)"
   },
   {
    "id": "heart",
@@ -2465,7 +2517,7 @@
    "through": [],
    "what": "his heartbeat, felt more than heard, from the shadow to the seam",
    "why": "the audience's own pulse is pulled along: 58 bpm in the calm, 130 by the seam; it stops dead when the seam tears",
-   "how": "two low thumps per beat (48 and 62 Hz, pitch-dropping) with a little texture so small speakers carry it"
+   "how": "earshot's new take of a public-domain heartbeat (one lub-dub) placed at each beat, each a little different, over a soft 46 Hz thud"
   },
   {
    "id": "breath_row",
@@ -2495,6 +2547,15 @@
       "grab_oar",
       0,
       0.7
+     ]
+    ],
+    "src": [
+     [
+      "pant1",
+      0.0,
+      1.4,
+      2.0,
+      0.0
      ]
     ]
    },
@@ -2539,9 +2600,18 @@
       0,
       1.0
      ]
+    ],
+    "src": [
+     [
+      "pant2",
+      0.0,
+      1.6,
+      1.0,
+      0.0
+     ]
     ]
    },
-   "level_db": -12,
+   "level_db": -14,
    "fade": [
     0.05,
     0.004
@@ -2563,14 +2633,14 @@
     "gen": "clip",
     "src": [
      [
-      "gasp1",
+      "gasp2",
       0.0,
       1.0,
       0.0,
       0.0
      ],
      [
-      "gasp0",
+      "gasp3",
       1.25,
       0.9,
       0.0,
@@ -2578,7 +2648,7 @@
      ]
     ]
    },
-   "level_db": -11,
+   "level_db": -13,
    "fade": [
     0.002,
     0.004

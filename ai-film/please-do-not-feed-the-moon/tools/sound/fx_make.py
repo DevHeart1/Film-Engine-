@@ -245,35 +245,95 @@ def swell(ck, t0, n, period, tag):
     return ph, sw, per
 
 
+def loop_bed(x, n, r, xf=2.0):
+    """a stereo bed looped to n samples from a seeded offset, with equal-power crossfades"""
+    x = x if x.ndim == 2 else np.vstack([x, x])
+    m = x.shape[1]
+    k = ns(xf)
+    out = np.zeros((2, n))
+    pos = 0
+    off = int(r.uniform(0, max(1, m - k - 1)))
+    first = True
+    while pos < n:
+        seg = x[:, off:].copy() if first else x.copy()
+        first = False
+        L_ = seg.shape[1]
+        if pos > 0:
+            w = np.sin(0.5 * np.pi * (np.arange(min(k, L_)) + 0.5) / k)
+            seg[:, :len(w)] *= w
+            j = min(len(w), n - pos)
+            out[:, pos:pos + j] *= np.cos(0.5 * np.pi * (np.arange(j) + 0.5) / k)[None, :]
+        j = min(L_, n - pos)
+        out[:, pos:pos + j] += seg[:, :j]
+        pos += L_ - k
+    return out
+
+
+def stft_shape(x, gain_fr):
+    """apply a per-frame spectral gain (bins x frames, frames on fx_lib.HOP) to stereo x"""
+    from scipy import signal as ss_
+    n = x.shape[1]
+    out = np.zeros_like(x)
+    for c in range(2):
+        _, _, Z = ss_.stft(x[c], SR, window='hann', nperseg=L.NPS, noverlap=L.NPS - L.HOP, boundary=None,
+                           padded=True)
+        g = gain_fr(Z.shape[1])
+        Z = Z * g
+        _, y = ss_.istft(Z, SR, window='hann', nperseg=L.NPS, noverlap=L.NPS - L.HOP, boundary=None)
+        out[c] = L.pad_to(y, n)
+    return out
+
+
 def g_sea(ck, r, dur, t0, period=None, wash_lp=None, breath=0.0, density=3.0, far=0.5, swell_tag='open',
-          chop=0.0, wash_fc=420.0):
-    """open sea round a small boat: the wash on the swell (shaped noise), the far sea, small water.
-    The swell's period, the wash's brightness and how far it breathes with the moon (0 = the swell's
-    own rhythm, 1 = the moon's slow breathing) follow event curves [[event, offset, value], ...]."""
+          chop=0.0, wash_fc=420.0, beds=(('waves_sand1', 1.0), ('waves_rocks', 0.55)), slow=None, synth=0.3):
+    """the sea round the boat: earshot's new takes of public-domain sea recordings (waves on sand and on
+    rocks) as the body, a little shaped-noise wash on a seeded swell under it, small water. Event curves
+    [[event, offset, value], ...] drive: `slow` (0..1: the beds give way to copies slowed to 0.8x, heavier and
+    lower), `wash_lp` (a moving low-pass, Hz) and `breath` (0..1: the level follows the moon's slow
+    breathing instead of the sea's own)."""
     n = ns(dur)
     t = tt(n)
+    sl = curve(ck, t0, n, slow, 0.0) if slow else None
+    bed = np.zeros((2, n))
+    for name, g in beds:
+        x = es(name, mono=False)
+        a = loop_bed(x, n, r)
+        if sl is not None and sl.max() > 0:
+            b = loop_bed(L.resample(x, 0.8), n, r)
+            bed += g * (a * np.cos(0.5 * np.pi * sl)[None, :] + b * np.sin(0.5 * np.pi * sl)[None, :])
+        else:
+            bed += g * a
     ph, sw, per = swell(ck, t0, n, period, swell_tag)
     lpc = curve(ck, t0, n, wash_lp, 2600.0)
     br = curve(ck, t0, n, breath, 0.0) if isinstance(breath, list) else np.full(n, float(breath))
     mb = moon_breath(ck, t0 + t)
-    amp = (0.35 + 0.65 * sw ** 1.6) * (1 - br) + br * (0.06 + 0.94 * mb ** 1.6)
+    amp_real = (1 - br) + br * (0.05 + 0.95 * mb ** 1.6)
+    amp_syn = (0.35 + 0.65 * sw ** 1.6) * (1 - br) + br * (0.05 + 0.95 * mb ** 1.6)
     hop = L.HOP / SR
+    f = np.fft.rfftfreq(L.NPS, 1.0 / SR)[:, None]
+
+    def gain_fr(nfr):
+        tf = np.arange(nfr) * hop
+        lp_fr = np.interp(tf, t, lpc)[None, :]
+        am = np.interp(tf, t, amp_real)[None, :]
+        return am / (1 + (f / lp_fr) ** 4)
+
+    bed = stft_shape(L.hp(bed, 25), gain_fr)
     nfr = int(np.ceil(n / L.HOP)) + 2
     tf = np.arange(nfr) * hop
     lp_fr = np.interp(tf, t, lpc)[None, :]
-    am_fr = np.interp(tf, t, amp)[None, :]
-    gain = lambda f, _: (L.logband(f, wash_fc, 1.5) + 0.35 * L.logband(f, 1600, 1.0)) * L.pink_tilt(f, 300) \
-        / (1 + (f / lp_fr) ** 4) * am_fr
+    am_fr = np.interp(tf, t, amp_syn)[None, :]
+    gain = lambda f_, _: (L.logband(f_, wash_fc, 1.5) + 0.35 * L.logband(f_, 1600, 1.0)) * L.pink_tilt(f_, 300) \
+        / (1 + (f_ / lp_fr) ** 4) * am_fr
     wash = L.snoise2(n, gain, r, corr=0.35)
-    gfar = lambda f, tf_: L.logband(f, 140, 1.2) * (0.6 + 0.4 * np.sin(2 * np.pi * tf_ / 17.0))
+    gfar = lambda f_, tf_: L.logband(f_, 140, 1.2) * (0.6 + 0.4 * np.sin(2 * np.pi * tf_ / 17.0))
     farx = L.snoise2(n, gfar, r, corr=0.6) * far
-    out = 0.8 * wash + farx
-    dens = density * (0.3 + sw) * (1 - 0.8 * br)
-    out += 0.05 * L.patter(dens, r, bubbles=0.25, bub_f=(350, 1400))
+    syn = 0.8 * wash + farx
+    syn += 0.05 * L.patter(density * (0.3 + sw) * (1 - 0.8 * br), r, bubbles=0.25, bub_f=(350, 1400))
     if chop:
-        gch = lambda f, _: L.logband(f, 900, 1.3)
-        out += L.snoise2(n, gch, r) * (0.5 + 0.5 * np.clip(L.lpn(n, 3, r), -1, 1)) * chop
-    return L.norm(out)
+        gch = lambda f_, _: L.logband(f_, 900, 1.3)
+        syn += L.snoise2(n, gch, r) * (0.5 + 0.5 * np.clip(L.lpn(n, 3, r), -1, 1)) * chop
+    return L.norm(L.norm(bed) + synth * L.norm(syn))
 
 
 def g_hull(ck, r, dur, t0, period=None, breath=0.0, size=0.6, swell_tag='open', wash_lp=None):
@@ -367,21 +427,26 @@ def g_sea_inhale(ck, r, dur, t0, top=2400.0):
 
 
 # ========================================================================= MOON generators
-def g_pressure(ck, r, dur, t0, f0=None, rumble=0.5, breath_depth=0.5, harm_amps=(1, .8, .55, .4, .28, .18),
-               drive=1.8):
-    """the moon's presence: sub pressure (25-45 Hz) with harmonics 60-180 Hz, breathing with the moon.
-    The harmonics are what a laptop or phone speaker can still reproduce, so the pressure reads there."""
+def g_pressure(ck, r, dur, t0, f0=None, rumble=0.9, breath_depth=0.5, harm_amps=(1, .8, .55, .4, .28, .18),
+               drive=1.8, quake=0.8):
+    """the moon's presence: sub pressure (25-45 Hz) with inharmonic partials up to ~200 Hz (they rub, so it
+    is a pressure, not a chord), a noise rumble and earshot's new take of a public-domain thunder roll lowered
+    an octave and smeared into a texture; breathing with the moon. The partials above 60 Hz are what a laptop
+    or phone can still play, so the pressure reads there."""
     n = ns(dur)
     t = tt(n)
     f = curve(ck, t0, n, f0, 31.0)
-    y = L.sub_voice(dur, f, r, amps=harm_amps, drive=drive)
+    y = L.sub_voice(dur, f, r, harm=(1, 2.03, 3.07, 4.13, 5.3, 6.55), amps=harm_amps, wobble=0.08, drive=drive)
     mb = moon_breath(ck, t0 + t)
-    y = y * (1 - breath_depth + breath_depth * (0.25 + 0.75 * mb))
-    g = lambda ff, tf: L.logband(ff, 34, 0.8)
-    rum = L.snoise(n, g, r) * (0.6 + 0.4 * mb)
-    y = L.norm(y) + rumble * L.norm(rum)
-    y = L.hp(y, 18, 4)
-    s = np.vstack([y, y]) + 0.15 * L.widen(L.bp(y, 70, 400), r, 0.8, 9)   # the harmonics a little wide
+    breathe = 1 - breath_depth + breath_depth * (0.25 + 0.75 * mb)
+    g = lambda ff, tf: L.logband(ff, 34, 0.8) + 0.5 * L.logband(ff, 90, 0.7)
+    rum = L.snoise(n, g, r)
+    th = L.pitch_down(L.norm(es('thunder_roll')), 12)
+    qk = L.granular(th, dur, r, density=6, grain=(1.0, 2.5), pitch=(0.9, 1.1))
+    qk = L.lp(L.hp(qk, 20), 260)
+    z = L.norm(y) + rumble * L.norm(rum) + quake * L.norm(qk)
+    z = L.hp(z * breathe, 18, 4)
+    s = np.vstack([z, z]) + 0.2 * L.widen(L.bp(z, 70, 400), r, 0.8, 9)
     return L.norm(s)
 
 
@@ -487,9 +552,14 @@ def g_clicks(ck, r, dur, t0, times=(0.0,), scale=1.0, lp_hz=12000.0, gains=None)
     return L.norm(L.stereo(L.lp(y, lp_hz), 0.1)), 0.0
 
 
-def g_crank(ck, r, dur, t0, rate=24.0, scale=1.0):
-    """cranking the reel: a ratchet click train at the crank's rate, with the gear's whirr under it"""
+def g_crank(ck, r, dur, t0, rate=24.0, scale=1.0, src='ratchet1', real=1.0):
+    """cranking the reel: earshot's new take of a public-domain ratchet recording (ratchet/wrench), the
+    stretch of it as long as the stroke, over a click train at the crank's rate and the gear's whirr"""
     n = ns(dur)
+    x = es(src)
+    env = np.sqrt(L.lp0(x ** 2, 20).clip(0))
+    on = int(np.argmax(env > 0.2 * env.max()))
+    seg = L.pad_to(x[on:], n)
     y = np.zeros(n)
     tc = 0.0
     while tc < dur:
@@ -499,25 +569,27 @@ def g_crank(ck, r, dur, t0, rate=24.0, scale=1.0):
         y[i:i + m] += c[:m]
         tc += r.uniform(0.85, 1.15) / rate
     wh = L.bp(r.standard_normal(n), 600, 2400) * 0.06
-    env = np.sin(np.pi * np.clip(tt(n) / dur, 0, 1)) ** 0.5
-    return L.norm(L.stereo((y + wh) * env, 0.15)), 0.0
+    e = np.sin(np.pi * np.clip(tt(n) / dur, 0, 1)) ** 0.4
+    z = real * L.norm(seg) + 0.15 * L.norm(y + wh)
+    return L.norm(L.stereo(L.fade(z * e, 0.003, 0.03), 0.15)), 0.0
 
 
 def g_reel_lock(ck, r, dur, t0):
-    """the reel locks: the anti-reverse pawl slams home on a metal stop, the rod takes the load"""
+    """the reel locks: the last hard clicks of earshot's real ratchet (the pawl slamming home), a dull thunk
+    of the reel body, the rod taking the load in a short creak"""
     n = ns(max(dur, 0.8))
     y = np.zeros(n)
-    c = L.ratchet_click(r, 1.8)
-    y[:len(c)] += c
-    clank = L.strike(L.modal([1180, 2930, 4120, 6150], [.08, .05, .035, .02], [1, .7, .5, .3], 0.4), 0.3, r)
-    y[:len(clank)] += 0.8 * L.norm(clank)
-    body = L.strike(L.modal([142, 233, 377], [.12, .09, .06], [1, .7, .4], 0.5), 2.0, r)
-    j = ns(0.004)
-    y[j:j + len(body)] += 0.6 * L.norm(body)[:n - j]
-    g = L.groan(r, 0.6) if hasattr(L, 'groan') else L.creak(r, 0.6, rate=(14, 30), modes=(110, 172, 255, 380, 520))
-    j = ns(0.05)
-    y[j:j + len(g)] += 0.35 * g[:n - j]
-    return L.norm(L.stereo(y, 0.1)), 0.0
+    x = es('ratchet0')
+    pk = int(np.argmax(np.abs(x)))
+    c = L.fade(x[max(0, pk - ns(0.12)):pk + ns(0.12)], 0.002, 0.05)
+    y[:len(c)] += L.norm(c)
+    th = L.lp(r.standard_normal(ns(0.12)), 700) * np.exp(-tt(ns(0.12)) / 0.025)
+    j = ns(0.12)
+    y[j:j + len(th)] += 0.35 * L.norm(th)
+    g = L.creak(r, 0.6, rate=(14, 30), modes=(110, 172, 255, 380, 520))
+    j = ns(0.15)
+    y[j:j + len(g)] += 0.3 * g[:n - j]
+    return L.norm(L.stereo(y, 0.1)), 0.12
 
 
 def g_cast(ck, r, dur, t0, swish_at=0.25):
@@ -609,10 +681,13 @@ def g_bite(ck, r, dur, t0, twitch_at=None):
     return L.norm(L.widen(y, r, 0.3)), hit / SR
 
 
-def g_drag(ck, r, dur, t0, bursts=((0.0, 0.45),), rate=(260, 520)):
-    """the reel's drag shrieking: the spool torn backward over its clutch, a fast buzzing ratchet"""
+def g_drag(ck, r, dur, t0, bursts=((0.0, 0.45),), rate=(260, 520), speed=1.3, real=1.0):
+    """the reel's drag giving line: earshot's new take of a public-domain bicycle freewheel (the same
+    pawl-on-teeth buzz), sped up, in bursts, over a synthesized fast ratchet"""
     n = ns(dur)
     y = np.zeros(n)
+    fw = es('freewheel0')
+    fw = L.resample(fw[int(np.argmax(np.abs(fw) > 0.1 * np.abs(fw).max())):], speed)
     for b0, bl in bursts:
         m = ns(bl)
         tm = tt(m)
@@ -623,7 +698,10 @@ def g_drag(ck, r, dur, t0, bursts=((0.0, 0.45),), rate=(260, 520)):
         idx = np.nonzero(np.diff(np.floor(ph)) > 0)[0]
         exc[idx] = r.uniform(0.5, 1.0, len(idx))
         ir = L.modal([2870, 4130, 5340, 6920], [.01, .008, .006, .004], [1, .8, .6, .4], 0.03)
-        z = ss.oaconvolve(exc, ir)[:m]
+        z = L.norm(ss.oaconvolve(exc, ir)[:m])
+        a = int(r.uniform(0, max(1, len(fw) - m - 1)))
+        real_seg = L.pad_to(fw[a:a + m], m)
+        z = 0.45 * z + real * L.norm(real_seg)
         z *= np.sin(np.pi * np.clip(tm / bl, 0, 1)) ** 0.6
         i = ns(b0)
         k = min(m, n - i)
@@ -638,13 +716,29 @@ def g_creak(ck, r, dur, t0, low=1.0, rate=(14, 40), q=30, attack=0.3):
     return L.norm(L.widen(y, r, 0.35)), 0.0
 
 
-def g_line_song(ck, r, dur, t0, f0=None, rosin=0.3, creaks=()):
-    """the line singing as it tightens: a bowed steel wire, its pitch climbing with the tension,
-    with a high whistle partial; tension creaks of the rod at the named events"""
+def g_line_song(ck, r, dur, t0, f0=None, rosin=0.3, creaks=(), gong=1.0):
+    """the line singing as it tightens: three bowed steel strands a few cents apart (stiff, inharmonic
+    partials on a rough stick-slip bow, so they beat and grind rather than glide like a tone), their pitch
+    stepping up with the tension; over earshot's new take of a public-domain bowed-gong swell (real bowed
+    metal) granulated along the span and lifted as the tension rises; rod creaks at the named events"""
     n = ns(dur)
+    t = tt(n)
     f = curve(ck, t0, n, f0, 500.0)
-    y = L.bowed_wire(dur, f, r, rosin=rosin, inharm=0.0006, n_part=18, bright=0.9)
-    y = L.hp(y, 250, 2)
+    steps = np.round(np.log2(f / f[0]) * 24) / 24          # the tension rises in small jumps (quarter-tones)
+    jitter = 1 + 0.004 * L.lpn(n, 9, r)
+    fq = f[0] * 2 ** L.lp0(steps, 6.0) * jitter
+    y = np.zeros(n)
+    for k, (mult, g) in enumerate(((1.0, 1.0), (1.009, 0.8), (0.994, 0.6))):
+        w = L.bowed_wire(dur, fq * mult, r, rosin=rosin, inharm=0.003, n_part=14, bright=0.8)
+        stick = 0.55 + 0.45 * np.abs(L.lpn(n, 70, r))                 # the bow grabbing and slipping
+        y += g * L.norm(w) * stick
+    y = L.norm(L.hp(y, 300, 2))
+    gs = es('gong_swell')
+    gr = L.granular(L.norm(L.hp(gs, 200)), dur, r, density=36, grain=(0.12, 0.35),
+                    pitch=(1.6, 2.4), pos=lambda u: 0.25 + 0.5 * u)
+    rise = (t / dur) ** 1.2
+    gr = L.norm(L.hp(gr, 300)) * (0.5 + 0.5 * rise)
+    y = 0.6 * y + gong * gr
     for ev, off, ln in creaks:
         tc = ck.t(ev, off) - t0
         if 0 <= tc < dur:
@@ -652,7 +746,7 @@ def g_line_song(ck, r, dur, t0, f0=None, rosin=0.3, creaks=()):
             i = ns(tc)
             m = min(len(c), n - i)
             y[i:i + m] += 0.5 * c[:m]
-    return L.norm(L.widen(y, r, 0.25, 6)), 0.0
+    return L.norm(L.widen(y, r, 0.35, 6)), 0.0
 
 
 def g_drips_up(ck, r, dur, t0, dens0=18.0):
@@ -694,33 +788,25 @@ def g_knife(ck, r, dur, t0):
 
 
 def g_snap(ck, r, dur, t0):
-    """the line cut: a sharp steel snap, the line's last ring, its recoil whipping away up"""
+    """the line cut: a hard thin snap (earshot's new takes of public-domain snaps: a spring clip and a dry
+    twig, high-passed to the crack), the wire's last ring, the free end whipping away up (earshot's rope
+    whoosh, high-passed)"""
     n = ns(dur)
     y = np.zeros((2, n))
-    k = ns(0.003)
-    crack = r.standard_normal(k) * np.exp(-tt(k) / 0.0006)
-    ring = L.modal([2840, 4460, 6170, 8320, 10900], [.06, .045, .03, .02, .012], [1, .8, .6, .4, .25], 0.25)
+    for name, g, hpz in (('clip_snap', 1.0, 900), ('twigs0', 0.9, 1200)):
+        x = es(name)
+        pk = int(np.argmax(np.abs(x)))
+        x = L.hp(x[max(0, pk - ns(0.003)):pk + ns(0.2)], hpz, 4)
+        x = L.fade(x, 0.0005, 0.06)
+        y[:, :len(x)] += g * L.stereo(L.norm(x), 0.1)[:, :n]
+    ring = L.modal([2840, 4460, 6170, 8320, 10900], [.12, .09, .06, .04, .02], [1, .8, .6, .4, .25], 0.5)
     ring = L.strike(ring, 0.08, r, 0.2)
-    m = L.norm(np.concatenate([crack, np.zeros(len(ring) - k)]) if len(ring) > k else crack)
-    m = m + 0.6 * L.norm(ring)
-    y[:, :len(m)] += L.stereo(L.norm(m), 0.15)[:, :n]
-    # the rod springs back: a hollow knock in the cork and blank
-    kn = L.strike(L.modal([180, 310, 520], [.06, .04, .03], [1, .6, .3], 0.3), 1.5, r)
-    y[:, :len(kn)] += 0.45 * L.stereo(L.norm(kn), 0.0)[:, :n]
-    # the free end whips away up into the air: a thin rising whoosh, fading
-    wl = ns(0.9)
-    tw = tt(wl)
-    fc = 1500 * (7000 / 1500) ** (tw / 0.9)
-    w = r.standard_normal(wl)
-    z = np.zeros(wl)
-    for i0 in range(0, wl, 512):
-        seg = w[i0:i0 + 512]
-        if len(seg) > 32:
-            z[i0:i0 + 512] = L.bp(seg, fc[i0] * 0.7, fc[i0] * 1.4, 1)
-    z *= np.exp(-tw / 0.25) * (1 - np.exp(-tw / 0.01))
-    j = ns(0.01)
-    y[:, j:j + wl] += 0.35 * L.stereo(L.norm(z), np.linspace(0.1, 0.8, wl))[:, :n - j]
-    return L.norm(y), 0.0
+    y[:, :len(ring)] += 0.15 * L.stereo(L.norm(ring), 0.15)[:, :n]
+    wr = L.hp(es('whoosh_rope'), 1500)
+    j = ns(0.03)
+    m = min(len(wr), n - j)
+    y[:, j:j + m] += 0.1 * L.stereo(L.norm(wr)[:m], np.linspace(0.1, 0.8, m))
+    return L.norm(y), ns(0.003) / SR
 
 
 def g_big_whoosh(ck, r, dur, t0, peak_frac=0.8, low=45.0, high=900.0):
@@ -748,12 +834,13 @@ def g_big_whoosh(ck, r, dur, t0, peak_frac=0.8, low=45.0, high=900.0):
 
 
 def g_colossal_splash(ck, r, dur, t0, pitch1=12, pitch2=19):
-    """a colossal, deep, heavy splash: earshot's real big splash lowered an octave and more (slower,
-    bigger), a synthesized splash the size of a house, a sub boom, and the water falling back"""
+    """a colossal, deep, heavy splash: earshot's new takes of public-domain big splashes lowered an octave
+    and more (slower, bigger), a synthesized splash the size of a house, a short sub thud under the impact,
+    and the water falling back for seconds"""
     n = ns(dur)
     a = L.pitch_down(es('splash_big0'), pitch1)
     b = L.pitch_down(es('splash_big1'), pitch2)
-    hit_a, hit_b = int(np.argmax(np.abs(a))), int(np.argmax(np.abs(b)))
+    c = L.pitch_down(es('splash_plunge'), 14)
     pre = ns(0.06)
     y = np.zeros((2, n + ns(1)))
 
@@ -763,36 +850,41 @@ def g_colossal_splash(ck, r, dur, t0, pitch1=12, pitch2=19):
         m = min(sig.shape[1], y.shape[1] - i)
         y[:, i:i + m] += g * sig[:, :m]
 
-    put(L.norm(a[max(0, hit_a - pre):]), 0.0, 0.9, -0.1)
-    put(L.norm(b[max(0, hit_b - pre):]), 0.0, 0.7, 0.15)
-    put(L.norm(splash(r, 3.5)), pre / SR * 0.5, 0.6)
-    tb = tt(ns(2.0))
-    boom = np.sin(L.phase_from_freq(42 * (1 + 0.6 * np.exp(-tb / 0.05)))) * np.exp(-tb / 0.45) * (1 - np.exp(-tb / 0.004))
-    put(boom, pre / SR, 1.0)
+    for s, g, pan in ((a, 0.9, -0.15), (b, 0.75, 0.15), (c, 0.5, 0.0)):
+        h = int(np.argmax(np.abs(s)))
+        put(L.norm(s[max(0, h - pre):]), 0.0, g, pan)
+    put(L.norm(splash(r, 3.5)), pre / SR * 0.5, 0.55)
+    tb = tt(ns(0.5))
+    boom = np.sin(L.phase_from_freq(40 * (1 + 0.15 * np.exp(-tb / 0.08)))) * np.exp(-tb / 0.16) \
+        * (1 - np.exp(-tb / 0.006))
+    boom = boom + 0.6 * L.lp(r.standard_normal(len(tb)), 120) * np.exp(-tb / 0.12)
+    put(L.norm(boom), pre / SR, 0.35)
     tf = tt(ns(dur))
     dens = 90 * np.exp(-tf / 1.2) * (tf > 0.4)
-    put(L.lp(L.norm(L.patter(dens, r, bubbles=0.2)), 6000), 0.0, 0.35)
+    put(L.lp(L.norm(L.patter(dens, r, bubbles=0.2)), 6000), 0.0, 0.4)
     y = y[:, :n]
-    y = L.hp(y, 20, 2)
+    y = L.hp(y, 22, 2)
     return L.norm(y), pre / SR
 
 
 def g_float_impact(ck, r, dur, t0):
-    """the giant iron float lands: a hollow low boom of a rusted sphere hitting the water, a second
-    splash, its body ringing"""
+    """the giant iron float lands: a hollow knock of a rusted sphere (a short, inharmonic, noisy body, so it
+    is a struck hull, not a note), a second huge splash"""
     n = ns(dur)
     y = np.zeros((2, n))
-    ir = L.modal([46, 73, 109, 158, 231, 337], [1.6, 1.2, .9, .6, .4, .25], [1, .8, .6, .45, .3, .2], 2.5)
-    body = L.strike(ir, 9.0, r, 0.4)
-    y[:, :len(body)] += 0.9 * L.stereo(L.norm(body), 0.2)[:, :n]
+    ir = L.modal([51, 87, 143, 211, 318, 457], [.45, .35, .28, .2, .14, .1], [1, .8, .6, .45, .3, .2], 1.2)
+    body = L.strike(ir, 12.0, r, 0.9)
+    body = L.norm(body) + 0.5 * L.norm(L.lp(r.standard_normal(len(body)), 400) * np.exp(-tt(len(body)) / 0.15))
+    y[:, :len(body)] += 0.35 * L.stereo(L.norm(body), 0.2)[:, :n]
     sp = splash(r, 2.8)
     y[:, :sp.shape[1]] += 0.8 * sp[:, :n]
-    a = L.pitch_down(es('splash_big1'), 9)
-    h = int(np.argmax(np.abs(a)))
-    a = L.norm(a[max(0, h - ns(0.04)):])
-    m = min(len(a), n)
-    y[:, :m] += 0.7 * L.stereo(a[:m], 0.25)
-    return L.norm(L.hp(y, 22)), 0.04
+    for name, semis, g, pan in (('splash_big1', 9, 0.8, 0.25), ('splash_big0', 6, 0.6, -0.2)):
+        a = L.pitch_down(es(name), semis)
+        h = int(np.argmax(np.abs(a)))
+        a = L.norm(a[max(0, h - ns(0.04)):])
+        m = min(len(a), n)
+        y[:, :m] += g * L.stereo(a[:m], pan)
+    return L.norm(L.hp(y, 25)), 0.04
 
 
 def g_hull_waves(ck, r, dur, t0, at=(0.0, 0.65, 1.3), sizes=(1.6, 1.3, 1.0)):
@@ -844,68 +936,81 @@ def g_oar_stroke(ck, r, dur, t0):
 
 
 def g_tear(ck, r, dur, t0):
-    """the seam tearing open: wet organic tearing (gristle and wet cloth pulled apart, lowered), with
-    the crust cracking like river ice: falling dispersive chirps, earshot's real ice crack lowered"""
+    """the seam tearing open: wet organic tearing (earshot's new takes of public-domain tearing and wet
+    sounds: an envelope tear, a velcro rip, a foot in a puddle, a paper rip, lowered 3-7 semitones) with the
+    crust cracking like river ice (falling dispersive chirps and earshot's ice crack, lowered)"""
     n = ns(dur)
     t = tt(n)
     x = t / dur
-    ct = L.pitch_down(L.norm(es('cloth_tear')), 10)
-    mud = L.pitch_down(L.norm(es('mud0')), 7)
-    wet = L.granular(np.concatenate([ct, mud]), dur, r, density=70, grain=(0.03, 0.12), pitch=(0.6, 1.0))
+    y = np.zeros((2, n))
+    for name, semis, at, g, pan in (('envelope_tear', 5, 0.0, 1.0, -0.2), ('velcro1', 6, 0.12, 0.8, 0.25),
+                                    ('paper_rip', 3, 0.35, 0.6, -0.35), ('puddle1', 7, 0.05, 0.7, 0.0),
+                                    ('velcro0', 4, 0.5, 0.6, 0.3)):
+        s = es(name)
+        on = int(np.argmax(np.abs(s) > 0.15 * np.abs(s).max()))
+        s = L.pitch_down(L.norm(s[on:]), semis)
+        i = ns(at * dur)
+        m = min(len(s), n - i)
+        if m > 0:
+            y[:, i:i + m] += g * L.stereo(s[:m], pan)
     rough = 0.5 + 0.5 * np.abs(L.lpn(n, 35, r))
-    rip = L.bp(r.standard_normal(n), 120, 1800) * rough
-    wet = L.norm(wet) + 0.35 * L.norm(rip)
-    env = L.smoothstep(x / 0.25) * (0.6 + 0.4 * x)
-    wet = wet * env
-    ice = L.dispersive_chirps(dur, r, n_events=11, f_hi=6500, f_lo=250, chirp=0.12, rate_pow=0.8)
-    ic = L.pitch_down(L.norm(es('ice0')), 5)
-    ice = L.norm(ice)
-    j = ns(0.02)
-    m = min(len(ic), n - j)
-    ice[j:j + m] += 0.8 * ic[:m]
-    y = L.widen(0.85 * L.norm(wet), r, 0.6, 10) + 0.55 * L.widen(L.norm(ice), r, 0.8, 4)
+    rip = L.bp(r.standard_normal(n), 120, 1800) * rough * L.smoothstep(x / 0.2)
+    y += 0.2 * L.widen(L.norm(rip), r, 0.6)
+    ice = 0.35 * L.norm(L.dispersive_chirps(dur, r, n_events=5, f_hi=6000, f_lo=300, chirp=0.1, rate_pow=0.8))
+    for name, semis, at in (('ice0', 5, 0.02), ('ice1', 4, 0.3)):
+        ic = L.pitch_down(L.norm(es(name)), semis)
+        j = ns(at * dur)
+        m = min(len(ic), n - j)
+        if m > 0:
+            ice[j:j + m] += 0.8 * ic[:m]
+    y = L.norm(y) + 0.55 * L.widen(L.norm(ice), r, 0.8, 4)
     return L.norm(L.hp(y, 40)), 0.0
 
 
 def g_strands(ck, r, dur, t0, at=(0.0, 0.05, 0.11, 0.17), sizes=(1.0, 0.8, 1.1, 0.7)):
-    """wet strands snapping across the opening: elastic snaps with a wet low tail"""
+    """wet strands snapping across the opening: pieces of earshot's new takes of a velcro rip, a zip tie
+    pulled and a twig snap, lowered, each with a wet low tail"""
     n = ns(dur)
     y = np.zeros((2, n))
-    for a, s in zip(at, sizes):
-        k = ns(0.004)
-        crack = r.standard_normal(k) * np.exp(-tt(k) / 0.0008)
-        tw = L.modal([r.uniform(180, 260) * s, r.uniform(420, 600) * s], [.08, .05], [1, .5], 0.25)
+    srcs = ['velcro0', 'zip_tie', 'twigs1', 'velcro1']
+    for k, (a, s) in enumerate(zip(at, sizes)):
+        x = es(srcs[k % len(srcs)])
+        pk = int(np.argmax(np.abs(x)))
+        x = x[max(0, pk - ns(0.004)):pk + ns(0.16)]
+        x = L.pitch_down(L.norm(L.fade(x, 0.001, 0.04)), 3 + 2 * r.random())
         wet = L.lp(r.standard_normal(ns(0.15)), 900) * np.exp(-tt(ns(0.15)) / 0.03)
-        sig = np.zeros(ns(0.3))
-        sig[:k] += 0.8 * L.norm(crack)
-        sig[:len(tw)] += 0.6 * L.norm(tw)[:len(sig)]
-        sig[ns(0.005):ns(0.005) + len(wet)] += 0.7 * L.norm(wet)
+        sig = np.zeros(ns(0.4))
+        sig[:min(len(x), len(sig))] += x[:len(sig)]
+        sig[ns(0.005):ns(0.005) + len(wet)] += 0.5 * L.norm(wet)
         i = ns(a)
         m = min(len(sig), n - i)
         y[:, i:i + m] += L.stereo(sig[:m] * s, r.uniform(-0.6, 0.6))
-    return L.norm(y), 0.0
+    return L.norm(y), ns(0.004) / SR
 
 
 def g_thump(ck, r, dur, t0):
-    """the eye fixes on him: one deep, close, physical thump, like a single enormous heartbeat in the
-    chest (earshot's real heartbeat, one beat, lowered) over a sub that drops in pitch; dry, centred"""
+    """the eye fixes on him: one deep, close, physical thump, like a single heartbeat felt in the chest:
+    earshot's new take of a public-domain heartbeat (its loudest beat), lowered 3 semitones, over a muffled
+    body (low noise) and a 44 Hz pressure that swells and sinks (no fast pitch drop: not a drum); dry"""
     n = ns(dur)
     t = tt(n)
-    f = 52 * (1 + 0.5 * np.exp(-t / 0.03)) * (0.72 + 0.28 * np.exp(-t / 0.25))
-    sub = np.sin(L.phase_from_freq(f)) * np.exp(-t / 0.32) * (1 - np.exp(-t / 0.003))
     h = es('heart')
     env = np.sqrt(L.lp0(h ** 2, 30).clip(0))
-    on = int(np.argmax(env > 0.3 * env.max()))
-    beat = h[max(0, on - ns(0.01)):on + ns(0.35)]
-    beat = L.pitch_down(L.norm(beat), 5)
-    beat = L.fade(beat, 0.001, 0.08)
-    skin = L.lp(r.standard_normal(ns(0.03)), 1800) * np.exp(-tt(ns(0.03)) / 0.006)
+    pk = int(np.argmax(env))
+    on = pk - int(np.argmax((env[max(0, pk - ns(0.2)):pk] > 0.2 * env[pk])))
+    on = max(0, pk - ns(0.04))
+    beat = L.pitch_down(L.norm(h[on:on + ns(0.35)]), 3)
+    beat = L.fade(beat, 0.003, 0.1)
+    sub = np.sin(2 * np.pi * 44 * t * (1 - 0.06 * t)) * np.exp(-t / 0.4) * (1 - np.exp(-t / 0.045))
+    mud = L.lp(r.standard_normal(n), 180) * np.exp(-t / 0.09) * (1 - np.exp(-t / 0.012))
+    wet = L.pitch_down(L.norm(es('mud1')), 9)
+    wet = L.lp(L.fade(wet[:ns(0.5)], 0.01, 0.2), 900)
     y = np.zeros(n)
-    y += 1.0 * sub
-    y[:len(beat)] += 0.8 * beat[:n]
-    y[:len(skin)] += 0.25 * L.norm(skin)
+    y[:len(beat)] += 1.0 * beat[:n]
+    y[:len(wet)] += 0.35 * L.norm(wet)[:n]
+    y += 0.5 * L.norm(sub) + 0.4 * L.norm(mud)
     y = L.hp(y, 20, 2)
-    return L.norm(np.vstack([y, y])), 0.012
+    return L.norm(np.vstack([y, y])), 0.04
 
 
 def g_underwater(ck, r, dur, t0):
@@ -942,64 +1047,80 @@ def g_surface_burst(ck, r, dur, t0):
 
 
 def g_catch(ck, r, dur, t0):
-    """the hook bites the bow: iron crunching into wood (earshot's real wood smash, lowered), an iron
-    clank, the whole boat jolted (a sub knock), splinters"""
+    """the hook bites the bow: earshot's new takes of public-domain sounds (a wooden crate smashed, lowered
+    4 semitones; an iron pot clanging, lowered 7; the crack of a falling tree) with a sub knock"""
     n = ns(dur)
     y = np.zeros((2, n))
-    c = L.pitch_down(L.norm(es('crate')), 5)
-    h = int(np.argmax(np.abs(c)))
-    c = c[max(0, h - ns(0.02)):]
-    m = min(len(c), n)
-    y[:, :m] += 0.9 * L.stereo(c[:m], 0.2)
-    clank = L.strike(L.modal([176, 403, 761, 1232, 1980], [.7, .5, .35, .22, .12], [1, .8, .6, .4, .25], 1.2), 2.5, r)
-    y[:, :len(clank)] += 0.7 * L.stereo(L.norm(clank), 0.25)[:, :n]
+    for name, semis, g, pan, cut in (('crate1', 4, 1.0, 0.2, None), ('pot_clang', 7, 0.7, 0.3, None),
+                                     ('tree_fall', 2, 0.5, -0.1, 1.2)):
+        x = es(name)
+        pk = int(np.argmax(np.abs(x)))
+        x = x[max(0, pk - ns(0.02)):]
+        if cut:
+            x = L.fade(x[:ns(cut)], 0.001, 0.3)
+        x = L.pitch_down(L.norm(x), semis)
+        m = min(len(x), n)
+        y[:, :m] += g * L.stereo(x[:m], pan)
     tb = tt(ns(0.8))
     sub = np.sin(L.phase_from_freq(48 * (1 + 0.4 * np.exp(-tb / 0.04)))) * np.exp(-tb / 0.25)
-    y[:, :len(sub)] += 0.8 * L.stereo(sub, 0)[:, :n]
-    cr = L.creak(r, 0.6, rate=(150, 400), modes=(900, 1500, 2400, 3600), q=15, grain=0.4, attack=0.02)
     j = ns(0.02)
-    y[:, j:j + len(cr)] += 0.4 * L.widen(cr, r, 0.5)[:, :n - j]
+    y[:, j:j + len(sub)] += 0.7 * L.stereo(sub, 0)[:, :n - j]
     return L.norm(y), 0.02
 
 
 def g_timber_scream(ck, r, dur, t0):
-    """timber screaming under impossible load: the bow's planks and beam in stick-slip, rising from a
-    groan to a squeal, with cracks"""
+    """timber screaming under impossible load: earshot's new takes of a public-domain door creak and a rope
+    swing creak, laid end over end and rising (each one less lowered than the last: a groan climbing to a
+    squeal), over synthesized stick-slip through bow and plank modes, with cracks of a falling tree"""
     n = ns(dur)
     t = tt(n)
     x = t / dur
+    out = np.zeros((2, n))
+    seq = [('door_creak2', 8, -0.3), ('swing_creak', 6, 0.3), ('door_creak2', 4, -0.1), ('swing_creak', 3, 0.2),
+           ('door_creak2', 1, 0.0)]
+    step = dur / len(seq)
+    for k, (name, semis, pan) in enumerate(seq):
+        s = es(name)
+        on = int(np.argmax(np.abs(s) > 0.1 * np.abs(s).max()))
+        s = L.pitch_down(L.norm(s[on:]), semis)
+        s = L.fade(s[:ns(step * 1.8)], 0.08, 0.4)
+        i = ns(k * step * r.uniform(0.9, 1.0))
+        m = min(len(s), n - i)
+        if m > 0:
+            out[:, i:i + m] += (0.7 + 0.3 * k / len(seq)) * L.stereo(s[:m], pan)
     rate = 25 + 260 * x ** 1.5
-    modes = (180, 290, 470, 760, 1220, 1900)
-    y = L.creak(r, dur, rate=rate, modes=modes, q=28, grain=0.12, env=False)
-    hi = L.creak(r, dur, rate=60 + 500 * x, modes=(1400, 2200, 3300), q=40, grain=0.05, env=False)
+    syn = L.creak(r, dur, rate=rate, modes=(180, 290, 470, 760, 1220, 1900), q=28, grain=0.12, env=False)
     low = L.creak(r, dur, rate=(10, 22), modes=(80, 125, 190, 280), q=35, wobble=1.5, env=False)
-    z = L.norm(y) + 0.45 * L.norm(hi) * x + 0.7 * L.norm(low)
-    for _ in range(4):
-        k = L.strike(L.modal([600, 1100, 2100], [.03, .02, .015], [1, .6, .3], 0.12), 0.5, r)
-        i = ns(r.uniform(0.2, dur - 0.2))
-        z[i:i + len(k)] += 0.5 * L.norm(k)[:n - i]
+    z = L.norm(out) + 0.25 * L.widen(L.norm(syn), r, 0.5) + 0.3 * L.stereo(L.norm(low))
+    tf = es('tree_fall')
+    pk = int(np.argmax(np.abs(tf)))
+    for _ in range(3):
+        a = pk + ns(r.uniform(0.2, 3.0))
+        k = L.fade(tf[a:a + ns(0.25)], 0.002, 0.1)
+        i = ns(r.uniform(0.3, dur - 0.3))
+        m = min(len(k), n - i)
+        z[:, i:i + m] += 0.35 * L.stereo(L.norm(k)[:m], r.uniform(-0.5, 0.5))
     env = L.smoothstep(x / 0.1)
-    return L.norm(L.widen(z * env, r, 0.5)), 0.0
+    return L.norm(z * env[None, :]), 0.0
 
 
 def g_pour(ck, r, dur, t0):
-    """water pouring off the hull as the boat is hauled up: dense falling water, streams, splashing far
-    below and dropping away"""
+    """water pouring off the hull as the boat is hauled up: earshot's new takes of public-domain running
+    water (a shower, a hose) with falling drops, thinning as the boat rises"""
     n = ns(dur)
     t = tt(n)
     x = t / dur
-    dens = 260 * (1 - 0.6 * x)
-    p = L.patter(dens, r, bubbles=0.05)
-    g = lambda f, tf: L.logband(f, 1100, 1.6) * L.pink_tilt(f, 500)
-    st = L.snoise2(n, g, r) * (0.6 + 0.4 * np.abs(L.lpn(n, 8, r)))[None, :]
-    y = L.norm(p) + 0.8 * L.norm(st)
-    y = L.lp(y, 7000)
+    a = loop_bed(es('shower', mono=False), n, r)
+    b = loop_bed(es('hose', mono=False), n, r)
+    p = L.patter(200 * (1 - 0.6 * x), r, bubbles=0.05)
+    y = L.norm(a) + 0.6 * L.norm(b) + 0.35 * L.norm(p)
+    y = L.lp(L.hp(y, 120), 7000)
     return L.norm(y * L.smoothstep(x / 0.05)[None, :] * (1 - 0.5 * x)[None, :]), 0.0
 
 
 def g_big_reel(ck, r, dur, t0, times=(0.0,), space=5.0, lp_hz=5000.0, wet=0.6):
-    """the reel's click returning huge and slow: the same pawl, slowed, iron teeth on a timber body,
-    in a vast space"""
+    """the reel's click returning huge and slow: one click of the real ratchet (earshot's ratchet/wrench)
+    slowed and lowered 19 semitones, on a timber body, in a vast space"""
     n = ns(dur)
     y = np.zeros(n)
     for tc in times:
@@ -1015,16 +1136,18 @@ def g_big_reel(ck, r, dur, t0, times=(0.0,), space=5.0, lp_hz=5000.0, wet=0.6):
 
 
 def big_click(r):
-    y = L.ratchet_click(r, 8.0)
+    x = es('ratchet1')
+    pk = int(np.argmax(np.abs(x)))
+    c = L.fade(x[max(0, pk - ns(0.003)):pk + ns(0.07)], 0.0005, 0.03)
+    c = L.pitch_down(L.norm(c), 19)
     n = ns(0.9)
     t = tt(n)
     body = L.strike(L.modal(np.array([58, 91, 133, 187]) * r.uniform(.95, 1.05), [.35, .26, .2, .14],
                             [1.2, .9, .6, .4], 0.9), 5, r)
     thud = np.sin(2 * np.pi * 44 * t) * np.exp(-t / 0.12) * (1 - np.exp(-t / 0.002))
-    drag = L.hp(r.standard_normal(n), 700) * np.exp(-t / 0.025) * 0.25
     out = np.zeros(n)
-    out[:len(y)] += 0.9 * y
-    out += 0.8 * L.norm(body) + 0.6 * thud + drag
+    out[:min(len(c), n)] += c[:n]
+    out += 0.6 * L.norm(body) + 0.5 * thud
     return L.fade(L.norm(out), 0.0005, 0.1)
 
 
@@ -1078,32 +1201,31 @@ def g_clip(ck, r, dur, t0, src=()):
 
 
 def g_heart(ck, r, dur, t0, bpm=None, dub=0.55):
-    """his heartbeat, felt more than heard: lub-dub, its rate following the scene"""
+    """his heartbeat, felt more than heard: earshot's new take of a public-domain heartbeat (one lub-dub),
+    placed at each beat of a rate that follows the scene, over a soft low thud; no two beats alike"""
     n = ns(dur)
     rate = curve(ck, t0, n, bpm, 60.0)
+    h = es('heart')
+    env = np.sqrt(L.lp0(h ** 2, 30).clip(0))
+    pk = int(np.argmax(env))
+    beat = L.norm(L.fade(h[max(0, pk - ns(0.05)):pk + ns(0.42)], 0.003, 0.08))
     y = np.zeros(n)
     ph = np.cumsum(rate / 60.0) / SR
     beats = np.nonzero(np.diff(np.floor(ph)) > 0)[0]
-
-    def thud(f0, tau, g):
-        m = ns(tau * 6)
-        tm = tt(m)
-        return g * np.sin(L.phase_from_freq(f0 * (1 + 0.3 * np.exp(-tm / 0.02)))) * np.exp(-tm / tau) * \
-            (1 - np.exp(-tm / 0.004))
-
     for b in beats:
         per = 60.0 / rate[b]
-        for off, f0, tau, g in ((0.0, 48, 0.07, 1.0), (0.28 * per ** 0.5, 62, 0.05, dub)):
-            s = thud(f0 * r.uniform(0.97, 1.03), tau, g)
-            i = b + ns(off)
-            m = min(len(s), n - i)
-            if m > 0:
-                y[i:i + m] += s[:m]
-    y = y + 0.12 * L.lp(y * L.bp(r.standard_normal(n), 100, 900) * 4, 900)
+        bb = beat[:ns(min(0.47, per * 0.95))]
+        bb = L.resample(bb, r.uniform(0.97, 1.03)) * r.uniform(0.8, 1.0)
+        m = min(len(bb), n - b)
+        y[b:b + m] += bb[:m]
+        tm = tt(ns(0.3))
+        th = np.sin(L.phase_from_freq(np.full(len(tm), 46.0))) * np.exp(-tm / 0.07) * (1 - np.exp(-tm / 0.01))
+        m = min(len(th), n - b)
+        y[b:b + m] += 0.35 * th[:m]
     return L.norm(np.vstack([y, y])), 0.0
 
 
-def g_breath_run(ck, r, dur, t0, rate=None, rough=None, gain=None, ex_ratio=1.4, bright=1.0):
+def g_breath_run(ck, r, dur, t0, rate=None, rough=None, gain=None, ex_ratio=1.4, bright=1.0, src=None):
     """his breathing over a span: in/out breaths whose rate (breaths a second), roughness and level
     follow event curves; frightened breathing is fast, shallow and ragged"""
     n = ns(dur)
@@ -1127,6 +1249,16 @@ def g_breath_run(ck, r, dur, t0, rate=None, rough=None, gain=None, ex_ratio=1.4,
                 y[j:j + m] += g * b[:m] * gn[min(j, n - 1)] * r.uniform(0.8, 1.0)
         tc += cyc
     y = L.lp(L.hp(y, 110), 7500)
+    if src:   # real breath recordings under the made ones: [[asset, at, gain, from, length]]
+        y = L.norm(y)
+        for name, at, g, st, ln in src:
+            x = L.norm(es(name))
+            x = x[ns(st):ns(st + ln)] if ln else x[ns(st):]
+            x = L.fade(x, 0.05, 0.3)
+            i = ns(at)
+            m = min(len(x), n - i)
+            if m > 0:
+                y[i:i + m] += g * L.hp(x[:m], 90)
     return L.norm(L.stereo(y, -0.05)), 0.0
 
 

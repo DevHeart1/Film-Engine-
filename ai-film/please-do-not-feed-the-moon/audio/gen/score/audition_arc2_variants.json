@@ -1,0 +1,61 @@
+{
+ "mode": "spans",
+ "name": "arc2_variants",
+ "query": "dark, tense, menacing, scary horror film music",
+ "alts": [
+  "bright, epic, heroic orchestral music",
+  "sad, pretty, gentle music",
+  "happy, upbeat music",
+  "calm, peaceful ambient music"
+ ],
+ "results": [
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/arc2_V1.wav",
+   "start": 9.92,
+   "end": 15.17,
+   "z": 1.79,
+   "verdict": "no match",
+   "forced": {
+    "dark": 55.0,
+    "bright": 39.0,
+    "sad": 6.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "",
+   "describe": "5.25 s busy, 5.0 onsets/s (attack 248 ms). Sounds most like: a finger tapping on glass (z +2.4), a glockenspiel run (z +2.2), a sustained glass harp tone (z +1.8) [weak reading]. Other readings: applause (everyday, z +1.7), a horse galloping (nature, z +1.7). AudioSet: Music 0.46, Musical instrument 0.24, Violin, fiddle 0.18. peak -11.4 dBFS, -27.9 LUFS, brightness 2.1 kHz, bandwidth 20.5 kHz, noise floor -41 dBFS, side/mid -4 dB."
+  },
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/arc2_V2.wav",
+   "start": 9.92,
+   "end": 15.17,
+   "z": 2.28,
+   "verdict": "weak",
+   "forced": {
+    "dark": 93.0,
+    "bright": 4.0,
+    "sad": 3.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "",
+   "describe": "5.25 s busy, 5.1 onsets/s (attack 248 ms). Sounds most like: a finger tapping on glass (z +2.6), a glockenspiel run (z +2.2), a music box melody (z +1.9) [plausible reading]. Other readings: a basketball bouncing (everyday, z +1.8). AudioSet: Music 0.48, Musical instrument 0.20, Violin, fiddle 0.15. peak -10.8 dBFS, -27.5 LUFS, brightness 1.8 kHz, bandwidth 20.5 kHz, noise floor -40 dBFS, side/mid -2 dB."
+  },
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/arc2_V3.wav",
+   "start": 9.92,
+   "end": 15.17,
+   "z": 2.19,
+   "verdict": "weak",
+   "forced": {
+    "dark": 29.0,
+    "bright": 55.0,
+    "sad": 16.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "",
+   "describe": "5.25 s busy, 5.0 onsets/s, tonal, pitch ~193 Hz (G3) (attack 248 ms). Sounds most like: a music box melody (z +2.0), a finger tapping on glass (z +1.8), a cow mooing (z +1.7) [weak reading]. AudioSet: Music 0.42, Musical instrument 0.33, Violin, fiddle 0.33. peak -10.2 dBFS, -26.6 LUFS, brightness 1.8 kHz, bandwidth 20.5 kHz, noise floor -39 dBFS, side/mid -3 dB."
+  }
+ ]
+}

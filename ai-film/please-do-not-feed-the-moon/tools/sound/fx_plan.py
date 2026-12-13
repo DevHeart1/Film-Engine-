@@ -40,7 +40,8 @@ def L(id, group, what, why, how, make, level, event=None, span=None, offset=0.0,
 # starts to breathe with the moon (8-10 s cycles, inhale 40 %), its wash darkening as the moon nears.
 SEA_PERIOD = [['shot01', 0, 5.5], ['reflection_slides', 0, 5.5], ['moon_descends', 0, 8.5], ['sea_heaves', 0, 10.0]]
 SEA_BREATH = [['shot01', 0, 0.0], ['reflection_slides', 0, 0.0], ['moon_descends', 0, 0.6], ['sea_heaves', 0, 0.95]]
-SEA_LP = [['shot01', 0, 2600], ['reflection_slides', 0, 2400], ['moon_descends', 0, 1500], ['sea_heaves', 0, 1100]]
+SEA_LP = [['shot01', 0, 6000], ['reflection_slides', 0, 5000], ['moon_descends', 0, 1800], ['sea_heaves', 0, 1100]]
+SEA_SLOW = [['reflection_slides', 0, 0.0], ['moon_descends', 0, 0.7], ['sea_heaves', 0, 1.0]]
 
 # ================================================================================== ATMOS
 L('air_floor', 'atmos', 'the night air: a barely-there band of noise (60-900 Hz)',
@@ -51,9 +52,11 @@ L('air_floor', 'atmos', 'the night air: a barely-there band of noise (60-900 Hz)
 L('sea_tender', 'atmos', 'the sea round the boat: wash on a slow swell, the far sea, drips and a bubble now and then',
   'the opening must be real and tender so that what follows can go wrong; then the same sea slows, darkens and '
   'starts breathing with the moon (its swell becomes an 8-10 s inhale-exhale), a rhythm no sea has',
-  'shaped noise (STFT-sculpted, two decorrelated sides) on a swell whose period, brightness and moon-breathing '
-  'follow event curves; Minnaert bubbles and drip kernels for the small water',
-  {'gen': 'sea', 'period': SEA_PERIOD, 'breath': SEA_BREATH, 'wash_lp': SEA_LP, 'swell_tag': 'open'},
+  'earshot\'s new takes of public-domain sea recordings (waves on sand and on rocks, 30 s seamless loops) as the '
+  'body, crossfaded into copies slowed to 0.8x as the moon comes, sculpted frame by frame (a moving low-pass and the '
+  'moon\'s breathing as level, by STFT); a little shaped-noise wash on a seeded swell and Minnaert bubbles under it',
+  {'gen': 'sea', 'period': SEA_PERIOD, 'breath': SEA_BREATH, 'wash_lp': SEA_LP, 'slow': SEA_SLOW,
+   'swell_tag': 'open'},
   -19, span=('shot01', 'line_cut'), fade=(0.02, 0.004), band=[30, None],
   auto=[['sea_heaves', 0, 0], ['shot11', 0, -9], ['line_cut', 0, -13]])
 
@@ -88,8 +91,9 @@ L('sea_inhale', 'atmos', 'the sea drawn back like an inhale: water pulled up the
 
 L('sea_relief', 'atmos', 'the calm sea again (shots 13-14): the same tender wash',
   'false relief: the ear is given back the opening\'s safe sea, so the shadow can take it away',
-  'the sea generator with the opening\'s curves, its own seed; fades in over 1.5 s; drawn away at the shadow',
-  {'gen': 'sea', 'period': [['relief', 0, 5.0]], 'wash_lp': [['relief', 0, 2300]], 'swell_tag': 'relief'},
+  'the sea generator (real waves on sand and rocks) with the opening\'s brightness, its own seed; fades in over '
+  '1.5 s; drawn away at the shadow',
+  {'gen': 'sea', 'period': [['relief', 0, 5.0]], 'wash_lp': [['relief', 0, 5000]], 'swell_tag': 'relief'},
   -21, span=('relief', 'shadow_whistle'), end_offset=1.4, fade=(1.5, 1.4))
 
 L('hull_relief', 'atmos', 'water lapping the hull in the calm', 'the boat is there again, small and wooden',
@@ -104,15 +108,17 @@ L('take_b2a', 'atmos', 'the part A take\'s own sound, harmonic part removed (sho
 
 L('sea_hush', 'atmos', 'the sea after the shadow: far, low, muffled, almost gone',
   'the sea is drawn away as the shadow falls: the world empties around him before the tackle comes',
-  'the sea generator, low-passed to 700 Hz, no small water', {'gen': 'sea', 'period': [['shadow_whistle', 0, 9.0]],
+  'the sea generator, low-passed to 700 Hz, slowed, no small water', {'gen': 'sea', 'period': [['shadow_whistle', 0, 9.0]],
+                                                                 'slow': [['shadow_whistle', 0, 1.0]],
                                                                  'wash_lp': [['shadow_whistle', 0, 700]],
                                                                  'density': 0.3, 'swell_tag': 'hush'},
   -33, span=('shadow_whistle', 'hook_splash'), fade=(1.6, 0.05), band=[25, 900])
 
 L('churn', 'atmos', 'the sea in uproar after the splashes: chop, spray falling back, a short hard swell',
   'the ocean is wounded by what fell into it; he rows through it', 'the sea generator with a 3 s swell, chop and '
-  'dense small water', {'gen': 'sea', 'period': [['hook_splash', 0, 3.0]], 'wash_lp': [['hook_splash', 0, 4200]],
-                        'density': 30.0, 'chop': 0.6, 'swell_tag': 'churn'},
+  'dense small water, on real waves breaking on rocks',
+  {'gen': 'sea', 'period': [['hook_splash', 0, 3.0]], 'wash_lp': [['hook_splash', 0, 6000]],
+   'density': 30.0, 'chop': 0.6, 'swell_tag': 'churn', 'beds': [['waves_rocks', 1.0], ['waves_pebbles', 0.5]]},
   -19, span=('hook_splash', 'seam_tears'), offset=0.4, end_offset=-1.6, fade=(0.8, 1.2),
   auto=[['float_lands', 1.0, 0], ['seam_tears', -2.2, -6]])
 
@@ -123,7 +129,8 @@ L('underwater', 'atmos', 'under the sea: the pressure of deep water, bubble stre
   span=('shot19', 'hook_surfaces'), fade=(0.25, 0.08))
 
 L('haul_wind', 'atmos', 'air rushing past as the boat is hauled up', 'he is being lifted, fast, out of the world',
-  'earshot wind looped, opened to 3 kHz, rising', {'gen': 'wind', 'lp_hz': 3200.0, 'hp_hz': 200.0, 'gust': 0.6},
+  'earshot\'s new take of a public-domain gale (wind/gale) looped, 200 Hz-3.2 kHz, rising',
+  {'gen': 'wind', 'src': 'wind_gale', 'lp_hz': 3200.0, 'hp_hz': 200.0, 'gust': 0.6},
   -20, span=('haul', 'vanish'), fade=(0.6, 0.004), auto=[['haul', 0, -10], ['vanish', 0, 0]])
 
 L('sea_empty', 'atmos', 'the empty ocean: the opening\'s sea again, note for note, without the boat',
@@ -137,8 +144,9 @@ L('sea_empty', 'atmos', 'the empty ocean: the opening\'s sea again, note for not
 L('moon_pressure', 'moon', 'the moon\'s presence: a sub pressure (about 28-36 Hz) with harmonics at 60-180 Hz, '
   'breathing', 'felt before it is heard: it starts under the sliding reflection, swells as the moon comes down and is '
   'cut dead by the knife. The harmonics are what a laptop or phone can still play, so the pressure reads there.',
-  'additive sub with soft-saturated harmonics 2-6x, each partial slowly detuned; 34 Hz noise rumble; amplitude '
-  'follows the moon\'s 8-10 s breathing', {'gen': 'pressure',
+  'additive sub with soft-saturated inharmonic partials (1, 2.03, 3.07, 4.13, 5.3, 6.55 x), each slowly detuned; '
+  'a 34/90 Hz noise rumble; earshot\'s new take of a public-domain thunder roll lowered an octave and granulated '
+  'into a texture; amplitude follows the moon\'s 8-10 s breathing', {'gen': 'pressure',
                                             'f0': [['reflection_slides', 0, 27.0], ['moon_descends', 0, 29.0],
                                                    ['sea_heaves', 0, 33.0], ['line_cut', 0, 37.0]]},
   -6, span=('reflection_slides', 'line_cut'), fade=(3.0, 0.004),
@@ -192,12 +200,12 @@ L('moon_under', 'moon', 'the pressure under the water as the hook rises', 'the e
 
 L('haul_pressure', 'moon', 'the haul: the pressure at full strength, rising in pitch as the line is wound in',
   'the moon is reeling him in', 'sub 26 -> 38 Hz with strong harmonics and rumble; hard stop at the vanishing',
-  {'gen': 'haul_pressure'}, -4, span=('hook_catch', 'vanish'), fade=(0.08, 0.004))
+  {'gen': 'haul_pressure'}, -7, span=('hook_catch', 'vanish'), fade=(0.08, 0.004))
 
 L('moon_call_haul', 'moon', 'the moon\'s voice under the haul: a vast throat', 'it is close now and it is pleased',
   'earshot\'s bear growl (bear/growl) lowered 14 semitones, low-passed 500 Hz, in the vast space',
   {'gen': 'moon_call', 'src': 'bear', 'semis': -14.0, 'lp_hz': 520.0, 'rt60': 6.0, 'start': 1.5, 'length': 2.6},
-  -9, event='haul', offset=0.2, length=8.0, fade=(0.05, 0.004))
+  -11, event='haul', offset=0.2, length=8.0, fade=(0.05, 0.004))
 
 # ===================================================================================== FX
 L('bucket', 'fx', 'the float lifted out of the bait bucket: water running off it into the pail, the tin knocks',
@@ -225,18 +233,20 @@ L('struggle_rod', 'fx', 'the rod under load as he fights the fish', 'effort and 
   fade=(0.2, 0.2))
 
 L('struggle_drag', 'fx', 'the reel\'s drag giving line in short bursts', 'the fish is strong',
-  'a fast ratchet through small metal modes (2.9-6.9 kHz), bursts', {'gen': 'drag', 'bursts': [[0.35, 0.45],
+  'earshot\'s new take of a public-domain bicycle freewheel (the same pawl-on-teeth buzz) sped up 1.3x, in '
+  'bursts, over a synthesized fast ratchet', {'gen': 'drag', 'bursts': [[0.35, 0.45],
                                                                                               [1.3, 0.3],
                                                                                               [1.9, 0.5]]},
   -22, span=('shot05', 'shot06'), fade=(0.01, 0.05))
 
-L('crank_1', 'fx', 'cranking the reel', 'in sync with the crank strokes', 'ratchet click train at 22 a second and '
-  'the gear\'s whirr', {'gen': 'crank', 'rate': 22.0}, -17, event='crank_1', length=0.42, fade=(0.002, 0.03))
-L('crank_2', 'fx', 'cranking the reel, second stroke', 'in sync', 'ratchet click train',
+L('crank_1', 'fx', 'cranking the reel', 'in sync with the crank strokes', 'earshot\'s new take of a public-domain '
+  'ratchet (ratchet/wrench), the length of the stroke, over a click train at 22 a second and the gear\'s whirr', {'gen': 'crank', 'rate': 22.0}, -17, event='crank_1', length=0.42, fade=(0.002, 0.03))
+L('crank_2', 'fx', 'cranking the reel, second stroke', 'in sync', 'the real ratchet and a click train',
   {'gen': 'crank', 'rate': 24.0}, -17, event='crank_2', length=0.3, fade=(0.002, 0.03))
 
 L('reel_lock', 'fx', 'the reel locks: the pawl slams home, the rod takes the load', 'a hard full stop: the fish '
-  'will not come', 'a big ratchet click, a metal stop (1.2-6.2 kHz modes), the reel body, a short groan',
+  'will not come', 'the last hard clicks of earshot\'s real ratchet (the pawl slamming home), a dull thunk of the '
+  'reel body, a short creak of the rod',
   {'gen': 'reel_lock'}, -12, event='reel_lock', length=0.8, fade=(0.001, 0.15))
 
 L('float_lift', 'fx', 'the float drawn up through the surface: a sucking gulp, water running off',
@@ -250,11 +260,13 @@ L('drips_up', 'fx', 'drips falling off the float as it rises, played backward: t
 L('line_song', 'fx', 'the line singing as it tightens: a bowed steel wire climbing in pitch',
   'a sound with no source big enough: the line drawn to the moon sings like a bowed wire, rising with the tension '
   'until it is unbearable, and the knife ends it', 'stiff-string harmonic series (18 partials, inharmonic) on a '
-  'stick-slip bow, f0 380 -> 1150 Hz; rosin noise; rod creaks at the bends',
-  {'gen': 'line_song', 'f0': [['line_rises', 0, 380.0], ['moon_descends', 0, 520.0], ['sea_heaves', 0, 700.0],
-                              ['knife_out', 0, 920.0], ['line_cut', 0, 1150.0]],
+  'stick-slip bow, three strands a few cents apart (they beat and grind), f0 stepping 420 -> 760 Hz in '
+  'quarter-tones; rosin noise; earshot\'s new take of a public-domain bowed-gong swell, granulated an octave up '
+  'along the span (real bowed metal); rod creaks at the bends',
+  {'gen': 'line_song', 'f0': [['line_rises', 0, 420.0], ['moon_descends', 0, 470.0], ['sea_heaves', 0, 560.0],
+                              ['knife_out', 0, 680.0], ['line_cut', 0, 760.0]],
    'creaks': [['rod_bends', 0.5, 1.2], ['shot10', 0.4, 1.0], ['sea_heaves', 0.2, 1.5]]},
-  -12, span=('line_rises', 'line_cut'), fade=(1.5, 0.004), band=[250, None],
+  -15, span=('line_rises', 'line_cut'), fade=(1.5, 0.004), band=[250, None],
   auto=[['line_rises', 0, -20], ['moon_descends', 0, -10], ['sea_heaves', 0, -5], ['line_cut', 0, 0]])
 
 L('rod_groan', 'fx', 'the rod and the boat\'s timber groaning under the moon\'s pull', 'wood under impossible load '
@@ -263,9 +275,8 @@ L('rod_groan', 'fx', 'the rod and the boat\'s timber groaning under the moon\'s 
   fade=(1.0, 0.004), auto=[['moon_descends', 0, -8], ['line_cut', 0, 0]])
 
 L('drag_shriek', 'fx', 'the drag shrieking as line is torn off the spool', 'the moon is taking the line by force',
-  'fast ratchet bursts (300-700 a second) through small metal modes', {'gen': 'drag', 'bursts': [[0.1, 0.8],
-                                                                                              [1.15, 1.2]],
-                                                                       'rate': [300, 700]},
+  'earshot\'s freewheel sped up 1.8x over fast ratchet bursts (300-700 a second)',
+  {'gen': 'drag', 'bursts': [[0.1, 0.8], [1.15, 1.2]], 'rate': [300, 700], 'speed': 1.8},
   -14, span=('shot11', 'knife_out'), end_offset=0.1, fade=(0.01, 0.05))
 
 L('knife_out', 'fx', 'the knife drawn from its sheath', 'the decision', 'earshot\'s leather grab, a faint blade '
@@ -274,7 +285,8 @@ L('knife_out', 'fx', 'the knife drawn from its sheath', 'the decision', 'earshot
 
 L('line_snap', 'fx', 'the line cut: a hard steel snap, the line\'s last ring, its free end whipping away up',
   'the snap is the trigger of the vacuum: the loudest small sound so far, then nothing',
-  'a 3 ms crack, ringing wire modes (2.8-10.9 kHz), the rod\'s knock, a thin rising whoosh panned up and away',
+  'earshot\'s new takes of public-domain snaps (a spring clip, a dry twig) high-passed to the crack, ringing wire '
+  'modes (2.8-10.9 kHz), a little of earshot\'s rope whoosh high-passed and panned up and away',
   {'gen': 'snap'}, -3, event='line_cut', length=1.2, fade=(0.0005, 0.3), through=['vacuum'])
 
 L('boat_calm', 'fx', 'the boat\'s wood creaking gently in the calm', 'the boat at rest; small life',
@@ -290,12 +302,13 @@ L('rope_whoosh', 'fx', 'air displaced by the tackle falling from the sky: a deep
 L('hook_splash', 'fx', 'the hook strikes the sea: a colossal, deep, heavy splash',
   'its size is the horror: a splash slowed and lowered until it is the sound of a building falling into water',
   'earshot\'s new takes of public-domain big splashes (splash/big, seeds 0 and 1) lowered 12 and 19 semitones, a '
-  'synthesized splash at size 3.5, a 42 Hz boom, water falling back for seconds', {'gen': 'colossal_splash'}, -1.5,
+  'plunge lowered 14, a synthesized splash at size 3.5, a short 40 Hz thud with low noise, water falling back for '
+  'seconds', {'gen': 'colossal_splash'}, -1.5,
   event='hook_splash', length=5.0, fade=(0.001, 0.8))
 
 L('float_impact', 'fx', 'the iron float lands: a hollow boom and a second huge splash',
-  'a vast hollow body hitting water rings like a bell under it', 'low modal body (46-337 Hz) struck, a synthesized '
-  'splash, earshot\'s big splash lowered 9 semitones', {'gen': 'float_impact'}, -2.5, event='float_lands',
+  'a vast hollow body hitting water knocks under it', 'a short inharmonic low body (51-457 Hz) struck with low '
+  'noise, a synthesized splash, earshot\'s big splashes lowered 6 and 9 semitones', {'gen': 'float_impact'}, -2.5, event='float_lands',
   length=3.5, fade=(0.001, 0.6))
 
 L('hull_waves', 'fx', 'the landing\'s wave reaches the boat: heavy slaps on the hull, the boat groans',
@@ -312,18 +325,21 @@ for k in (1, 2, 3):
 
 L('seam_tear', 'fx', 'the seam tearing open: wet organic tearing with the crust cracking like river ice',
   'a lid of rock and flesh splitting; the ice "pew" of long cracks is a real sound of frozen rivers, and it is '
-  'uncanny because it is pitched and falls', 'earshot\'s cloth tear and mud step lowered 10 and 7 semitones, '
-  'granulated; rough band noise; 11 falling dispersive chirps 6.5 kHz -> 250 Hz; earshot\'s ice crack lowered 5',
+  'uncanny because it is pitched and falls', 'earshot\'s new takes of public-domain tearing and wet sounds (an '
+  'envelope tear, two velcro rips, a paper rip, a foot in a puddle) lowered 3-7 semitones; rough band noise; '
+  'earshot\'s two ice cracks lowered 4-5 semitones and five falling dispersive chirps 6 kHz -> 300 Hz',
   {'gen': 'tear'}, -4, span=('seam_tears', 'eye_fixes'), offset=-0.05, end_offset=-0.12, fade=(0.02, 0.004))
 
 L('strands_snap', 'fx', 'wet strands across the opening snapping, one after another', 'the eye is held shut by '
-  'something organic, and it breaks', 'short elastic cracks with modal twangs and wet low tails, four, panned',
+  'something organic, and it breaks', 'four pieces of earshot\'s velcro rips, a zip tie pulled and a twig snap, '
+  'lowered 3-5 semitones, each with a wet low tail, panned',
   {'gen': 'strands'}, -7, event='strands_snap', length=0.5, fade=(0.0005, 0.1))
 
 L('eye_thump', 'fx', 'the eye fixes on him: one deep, close thump, and almost nothing around it',
   'not a sting: one physical beat, like a single enormous heartbeat inside the chest, then silence; the ear '
   'leans in and the eye is looking at it', 'a 52 Hz sine dropping in pitch with a 0.32 s decay, earshot\'s heart '
-  'beat (one beat) lowered 5 semitones, a skin transient; dry and centred', {'gen': 'thump'}, -1.5,
+  'beat (its loudest beat) lowered 3 semitones, a wet low smack (earshot\'s mud step lowered 9), a muffled low '
+  'body and a 44 Hz pressure that swells in 45 ms and sinks (no fast pitch drop, so not a drum); dry and centred', {'gen': 'thump'}, -1.5,
   event='eye_fixes', length=1.6, fade=(0.0005, 0.4), through=['eye'])
 
 L('hook_surface', 'fx', 'the hook bursts up out of the water beside the bow', 'it comes from below, under him',
@@ -331,22 +347,24 @@ L('hook_surface', 'fx', 'the hook bursts up out of the water beside the bow', 'i
   length=1.5, fade=(0.002, 0.3))
 
 L('hook_catch', 'fx', 'the hook bites the bow: iron crunching into wood, an iron clank, the whole boat jolted',
-  'iron through timber is a sound the body understands: it is his boat breaking', 'earshot\'s wooden crate smash '
-  '(break/crate) lowered 5 semitones, a struck iron body (176-1980 Hz), a 48 Hz knock, splinters',
+  'iron through timber is a sound the body understands: it is his boat breaking', 'earshot\'s new takes of '
+  'public-domain sounds: a wooden crate smashed (lowered 4 semitones), an iron pot clanging (lowered 7), the crack '
+  'of a falling tree; a 48 Hz knock',
   {'gen': 'catch'}, -1.5, event='hook_catch', length=1.5, fade=(0.001, 0.3))
 
 L('timber_scream', 'fx', 'the boat\'s timber screaming under the haul', 'wood under impossible load, a groan '
-  'climbing to a squeal; the only scream in the film is the wood\'s', 'stick-slip creaks whose rate climbs '
-  '25 -> 285 a second through bow and plank modes, a high squeal layer, cracks', {'gen': 'timber_scream'}, -6,
+  'climbing to a squeal; the only scream in the film is the wood\'s', 'earshot\'s new takes of a public-domain '
+  'door creak and rope-swing creak laid end over end, rising from 8 to 1 semitones down; stick-slip creaks climbing '
+  '25 -> 285 a second through bow and plank modes; cracks from earshot\'s falling tree', {'gen': 'timber_scream'}, -6,
   span=('hook_catch', 'vanish'), offset=0.1, fade=(0.15, 0.004))
 
-L('pour', 'fx', 'water pouring off the hull as it is hauled up', 'the boat leaves the sea', 'dense patter and '
-  'stream noise, thinning', {'gen': 'pour'}, -11, span=('haul', 'vanish'), fade=(0.1, 0.004))
+L('pour', 'fx', 'water pouring off the hull as it is hauled up', 'the boat leaves the sea', 'earshot\'s new takes of public-domain running water '
+  '(a shower, a hose) and falling drops, thinning', {'gen': 'pour'}, -15, span=('haul', 'vanish'), fade=(0.1, 0.004))
 
 L('big_reel', 'fx', 'the reel\'s click again, huge and slow: the moon winding him in',
   'the opening\'s smallest sound returns at the size of the thing that is fishing; we hear what he heard, from '
-  'the other end of the line', 'the ratchet click model scaled 8x (slow, low) on a timber body (58-187 Hz) with '
-  'a 44 Hz thud, in a 5 s space', {'gen': 'big_reel', 'times': [0.25, 1.15, 2.0]}, -6, span=('haul', 'vanish'),
+  'the other end of the line', 'one click of earshot\'s real ratchet lowered 19 semitones (slowed 3x), on a '
+  'timber body (58-187 Hz) with a 44 Hz thud, in a 5 s space', {'gen': 'big_reel', 'times': [0.25, 1.15, 2.0]}, -6, span=('haul', 'vanish'),
   fade=(0.002, 0.004))
 
 L('lid_close', 'fx', 'the lids meeting over him: a vast, soft, wet slap', 'then nothing at all',
@@ -379,53 +397,59 @@ L('breath_fear', 'body', 'his breathing as the moon comes down: shallow, fast, r
   'second and roughness 0.3 -> 0.8', {'gen': 'breath_run', 'rate': [['moon_descends', 0, 0.5], ['sea_heaves', 0, 1.1],
                                                                   ['knife_out', 0, 1.8]],
                                      'rough': [['moon_descends', 0, 0.3], ['knife_out', 0, 0.8]]},
-  -20, span=('moon_descends', 'knife_out'), offset=0.6, end_offset=-0.4, fade=(0.8, 0.05))
+  -23, span=('moon_descends', 'knife_out'), offset=0.6, end_offset=-0.4, fade=(0.8, 0.05))
+
+L('pant_fear', 'body', 'real panting under the made breath as the sea heaves', 'the body\'s panic, unmistakable',
+  'earshot\'s new take of public-domain panting (breath/pant, seed 1)',
+  {'gen': 'clip', 'src': [['pant1', 0.0, 1.0, 0.0, 0.0]]}, -20, span=('sea_heaves', 'knife_out'), end_offset=-0.4,
+  fade=(1.5, 0.05))
 
 L('breath_hold_knife', 'body', 'a sharp breath in before the knife, then held', 'he decides; we hold with him',
   'one short inhale', {'gen': 'breaths', 'seq': [[0.0, 'in', 0.32, 1.0, 0.5]]}, -17, event='knife_out',
   offset=-0.38, length=0.5)
 
-L('breath_after', 'body', 'after the snap, his breath close and ragged in the vacuum, slowing into shot 13',
-  'the vacuum is filled only by him: the most intimate sound in the film', 'earshot\'s gasp then panting '
-  '(breath/pant), with synthesized breaths slowing 2.2 -> 0.35 a second, close and dry',
-  {'gen': 'breath_run', 'rate': [['line_cut', 0, 2.2], ['relief', 0, 1.0], ['relief', 3.0, 0.35]],
-   'rough': [['line_cut', 0, 0.9], ['relief', 3.0, 0.3]],
-   'gain': [['line_cut', 0, 1.0], ['relief', 3.0, 0.6]]},
-  -13, span=('line_cut', 'relief'), offset=0.35, end_offset=4.5, fade=(0.05, 1.5), through=['vacuum'])
+L('breath_after', 'body', 'after the snap, his breath close and ragged in the vacuum',
+  'the vacuum is filled only by him: the most intimate sound in the film', 'earshot\'s new take of public-domain '
+  'panting (breath/pant, the take earshot ranked first for heavy frightened breathing, z 6.5), close and dry',
+  {'gen': 'clip', 'src': [['pant2', 0.0, 1.0, 0.0, 0.0]]}, -13, event='line_cut', offset=0.45, length=6.3,
+  fade=(0.05, 1.6), through=['vacuum'])
 
-L('gasp_snap', 'body', 'his gasp at the snap, thrown back', 'shock', 'earshot\'s gasp (gasp/breath, second take)',
-  {'gen': 'clip', 'src': [['gasp1', 0.0, 1.0, 0.0, 0.0]]}, -12, event='thrown_back', offset=-0.05, length=1.0,
-  through=['vacuum'])
+L('breath_slowing', 'body', 'his breathing slowing into the calm', 'he thinks it is over',
+  'formant-noise breaths slowing 0.7 -> 0.3 a second, softening',
+  {'gen': 'breath_run', 'rate': [['relief', -0.6, 0.7], ['relief', 4.0, 0.3]],
+   'rough': [['relief', -0.6, 0.6], ['relief', 4.0, 0.2]]},
+  -26, span=('relief', 'relief'), offset=-0.6, end_offset=4.6, fade=(0.8, 1.2), through=['vacuum'])
 
-L('pant_after', 'body', 'panting after the cut', 'real breath under the made one', 'earshot\'s panting '
-  '(breath/pant), first 2.6 s', {'gen': 'clip', 'src': [['pant', 0.0, 1.0, 0.0, 2.6]]}, -19,
-  event='thrown_back', offset=0.7, length=2.7, fade=(0.1, 0.6), through=['vacuum'])
+L('gasp_snap', 'body', 'his gasp at the snap, thrown back', 'shock', 'earshot\'s new take of a public-domain gasp '
+  '(gasp/breath, seed 2: ranked first among gasps)', {'gen': 'clip', 'src': [['gasp2', 0.0, 1.0, 0.0, 0.0]]}, -12,
+  event='thrown_back', offset=-0.08, length=1.1, through=['vacuum'])
 
 L('breath_shadow', 'body', 'a breath caught as the shadow falls, then held', 'he does not dare breathe',
   'one inhale, then nothing', {'gen': 'breaths', 'seq': [[0.0, 'in', 0.55, 1.0, 0.35]]}, -20,
   event='shadow_whistle', offset=0.25, length=0.7)
 
-L('breath_look_up', 'body', 'the breath catching as he looks up', 'he sees it', 'earshot\'s gasp (gasp/breath)',
-  {'gen': 'clip', 'src': [['gasp0', 0.0, 1.0, 0.0, 0.0]]}, -16, event='look_up', offset=-0.05, length=0.9)
+L('breath_look_up', 'body', 'the breath catching as he looks up', 'he sees it', 'earshot\'s gasp (gasp/breath, seed 3)',
+  {'gen': 'clip', 'src': [['gasp3', 0.0, 1.0, 0.0, 0.0]]}, -16, event='look_up', offset=-0.05, length=0.9)
 
 L('heart', 'body', 'his heartbeat, felt more than heard, from the shadow to the seam',
   'the audience\'s own pulse is pulled along: 58 bpm in the calm, 130 by the seam; it stops dead when the seam '
-  'tears', 'two low thumps per beat (48 and 62 Hz, pitch-dropping) with a little texture so small speakers carry it',
+  'tears', 'earshot\'s new take of a public-domain heartbeat (one lub-dub) placed at each beat, each a little '
+  'different, over a soft 46 Hz thud',
   {'gen': 'heart', 'bpm': [['shadow_whistle', 0, 58], ['look_up', 0, 78], ['hook_splash', 0, 104],
                            ['seam_tears', 0, 132]]}, -9, span=('shadow_whistle', 'seam_tears'), offset=0.5,
   fade=(1.5, 0.004), auto=[['shadow_whistle', 0.5, -10], ['look_up', 0, -4], ['seam_tears', 0, 0]])
 
 L('breath_row', 'body', 'rapid breathing with the effort of rowing', 'flight', 'formant-noise breaths, fast, rough',
   {'gen': 'breath_run', 'rate': [['grab_oar', 0, 2.0], ['seam_tears', -1.6, 2.6]],
-   'rough': [['grab_oar', 0, 0.7]]}, -16, span=('grab_oar', 'seam_tears'), end_offset=-1.6, fade=(0.1, 0.3))
+   'rough': [['grab_oar', 0, 0.7]], 'src': [['pant1', 0.0, 1.4, 2.0, 0.0]]}, -16, span=('grab_oar', 'seam_tears'), end_offset=-1.6, fade=(0.1, 0.3))
 
 L('breath_haul', 'body', 'his terrified gasps as the boat is lifted', 'no scream: breath that cannot find air',
   'earshot\'s gasps and fast ragged synthesized breaths, cut dead at the vanishing',
   {'gen': 'breath_run', 'rate': [['hook_catch', 0, 2.6], ['vanish', 0, 3.2]], 'rough': [['hook_catch', 0, 1.0]],
-   'src': None}, -12, span=('hook_catch', 'vanish'), offset=0.2, fade=(0.05, 0.004))
+   'src': [['pant2', 0.0, 1.6, 1.0, 0.0]]}, -14, span=('hook_catch', 'vanish'), offset=0.2, fade=(0.05, 0.004))
 
 L('gasp_haul', 'body', 'gasps in the haul', 'terror', 'earshot\'s gasps (gasp/breath)',
-  {'gen': 'clip', 'src': [['gasp1', 0.0, 1.0, 0.0, 0.0], ['gasp0', 1.25, 0.9, 0.0, 0.0]]}, -11, event='haul',
+  {'gen': 'clip', 'src': [['gasp2', 0.0, 1.0, 0.0, 0.0], ['gasp3', 1.25, 0.9, 0.0, 0.0]]}, -13, event='haul',
   offset=0.1, length=2.4, fade=(0.002, 0.004))
 
 # ================================================================================ SILENCES

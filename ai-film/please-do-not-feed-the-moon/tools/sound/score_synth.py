@@ -235,7 +235,8 @@ def burst_times(t_len, r, run=(4, 9), rate=(13.0, 19.0), gap=(0.12, 0.55), accel
 def make_reel(L, E, t_of, n):
     r = rng(L['id']); T = n / SR
     x = np.zeros((n + SR, 2))
-    times = [(float(t), i) for i, t in enumerate(L['times'])] if L.get('times') else burst_times(T, r)
+    times = [(float(t), i) for i, t in enumerate(L['times'])] if L.get('times') else \
+        burst_times(T, r, run=tuple(L.get('run', (4, 9))), rate=tuple(L.get('rate', (13.0, 19.0))), gap=tuple(L.get('gap', (0.12, 0.55))))
     for t, i in times:
         cell = i % 5; f = L['pitch'][0] if cell < 3 else L['pitch'][1]
         acc = [1.0, 0.62, 0.7, 0.92, 0.6][cell]
@@ -335,6 +336,23 @@ def make_eye(L, E, t_of, n):
     if L.get('timbre', 'bow') == 'sine':
         f = np.full(n, L['freq'])
         x = osc(f) + db(-30) * osc(2 * f, 1.0) + db(-42) * bpnoise(r, n, L['freq'] * 0.97, L['freq'] * 1.03)
+    elif L['timbre'] == 'metal':
+        # a bowed steel rod at the eye's pitch: an unsteady fundamental, the rod's inharmonic modes (2.756, 5.404),
+        # and the bow's friction as a narrow noise band whose grain follows a stick-slip; nothing in it is still
+        sag = L.get('sag_cents', 0.0) * (t / max(t[-1], 1e-6)) ** 2
+        jit = L.get('jitter_cents', 5.0) * (0.6 + 0.8 * np.abs(lpnoise(r, n, 0.7)) / 2.5) * lpnoise(r, n, 11.0) / 2.5
+        catch = np.cumsum((r.random(n) < L.get('catch_per_s', 0.9) / SR) * r.uniform(-9, 9, n))
+        catch = catch - signal.sosfilt(signal.butter(1, 0.4, 'lowpass', fs=SR, output='sos'), catch)
+        f = L['freq'] * 2 ** ((sag + jit + catch) / 1200)
+        gd = L.get('grain', 1.0)
+        grain = np.clip(1 + gd * (0.45 * lpnoise(r, n, 28.0) / 2.5 + 0.25 * lpnoise(r, n, 3.0) / 2.5), 0.15, None)
+        x = osc(f, r.uniform(0, 6)) * grain
+        if L.get('beat_hz'): x += db(-3) * osc(f + L['beat_hz'], r.uniform(0, 6)) * grain
+        x += db(-13) * osc(f * 2.756, r.uniform(0, 6)) * np.clip(1 + 0.6 * lpnoise(r, n, 9.0) / 2.5, 0, None)
+        x += db(-24) * osc(f * 5.404, r.uniform(0, 6)) * np.clip(1 + 0.8 * lpnoise(r, n, 13.0) / 2.5, 0, None)
+        fr = bpnoise(r, n, L['freq'] * 0.94, L['freq'] * 1.06, order=2); fr /= (np.std(fr) + 1e-12)
+        x += db(L.get('friction_db', -14)) * fr * grain
+        x += db(-30) * bpnoise(r, n, 5000, 11000) / 0.3 * grain                    # rosin on steel
     else:
         sag = L.get('sag_cents', 0.0) * (t / max(t[-1], 1e-6)) ** 2
         f = L['freq'] * 2 ** (sag / 1200)
@@ -344,6 +362,7 @@ def make_eye(L, E, t_of, n):
     a = int(L.get('fade_in_s', 0.02) * SR); x[:a] *= np.linspace(0, 1, a) ** 2
     if L.get('fade_out_s'):
         b = int(L['fade_out_s'] * SR); x[n - b:] *= np.linspace(1, 0, b)
+    if L.get('timbre') == 'metal': return reverb(stereo(x), wet=0.35, rt60=3.2, damp=0.35, seed='water')
     return reverb(stereo(x), wet=0.22, rt60=2.2, damp=0.3, seed='eye')
 
 
@@ -352,7 +371,7 @@ def make_reel_huge(L, E, t_of, n):
     up, a damped low piano cluster with bolts, a sub thump), the pitch pair swapped and detuned."""
     r = rng(L['id']); T = n / SR; det = 2 ** (L.get('detune_cents', 0) / 1200)
     x = np.zeros((n + 4 * SR, 2))
-    for t, i in burst_times(T, r, run=(3, 6), rate=(13.0, 19.0), gap=(0.10, 0.40), accel=1.0, slow=L.get('slow', 4.0)):
+    for t, i in burst_times(T, r, run=tuple(L.get('run', (3, 6))), rate=(13.0, 19.0), gap=tuple(L.get('gap', (0.10, 0.40))), accel=1.0, slow=L.get('slow', 4.0)):
         if i in set(L.get('skip', [])): continue
         cell = i % 5; f = (L['pitch'][1] if cell < 3 else L['pitch'][0]) * det     # the pair swapped: wrong
         acc = [1.0, 0.7, 0.75, 0.95, 0.7][cell]
@@ -360,7 +379,7 @@ def make_reel_huge(L, E, t_of, n):
         c = c / (np.abs(c).max() + 1e-12)
         p = prepared_piano(f / 4, r, dur=1.2, B=0.004); p = p / (np.abs(p).max() + 1e-12)
         p *= np.exp(-np.arange(len(p)) / (0.35 * SR))                              # damped: a thud, not a chord
-        s = make_blow_sub(48.0, 36.708 * det, 1.2)
+        s = make_blow_sub(36.708 * det, 36.708 * det, 0.9)                      # a thump on the moon's pitch, no glide (a glide reads 'sub drop')
         y = np.zeros(max(len(c), len(p), len(s)))
         y[:len(c)] += db(L.get('tooth_db', 0)) * c; y[:len(p)] += db(L.get('piano_db', -6)) * p; y[:len(s)] += db(L.get('sub_db', -4)) * s
         y *= acc
@@ -417,6 +436,7 @@ def make_waterphone(L, E, t_of, n):
     a = int(0.8 * SR); out[:a] *= np.linspace(0, 1, a)
     if not L.get('hard_end'):
         b = int(0.8 * SR); out[n - b:] *= np.linspace(1, 0, b)
+    if L.get('lp_hz'): out = signal.sosfiltfilt(signal.butter(4, L['lp_hz'], 'lowpass', fs=SR, output='sos'), out)
     st = np.stack([out, np.concatenate([np.zeros(31), out[:-31]])], 1)
     return reverb(st, wet=0.5, rt60=4.0, damp=0.35, seed='water')
 

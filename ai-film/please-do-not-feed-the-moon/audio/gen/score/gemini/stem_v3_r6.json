@@ -1,0 +1,133 @@
+{
+ "timeline": [
+  {
+   "start_s": 0.0,
+   "end_s": 8.5,
+   "what_you_hear": "Complete silence / room tone before any instrumentation begins",
+   "emotion": "anticipatory dread",
+   "intensity_0_10": 1
+  },
+  {
+   "start_s": 8.5,
+   "end_s": 15.0,
+   "what_you_hear": "Dry, deliberate percussive clicking/ticking pattern reminiscent of a clock or insectoid mechanism",
+   "emotion": "suspenseful, uncanny",
+   "intensity_0_10": 3
+  },
+  {
+   "start_s": 15.0,
+   "end_s": 36.0,
+   "what_you_hear": "Continued mechanical ticking joined by a rising metallic whine, dissonant bowed cluster, and low rumble",
+   "emotion": "mounting anxiety",
+   "intensity_0_10": 5
+  },
+  {
+   "start_s": 36.0,
+   "end_s": 46.0,
+   "what_you_hear": "Sudden drop in texture to a hollow, suspended ambient drone and distant metallic resonance",
+   "emotion": "false lull, breath-holding tension",
+   "intensity_0_10": 4
+  },
+  {
+   "start_s": 46.0,
+   "end_s": 54.0,
+   "what_you_hear": "Heavy, distorted sub-bass impacts, industrial thuds, and accelerating dark synth swells",
+   "emotion": "impending doom, terror",
+   "intensity_0_10": 7
+  },
+  {
+   "start_s": 54.0,
+   "end_s": 63.0,
+   "what_you_hear": "Ear-splitting dissonant screeching riser peaking into a chaotic, piercing jump-scare climax",
+   "emotion": "sheer panic, shock",
+   "intensity_0_10": 9
+  },
+  {
+   "start_s": 63.0,
+   "end_s": 65.5,
+   "what_you_hear": "Abrupt, stuttering alarm-like digital stabs following the peak hit",
+   "emotion": "disorientation, terror",
+   "intensity_0_10": 8
+  },
+  {
+   "start_s": 65.5,
+   "end_s": 72.0,
+   "what_you_hear": "Heavy, resonant trailing thuds like slow industrial footsteps or dying heartbeats",
+   "emotion": "grim aftermath, lingering dread",
+   "intensity_0_10": 5
+  },
+  {
+   "start_s": 72.0,
+   "end_s": 77.5,
+   "what_you_hear": "Sub-bass decay and trailing tail dying down into dead silence",
+   "emotion": "cold finality",
+   "intensity_0_10": 1
+  }
+ ],
+ "silences": [
+  {
+   "start_s": 0.0,
+   "end_s": 8.5
+  },
+  {
+   "start_s": 74.0,
+   "end_s": 77.5
+  }
+ ],
+ "scariest_moment_s": 61.5,
+ "scary_0_10": 8,
+ "bright_or_heroic_0_10": 0,
+ "sad_or_pretty_0_10": 0,
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false,
+  "details": "No human voices or speech-like vocalizations are present; textures are generated from acoustic scraping, sub hits, ticking, and distorted synthesis."
+ },
+ "sounds_cheap_or_synthetic": [
+  {
+   "time_s": 62.0,
+   "what": "The high-end digital clipping on the peak screech sounds like aggressive sample-pack distortion rather than an organic acoustic or analog overload."
+  },
+  {
+   "time_s": 63.5,
+   "what": "The rapid gated alarm/stutter synth pulses sound somewhat preset-derived."
+  }
+ ],
+ "generic_trailer_cliches": [
+  {
+   "time_s": 8.5,
+   "what": "The obligatory horror clockwork/ticking intro counting down to a jump scare."
+  },
+  {
+   "time_s": 46.5,
+   "what": "Massive trailer sub-bass 'braam' / low-end boom."
+  },
+  {
+   "time_s": 54.0,
+   "what": "Exponential pitch riser that crescendos directly into a hard-cut sting."
+  },
+  {
+   "time_s": 65.5,
+   "what": "Post-scare slow heartbeat/footstep thuds over lingering reverb tail."
+  }
+ ],
+ "arc": "Classic horror escalation curve: starts with total stillness and minimalist ticking, stages a brief false lull at 0:36, escalates violently via industrial impacts and an excruciating high-frequency riser into a climax at 1:01, followed by a sudden drop to ominous rhythmic heartbeats dying into darkness.",
+ "would_you_turn_the_lights_on": "Yes, especially during the screech at 1:01. The transition from rhythmic clicking to visceral high-frequency shearing triggers an immediate acoustic startle response.",
+ "fixes": [
+  {
+   "time_s": 0.0,
+   "fix": "Trim the initial 8.5 seconds of dead silence to about 2-3 seconds unless visual credits strictly require that much stillness, as it risks losing the audience before sound starts."
+  },
+  {
+   "time_s": 36.0,
+   "fix": "Introduce a subtle, uneasy organic element (e.g., breath, warped music box, or bow scrape) in the lull to make the dynamic dip feel more psychological rather than like an empty transition."
+  },
+  {
+   "time_s": 61.5,
+   "fix": "Tame the harsh 4 kHz - 6 kHz frequencies on the climactic peak to avoid shrill ear fatigue while preserving the low-end weight."
+  }
+ ],
+ "_model": "gemini-3.8-flash",
+ "_file": "out/sound/score_v3.wav",
+ "_kind": "stem"
+}

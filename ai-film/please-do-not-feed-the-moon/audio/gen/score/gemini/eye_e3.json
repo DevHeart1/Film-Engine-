@@ -1,0 +1,25 @@
+{
+ "mood_words": [
+  "jarring",
+  "ominous",
+  "suspenseful",
+  "chilling",
+  "dissonant",
+  "foreboding",
+  "startling"
+ ],
+ "scary_0_10": 8.0,
+ "tense_0_10": 8.5,
+ "bright_or_heroic_0_10": 0.0,
+ "sad_or_pretty_0_10": 0.0,
+ "what_you_hear": "A dissonant horror stinger featuring an eerie metallic friction scrape riser, an airy whoosh, an aggressive low-frequency sub drop boom, and long, dark reverberant decay.",
+ "voices": {
+  "present": false,
+  "any_words_or_syllables_that_sound_like_language": false
+ },
+ "sounds_cheap_or_synthetic": "Well-produced cinematic sound design with polished low-end weight and spatial processing rather than cheap MIDI synthesis.",
+ "verdict": "Yes, its sudden aggressive swell and heavy sub impact would reliably make an audience jump or tense up in a dark theater.",
+ "_model": "gemini-3.8-flash",
+ "_file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/e_e3_cut.wav",
+ "_kind": "cue"
+}

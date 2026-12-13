@@ -1,0 +1,173 @@
+{
+ "mode": "spans",
+ "name": "arc2_layers",
+ "query": "dark, tense, menacing, scary horror film music",
+ "alts": [
+  "bright, epic, heroic orchestral music",
+  "sad, pretty, gentle music",
+  "happy, upbeat music",
+  "calm, peaceful ambient music"
+ ],
+ "results": [
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/arc2_L1.wav",
+   "start": 9.92,
+   "end": 15.17,
+   "z": 1.72,
+   "verdict": "no match",
+   "forced": {
+    "dark": 1.0,
+    "bright": 83.0,
+    "sad": 13.0,
+    "happy": 0.5,
+    "calm": 3.0
+   },
+   "mood": "",
+   "describe": "5.25 s busy, 3.4 onsets/s, tonal, pitch ~416 Hz (Ab4) (attack 176 ms). Music (AudioSet Music 0.64). Unvalidated hints - genre: classical string quartet (z +3.4), uplifting orchestral film score (z +3.1); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.5), dreamy and ethereal music (z +2.2). No sound-effect description stands out (closest: a sustained glass harp tone z +1.8, a cinematic hit with a long tail z +1.6; tentative). AudioSet: Music 0.64, Violin, fiddle 0.47, Musical instrument 0.25. peak -21.4 dBFS, -32.7 LUFS, brightness 1.8 kHz, bandwidth 12.9 kHz, noise floor -62 dBFS, side/mid -9 dB."
+  },
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/arc2_S2.wav",
+   "start": 9.92,
+   "end": 15.17,
+   "z": 0.86,
+   "verdict": "no match",
+   "forced": {
+    "dark": 64.0,
+    "bright": 4.0,
+    "sad": 19.0,
+    "happy": 0.5,
+    "calm": 13.0
+   },
+   "mood": "",
+   "describe": "5.25 s busy, 10.1 onsets/s, tonal, pitch ~960 Hz (Bb5) (attack 48 ms). Sounds most like: a kettle whistling (z +3.5), a police siren (z +2.8), a sustained glass harp tone (z +2.4) [clear reading]. Other readings: a balloon squeak (foley, z +2.1), an electrical hum (ambience, z +2.1). AudioSet: Siren 0.23, Sonar 0.06. peak -22.5 dBFS, -32.4 LUFS, brightness 2.0 kHz, bandwidth 10.2 kHz, noise floor -46 dBFS, side/mid -0 dB."
+  },
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/arc2_S3.wav",
+   "start": 9.92,
+   "end": 15.17,
+   "z": 1.04,
+   "verdict": "no match",
+   "forced": {
+    "dark": 63.0,
+    "bright": 27.0,
+    "sad": 7.0,
+    "happy": 3.0,
+    "calm": 0.5
+   },
+   "mood": "",
+   "describe": "5.25 s busy, 2.3 onsets/s (attack 4 ms). Music (AudioSet Music 0.60). Unvalidated hints - genre: chiptune video game music (z +1.8), dubstep music (z +1.4); mood (wrong for ~1 in 5 tracks in a test): . Sounds most like: a finger tapping on glass (z +2.4), a phone ringing (z +2.2), a finger squeaking on glass (z +2.1) [weak reading]. Other readings: a keyboard typing fast (keyboard, z +2.0), a horse galloping (nature, z +1.9). AudioSet: Music 0.59, Sound effect 0.41, Percussion 0.20. peak -11.1 dBFS, -30.0 LUFS, brightness 2.3 kHz, bandwidth 20.5 kHz, noise floor -54 dBFS, side/mid -7 dB."
+  },
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/arc2_S1.wav",
+   "start": 9.92,
+   "end": 15.17,
+   "z": 0.53,
+   "verdict": "no match",
+   "forced": {
+    "dark": 21.0,
+    "bright": 7.0,
+    "sad": 60.0,
+    "happy": 0.5,
+    "calm": 12.0
+   },
+   "mood": "",
+   "describe": "5.25 s busy, 7.8 onsets/s, tonal, pitch ~884 Hz (A5) (attack 10 ms, decays in 1210 ms). Sounds most like: a cinematic hit with a long tail (z +3.3), a deep cinematic boom (z +2.6), a triangle hit (z +2.2) [clear reading]. Other readings: a chat message pop (ui, z +1.8). AudioSet: Sonar 0.87, Ding 0.32, Sound effect 0.14. peak -26.2 dBFS, -40.9 LUFS, brightness 1.0 kHz, bandwidth 4.1 kHz, digital silence between sounds, side/mid 1 dB."
+  },
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/arc2_L1_S2.wav",
+   "start": 9.92,
+   "end": 15.17,
+   "z": 2.4,
+   "verdict": "weak",
+   "forced": {
+    "dark": 20.0,
+    "bright": 54.0,
+    "sad": 25.0,
+    "happy": 0.5,
+    "calm": 2.0
+   },
+   "mood": "sad and melancholic music (z +2.5), dreamy and ethereal music (z +2.5)",
+   "describe": "5.25 s busy, 5.0 onsets/s, tonal, pitch ~137 Hz (C#3) (attack 23 ms). Music (AudioSet Music 0.54). Unvalidated hints - genre: classical string quartet (z +3.4), uplifting orchestral film score (z +2.8); mood (wrong for ~1 in 5 tracks in a test): sad and melancholic music (z +2.5), dreamy and ethereal music (z +2.5). Sounds most like: a sustained glass harp tone (z +2.7), a rising riser building tension (z +2.4), a reverse cymbal swell (z +1.7) [plausible reading]. Other readings: a cinematic hit with a long tail (impacts, z +1.4), a printer printing (everyday, z +1.3). AudioSet: Music 0.54, Violin, fiddle 0.39, Musical instrument 0.21. peak -18.7 dBFS, -30.0 LUFS, brightness 1.8 kHz, bandwid"
+  },
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/arc2_L1_S3.wav",
+   "start": 9.92,
+   "end": 15.17,
+   "z": 1.84,
+   "verdict": "no match",
+   "forced": {
+    "dark": 5.0,
+    "bright": 87.0,
+    "sad": 8.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "",
+   "describe": "5.25 s busy, 3.4 onsets/s (attack 4 ms). No sound-effect description stands out (closest: a rooster crowing z +1.7, a cow mooing z +1.5; tentative). AudioSet: Music 0.41, Musical instrument 0.38, Violin, fiddle 0.37. peak -10.7 dBFS, -28.3 LUFS, brightness 2.1 kHz, bandwidth 20.5 kHz, noise floor -48 dBFS, side/mid -7 dB."
+  },
+  {
+   "file": "../../../../../tmp/claude-0/s/821608072083/scratchpad/arc2_S2_S3.wav",
+   "start": 9.92,
+   "end": 15.17,
+   "z": 1.95,
+   "verdict": "no match",
+   "forced": {
+    "dark": 82.0,
+    "bright": 11.0,
+    "sad": 6.0,
+    "happy": 0.0,
+    "calm": 0.5
+   },
+   "mood": "triumphant and heroic music (z +1.7)",
+   "describe": "5.25 s busy, 3.0 onsets/s (attack 4 ms). Music (AudioSet Music 0.63). Unvalidated hints - genre: chiptune video game music (z +1.8), dubstep music (z +1.6); mood (wrong for ~1 in 5 tracks in a test): triumphant and heroic music (z +1.7). Sounds most like: a finger tapping on glass (z +2.2), a glockenspiel run (z +2.2), a sustained glass harp tone (z +2.0) [weak reading]. Other readings: a rising riser building tension (transitions, z +1.8), a horse galloping (nature, z +1.7). AudioSet: Music 0.63, Siren 0.21, Sound effect 0.08. peak -11.5 dBFS, -28.1 LUFS, brightness 2.2 kHz, bandwidth 20.5 kHz, noise floor -43 dBFS, side/mid -4 dB."
+  },
+  {
+   "file": "out/sound/score_v3.wav",
+   "start": 9.92,
+   "end": 15.17,
+   "z": 2.02,
+   "verdict": "weak",
+   "forced": {
+    "dark": 12.0,
+    "bright": 78.0,
+    "sad": 10.0,
+    "happy": 0.5,
+    "calm": 0.5
+   },
+   "mood": "",
+   "describe": "5.25 s busy, 5.0 onsets/s (attack 248 ms). No sound-effect description stands out (closest: a sustained glass harp tone z +1.8, a cow mooing z +1.8; tentative). AudioSet: Music 0.40, Violin, fiddle 0.40, Musical instrument 0.37. peak -11.0 dBFS, -27.0 LUFS, brightness 2.0 kHz, bandwidth 20.5 kHz, noise floor -39 dBFS, side/mid -4 dB."
+  },
+  {
+   "file": "out/sound/score_v3.wav",
+   "start": 40.98,
+   "end": 43.5,
+   "z": 0.96,
+   "verdict": "no match",
+   "forced": {
+    "dark": 32.0,
+    "bright": 0.5,
+    "sad": 51.0,
+    "happy": 0.5,
+    "calm": 17.0
+   },
+   "mood": "",
+   "describe": "2.52 s busy, 10.3 onsets/s, tonal, pitch ~870 Hz (A5) (attack 0 ms). Sounds most like: a singing bowl (z +3.1), a sustained glass harp tone (z +3.0), a wine glass ring (z +2.4) [clear reading]. Other readings: a kettle whistling (everyday, z +2.2), a sub bass drop (impacts, z +1.8). AudioSet: Chirp tone 0.33, Sine wave 0.26, Sonar 0.09. peak -31.4 dBFS, -42.6 LUFS, brightness 1.1 kHz, bandwidth 4.1 kHz, noise floor -75 dBFS, side/mid -5 dB."
+  },
+  {
+   "file": "out/sound/score_v3.wav",
+   "start": 43.5,
+   "end": 46.5,
+   "z": 0.82,
+   "verdict": "no match",
+   "forced": {
+    "dark": 7.0,
+    "bright": 0.5,
+    "sad": 54.0,
+    "happy": 0.5,
+    "calm": 39.0
+   },
+   "mood": "",
+   "describe": "3.00 s busy, 10.0 onsets/s, tonal, pitch ~293 Hz (D4) (attack 192 ms). Sounds most like: a singing bowl (z +3.2), a sustained glass harp tone (z +3.0), a wine glass ring (z +2.4) [clear reading]. Other readings: a kettle whistling (everyday, z +1.9), an error buzz (ui, z +1.7). AudioSet: Sine wave 0.41, Chirp tone 0.32, Singing bowl 0.15. peak -28.8 dBFS, -37.9 LUFS, brightness 1.0 kHz, bandwidth 4.1 kHz, noise floor -50 dBFS, side/mid -3 dB."
+  }
+ ]
+}

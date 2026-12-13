@@ -38,29 +38,31 @@
    ]
   },
   "reel": {
-   "what": "a clicking pulse, two pitched col-legno/prepared-piano clicks a semitone apart (D/Eb), a ratchet cell of 3+2",
-   "made": "synthesized (modal clicks, physical damping)",
+   "what": "a clicking pulse: a ratchet giving line in irregular runs (never a steady tick), a 3+2 cell of teeth carrying a faint D/Eb pair",
+   "made": "synthesized (wooden ratchet teeth: a pawl snap, a dense inharmonic body, the pawl dropping back; render 3's tuned bar clicks read to earshot as a music box)",
    "where": [
     "bite to reel_lock at speed, stopping dead on the lock",
-    "the haul: back wrong, two octaves and a quarter-tone down, slow and huge, with a sub thump on each click and a missing click, accelerating as he is hauled"
+    "the haul: back wrong, five times slower and enormous (a scaled-up tooth, a damped bolted-piano cluster two octaves under the D/Eb pair, now swapped and a quarter-tone flat, a sub thump), one tooth missing, accelerating as he is hauled"
    ]
   },
   "moon": {
    "what": "impossibly low, slow and tidal: D1 swells up a minor third to F1 and slides back down past D to C#1, never coming home; breathing on a 9 s tide",
    "made": "synthesized (sine sub with 2nd-4th harmonics, glide like a whale call pitched down five octaves)",
    "where": [
-    "the reflection slides: first statement, felt more than heard",
+    "the bite: a first faint breath under the strings, stopping dead on the lock (the moon is what bit)",
+    "the reflection slides: first full statement, felt more than heard",
     "moon_descends to line_cut: rising, dominant, unbearable",
     "look_up: returns under the descending figure",
-    "the blows and the haul: under everything"
+    "the blows and the haul: under everything",
+    "the title: one last breath, rising from D toward F, cut mid-inhale on the last frame"
    ]
   },
   "eye": {
-   "what": "one sustained, high, thin D7, still and without vibrato: the gaze",
-   "made": "synthesized (pure sine, a faint 2nd partial, a hair of air)",
+   "what": "one sustained, high, thin D7, nearly still, sagging a few cents: the gaze, and the line's own top note (the line went into the eye)",
+   "made": "synthesized (the line's bowed-wire harmonic held at D7, a little bow grain so it is a string and not a beep)",
    "where": [
     "eye_fixes: everything drops to it",
-    "the title: it returns, very quiet, left hanging into the last frame"
+    "the haul swallows it"
    ]
   }
  },
@@ -167,14 +169,14 @@
    "n": 11,
    "from": "vanish",
    "to": "end",
-   "what": "the ending: silence over the empty ocean; on the title the eye's note returns, very quiet, left hanging into the last frame",
+   "what": "the ending: silence over the empty ocean; on the title the moon takes one more breath, rising, cut mid-inhale on the last frame",
    "target_lufs_st": [
-    -48,
-    -40
+    -56,
+    -36
    ]
   }
  ],
- "ending": "Silence, then one tone. The score cuts dead as the eye shuts (vanish), so the empty ocean, the same sea as the opening, plays with no music at all: the world goes on as if nothing happened, and the absence of the bait tone that opened the film is the loss. On the black title the eye's thin D7 comes back, very quiet, and is left hanging into the last frame, unresolved: the eye is still open and now it is looking at the audience. A sting or a hit on the title would be a jump-scare; a held note that does not end is the dread the judges take home.",
+ "ending": "Silence, then one breath. The score cuts dead as the eye shuts (vanish), so the empty ocean, the same sea as the opening, plays with no music at all: the world goes on as if nothing happened, and the absence of the bait tone that opened the film is the loss. On the black title (PLEASE DO NOT FEED THE MOON) the moon motif comes back alone, impossibly low, and takes one slow breath that rises from D toward F and is cut mid-inhale on the last frame: it has been fed, and it is breathing in again. No sting, no hit, no high note: render 4 ended on the eye's note and two reel teeth, which earshot heard as an 'error buzz' and a 'chat message pop' and Gemini as a 'music-box ping' cliche; the moon's breath alone reads to earshot as a low rumble, calm, and to the room as weight.",
  "events_fallback": {
   "_note": "v3: the sound designer's measured table (audio/events.json, copied here so the score renders without it); the composer's own frame measurements (`how_measured`) agree within a few frames except reflection_slides (16.0, the shot; 17.83, the slide's onset), look_up (49.0 against 49.71), moon_recedes (38.5 against 40.375) and eye_fixes (63.125, the pupil narrowing in the wide, against 62.333, the pupil holding after it opens), where the shared table wins so the score's drops land on the effects. The render reads events.json first, then out/edit/<clock>/clock.json, then these; an events.json clock whose length differs from `end` is ignored as stale. v4 is the coordinator's cut v4 clock of 13 December (shots 1-8 as v3; M1a 26.167-35.542; the knife close-up 35.542-36.792 with knife_out 35.58 and line_cut 36.50; M1b 36.792-41.208, the moon recedes; shots 13-14 at v3 + 0.833; M2a 51.042-62.750 with rope_drop about 55.0, hook_splash 58.92, float_lands 59.54, grab_oar about 60.9-61.4; M2b 62.750-73.125 with seam_tears 63.96, eye_fixes about 66-67, hook_catch 68.96, haul 69.58; empty ocean 73.125; title 78.167; end 81.167). Checked by the composer on PDNFTM_cut_v4.mp4 (frame strips): the tackle first shows at the rim at 55.75 (frame 1338), the eye is open by 66.17 and holds from about 66.33 (eye_fixes, by analogy with the shared v3 definition), and in v4 the boat is still rising when the picture cuts to the empty ocean, so vanish = the cut, 73.125. Names in v4_provisional are estimates (grab_oar: he is already rowing from 59.0).",
   "v3": {
@@ -561,11 +563,11 @@
    "shape": [
     [
      "bite-0.40",
-     -14
+     -26
     ],
     [
      "reel_lock-0.05",
-     -7
+     -17
     ],
     [
      "reel_lock+0.05",
@@ -589,7 +591,7 @@
     ]
    ],
    "listen_for": "high violin tremolo and microtonal glissandi, cold and quiet, slowly thickening",
-   "why": "Unease to dread in one continuous window of the take from its first bar, which thickens by itself (low strings and brass arrive under it just as the moon comes down); it drops away on the lock, a held breath, and grows back as the reflection slides and the line rises."
+   "why": "Unease to dread in one continuous window of the take from its first bar, which thickens by itself (low strings and brass arrive under it just as the moon comes down); it drops away on the lock, a held breath, and grows back as the reflection slides and the line rises. Between the bite and the lock it is held 10-12 dB down: the take's first bars, a solo violin, read to earshot as 'classical string quartet, uplifting' (83% bright alone); under the line, the reel and the moon's first breath that section reads 93% dark."
   },
   {
    "id": "L2",
@@ -685,15 +687,15 @@
     32.02,
     40.03
    ],
-   "hit_len_s": 3.4,
-   "hit_fade_s": 2.6,
+   "hit_len_s": 2.2,
+   "hit_fade_s": 1.7,
    "pitch_st": [
     0,
     -1,
     -2,
     -3
    ],
-   "level_db": 5.0,
+   "level_db": 3.0,
    "hit_db": [
     0,
     1,
@@ -717,6 +719,13 @@
    "fade_in_s": 2.0,
    "fade_out_s": 0.0,
    "hard_end": true,
+   "eq": [
+    [
+     5000,
+     -5.0,
+     0.9
+    ]
+   ],
    "shape": [
     [
      "grab_oar-1.00",
@@ -864,11 +873,24 @@
     587.3,
     622.3
    ],
-   "level_db": -38.5,
+   "level_db": -40.0,
    "hard_end": true,
    "timbre": "ratchet",
-   "pitched_db": -16.0,
-   "why": "the reel: a ratchet giving line in irregular runs as the fish pulls (never a steady tick), the runs quickening, stopping dead on the lock. Each tooth is wood and steel (a pawl snap, a dense inharmonic body, the pawl dropping back), with the D/Eb pair faint inside it: render 3's tuned bar clicks read as a music box to earshot."
+   "pitched_db": -24.0,
+   "size": 1.4,
+   "rate": [
+    28.0,
+    42.0
+   ],
+   "run": [
+    6,
+    16
+   ],
+   "gap": [
+    0.15,
+    0.6
+   ],
+   "why": "the reel: a ratchet giving line in irregular runs as the fish pulls (never a steady tick), the runs quickening, stopping dead on the lock. The runs go at 28-42 teeth a second, a reel's drag screaming as the fish takes line, not a clock: Gemini heard render 6's 13-19 a second as 'the obligatory clockwork ticking intro'. Each tooth is wood and steel (a pawl snap, a dense inharmonic body, the pawl dropping back), with the D/Eb pair faint inside it: render 3's tuned bar clicks read as a music box to earshot."
   },
   {
    "id": "S4",
@@ -930,11 +952,11 @@
     ],
     [
      "line_cut-0.20",
-     -17
+     -18.5
     ],
     [
      "line_cut",
-     -17
+     -18.5
     ]
    ],
    "why": "infrasonic pressure (28-42 Hz noise band and a beating pair at 36.7/38.9 Hz) that grows until it hurts"
@@ -948,7 +970,7 @@
    "fall_at": "shadow_whistle-0.20",
    "freq": 880.0,
    "detune_cents": -22.0,
-   "level_db": -44.0,
+   "level_db": -46.0,
    "ghosts": [
     [
      -122.0,
@@ -1017,26 +1039,26 @@
     "grab_oar"
    ],
    "level_db": [
-    -21,
-    -20,
-    -22,
-    -21
+    -31,
+    -30,
+    -32,
+    -31
    ],
-   "why": "a sub-weight under each blow (a D1 body falling to C#1), felt on big speakers"
+   "why": "a sub-weight under each blow (a D1 body falling to C#1), felt on big speakers; 10 dB down since render 5, where it was the loudest layer of each blow and Gemini heard a 'standard sample-library sub-boom with digital saturation'"
   },
   {
    "id": "S9",
    "kind": "eye",
    "stem": "high",
    "start": "eye_fixes",
-   "end": "haul+0.80",
+   "end": "haul+0.30",
    "freq": 2349.3,
    "level_db": -35.0,
-   "fade_out_s": 0.8,
+   "fade_out_s": 0.5,
    "timbre": "bow",
-   "roughness": 0.08,
+   "roughness": 0.25,
    "sag_cents": -12.0,
-   "why": "the eye: one sustained, high, thin note as it fixes on him, the line's own bowed harmonic held at D7 where the line was cut (the line went into the eye); the haul overwhelms it"
+   "why": "the eye: one sustained, high, thin note as it fixes on him, at D7, where the line was cut (the line went into the eye): the line's own bowed-wire harmonic with some bow grain. Render 3's pure sine read to earshot as an 'error buzz'; a bowed-steel version (render 6) read to Gemini as 'stuttering alarm-like digital stabs'; in context Gemini rated this one 'well-produced ... rather than cheap MIDI synthesis' (audio/gen/score/gemini/eye_*.json); the haul overwhelms it"
   },
   {
    "id": "S10",
@@ -1049,17 +1071,25 @@
     155.6
    ],
    "detune_cents": -50.0,
-   "slow": 5.0,
-   "size": 3.2,
+   "slow": 4.0,
+   "gap": [
+    0.04,
+    0.16
+   ],
+   "run": [
+    4,
+    8
+   ],
+   "size": 3.4,
    "tooth_db": 0,
    "piano_db": -5,
-   "sub_db": -4,
-   "level_db": -19.0,
+   "sub_db": -8,
+   "level_db": -22.0,
    "hard_end": true,
    "skip": [
     4
    ],
-   "why": "the reel returns wrong: the same ratchet runs five times slower, every tooth enormous (the wooden tooth scaled up, a damped bolted-piano cluster two octaves under the D/Eb pair, a sub thump), the pair swapped and a quarter-tone flat, one tooth missing, quickening as he is hauled up"
+   "why": "the reel returns wrong: the same ratchet runs four times slower with almost no gaps (a creaking winch, not spaced hits: Gemini heard render 5's version as 'spaced-out slow trailer hits'; of five variants earshot heard this one darkest, 98%, z 3.29 strong: audition_haul_reel.json), every tooth enormous (the wooden tooth scaled up, a damped bolted-piano cluster two octaves under the D/Eb pair, a sub thump), the pair swapped and a quarter-tone flat, one tooth missing, quickening as he is hauled up"
   },
   {
    "id": "S11",
@@ -1093,41 +1123,33 @@
   },
   {
    "id": "S12",
-   "kind": "eye",
-   "stem": "high",
+   "kind": "moon",
+   "stem": "low",
    "start": "title+0.60",
    "end": "end",
-   "freq": 2349.3,
-   "level_db": -47.0,
-   "fade_in_s": 1.4,
-   "fade_out_s": 0.0,
    "hard_end": true,
-   "timbre": "bow",
-   "roughness": 0.18,
-   "sag_cents": -30.0,
-   "why": "the ending: the eye's note returns over the black title, very quiet, sagging flat, left hanging into the last frame"
-  },
-  {
-   "id": "S16",
-   "kind": "reel",
-   "stem": "high",
-   "start": "end-1.40",
-   "end": "end",
-   "pitch": [
-    587.3,
-    622.3
+   "level": [
+    [
+     "title+0.60",
+     -54
+    ],
+    [
+     "end-0.30",
+     -32
+    ],
+    [
+     "end",
+     -32
+    ]
    ],
-   "times": [
-    0.0,
-    0.75
+   "harmonics": [
+    1.0,
+    0.6,
+    0.35,
+    0.2
    ],
-   "level_db": -46.0,
-   "timbre": "ratchet",
-   "pitched_db": -16.0,
-   "wet": 0.18,
-   "rt60": 1.0,
-   "hard_end": true,
-   "why": "the button: two teeth of the reel, small and close, under the title, the second one slower; the line is being paid out again (someone else's, ours). No hit, no sting: the last thing heard is the reel turning."
+   "tide_s": 3.0,
+   "why": "the ending: under the black title the moon takes one more breath, swelling up from nothing; its figure rises from D toward F in the last second and the film cuts mid-inhale"
   },
   {
    "id": "S13",
@@ -1178,6 +1200,7 @@
    ],
    "bend_cents": 140,
    "hard_end": true,
+   "lp_hz": 3800,
    "level": [
     [
      "grab_oar-0.50",
@@ -1199,6 +1222,36 @@
    "why": "the seam tears: bowed metal shrieking and bending above the choir, cut with it as the eye fixes"
   },
   {
+   "id": "S17",
+   "kind": "moon",
+   "stem": "low",
+   "start": "bite-0.20",
+   "end": "reel_lock",
+   "hard_end": true,
+   "level": [
+    [
+     "bite-0.20",
+     -50
+    ],
+    [
+     "reel_lock-0.30",
+     -38
+    ],
+    [
+     "reel_lock",
+     -38
+    ]
+   ],
+   "harmonics": [
+    1.0,
+    0.55,
+    0.3,
+    0.16
+   ],
+   "tide_s": 5.0,
+   "why": "the bite: the moon's first faint breath, under the line and the reel, stopping dead with everything on the lock (the moon is what bit). With it the section reads 93% dark to earshot, without it 55%"
+  },
+  {
    "id": "S15",
    "kind": "prepared_piano",
    "stem": "low",
@@ -1211,13 +1264,16 @@
    "root_hz": 36.708,
    "step_st": -1,
    "peak_db": [
-    -9,
-    -8,
-    -10,
-    -9
+    -6,
+    -5,
+    -7,
+    -6
    ],
    "dur_s": 3.0,
-   "why": "a low piano cluster with bolts on the strings struck with each blow, a semitone lower each time: an acoustic, specific colour over the blows' body"
+   "buzz": 0.6,
+   "crunch_db": -7.0,
+   "crunch_s": 1.4,
+   "why": "a low piano cluster with bolts on the strings struck with each blow, a semitone lower each time: an acoustic, specific colour over the blows' body, and a contrabass bow crunching into the string just after it. Gemini heard render 4's blows as 'standard digital distortion on a trailer braam': the bolt buzz is lighter and shorter now, and the crunch is the acoustic low end it asked for"
   }
  ],
  "silences": [
