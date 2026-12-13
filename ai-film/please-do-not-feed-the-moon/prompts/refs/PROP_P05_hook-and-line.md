@@ -49,7 +49,7 @@ FUNCTION:
 The hook of a giant rig: it hangs on the line below the giant float and catches
 
 STORY FUNCTION:
-It hangs on the immense line about 6 m below the giant float (shot 15) and, being lower, hits the sea first (shot 16). Under the water it reaches the fisherman's boat and catches under the projecting end of its bow crossbeam (shot 19); the line tightens and lifts the boat into the sky (shot 20). Its J-shape must read clearly in silhouette, and it carries nothing: no bait, no lure.
+It hangs on the immense line, which comes down out of the moon, about 6 m below the giant float (shot 15) and, being lower, hits the sea first (shot 16). It rises out of the dark beside the fisherman's boat, breaks the surface and catches under the projecting end of its bow crossbeam (shot 19); the line straightens toward the moon and reels the boat up it (shot 20). Its J-shape must read clearly in silhouette, and it carries nothing: no bait, no lure.
 
 The object should feel like a real physical item that existed before the camera arrived.
 

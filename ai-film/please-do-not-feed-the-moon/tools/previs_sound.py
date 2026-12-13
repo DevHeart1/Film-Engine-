@@ -817,22 +817,25 @@ def build():
                  [.7, .6, .5, .4, .3, .2], 1.4)
     th = np.sin(2 * np.pi * np.cumsum(60 * np.exp(-t / 0.06) + 42) / SR) * np.exp(-t / 0.16)
     thunk = norm(strike(wood, 7, r)) + 0.7 * norm(strike(iron, 3, r)) + 0.9 * th
-    M.add(fade(norm(thunk), 0.0005, 0.2), 74.6, -8, 0.05)
+    M.add(fade(norm(thunk), 0.0005, 0.2), 74.6, -9, 0.05)
+    # 74.38: the hook breaks the surface beside the bow (the cut goes up to the waterline here), a cascade off it
+    M.add(splash(r, 1.5), 74.38, -11, 0.1)
+    M.add(splash(r, 0.8), 74.52, -16, 0.25)
     M.add(groan(r, 1.3, low=0.5, rate=(6, 22)), 74.85, -9, 0.0)
     n = int(3.4 * SR)
     t = tt(n)
     uw = lp(r.standard_normal(n), 220, 3) * (0.6 + 0.4 * lpn(n, 1.5, r))
     M.add(pan_mono(fade(norm(uw), 0.15, 0.15), 0.0), 72.8, -24)
-    for tb in [73.3, 73.9, 74.3, 75.2, 75.7]:
+    for tb in [73.3, 73.9, 74.25]:
         M.add(bubble(r.uniform(160, 380), r.uniform(0.03, 0.06), 0.6), tb, -26, r.uniform(-0.5, 0.5))
 
-    # muffle everything 73-76 (low-pass), crossfading in and out
+    # muffle everything under the surface, 73-74.35 (low-pass), crossfading in and out; the catch is heard in the air
     a0, a1 = 72.6, 76.4
     i0, i1 = int(a0 * SR), int(a1 * SR)
     seg = M.x[:, i0:i1]
     muff = lp(lp(seg, 420, 4), 900, 2) * db(4)
     tw = a0 + tt(i1 - i0)
-    w = ramp(tw, 72.9, 73.05) * (1 - ramp(tw, 75.95, 76.05))
+    w = ramp(tw, 72.9, 73.05) * (1 - ramp(tw, 74.30, 74.40))
     M.x[:, i0:i1] = seg * (1 - w) + muff * w
 
     # ---- 76-80 the colossal reel motif ------------------------------------------------------------

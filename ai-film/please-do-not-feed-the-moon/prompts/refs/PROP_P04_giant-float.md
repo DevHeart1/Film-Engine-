@@ -51,7 +51,7 @@ FUNCTION:
 The float of a giant rig: it hangs on the line above the hook, and floats on the sea once the hook is down
 
 STORY FUNCTION:
-The fisherman looks up and sees it hanging from an immense line out of the sky: an unmistakable copy of the small float he has just lost (shot 15). It settles on the sea beside his boat (shot 16) and rises with the boat into the sky (shot 20). It must read at once as the same float as @Image 1, only colossal.
+The fisherman looks up and sees it hanging from an immense line that comes down out of the moon: an unmistakable copy of the small float he has just lost (shot 15). It settles on the sea beside his boat (shot 16) and rises with the boat up the line toward the moon (shot 20). It must read at once as the same float as @Image 1, only colossal.
 
 The object should feel like a real physical item that existed before the camera arrived.
 

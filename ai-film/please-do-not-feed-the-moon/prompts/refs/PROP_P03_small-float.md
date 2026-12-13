@@ -45,7 +45,7 @@ FUNCTION:
 It floats on the water above the hook and shows a bite by dipping under
 
 STORY FUNCTION:
-It hangs above his bare hook, settles in the moon's reflection after his last cast, twitches and goes under (shots 01, 03–04), rises out of the sea up the line into the sky (shot 08) and is lost when he cuts the line (shot 11). Later a colossal copy of it comes down from the sky, so its shape, colour and band must be exact and readable from any side.
+It hangs above his bare hook, settles in the moon's reflection after his last cast, twitches and goes under (shots 01, 03–04), rises out of the sea up the line toward the moon (shot 08) and is lost when he cuts the line (shot 11). Later a colossal copy of it comes down out of the moon, so its shape, colour and band must be exact and readable from any side.
 
 The object should feel like a real physical item that existed before the camera arrived.
 

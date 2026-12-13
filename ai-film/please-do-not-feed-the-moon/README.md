@@ -2,11 +2,11 @@
 
 *Please Do Not Feed the Moon*, a film by Obasi Peace. A wordless cosmic-horror short of 88 seconds, native 16:9 at 24 fps, all at night: an unlucky fisherman casts into the reflection of a full moon, disturbing an ancient celestial presence that learns how to fish for him. Made with video generation models in the AI Film studio.
 
-**Status (12 December 2026): preparation, and a free previs.** The look, camera, lenses, film references and the full reference set are written and waiting for the author's approval. Nothing has been generated. A previs of the whole film (88 s, every shot at its lens, lit by the moon alone, with a temp sound mix) is built in code, for free, to check the timing, staging and light before any money is spent.
+**Status (13 December 2026): preparation, and a free previs.** The look, camera, lenses, film references and the full reference set are written and waiting for the author's approval. Nothing has been generated. A previs of the whole film (88 s, every shot at its lens, lit by the moon alone, with a temp sound mix) is built in code, for free, to check the timing, staging and light before any money is spent.
 
 ## Watch
 
-The previs, v4: `out/previs/previs_v4.mp4` (clean, 1280 × 720, 24 fps, 88.000 s, with the temp sound) and `out/previs/previs_v4_annotated.mp4` (the same with a band naming each shot, its time, size, lens and action). v1 went to the author first; v2 has the fixes from an independent review; v3 moved the bow crossbeam; v4 makes the whole moon the eye, a cosmic horror, as the author asked, with the iris in look C (lunar grey) until she picks from `out/previs/BOARD_moon_eye.jpg` (`index.html?iris=0` emerald, `1` grey with an emerald ring, `2` grey; see `design/DECISIONS.md`). Renders are not committed; rebuild them with the commands below.
+The previs, v5: `out/previs/previs_v5.mp4` (clean, 1280 × 720, 24 fps, 88.000 s, with the temp sound) and `out/previs/previs_v5_annotated.mp4` (the same with a band naming each shot, its time, size, lens and action). v1 went to the author first; v2 has the fixes from an independent review; v3 moved the bow crossbeam; v4 makes the whole moon the eye, a cosmic horror, as the author asked, with the iris in look C (lunar grey) until she picks from `out/previs/BOARD_moon_eye.jpg` (`index.html?iris=0` emerald, `1` grey with an emerald ring, `2` grey; see `design/DECISIONS.md`); v5 puts the moon where the bible's p.06 puts it, coming toward the boat in each encounter with every line running into it, and has the fixes two independent reviewers agreed on. Renders are not committed; rebuild them with the commands below.
 
 The previs is a moving storyboard, not the film: the fisherman and the props are simple stand-in models, there to show where everything is, how the camera sees it and how the moonlight falls. The look of the film is set by the references and the prompts.
 
@@ -39,7 +39,7 @@ python3 ../previs_sound.py                # out/previs/previs_sound.wav
 node render.js stills --times 1.5,47.7,71 --out ../../out/previs/stills/
 node render.js video --from 0 --to 88 --fps 24 --w 1280 --h 720 --workers 3 --out ../../out/previs/picture.mp4
 python3 assemble.py --picture ../../out/previs/picture.mp4 --sound ../../out/previs/previs_sound.wav \
-    --out ../../out/previs/previs_v4.mp4 --annotated ../../out/previs/previs_v4_annotated.mp4
+    --out ../../out/previs/previs_v5.mp4 --annotated ../../out/previs/previs_v5_annotated.mp4
 ```
 
 The full render takes about five minutes with three workers on a GPU-less machine (SwiftShader).

@@ -43,7 +43,7 @@ FUNCTION:
 A fisherman's everyday knife: it cuts line, rope and bait
 
 STORY FUNCTION:
-When the line rising into the sky starts to drag him out of his boat, he draws this knife and cuts the taut line with one stroke. It must look like an ordinary tool he has carried for years, sharp enough to part a taut line.
+When the line rising toward the moon starts to drag him out of his boat, he draws this knife and cuts the taut line with one stroke. It must look like an ordinary tool he has carried for years, sharp enough to part a taut line.
 
 The object should feel like a real physical item that existed before the camera arrived.
 
