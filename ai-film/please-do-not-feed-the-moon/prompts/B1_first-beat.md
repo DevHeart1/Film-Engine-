@@ -208,7 +208,16 @@ A shaking old man alone on a calm black sea under a moon that is suddenly far to
     - The bucket has water in it.
     - The boat is bigger than "small".
     - He grins through the struggle in shot 5 and at the start of shot 11. The arc asked for effort, then fear.
-    - In the top shot (07) the moon's reflection slides about 100 px while the boat stays still, and it reads as a cratered disc lying on the water.
-    - The float sinks at about 10.4 s, before his face reacts, as planned. After the cut the hook flies up toward the moon (42.6 s), as planned. A short slack end hangs from the rod tip until about 43.4 s. A stray rod-like shape shows at the top-left edge at 42.6 s.
-  - **Sound:** no music found in the spectrogram. A sustained harmonic tone at 37.5–39.3 s fits "strained harmonics sing in the line". There are voice-like sounds at about 11.6 s and between 39.5 and 44.2 s, probably gasps and grunts; whether any is a word is not known until someone listens. −20.2 LUFS integrated, LRA 10.7 LU, true peak +0.6 dBTP. Fine for a raw take; the final mix sets the level.
+    - ~~In the top shot (07) the moon's reflection slides about 100 px while the boat stays still~~. Corrected: shot 7's plan asks for exactly that slide, so it is right. The reflection reads as a cratered disc, which a mirror-flat sea would show.
+    - The float sinks at about 10.4 s, before his face reacts, as planned. After the cut the hook flies up toward the moon (42.6 s), as planned. A short slack end hangs from the rod tip until about 43.4 s. ~~A stray rod-like shape shows at the top-left edge at 42.6 s.~~ Corrected: frame by frame it is his knife hand coming into frame after the slash.
+  - **Sound:** ~~no music found in the spectrogram~~ (wrong: see fix1). A sustained harmonic tone at 37.5–39.3 s fits "strained harmonics sing in the line". There are voice-like sounds at about 11.6 s and between 39.5 and 44.2 s, probably gasps and grunts; whether any is a word is not known until someone listens. −20.2 LUFS integrated, LRA 10.7 LU, true peak +0.6 dBTP. Fine for a raw take; the final mix sets the level.
   - **Verdict:** kept as the working take of beat 1, pending the author's view. The worst faults (gloves, grin) are wardrobe and performance, not story.
+- t1 fix1, 13 December, at the author's word ("You can fix beat 1 for free"): `tools/b1_fix.py` → `out/beat1/B1_t1_fix1.mp4`, 42.67 s (1024 frames), no credits spent.
+  - Shot 5 ends at 14.25 s. The broad grin from about 14.5 s is gone; the cut lands on shot 6's own cut (checked frame by frame).
+  - The sound from 19.67 to 39.40 s is replaced. Gemini, asked to listen, heard string music there (about 19–38 s in the take; no spoken words anywhere, only gasps and grunts). The spectrogram shows held harmonic bands that change at the shot cuts.
+    - Two replacements made of tones were heard as an engine or machine.
+    - The third, made only of shaped noise, has no music. It may still be taken for an engine or a "sci-fi atmosphere". The hush at the cut to shot 7 is abrupt on purpose.
+    - It is a placeholder until the film's sound is designed.
+  - Lowered by plain gain to a true peak of −1.2 dBTP: −26.6 LUFS integrated, LRA 12.1 LU.
+  - Not fixable in the edit: the knitted gloves, the bare knife hand, the water in the bucket, the size of the boat, and the brief laugh as he is yanked at 39.5 s (inside one continuous move).
+  - Verdict: the working cut of beat 1, pending the author.
