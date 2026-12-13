@@ -41,4 +41,12 @@ v1, 13 December, one image only (the author: "Only one image pls"). Nano Banana 
 
 Iris C, the grey one the previs uses, picked by Claude. The whole moon is the eye: the lids are torn lunar crust with raw red lips, the white is veined and cratered, the iris silver-grey, a black pupil. No green.
 
-Chosen: this image, the only take (by Claude; the author can swap it).
+Replaced by v2 (below) at the author's word.
+
+v2, 13 December, at the author's word: "this is how I want the moon to look like... regenerate the colossal moon monster and make it look like this image, the reference and the close-up." She gave two images of her own: a Moon Entity sheet (an emerald iris in an eye torn into the crater crust, the moon over the sea) and a close-up of that eye. Nano Banana 3, 16:9 at 4K (5440 × 3060), 2 credits, one image. Attached: @Image 1 = M01 C (the closed moon, for its size, place and light), @Image 2 = her close-up as given, @Image 3 = the big moon cropped from her sheet, with its title and labels removed so no text would be copied. Both of hers were uploaded to her Higgsfield project for this; upload.higgsfield.ai was added to the Default cloud environment for the upload. Sent text `prompts/sent/M02_v2.txt`: the iris is now emerald (her images), replacing Claude's grey iris C; the lids are jagged shards of crater crust over raw, wet red flesh with strands of tissue; the white is pale veined tissue; one wet highlight.
+
+- M02 v2: job `d7a20b5b-bc2a-4398-9091-6a5d44769b84`. Image `out/refs/wave2/M02_v2.png` (not committed); views `out/refs/M02_v2_full.jpg` and `out/refs/M02_v2_eye_closeup.jpg`.
+
+The eye matches her close-up: shard lids, raw flesh and strands, veined white, the emerald iris with fibres like green fire, a black pupil, a highlight on the upper right. The moon keeps M01 C's size, place and flat full-moon light. Different from her images: the whole iris shows (hers is cut at the top by the upper lid); the moon is brighter and flatter than her sheet's darker, deeply shadowed moon; the highlight holds a faint shape like reflected branches. A cleaner retake, if she wants one, would fix those three.
+
+Chosen: v2 (the author's look).
