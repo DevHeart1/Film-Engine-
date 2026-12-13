@@ -109,4 +109,25 @@ The moon's seam, across its middle well above the rope, tears open: the crust pe
 
 ## Takes
 
-(none yet)
+### Stills, 13 December (GPT Image 2.6, 16:9, default quality, 1344×752, 1 credit each, 3 in all)
+
+**References used:** her closed moon, moon sheet and rig sheet were uploaded again from `out/refs/`, because the connector's account no longer holds the original jobs (DECISIONS, "Higgsfield account and references"). The uploads are:
+- M01 C: `bafe50ba-8c2f-43e8-a0cb-0cbca6cc2682`
+- moon entity v2: `1cb8083d-745a-4d47-bc30-b8095dc1c678`
+- celestial rig v2: `bb165041-89bd-4de8-b89a-0922aba73f74`
+- film frames R1, R2, F0–F3: `34acdce7…`, `12ae64a2…`, `2a232cc5…`, `fad1757d…`, `f6ac5bce…`, `e5a433ce…`
+
+**The three stills.** All three are in `out/magi/`, and the board is `out/magi/BOARD_magi_stills.jpg`.
+
+- **S1** (job `536aaa87-f833-4789-bb1d-80cda0ad34ab`, `S1_t1.png`): as asked.
+  - The closed moon is enormous upper right, its bottom rim just above the sea beyond the bow.
+  - The swell heaves.
+  - He braces bare-headed in profile, his rod bent, his line into the moon's lower edge.
+- **S3** (job `f26b95d7-b219-4628-a28a-3e4d427ae908`, `S3_t1.png`): as asked.
+  - The rope clearly hangs from the closed moon's bottom rim to the float, upright right of the boat.
+  - He holds an oar, staring up.
+  - The moon is large but not as near as in S1.
+- **S2** (job `6411ed62-82a2-4d44-b914-c369977130cb`, `S2_t1.png`): the eye, the float and the hook taking the bow are right.
+  - The fault: the rope came out of the eye's lower lid, the very thing the author did not want.
+  - The fix, free: the rope was painted off the crust from the lid to just above the bottom rim, with crust cloned from 52 px to its left behind an 8 px feathered edge. The fixed still is `S2_t1_fix1.png`.
+  - Now the float hangs on a short chain from the bottom rim, and nothing touches the eye.
