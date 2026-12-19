@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../shared/lib.js"></script><script src="../shared/scene.js"></script>
+<script>
+// Reference renderer: plain fills only, to check the shared scene's composition and motion.
+const L = LIB, S = SCENE, P = S.PAL, cv = document.getElementById('c'), g = cv.getContext('2d');
+function sky(g) {
+  const gr = g.createLinearGradient(0, 0, 0, 800);
+  gr.addColorStop(0, P.skyTop); gr.addColorStop(0.38, P.skyMid); gr.addColorStop(0.66, P.skyLow); gr.addColorStop(0.86, P.skyGlow); gr.addColorStop(1, P.horizon);
+  g.fillStyle = gr; g.fillRect(-2000, -2000, 6000, 6000);
+}
+window.draw = function (mode, t) {
+  const cam = S.CAMS[mode] || S.CAMS.wide; if (mode === 'cu') t = cam.t;
+  const F = S.at(t);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1920, 1080);
+  S.applyCam(g, cam);
+  sky(g);
+  g.fillStyle = P.star; g.globalAlpha = F.star.a; g.beginPath(); g.arc(F.star.x, F.star.y, 3, 0, 7); g.fill(); g.globalAlpha = 1;
+  for (const b of F.city.layers[0].blocks) L.fillPoly(g, b.poly, P.cityFar);
+  for (const b of F.city.layers[1].blocks) { L.fillPoly(g, b.poly, P.cityMid); if (b.antenna) { g.strokeStyle = P.cityMid; g.lineWidth = 3; g.beginPath(); L.trace(g, b.antenna, false); g.stroke(); } }
+  if (F.tower) { L.fillPoly(g, F.tower.tank, P.cityMid); L.fillPoly(g, F.tower.roof, P.cityMid); g.strokeStyle = P.cityMid; g.lineWidth = 5; for (const l of F.tower.legs) { g.beginPath(); L.trace(g, l, false); g.stroke(); } }
+  for (const w of F.wins) { g.fillStyle = w.on > 0 ? L.rgb(L.mixHex(P.windowOff, P.windowOn, w.on)) : P.windowOff; g.fillRect(w.x, w.y, w.w, w.h); }
+  const Ld = F.laundry;
+  L.fillPoly(g, [[1150, 700], [1960, 690], [1960, 800], [1150, 800]], P.roofR);
+  L.fillPoly(g, Ld.chimney, P.chimney); L.fillPoly(g, Ld.chimneyCap, P.chimney);
+  g.strokeStyle = P.pole; g.lineWidth = 8; g.beginPath(); L.trace(g, Ld.pole, false); g.stroke();
+  g.strokeStyle = P.line; g.lineWidth = 2; g.beginPath(); L.trace(g, Ld.line, false); g.stroke();
+  for (const c of Ld.cloths) L.fillPoly(g, c.poly, P[c.mat]);
+  for (const b of F.birds) { g.strokeStyle = P.bird; g.lineWidth = 3; g.beginPath(); g.moveTo(b.x - b.s, b.y - b.wing * b.s * 0.5); g.quadraticCurveTo(b.x - b.s * 0.4, b.y - b.s * 0.2, b.x, b.y); g.quadraticCurveTo(b.x + b.s * 0.4, b.y - b.s * 0.2, b.x + b.s, b.y - b.wing * b.s * 0.5); g.stroke(); }
+  // ledge
+  const Le = F.ledge; L.fillPoly(g, Le.wall, P.mortar); for (const b of Le.bricks) { g.fillStyle = b.v < 0.3 ? P.brickDark : P.brick; g.fillRect(b.x, b.y, b.w, b.h); }
+  L.fillPoly(g, Le.cap, P.ledgeFace); L.fillPoly(g, Le.top, P.ledgeTop);
+  // plant
+  const Pl = F.plant; for (const lf of Pl.leaves) L.fillPoly(g, lf.poly, lf.dark ? P.leafDark : P.leaf); L.fillPoly(g, Pl.pot, P.pot); L.fillPoly(g, Pl.rim, P.potDark);
+  // woman
+  for (const p of F.woman.parts) {
+    const col = P[p.mat];
+    if (p.id === 'hair') { L.fillPoly(g, p.poly, col); g.fillStyle = col; for (const b of p.blobs) { g.beginPath(); g.arc(b.x, b.y, b.r, 0, 7); g.fill(); } continue; }
+    if (p.poly) { L.fillPoly(g, p.poly, col); }
+    if (p.circle) { g.fillStyle = col; g.globalAlpha = p.soft ? 0.35 : 1; g.beginPath(); g.arc(p.circle[0], p.circle[1], p.circle[2], 0, 7); g.fill(); g.globalAlpha = 1; }
+    if (p.line) { g.strokeStyle = col; g.lineWidth = p.width || 3.5; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); L.trace(g, p.line, false); g.stroke(); }
+    if (p.lines) { g.strokeStyle = col; g.lineWidth = 3; for (const l of p.lines) { g.beginPath(); L.trace(g, l, false); g.stroke(); } }
+    if (p.handle) { g.strokeStyle = col; g.lineWidth = 7; g.beginPath(); L.trace(g, p.handle, false); g.stroke(); }
+  }
+  // steam
+  for (const w of F.steam) { g.strokeStyle = P.steam; g.globalAlpha = w.alpha; g.lineWidth = w.width; g.lineCap = 'round'; g.beginPath(); L.trace(g, w.pts, false); g.stroke(); }
+  g.globalAlpha = 1;
+};
+window.READY = true;
+</script></body></html>

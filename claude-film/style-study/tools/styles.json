@@ -1,0 +1,38 @@
+{
+ "watercolour": {
+  "title": "Watercolour Storybook",
+  "line": "transparent glazes, wet edges, granulation, pencil underdrawing"
+ },
+ "woodblock": {
+  "title": "Woodblock Print in Motion",
+  "line": "carved key line, flat inks with wood grain, bokashi skies"
+ },
+ "pixel": {
+  "title": "HD Pixel Art",
+  "line": "one 480×270 pixel grid, 48 colours, lit like cinema"
+ },
+ "pastel": {
+  "title": "Soft Pastel on Dark Paper",
+  "line": "pigment on paper tooth, blended skies, glowing lights"
+ },
+ "oilglass": {
+  "title": "Paint on Glass",
+  "line": "backlit oil paint moved frame by frame, strokes that live"
+ },
+ "sand": {
+  "title": "Sand on a Light Table",
+  "line": "light through sand, finger-drawn lines, flowing grains"
+ },
+ "rubberhose": {
+  "title": "1930s Rubber-Hose",
+  "line": "bendy limbs, moves on the beat, smears, period film"
+ },
+ "clay": {
+  "title": "Stop-Motion Claymation",
+  "line": "plasticine on a miniature set, on twos (Blender)"
+ },
+ "toon3d": {
+  "title": "Cel-Shaded 3D",
+  "line": "3D that reads as drawn: cel tones, ink lines, on twos (Blender)"
+ }
+}

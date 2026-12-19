@@ -1,0 +1,6 @@
+out/
+*.mp4
+*.mov
+*.blend1
+__pycache__/
+.blender.lock

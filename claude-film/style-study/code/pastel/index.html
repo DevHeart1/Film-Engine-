@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../shared/lib.js"></script><script src="../shared/scene.js"></script>
+<script src="engine.js"></script><script src="scene_pastel.js"></script>
+<script>
+// Soft Pastel on Dark Paper — page contract: window.draw(mode, t), window.READY
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+PASTEL_SCENE.init();
+window.draw = function (mode, t) { PASTEL_SCENE.draw(g, mode, t); };
+window.READY = true;
+</script></body></html>
