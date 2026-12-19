@@ -4,3 +4,4 @@ out/
 *.blend1
 __pycache__/
 .blender.lock
+code/clay/scene_data.json
