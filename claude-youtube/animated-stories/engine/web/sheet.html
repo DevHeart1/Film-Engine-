@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf8"><body style="margin:0;background:#5b7f74"><canvas id="c"></canvas><script type="module">
+import { drawChar, VIS } from './toon.js'; import * as T from './toon.js';
+const q = new URLSearchParams(location.search), M = await import(q.get('cast')); const CAST = M.CAST, close = q.get('close');
+const names = (q.get('who') || Object.keys(CAST).join(',')).split(','), cols = +(q.get('cols') || 8), cw = +(q.get('cw') || 250), ch = +(q.get('ch') || 330);
+const cv = document.getElementById('c'); cv.width = cw * cols; cv.height = ch * Math.ceil(names.length / cols); const c = cv.getContext('2d');
+const POSES = [ {}, { armR: [150, -90], handR: 'open', smile: .8, turn: .4, mouth: VIS.AA }, { armL: [-6, 168], handL: 'fist', armR: [120, -200], handR: 'point', turn: -.4, browA: 1, brow: -.2, mouth: VIS.IY, smile: -.4 }, { armR: [150, 60], handR: 'flat', armL: [-60, 100], handL: 'relax', brow: 1, lid: 1.3, mouth: VIS.OW }, { armR: [-52, -10], handR: 'fist', armL: [-70, 150], lid: .5, smile: .6, tilt: .08, turn: .7 }, { armR: [40, -210], handR: 'open', armL: [40, -210], handL: 'open', mouth: VIS.AE, brow: 1.2, lid: 1.35 } ];
+names.forEach((n, i) => { if (M.crowd && /^x\d+$/.test(n)) M.crowd(+n.slice(1)); c.save(); c.beginPath(); c.rect((i % cols) * cw, Math.floor(i / cols) * ch, cw, ch); c.clip(); c.translate((i % cols + .5) * cw, (Math.floor(i / cols) + 1) * ch - 14); const k = close ? ch / 560 : (ch - 40) / 1190; c.scale(k, k); if (close) c.translate(0, 560); try { drawChar(c, CAST[n], POSES[(i + +(q.get('p') || 0)) % POSES.length]); } catch (e) { console.error(n, e.stack); } c.restore(); c.fillStyle = '#fff'; c.font = '14px Inter'; c.fillText(n, (i % cols) * cw + 6, Math.floor(i / cols) * ch + 16); });
+window.ready = true;
+</script>
