@@ -39,7 +39,8 @@ def put(name, at, under, pan=0., dur=None, skip=0., fade=.08, low=None, hit=True
     for c, k in ((0, np.cos((pan + 1) * np.pi / 4)), (1, np.sin((pan + 1) * np.pi / 4))): bus[i:i + len(x), c] += x * k * 1.414
     cues.append({'f': round(at * 30), 'kind': 'hit', 'id': name})
 put('birds', 0, -29, dur=F.SECONDS, fade=.6)
-for k in range(6): put(f'step{k + 1}', (k + .76) * 16 / 30, -13 - (2.5 if k > 3 else 0), [-.45, -.25, -.2, -.05, -.1, .05][k])                                # a heel on stone as each foot lands
+put('soft', 104 / 30, -14)
+for k in range(5): put(f'step{k + 1}', (k + .76) * 17 / 30, -13 - (2.5 if k > 3 else 0), [-.45, -.25, -.2, -.05, 0][k])                                # a heel on stone as each foot lands
 for w in F.jb.words: put('soft', w['on'], -13); put('shake', w['on'], -15, dur=.55, fade=.4)
 put('airy', F.T_OUT + .06, -10); put('pluck', F.xm.start, -9)
 put('blade', F.NOT + .05, -6, -.2); put('slam', F.NOT + .11, -4); put('slam', F.ONCE, -7); [put('sack', F.DROP + .3 + .05 * n, -15 - n, -.5 + .25 * n) for n in range(4)]     # NOT: the line goes through; then the letters fall behind him

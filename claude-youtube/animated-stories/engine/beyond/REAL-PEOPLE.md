@@ -20,6 +20,7 @@ A second look, next to the drawn cast: a person with real skin, hair, teeth and 
 | Face is blank or stern | Smile +.3 and `browA` -.3 as the resting face, not zero |
 | m, b, p do not close | The seal must close exactly the gap the other shapes left (`gap` in `visemes.json`), worked out each frame |
 | Black hole in the mouth | Do not let the sun's shadow cut through it. Light it softly, darker towards the back |
+| Person starts inside a wall or bush | Look at frame 0 to 20 of every walk at full size before the long render |
 | Fangs | The upper teeth sit too high; lower them about 1.5 mm while speaking |
 | Hair turns into a tight cap when small | Half-transparent hairs all hit the same sub-pixel and never add up. Head hair is drawn whole or not at all, per hair (`thick`) |
 | Hair and beard look like a helmet | The edges need to wander a few millimetres (`stray`) |
@@ -33,7 +34,7 @@ Render the person alone as a white shape: `node engine/tools/render.mjs "NAME&ma
 - Type behind a person has a soft shadow and no outline. Captions in front keep the outline.
 
 ## Time
-About 2 s a frame at full size on 4 cores, plus about 1 s a frame where a matte is needed: a 40 s Short is roughly 40-60 minutes.
+About 2 s a frame at full size on 4 cores, with the matte rendering alongside: the 13.5 s test took 12 minutes, so a 40 s Short is roughly 40 minutes, plus a few for type and sound.
 
 ## Credits
 Speech listening and gesture planning: Beyond-Engine `src/speech` (MIT), its acoustic model CC BY 4.0. Body: Google GNM (Apache 2.0). Scans: Poly Haven (CC0). Name the acoustic model's licence wherever the project's credits are listed.

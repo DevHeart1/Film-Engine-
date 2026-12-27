@@ -37,7 +37,7 @@ def tall(c, path, colour, up=1.):
 
 # ---------------------------------------------------------------- 1. JINGLE BELLS stands behind him as he walks in; CHRISTMAS takes its place
 jb = Say(film, voice, 'Jingle Bells', ['JINGLE', 'BELLS'], top=372, width=840, gap=40); xm = Say(film, voice, 'Christmas', ['CHRISTMAS?'], y=655, width=840)
-T_OUT = film.snap(xm.start - .14); film.blur(T_OUT, .2, 14); NOT, ONCE = voice.at('Not once', 3.5), voice.at('once', 3.5); no = Say(film, voice, 'Not once.', ['NOT ONCE.'], y=455, width=760, after=3.5)
+T_OUT = film.snap(xm.start - .14); film.blur(T_OUT, .2, 14); NOT, ONCE = (film.snap(voice.at(w, 3.5)) for w in ('Not once', 'once')); no = Say(film, voice, 'Not once.', ['NOT ONCE.'], y=455, width=760, after=3.5)
 DROP = film.snap(ONCE + .10); film.blur(NOT, .2, 14); film.blur(DROP, .75, 12)
 def behind_one(c, t):
     q = (t - T_OUT) / .15

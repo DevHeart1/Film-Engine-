@@ -10,7 +10,7 @@ import { loadModel, walk, HAND, STAND } from '/engine/beyond/human.js';
 import { RealHuman, PX, speech } from '/engine/beyond/real-human.js';
 import { PERSON } from '/projects/real-person/story.js';
 const MATTE = new URLSearchParams(location.search).has('matte'), model = await loadModel(), S = await speech('/projects/real-talk/face.json');
-const TO = [-.3, .45], STEP = 16, WALK = { from: [-1.55, -2.75], to: TO, f0: 0, T: STEP, steps: 6, yaw1: 0, width: .075, lift: .06 }, up = (a, b, c) => [a, b, c];
+const TO = [-.3, .45], STEP = 17, WALK = { from: [-1.5, -1.95], to: TO, f0: 0, T: STEP, steps: 5, yaw1: 0, width: .075, lift: .06 }, up = (a, b, c) => [a, b, c];
 // ---- acting: [frame, changes, how long the move takes]. Hands land just before the word they belong to.
 const K = [
   [0, { ...STAND, smile: .45, La: up(.09, -.47, .04), Ra: up(.09, -.47, .04) }, 1],
@@ -51,7 +51,7 @@ export function poseAt({ h, go }, f, eye) {
 await load('rough_linen', 'poly_wool_herringbone', 'brown_leather', 'ribbed_corduroy', 'kloofendal_48d_partly_cloudy_puresky');
 // people stand low enough in the frame that big words have room above and behind them
 const cams = {
-  walk: f => { const t = ss(seg(f, 0, 100)); return { p: [lerp(-.62, -.40, t), lerp(1.34, 1.42, t), lerp(3.6, 4.55, t)], l: [lerp(-1.16, -.31, t), lerp(1.24, 1.46, t), lerp(-2.4, .35, t)], fov: 34, blur: 8 }; },
+  walk: f => { const t = ss(seg(f, 0, 100)); return { p: [lerp(-.62, -.40, t), lerp(1.34, 1.42, t), lerp(3.85, 4.55, t)], l: [lerp(-1.16, -.31, t), lerp(1.24, 1.46, t), lerp(-1.8, .35, t)], fov: 34, blur: 8 }; },
   mid: f => { const t = seg(f, 104, 194); return { p: [lerp(-.62, -.52, t), 1.52, lerp(3.45, 3.25, t)], l: [-.30, 1.56, .45], fov: 32, blur: 8 }; },
   close: f => { const t = seg(f, 194, 320); return { p: [lerp(.10, .02, t), 1.60, lerp(2.36, 2.20, t)], l: [-.30, 1.575, .45], fov: 28, blur: 7 }; },
   title: f => { const t = ss(seg(f, 320, 405)); return { p: [lerp(-.42, -.36, t), 1.53, lerp(3.1, 2.45, t)], l: [-.30, lerp(1.42, 1.50, t), .45], fov: 31, blur: 8 }; },
