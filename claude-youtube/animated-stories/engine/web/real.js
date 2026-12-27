@@ -1,7 +1,7 @@
 // Realistic places for the cartoon cast: scanned surfaces, light taken from a photographed sky, rocks, plants, water.
 // How and why: .claude/skills/animated-stories-by-peace-obasi/references/realistic-environments.md
 // The method is learned from github.com/gokayfem/working-history (MIT, (c) 2026 Gokay Aydogan), rewritten for this engine.
-import { THREE, LAY, add, group, rnd, lerp, clamp, glow } from './engine.js';
+import { THREE, LAY, SEED, add, group, rnd, lerp, clamp, glow } from './engine.js';
 import { RGBELoader } from './vendor/RGBELoader.js';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 
@@ -68,13 +68,12 @@ export function uvs(geo, metres = 2, seed = 0, grain = '') {
   }
   col.fill(l); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
 }
-let seed = 0;
 /** Any geometry in a scanned surface. */
-export const solid = (p, geo, mat, x = 0, y = 0, z = 0, o = {}) => add(p, uvs(geo, mat.userData.metres, o.seed ?? ++seed, o.grain ?? mat.userData.grain), mat, x, y, z, o);
+export const solid = (p, geo, mat, x = 0, y = 0, z = 0, o = {}) => add(p, uvs(geo, mat.userData.metres, o.seed ?? ++SEED.n, o.grain ?? mat.userData.grain), mat, x, y, z, o);
 /** A box whose edges are worn round, so they catch the light. b: radius of the edge in metres. */
 export const block = (p, w, h, d, mat, x, y, z, o = {}) => solid(p, new RoundedBoxGeometry(w, h, d, o.seg || 2, Math.min(o.b ?? .02, w / 3, h / 3, d / 3)), mat, x, y, z, o);
 /** Turned things: barrels, buckets, columns, pots. prof: [[radius, height], ...] from the bottom up. */
-export const turned = (p, prof, mat, x, y, z, o = {}) => { const g = new THREE.LatheGeometry(prof.map(([r, h]) => new THREE.Vector2(Math.max(r, 1e-4), h)), o.n || 40), m = mat.userData.metres || 2, u = g.attributes.uv, q = g.attributes.position, R = Math.max(...prof.map(k => k[0])), off = rnd(++seed); for (let i = 0; i < u.count; i++) { const A = u.getX(i) * Math.round(6.283 * R / m || 1), B = q.getY(i) / m + off; mat.userData.grain === 'long' ? u.setXY(i, B, A) : u.setXY(i, A, B); } g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(u.count * 3).fill(1), 3)); return add(p, g, mat, x, y, z, o); };
+export const turned = (p, prof, mat, x, y, z, o = {}) => { const g = new THREE.LatheGeometry(prof.map(([r, h]) => new THREE.Vector2(Math.max(r, 1e-4), h)), o.n || 40), m = mat.userData.metres || 2, u = g.attributes.uv, q = g.attributes.position, R = Math.max(...prof.map(k => k[0])), off = rnd(++SEED.n); for (let i = 0; i < u.count; i++) { const A = u.getX(i) * Math.round(6.283 * R / m || 1), B = q.getY(i) / m + off; mat.userData.grain === 'long' ? u.setXY(i, B, A) : u.setXY(i, A, B); } g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(u.count * 3).fill(1), 3)); return add(p, g, mat, x, y, z, o); };
 /** A lumpy stone. */
 const noise3 = (x, y, z) => { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), f = t => t * t * (3 - 2 * t), u = f(x - i), v = f(y - j), w = f(z - k), h = (a, b, c) => rnd((i + a) * 1.7 + (j + b) * 57.3 + (k + c) * 113.9); return lerp(lerp(lerp(h(0, 0, 0), h(1, 0, 0), u), lerp(h(0, 1, 0), h(1, 1, 0), u), v), lerp(lerp(h(0, 0, 1), h(1, 0, 1), u), lerp(h(0, 1, 1), h(1, 1, 1), u), v), w); };
 export function rockGeo(r = .5, s = 0, squash = [1, .7, .85]) {
@@ -82,7 +81,7 @@ export function rockGeo(r = .5, s = 0, squash = [1, .7, .85]) {
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = .62 + .62 * noise3(v.x * 1.3 + s * 9, v.y * 1.3, v.z * 1.3) + .2 * noise3(v.x * 3.6, v.y * 3.6 + s * 5, v.z * 3.6); v.multiplyScalar(k * r); p.setXYZ(i, v.x * squash[0], v.y * squash[1], v.z * squash[2]); }
   g.computeVertexNormals(); const n = g.attributes.normal, key = i => `${p.getX(i).toFixed(4)},${p.getY(i).toFixed(4)},${p.getZ(i).toFixed(4)}`; for (let i = 0; i < p.count; i++) { const k = key(i), a = nm.get(k) || new THREE.Vector3(); a.x += n.getX(i); a.y += n.getY(i); a.z += n.getZ(i); nm.set(k, a); } for (let i = 0; i < p.count; i++) { v.copy(nm.get(key(i))).normalize().multiplyScalar(.75); n.setXYZ(i, v.x + n.getX(i) * .25, v.y + n.getY(i) * .25, v.z + n.getZ(i) * .25); } return g;
 }
-export const rock = (p, r, mat, x, y, z, o = {}) => solid(p, rockGeo(r, o.shape ?? ++seed % 9, o.squash), mat, x, y, z, o);
+export const rock = (p, r, mat, x, y, z, o = {}) => solid(p, rockGeo(r, o.shape ?? ++SEED.n % 9, o.squash), mat, x, y, z, o);
 
 // ------------------------------------------------ growing things: many copies of a few blades or leaves
 const swayed = (m, amt) => { const base = m.onBeforeCompile; m.onBeforeCompile = sh => { base(sh); sh.uniforms.uT = clock; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;').replace('#include <begin_vertex>', `#include <begin_vertex>\n#ifdef USE_INSTANCING\n { vec3 w = instanceMatrix[3].xyz; float k = max(position.y,0.); transformed.x += ${amt.toFixed(3)}*k*(sin(uT*1.7+w.x*1.3+w.z)+.5*sin(uT*4.1+w.x*5.)); }\n#endif`); }; m.customProgramCacheKey = () => 'sway' + amt; return m; };
@@ -102,7 +101,7 @@ export function leaves(p, at, { cols = ['#1d2f10', '#5f7d2c'], size = .09, sway 
 }
 /** A broad-leaved tree: trunk, limbs, and a crown of leaf clumps. */
 export function tree(p, x, y, z, h, bark, o = {}) {
-  const g = group(p, x, y, z), sd = o.seed ?? ++seed, clumps = [], limb = (a, b, r0, r1) => { const d = new THREE.Vector3().subVectors(b, a), m = solid(g, new THREE.CylinderGeometry(r1, r0, d.length(), 9), bark, 0, 0, 0); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); };
+  const g = group(p, x, y, z), sd = o.seed ?? ++SEED.n, clumps = [], limb = (a, b, r0, r1) => { const d = new THREE.Vector3().subVectors(b, a), m = solid(g, new THREE.CylinderGeometry(r1, r0, d.length(), 9), bark, 0, 0, 0); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); };
   const top = new THREE.Vector3((rnd(sd) - .5) * h * .1, h * .46, 0); limb(new THREE.Vector3(), top, h * .035, h * .022);
   for (let i = 0; i < (o.limbs || 9); i++) { const a = i * 2.4 + sd, r = h * (.12 + .17 * rnd(i + sd)), e = new THREE.Vector3(Math.cos(a) * r, h * (.55 + .36 * rnd(i * 3 + sd)), Math.sin(a) * r); limb(top.clone().multiplyScalar(.75 + .25 * rnd(i)), e, h * .013, h * .004); clumps.push([e, h * (.13 + .07 * rnd(i + 8))]); }
   const at = [], n = o.leaves || 620, mid = new THREE.Vector3(0, h * .7, 0), v = new THREE.Vector3(); clumps.forEach(([c, r], i) => { for (let k = 0; k < n; k++) { const u = rnd(i * 977 + k) * 2 - 1, a = rnd(i * 377 + k * 1.7) * 6.283, q = Math.sqrt(1 - u * u), R = r * (.55 + .5 * rnd(k * 2.9 + i)); v.set(q * Math.cos(a) * R, u * R * .75, q * Math.sin(a) * R).add(c); at.push([v.x, v.y, v.z, v.x - mid.x, v.y - mid.y + h * .08, v.z - mid.z, .45 + .75 * clamp((v.y - h * .5) / (h * .45))]); } });

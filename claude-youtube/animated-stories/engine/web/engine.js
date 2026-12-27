@@ -138,6 +138,8 @@ void main(){ vec4 n = texture2D(tN, vUv); vec3 c;
  gl_FragColor.rgb += (fract(sin(dot(vUv*991.+tm, vec2(12.98,78.23)))*43758.5)-.5)*.014;
 }`;
 
+/** Counts the parts of a set, so each gets its own random look. It restarts with every set: a set must look the same whichever worker builds it, and in any order. */
+export const SEED = { n: 0 };
 /** How the place lights a person on the new rig: set from the grade before each frame (0 = toon world). */
 export const LIT = { uReal: { value: 0 }, uGain: { value: .5 }, uAmb: { value: new THREE.Color(1, 1, 1) }, uSunW: { value: new THREE.Vector3(0, 1, 0) } };
 export const FILM_GLSL = FILM;
@@ -157,7 +159,7 @@ export class Film {
   mouth(f) { return this.mo[clamp(Math.round(f), 0, this.N - 1)]; }
   loud(f) { return this.env[clamp(Math.round(f), 0, this.N - 1)]; }
   shot(f) { return this.shots.find(s => f >= s.a && f < s.b) || this.shots.at(-1); }
-  set(name) { if (!this.sets[name]) { const scene = new THREE.Scene(); const s = this.o.sets[name](scene, this) || {}; s.scene = scene; this.sets[name] = s; } return this.sets[name]; }
+  set(name) { if (!this.sets[name]) { SEED.n = 0; const scene = new THREE.Scene(); const s = this.o.sets[name](scene, this) || {}; s.scene = scene; this.sets[name] = s; } return this.sets[name]; }
   /** Draw frame f. */
   render(f) {
     const S = this.shot(f), lf = f - S.a, n = S.b - S.a, t = lf / n, set = this.set(S.set), ctx = { f, lf, n, t, set, film: this, loud: this.loud(f) };

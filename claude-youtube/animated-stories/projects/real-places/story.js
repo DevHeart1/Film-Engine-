@@ -59,7 +59,7 @@ export const sets = {
     for (let i = 0; i < 34; i++) solid(s, new THREE.TorusGeometry(.022 + .016 * rnd(i), .005, 5, 12, 4.4), oak, -1.3 + 1.5 * rnd(i * 3), .012, -1.1 + 1.1 * rnd(i * 5), { r: [-1.57 + rnd(i) * .5, 0, rnd(i) * 6] });
     const dir = [1.35, -1.02, .62], light = indoors(s, 'cayley_interior', { from: [X, 1.7, -1.1], to: [X + 1.35 * 1.67, 0, -1.1 + .62 * 1.67], fill: .75 }); beam(s, [[X + .1, y0, z0], [X + .1, y0, z1], [X + .1, y1, z1], [X + .1, y1, z0]], dir, 2.6); const dust = motes(s, 46, [2, 1.6, 1.4], [-1.25, 1.05, -.6]);
     const who = group(s, -.1, 0, -.3), A = actor(); who.add(A.h.group);
-    return { ...light, update({ f, lf, film }) { tick(f); poseAt(A, lf + 100, film.mouth(f), 0); fl.intensity = 4.2 + .7 * Math.sin(f * .9) + .4 * Math.sin(f * 2.3); dust(f / 30); } };
+    return { ...light, update({ f, lf, film }) { tick(f); poseAt(A, lf + 100, film.mouth(f), 0); fl.intensity = 4.3 + .45 * Math.sin(f * .33) + .25 * Math.sin(f * .71 + 1); dust(f / 30); } };
   },
 };
 export const build = () => ({

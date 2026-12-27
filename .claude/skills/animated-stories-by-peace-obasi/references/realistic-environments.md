@@ -86,7 +86,7 @@ Keep them readable: put the person against a plainer, calmer or darker area, nev
 | Contact shade `ao` | 1 | 1.1 |
 | Camera | `fov` 36 to 40, `blur` 8 to 9 | the same |
 
-About 2.5 seconds a frame at full size with four jobs on four cores, plus a few seconds to start. A minute of film is roughly 70 to 80 minutes, so check stills and a locked-camera test first.
+Measured: 330 full-size frames in 227 seconds, about .7 seconds a frame with four jobs on four cores. A minute of film is roughly 20 minutes, so check stills and a locked-camera test first.
 
 ## Mistakes already made, do not repeat
 - **Everything soft.** The sky picture was drawn into the depth buffer, so focus blur hit the whole frame. The engine now leaves the background out of that pass.
@@ -96,6 +96,8 @@ About 2.5 seconds a frame at full size with four jobs on four cores, plus a few 
 - **White glints on wood edges and beams.** Rough things must not mirror the sky at a low angle. Handled in `real.js`.
 - **Cartoon flames in a real hearth.** Use `fire`, not `flame`.
 - **A sunlit face on a person standing in shade.** Happened when the face ignored shadows. Handled in the rig; always check a person half in shade.
+- **Nervous firelight.** A lamp that changes by a quarter from one frame to the next strobes the whole room. Use slow waves (`Math.sin(f * .33)`, `Math.sin(f * .71)`) and keep each step under about a tenth.
+- **Textures that differ between renders.** A random look must depend only on the set, never on what was built before it. `real.js` restarts its count for every set.
 - **Room too dark.** Dark wood plus dark ceiling eats a phone screen. Raise `fill`, lighten tints, keep a bright area behind or beside the head.
 
 ## Check before a long render
