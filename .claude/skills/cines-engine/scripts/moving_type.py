@@ -142,6 +142,7 @@ class Film:
             i += 1
         p.wait(); rows = []
         for word, f, path, colour in sorted(want, key=lambda q: q[1]):
+            if f + offset >= i: continue                                                                           # spoken after this file ends
             if path is None: rows.append((word, f, 0., 0., False)); continue
             m = np.zeros((h, w), np.uint8); srf = sk.Surface.MakeRasterDirect(sk.ImageInfo.Make(w, h, sk.kAlpha_8_ColorType, sk.kPremul_AlphaType), m)
             with srf as c: c.drawPath(path, sk.Paint(AntiAlias=False, Color=WHITE))

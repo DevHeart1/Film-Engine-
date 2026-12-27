@@ -45,7 +45,7 @@ from moving_type import *
 
 film  = Film()                                   # 1080x1920, 30 fps.  Film((1920, 1080), 24) for a wide film
 voice = Voice('motion-graphics/moving-type-demo/audio/timing.json')
-hook  = Say(film, voice, 'Ever noticed that Jingle Bells', ['Ever noticed', 'that', 'JINGLE', 'BELLS'], width=700)
+hook  = Say(film, voice, 'Ever noticed that Jingle Bells', ['Ever noticed that', 'JINGLE', 'BELLS'], width=700)
 caps  = Captions(film, voice, y=1300, off=[(0, voice.at('never'))])
 
 def scene(canvas, t):                            # t in seconds; draw the whole frame every time
@@ -58,7 +58,7 @@ film.render(scene, 'out/type.mp4', 4.6)          # audio='mix.wav' to add the so
 report(film.check('out/type.mp4', scene))        # did every word land on its frame?
 ```
 
-- `Say` places rows of words. With `width=` each row is stretched to the same width, so short words become the big ones. Every word is whole on its first frame, a little large and low, and settles in about four frames.
+- `Say` places rows of words. With `width=` each row is stretched to the same width, so short rows become the big ones. Make sure the big one is the word that matters: keep "that", "a" and "the" in a row with their neighbours. Every word is whole on its first frame, a little large and low, and settles in about four frames.
 - `Ride`, `Window`, `Reel` and `Captions` are below. `ink(canvas, path, colour)` draws any shape in the house look: flat colour, round dark outline, hard drop.
 - For your own movement of a word's letters, take `say.words[n]['letters']`, move each with `moved(...)`, and tell the checker where they should be with `film.expect(word, seconds, path)`.
 - `film.blur(start, seconds, samples)` adds motion blur to a fast move: 16 samples for a wipe across the frame, 10 for a word landing. Everything else renders once and stays sharp.
