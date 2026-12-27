@@ -2,6 +2,8 @@
 
 Graphics layers designed in code and composited over footage, previs or AI shots, then voiced, scored and mixed. The method comes from the FloWell ad (oil-field flow assurance, 84 s, 2026): the client's Blender previs and storyboard, a new ElevenLabs voice, previs-style supers, a route bar, data cards, an end card and a disclaimer, a Lyria score, delivered subtitled and clean.
 
+When the words themselves should perform (a hook, a title with video inside it, words on a path, every word on the voice), use `moving-type.md`; its `film.layer()` gives a transparent `.mov` that drops into the compositing in §5.
+
 Contents: 1 Inputs · 2 The plan · 3 Voice first · 4 Graphics pages · 5 Compositing · 6 Music and mix · 7 Claims and disclaimers · 8 Legibility · 9 Upscaling and the text repair · 10 Delivery · 11 Design rules
 
 ## 1. Inputs to gather
