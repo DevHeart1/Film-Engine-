@@ -14,7 +14,11 @@ Read `HANDOVER.md`. The working rules are in the skill at `.claude/skills/animat
 | `casts/`, `thumbnails/`, `topics/` | Cast sheets, thumbnail, topic banks |
 | `engine-reference/` | The simple base pipeline |
 | `engine/web/` | The rebuilt engine: `toon.js` draws the people, `engine.js` the 3D toon world, ink lines, focus blur and cameras, `kit.js` rooms, houses, candles and gifts |
+| `engine/web/real.js` | Realistic places: scanned surfaces, real sky and sun, water, plants, fire. Guide: `realistic-environments.md` in the skill |
+| `engine/beyond/` | The new character rig on Beyond-Engine. Read its README first |
 | `engine/tools/` | `align.py` (word and mouth timing from a voiceover), `render.mjs` (frames), `snap.mjs` (screenshot of a page) |
+| `projects/real-places/` | Two worked realistic places with a new-style person |
+| `projects/rig-test/`, `projects/rig-sheet/` | Test clip and close-up sheet for the new rig |
 | `projects/christmas-trees/`, `projects/xmas/` | Cast, sets and word timing for the two videos in progress |
 
 ## Status, 24 December 2026
@@ -37,4 +41,6 @@ Needs Node 22, Playwright with Chromium, ffmpeg, and Python with `numpy` and `po
 python3 engine/tools/align.py audio/voiceovers/Xmas.mp3 scripts/xmas.txt projects/xmas/timing.json
 node engine/tools/snap.mjs "/engine/web/sheet.html?cast=/projects/xmas/cast.js&cols=5&cw=390&ch=500" out/cast.png 1950 1500
 node engine/tools/render.mjs christmas-trees out/stills mids --s 0.5   # once story.js exists
+python3 engine/tools/scans.py                                           # once per workspace: fetch the scanned surfaces and skies
+node engine/tools/render.mjs real-places out/real "104,300"            # needs the rig files too, see engine/beyond/README.md
 ```

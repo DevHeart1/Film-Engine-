@@ -17,7 +17,8 @@ EXTRA = {  # words the dictionary lacks (ARPAbet)
     'windsor': 'W IH N Z ER', 'scribes': 'S K R AY B Z', 'coleridge': 'K OW L R IH JH',
     'byron': 'B AY R AH N', 'parchment': 'P AA R CH M AH N T', 'evergreens': 'EH V ER G R IY N Z',
     "wife's": 'W AY F S', 'x': 'EH K S',
-    'fortyeight': 'F AO R T IY EY T', 'fiftyone': 'F IH F T IY W AH N', 'twentyone': 'T W EH N T IY W AH N',
+    'blackface': 'B L AE K F EY S', 'horsedrawn': 'HH AO R S D R AO N', 'republished': 'R IY P AH B L IH SH T', 'sleighs': 'S L EY Z', 'snowbank': 'S N OW B AE NG K',
+    'fiftyseven': 'F IH F T IY S EH V AH N', 'sixtyfive': 'S IH K S T IY F AY V', 'fortyeight': 'F AO R T IY EY T', 'fiftyone': 'F IH F T IY W AH N', 'twentyone': 'T W EH N T IY W AH N',
 }
 
 # relative length of each sound inside a word (vowels long, stops short)

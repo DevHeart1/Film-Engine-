@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf8"><link rel="stylesheet" href="/engine/fonts/fonts.css"><body style="margin:0;background:#000"><script type="module">
+<!doctype html><meta charset="utf8"><link rel="stylesheet" href="/engine/fonts/fonts.css"><body style="margin:0;background:#000"><script type="importmap">{"imports":{"three":"/engine/web/vendor/three.module.min.js","fflate":"/beyond/node_modules/fflate/esm/browser.js"}}</script><script type="module">
 import { Film, W, H } from './engine.js';
 const q = new URLSearchParams(location.search), p = q.get('p');
 const timing = await (await fetch(`/projects/${p}/timing.json`)).json();
@@ -7,7 +7,9 @@ const S = await import(`/projects/${p}/story.js`);
 const film = window.film = new Film({ ...S.build(timing), timing, scale: +(q.get('s') || 1) });
 document.body.append(film.r.domElement);
 window.shotName = f => film.shot(f).name;
-window.grab = (f, ql = .94) => { film.render(f); return film.r.domElement.toDataURL('image/jpeg', ql); };
+// a story may draw flat things (captions, an inset) over the finished picture
+const flat = document.createElement('canvas'); flat.width = film.r.domElement.width; flat.height = film.r.domElement.height; const fc = flat.getContext('2d');
+window.grab = (f, ql = .94) => { film.render(f); if (!S.overlay) return film.r.domElement.toDataURL('image/jpeg', ql); fc.setTransform(1, 0, 0, 1, 0, 0); fc.drawImage(film.r.domElement, 0, 0); fc.scale(flat.width / W, flat.height / H); S.overlay(fc, f, film); return flat.toDataURL('image/jpeg', ql); };
 window.shotsList = film.shots.map(s => [s.name, s.a, s.b]);
 window.ready = true;
 </script>

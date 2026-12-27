@@ -9,7 +9,10 @@
 - Hands never break or pass into objects.
 - Fast, lively, entertaining, like a film. The story must read with the sound off.
 
-## Engine blueprint (the code itself was lost; rebuild from this)
+## Realistic places
+The people stay cartoon, but the place around them can look real. Method, code and settings: realistic-environments.md. New characters: `claude-youtube/animated-stories/engine/beyond/README.md`.
+
+## Engine blueprint (the first code was lost; the rebuilt engine is in claude-youtube/animated-stories/engine)
 - three.js toon world; characters are canvas-drawn flat cards; Playwright + Chromium (swiftshader) renders frame by frame; ffmpeg encodes. Reference: github.com/mromidev/claude-animated-shorts (MIT).
 - Per project: script.txt, voice.mp3, story.js (shots), sets.js (worlds), cast drawings, audio.py (cue table), sound/.
 - Timing: 16 kHz mono, forced word alignment (pocketsphinx or whisper), loudness envelope, visemes. Picture follows the words.

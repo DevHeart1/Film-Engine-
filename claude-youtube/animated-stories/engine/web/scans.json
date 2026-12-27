@@ -1,0 +1,260 @@
+{
+ "aerial_grass_rock": {
+  "metres": 15.0,
+  "files": {
+   "aerial_grass_rock_col.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg",
+    "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d"
+   ],
+   "aerial_grass_rock_nor.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.jpg",
+    "1aa3e23bff453f152e089b9f83aa36b4901651e019f7e2ca01d5331a9bbbda78"
+   ],
+   "aerial_grass_rock_arm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_arm_1k.jpg",
+    "95d8f5180bafaab3f76c394cee3dca9b4f8ca6531281c00c4a06e4485d0ab956"
+   ]
+  }
+ },
+ "belfast_sunset_puresky": {
+  "sky": true,
+  "files": {
+   "belfast_sunset_puresky.hdr": [
+    "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/belfast_sunset_puresky_2k.hdr",
+    "273003109ca1cfb798ce6b96e09ac8440f763d0ef0c376bbe77492613540b4a3"
+   ]
+  }
+ },
+ "cayley_interior": {
+  "sky": true,
+  "files": {
+   "cayley_interior.hdr": [
+    "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/cayley_interior_2k.hdr",
+    "848a809b90358a52cb89fb2a327fb1c16eb1783a759c58e89c1e7b5fd5b49246"
+   ]
+  }
+ },
+ "citrus_orchard_road_puresky": {
+  "sky": true,
+  "files": {
+   "citrus_orchard_road_puresky.hdr": [
+    "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/citrus_orchard_road_puresky_2k.hdr",
+    "b4e5f7d0e7ba17e53d42ee01d2cc5a215d5faea3c703b7911d5cf4fd39a7f541"
+   ]
+  }
+ },
+ "clay_roof_tiles_02": {
+  "metres": 2.5,
+  "files": {
+   "clay_roof_tiles_02_col.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_diff_1k.jpg",
+    "227a062b38b170e02c27eaa513dae45dc8bc893a62cbd8d0c08e2c32b381fc25"
+   ],
+   "clay_roof_tiles_02_nor.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_1k.jpg",
+    "1548d3ebce335a4590d9e421556c4189a7b63852c793a568c71b9e533f8b62d5"
+   ],
+   "clay_roof_tiles_02_arm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_arm_1k.jpg",
+    "da94d4ce78607c4cb0450c669e8ca5d18852eb284def75445663f959cc1af63b"
+   ]
+  }
+ },
+ "cobblestone_floor_04": {
+  "metres": 1.5,
+  "files": {
+   "cobblestone_floor_04_col.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_04/cobblestone_floor_04_diff_1k.jpg",
+    "b0662eaec38a2056ef00abc66d1a0e8da421d704ed3ff8f9e268ad4c7b2aa58c"
+   ],
+   "cobblestone_floor_04_nor.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_04/cobblestone_floor_04_nor_gl_1k.jpg",
+    "a5c71dffb3f25b8b33cfeeb1bfc2fc0f158b8ebc04f3987d68f64343868d1065"
+   ],
+   "cobblestone_floor_04_arm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_04/cobblestone_floor_04_arm_1k.jpg",
+    "ad52fe50a0f756f91c87b0cb4f52809c5742fc9ec0a070f788b17350aaf81eea"
+   ]
+  }
+ },
+ "dark_wood": {
+  "metres": 2.0,
+  "files": {
+   "dark_wood_col.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_diff_1k.jpg",
+    "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5"
+   ],
+   "dark_wood_nor.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_nor_gl_1k.jpg",
+    "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf"
+   ],
+   "dark_wood_arm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_arm_1k.jpg",
+    "01553cfe4659fa391ca05e0baf6e4f7f239927715ae2fd2cebec1413a69da1d6"
+   ]
+  }
+ },
+ "kloofendal_48d_partly_cloudy_puresky": {
+  "sky": true,
+  "files": {
+   "kloofendal_48d_partly_cloudy_puresky.hdr": [
+    "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198"
+   ]
+  }
+ },
+ "kloppenheim_06_puresky": {
+  "sky": true,
+  "files": {
+   "kloppenheim_06_puresky.hdr": [
+    "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloppenheim_06_puresky_2k.hdr",
+    "99451201586489ef3288c97bfac2a2ac232a5491c51a1faf0ec8ea39f3ccd533"
+   ]
+  }
+ },
+ "medieval_blocks_03": {
+  "metres": 2.0,
+  "files": {
+   "medieval_blocks_03_col.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/medieval_blocks_03/medieval_blocks_03_diff_1k.jpg",
+    "3852b4a60e0f62d2914c895f884df8d58d8d12d788851d814859dae05b7620cf"
+   ],
+   "medieval_blocks_03_nor.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/medieval_blocks_03/medieval_blocks_03_nor_gl_1k.jpg",
+    "52350ed4b577c9fd6b03effda069181ca0ed39ee99d88b912685266f6270c943"
+   ],
+   "medieval_blocks_03_arm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/medieval_blocks_03/medieval_blocks_03_arm_1k.jpg",
+    "23da19a147a3425ddff969b32f6a4502600e785e06c9a0398d4f1ffc20b676db"
+   ]
+  }
+ },
+ "old_wood_floor": {
+  "metres": 3.0,
+  "files": {
+   "old_wood_floor_col.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/old_wood_floor/old_wood_floor_diff_1k.jpg",
+    "e6952149cd1bb02e485a183f526e9dbe8d90d2a22bfac564cc3874cfb8eddd03"
+   ],
+   "old_wood_floor_nor.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/old_wood_floor/old_wood_floor_nor_gl_1k.jpg",
+    "617f2b20da0af0304ccf55194beb31a9f30ff1acf793a41a61a43d9d0f3bf886"
+   ],
+   "old_wood_floor_arm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/old_wood_floor/old_wood_floor_arm_1k.jpg",
+    "b13bd2127d6b53957b9a1cb30ecf32b514ccfc04e662e1084e51bf56e1ce3a04"
+   ]
+  }
+ },
+ "plastered_wall": {
+  "metres": 2.0,
+  "files": {
+   "plastered_wall_col.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall/plastered_wall_diff_1k.jpg",
+    "73312ebb6eabc8e0a55addd8a82a8924bcd1e717b9488a887cc77f14b6ea554e"
+   ],
+   "plastered_wall_nor.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall/plastered_wall_nor_gl_1k.jpg",
+    "504e1f7baf4b68714c64b6670e7954bebe99efe31c49f7ce5a2089e4b76023b5"
+   ],
+   "plastered_wall_arm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall/plastered_wall_arm_1k.jpg",
+    "cd927f46fa85b7e5c1a9747b90258c505529d7347d5f4dd356ae0ed2bda34d4f"
+   ]
+  }
+ },
+ "red_brick": {
+  "metres": 1.4,
+  "files": {
+   "red_brick_col.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_diff_1k.jpg",
+    "6dea3a2b5a3185ff48d299d182c405a9f787129d79677792db6de4afd81c47f6"
+   ],
+   "red_brick_nor.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_nor_gl_1k.jpg",
+    "99bd2c60dfdb02b011cc3551bd9ab51d9b0be2807e3ba8f7a53c8a4c945b2f87"
+   ],
+   "red_brick_arm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick/red_brick_arm_1k.jpg",
+    "803019d7d99ec30066189fae8517aa33f927a0fcaecf185204ce93d33e07e7ab"
+   ]
+  }
+ },
+ "rock_face_03": {
+  "metres": 2.7,
+  "files": {
+   "rock_face_03_col.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg",
+    "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+   ],
+   "rock_face_03_nor.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_nor_gl_1k.jpg",
+    "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+   ],
+   "rock_face_03_arm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_arm_1k.jpg",
+    "a1f8e60eaf4f119071840e36e165d3a9185be62bd3ac7068ab6d886aa639d29f"
+   ]
+  }
+ },
+ "rough_wood": {
+  "metres": 0.5,
+  "files": {
+   "rough_wood_col.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_diff_1k.jpg",
+    "abc46d8e3163d911220f4ec3a4043b68d2b0c6d750513f80871211acfefb2a98"
+   ],
+   "rough_wood_nor.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_nor_gl_1k.jpg",
+    "3d1c6f098b66d93e52071b41834dd14a424d8cd2f7c4130c62dc062acfa65011"
+   ],
+   "rough_wood_arm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_arm_1k.jpg",
+    "3d64915bf2898e6068fa4a55f9ffdd3361170265b47e145852eb3ef5e6196560"
+   ]
+  }
+ },
+ "rusty_metal_03": {
+  "metres": 1.35,
+  "files": {
+   "rusty_metal_03_col.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_diff_1k.jpg",
+    "6bb9ede80978c6c679cef3babec452157f3638c6a90526db617644e06ba1c068"
+   ],
+   "rusty_metal_03_nor.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_nor_gl_1k.jpg",
+    "9c9bb22e4e432e8460bcc3157c76b2a3072e7faa64ed8fe4bc213e8f2175c126"
+   ],
+   "rusty_metal_03_arm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_03/rusty_metal_03_arm_1k.jpg",
+    "569728a44e2a8ded497596fd0b3c0548d9f9a48a8de92c58baf7f94ad5dd1bdd"
+   ]
+  }
+ },
+ "sunflowers_puresky": {
+  "sky": true,
+  "files": {
+   "sunflowers_puresky.hdr": [
+    "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/sunflowers_puresky_2k.hdr",
+    "430861cb722951c1eeff3b3c5762e7e73a610fcffc4186b5d828c5e7557fe1b4"
+   ]
+  }
+ },
+ "weathered_brown_planks": {
+  "metres": 1.8,
+  "files": {
+   "weathered_brown_planks_col.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_diff_1k.jpg",
+    "94833feda44e025a9139f7b5723ea84e4f0258d3b54939a79e1013c133085e29"
+   ],
+   "weathered_brown_planks_nor.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_nor_gl_1k.jpg",
+    "8d38f02f121c0e58eaedc19cd668faea21381ae3ff4d5332cd90de75e6683393"
+   ],
+   "weathered_brown_planks_arm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_arm_1k.jpg",
+    "a428a3a6f89f7bb5c945c9668f2ac6ec268736fda7a4a421fd3ec80d3946929c"
+   ]
+  }
+ }
+}
