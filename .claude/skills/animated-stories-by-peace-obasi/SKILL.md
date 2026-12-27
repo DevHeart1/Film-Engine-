@@ -13,6 +13,7 @@ Vertical animated history Shorts (1080x1920, 30 fps) for YouTube Shorts, TikTok 
 | Story picks, scripts, voice tags, captions, thumbnails | references/writing.md |
 | Characters, sets, motion, engine, rendering | references/visuals.md |
 | Realistic places: scanned stone and wood, real sky, light, water, trees, fire, and the new-style people in them | references/realistic-environments.md |
+| Realistic people who walk and talk (a test, not the channel's look unless Peace asks for it) | claude-youtube/animated-stories/engine/beyond/REAL-PEOPLE.md |
 | Voice, music (score), effects, mix | references/sound.md |
 | Sound check before delivery | references/earshot.md |
 | Before starting anything: past mistakes and corrections | references/mistakes.md |

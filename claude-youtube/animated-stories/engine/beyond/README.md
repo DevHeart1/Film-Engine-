@@ -13,6 +13,7 @@ Never commit the body files, and never push to Beyond-Engine.
 | File | What it does |
 |---|---|
 | `human.js` | `new Human(await loadModel(), SPEC)`: cartoon proportions, painted face, clothes, hair, posing. `walk()` for planted steps. `HAND` for hand shapes |
+| `real-human.js` | The same skeleton with real skin, hair and clothes: `new RealHuman(model, SPEC)`. Guide: [REAL-PEOPLE.md](REAL-PEOPLE.md) |
 | `../tools/rigcheck.mjs` | Measures foot slide, bone stretch, shoes sinking. Run it on every new walk |
 | `../tools/framecheck.mjs` | Measures how close hands, head and feet come to the edge of the picture |
 | `/projects/rig-test` | The test clip, with the skeleton in a corner. Its `poseAt` shows how to layer small business (waving, knee pats, a tapping foot, bouncing) over the keyed poses, so nobody ever sits still |

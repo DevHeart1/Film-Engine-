@@ -15,6 +15,7 @@ Read `HANDOVER.md`. The working rules are in the skill at `.claude/skills/animat
 | `engine-reference/` | The simple base pipeline |
 | `engine/web/` | The rebuilt engine: `toon.js` draws the people, `engine.js` the 3D toon world, ink lines, focus blur and cameras, `kit.js` rooms, houses, candles and gifts |
 | `engine/web/real.js` | Realistic places: scanned surfaces, real sky and sun, water, plants, fire. Guide: `realistic-environments.md` in the skill |
+| `engine/beyond/real-human.js` | Realistic people who walk and talk to a finished voiceover. Guide: `engine/beyond/REAL-PEOPLE.md`. Test clip: `projects/real-talk` |
 | `engine/beyond/` | The new character rig on Beyond-Engine. Read its README first |
 | `engine/tools/` | `align.py` (word and mouth timing from a voiceover), `render.mjs` (frames), `snap.mjs` (screenshot of a page) |
 | `projects/real-places/` | Two worked realistic places with a new-style person |
