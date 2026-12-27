@@ -161,6 +161,7 @@ This is the style of the author's channel **Beyond the Ordinary**. Its look, rec
 - The hook is felt by 1 s: the first frame is already a composed picture with the topic in large type (it is also the cover, so keep it inside a 3:4 crop for grid views); the first line of voice states the stakes. Change the framing every 2–4 s.
 - End on a frame that works as a poster and loops back into the opening; no outro, no fade to black.
 - Type: statements 110–140 px at 1080 wide; captions in a heavy sans at about 150 px, at most three words a line, the spoken word in the accent colour, a dark outline, on a seam or under the picture and never over a face; interface text at least 32 px. Burn captions into every feed version (most play muted).
+- Hooks, titles and punchlines made of moving words, timed to the voice: `moving-type.md` (its `Captions` also draws the burned-in caption described above).
 - Structures for 15–60 s: promo (hook, twist, proof, demo, benefit, offer, call to action), showcase, before/after, explainer.
 
 ## 5. Captions

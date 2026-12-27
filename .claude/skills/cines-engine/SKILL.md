@@ -1,6 +1,6 @@
 ---
 name: cines-engine
-description: Production handbook for the cines-engine studios — films, trailers and videos made with Claude. Use it for any video job in this repo (Film Engine, by Obasi Peace), even if "skill" or "cines-engine" is never said — an animated short made in code (Claude Film, like One Too Many or Autopilot); a trailer, opening, credits or in-engine film for a game made with Claude (Claude Game, like Crownfall or House Ealdholt); a YouTube video, Short, cut, thumbnail or captions (Claude YouTube), including anything for the author's channel Beyond the Ordinary (narrated POV cartoon explainers with the teal-hoodie hero and the recurring family cast); a product launch, ad or explainer with supers, captions, data cards or disclaimers (Motion Graphics, like FloWell); a film made with Seedance, Kling or other video models, with reference sheets, auteur video prompts and shot lists (AI Film); or animation made by driving Blender with Python (Claude Blender). Also for online reference research, the shared sound work (voice-over, score, Stable Audio, earshot, mixing to LUFS) and fixing, re-cutting, upscaling or re-titling a finished video.
+description: Production handbook for the cines-engine studios — films, trailers and videos made with Claude. Use it for any video job in this repo (Film Engine, by Obasi Peace), even if "skill" or "cines-engine" is never said — an animated short made in code (Claude Film, like One Too Many or Autopilot); a trailer, opening, credits or in-engine film for a game made with Claude (Claude Game, like Crownfall or House Ealdholt); a YouTube video, Short, cut, thumbnail or captions (Claude YouTube), including anything for the author's channel Beyond the Ordinary (narrated POV cartoon explainers with the teal-hoodie hero and the recurring family cast); a product launch, ad or explainer with supers, captions, data cards or disclaimers (Motion Graphics, like FloWell); kinetic typography, words synced to a voiceover, video playing inside a word, text bending along a path; a film made with Seedance, Kling or other video models, with reference sheets, auteur video prompts and shot lists (AI Film); or animation made by driving Blender with Python (Claude Blender). Also for online reference research, the shared sound work (voice-over, score, Stable Audio, earshot, mixing to LUFS) and fixing, re-cutting, upscaling or re-titling a finished video.
 ---
 
 # cines-engine studios
@@ -16,6 +16,7 @@ Six studios, one way of working. Every production is a folder `<studio>/<slug>/`
 | A video for YouTube: long-form, Short, a YouTube cut, chapters, captions, thumbnails, post copy | `claude-youtube/` | `references/claude-youtube.md` |
 | Anything for **Beyond the Ordinary**, the author's channel: narrated POV explainers in the flat cartoon style, with "you" as the teal-hoodie hero and the series' recurring cast | `claude-youtube/<slug>/` | `references/beyond-the-ordinary.md` first (the channel's look, cast and recipe), then `references/claude-youtube.md` |
 | Product launch, ad, explainer: graphics layers over footage or previs, VO, score | `motion-graphics/` | `references/motion-graphics.md` |
+| Words as the picture, in any studio: kinetic type on a voice, video inside a word, text along a path, spinning years, Shorts hooks and titles | the job's own studio | `references/moving-type.md` |
 | Film made with video generation models (Seedance, Kling, …): treatment → prompts → selects → edit | `ai-film/` | `references/ai-film.md` |
 | Animation made by Claude driving Blender (bpy scenes, cameras, lights, renders) | `claude-blender/` | `references/claude-blender.md` |
 
@@ -55,6 +56,9 @@ For anything the author will judge (looks, a cut, a thumbnail set), get an indep
 | `scripts/new_production.py <studio> <slug> "<Title>"` | Start a production folder with README, DECISIONS, the studio's folders and `.gitignore`. |
 | `scripts/contact_sheet.py video out.jpg [times] [--crop] [--scale]` | Look at a render: evenly spaced or chosen frames, or one crop at full size. |
 | `scripts/canvas_render.js page.html stills|seq …` | Render a graphics page frame by frame (stills to review, `.mov` with alpha or opaque `.mp4`). |
+| `scripts/moving_type.py` | Words timed to a voice, video inside words, words on a curve, number reels, burned-in captions, and a check of the finished file (`references/moving-type.md`). |
+| `scripts/word_times.py voice.mp3 script.txt out.json` | When each word of a finished recording starts and ends. |
+| `scripts/cinetic/` | Cinetic Studio 3.1, the type, transition and review tools under `moving_type.py` (vendored, MIT). |
 | `assets/gfx_template.html` + `assets/plan_example.json` | Supers, route bar, captions, product title, end card and notice card, all driven by one JSON plan. |
 | `assets/ai-film/` | The author's AI Film templates: environment reference, character sheet, prop reference, auteur video prompt. |
 | `scripts/blender/camrig/` | Blender camera rigs from a `shots.json` (vendored from anyshot, MIT): framing sheets, lens charts, previews, finals. |
